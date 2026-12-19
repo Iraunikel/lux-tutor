@@ -3,8 +3,8 @@ import {Volume2} from 'lucide-react';
 import type {useSpeech} from './useSpeech';
 import endings from './recaps.json';
 import reading from './reading-notes.json';
-const glosses:Record<string,Record<string,string>>=reading;
 import {recording} from './pronunciation';
+const glosses:Record<string,Record<string,string>>=reading;
 type Speech=ReturnType<typeof useSpeech>;
 const notes:Record<string,string>={
  'Wat heescht dat?':'Wat — «что», heescht — «означает», dat — «это». В heescht три буквы sch передают один звук [ʃ], близкий к «ш». В конце слышно ещё и t.',
@@ -15,7 +15,7 @@ const notes:Record<string,string>={
  'Gär geschitt!':'Так отвечают на благодарность. Gär значит «охотно». В geschitt снова встречается sch, как в heescht.',
  'Lauschtert!':'Lauschteren — «слушать». Найдите знакомое sch. В середине слова сразу после sch стоит t. В конце команды — ещё одна t.',
  'Liest!':'Liesen — «читать». Сравните начало lies- в обеих формах. В команде после s добавляется t.',
- 'Schwätzt!':'Schwätzen — «говорить». Начните с sch, затем добавьте w. Буква w здесь звучит близко к «в», а tz — к «ц».',
+ 'Schwätzt!':'Schwätzen — «говорить». После sch округлите губы для [w], как в начале английского we. Сочетание tz звучит близко к «ц». В конце команды после tz стоит ещё одна t.',
  'Schreift!':'Schreiwen — «писать». В начале sch, затем r. Обратите внимание, как w в schreiwen меняется на f в schreift.',
  'Kombinéiert!':'Kombinéieren — «соединять, сочетать». Найдите общую часть kombinéier-. В команде вместо окончания -en стоит -t.',
  'Kräizt un!':'Kräiz — «крест». В словаре глагол пишется слитно — ukräizen. В команде отделяемая часть un уходит в конец. Буква z звучит близко к «ц».',

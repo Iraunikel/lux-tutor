@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {course} from '../content/course.mjs';
+import examples from '../src/recap-examples.json' with {type:'json'};
 import notes from '../src/reading-notes.json' with {type:'json'};
 import cues from '../src/recaps.json' with {type:'json'};
 
@@ -26,5 +27,39 @@ test('Reading notes cover vocabulary and each letter group after the first lesso
    const keys=items[0].symbol?[items[0].symbol]:items.map(x=>x.lb);
    for(const k of keys)assert.ok(notes[id]?.[k]?.length>20,id+' / '+k);
   }
+ }
+});
+
+test('Each spoken recap response is modelled before the closing exercise',()=>{
+ for(const lesson of course.lessons){
+  const taught=new Set();
+  const teach=text=>{
+   for(const sentence of text.split(/(?<=[.!?])\s+/))taught.add(sentence.trim().toLowerCase());
+  };
+  const extra=examples[lesson.id];
+  let shown=0;
+  for(const block of lesson.blocks){
+   if(block.kind==='recap')break;
+   if(block.items){
+    for(const x of block.items)teach(x.lb);
+    if(extra&&block.items.some(x=>x.lb===extra.anchor)){
+     shown++;
+     for(const [lb,ru] of extra.lines){
+      assert.match(ru,/\p{Script=Cyrillic}/u);
+      teach(lb);
+     }
+    }
+   }
+   if(block.kind==='story'){
+    for(const x of course.microtexts.find(t=>t.id===block.textId).lines)teach(x.lb);
+   }
+   if(block.kind==='grammar')teach(lesson.structure.example);
+   if(block.kind==='talk')teach(lesson.plan.response);
+  }
+  assert.equal(shown,extra?1:0,lesson.id);
+  const rows=cues[lesson.id];
+  // The first lesson follows the second answer with a teacher's comment.
+  const answers=lesson.id==='cours'?[rows[3][1],rows[5][1].split('?')[0]+'?']:[rows[2][1],rows[4][1]];
+  for(const answer of answers)assert.ok(taught.has(answer.toLowerCase()),lesson.id+' / '+answer);
  }
 });

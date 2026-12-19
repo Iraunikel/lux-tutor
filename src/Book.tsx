@@ -11,6 +11,7 @@ import {resumePoint,statusOf} from './Account';
 import {Introduction} from './Introduction';
 import {AudioSource} from './AudioSource';
 import {recording} from './pronunciation';
+import examples from './recap-examples.json';
 import {Breakdown,Farewell} from './LessonSupport';
 import {Recorder} from './Recorder';
 type Speech=ReturnType<typeof useSpeech>;
@@ -113,6 +114,7 @@ function Recall({cards,p}:{cards:Card[];p:Practice}){
 // Track 10 has a spoken introduction followed by one utterance per letter.
 function Vocab({items,kind,p,note,lesson}:{lesson:string;items:StudyItem[];kind:string;p:Practice;note?:string}){
  const [mode,set]=useState(0),[aided,aid]=useState(false),[n]=useState(()=>Math.floor(Math.random()*items.length));
+ const extra=examples[lesson as keyof typeof examples];
  const target=items[n],letters=kind==='letters',marked=kind==='marks',audio=useLetters();
  const change=(x:number)=>{p.speech.stop();audio.stop();set(x)};
  
@@ -129,6 +131,10 @@ function Vocab({items,kind,p,note,lesson}:{lesson:string;items:StudyItem[];kind:
  if(mode===2)return <Recall cards={[p.course.cards.find(c=>c.id===recall.cardId)!]} p={letters?{...p,speech:{...p.speech,speak:async()=>{audio.play(recall.symbol!);return true}}}:p}/>;
  return <>{mode===0?<>{note&&<div className="facts"><p>{note}</p></div>}<p>{letters?'Wéi heescht dëse Buschtaf? — «Как называется эта буква?» Сверху буква, под ней её название. Нажмите на букву и повторите за диктором. Для диктовки имени нужны именно названия букв.':marked?'При диктовке сначала назовите букву, затем знак. Mat значит «с». Trema — две точки, Accent aigu — наклон вправо, Accent grave — наклон влево.':'Послушайте и прочитайте. Повторите вслух, пока перед глазами есть образец.'}</p>
  {letters||marked?<><Breakdown lesson={lesson} text={items[0].symbol!} speech={p.speech}/><div className="letter-grid">{items.map(x=><button key={x.symbol} disabled={marked&&p.speech.originals} aria-label={'Послушать '+x.symbol} className={audio.active===x.symbol!+x.symbol!?'active':''} onClick={()=>letters?audio.play(x.symbol!):p.speech.speak(x.lb)}><b>{x.symbol}</b><span>{x.lb}</span><Volume2 size={17}/></button>)}</div>{letters?<div className="action-row"><button className="button outline" onClick={()=>audio.active?audio.stop():audio.play(items[0].symbol!,items.at(-1)!.symbol!)}>{audio.active?'Остановить':'Послушать всю группу'}</button><small>INLL · запись 10</small></div>:<small>{p.speech.originals?'Синтез отключён. Названия букв со знаками даны для чтения.':'Синтез речи · в названиях знаков есть французские слова.'}</small>}</>:items.map(x=><div key={x.lb}><Line {...x} speech={p.speech}/><Breakdown lesson={lesson} text={x.lb} speech={p.speech}/></div>)}
+ {extra&&items.some(x=>x.lb===extra.anchor)&&<section className="recap-examples">
+ <h3>Как ответить целой фразой</h3><p>{extra.note}</p>
+ {extra.lines.map(([lb,ru])=><Line key={lb} lb={lb} ru={ru} speech={p.speech}/>)}
+ </section>}
  <Next next={()=>change(1)} label="Дальше · мини-тест"/></>:<>
  <div className="meta">Микротест · {target.symbol?'Выберите название буквы':'Выберите подходящий перевод'}</div><h3 lang="lb">{letters||marked?'Wéi heescht dëse Buschtaf?':'Wat passt?'}</h3>
  {target.symbol?<div className="big-letter">{target.symbol}</div>:<p>{cue}</p>}
@@ -257,7 +263,7 @@ function Lab({l,p}:{l:Lesson;p:Practice}){
 function Talk({l,p}:{l:Lesson;p:Practice}){
  const [active,start]=useState(false),[check,set]=useState(false);
  return <><h2>{l.study.scene}</h2><p>{l.study.task}</p>
- {!active?<><div className="meta">Образец целиком</div><Line lb={l.plan.response} ru={l.plan.translation} speech={p.speech}/><p>Прослушайте образец и повторите по частям. На следующем экране останется только задание.</p><details><summary>Слова для разговора</summary>{l.blocks.flatMap(b=>b.kind==='words'?b.items!:[]).map((x,i)=><Line key={i} {...x} speech={p.speech}/>)}</details><Next label="Попробовать без образца" next={()=>{p.speech.stop();start(true)}}/></>:<>
+ {!active?<><div className="meta">Образец целиком</div><Line lb={l.plan.response} ru={l.plan.translation} speech={p.speech}/><p>Прослушайте образец целиком и повторите вслух. На следующем экране останется только задание.</p><details><summary>Слова для разговора</summary>{l.blocks.flatMap(b=>b.kind==='words'?b.items!:[]).map((x,i)=><Line key={i} {...x} speech={p.speech}/>)}</details><Next label="Попробовать без образца" next={()=>{p.speech.stop();start(true)}}/></>:<>
  <p>Скажите вслух. Чтобы сравнить свой голос с образцом, запишите ответ.</p><Recorder onSound={p.speech.stop} onAttempt={()=>p.record('reproduction','attempted')}/>
  {!check?<><Next label="Я произнесла вслух" next={()=>{set(true);p.record('transfer','self-reported')}}/><button className="link" onClick={()=>start(false)}>Вернуться к образцу</button></>:<><h3>Один из вариантов ответа</h3><Line lb={l.plan.response} ru={l.plan.translation} speech={p.speech}/><p>Сверьте свою реплику с образцом. Вы могли выбрать другие имена и слова.</p><Next next={p.next} label="Дальше · повторение урока"/></>}
  {!check&&<button className="link" onClick={p.skip}>Пропустить речь и перейти к повторению</button>}</>}</>
