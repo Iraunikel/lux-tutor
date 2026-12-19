@@ -1,0 +1,850 @@
+{
+  "cours": [
+    [
+      0.0,
+      "Mir sinn um Enn vun der éischter Stonn. Wat hu mir haut geléiert?",
+      "Мы подошли к концу первого занятия. Чему мы сегодня научились?",
+      "We’re at the end of our first lesson. What did we learn today?"
+    ],
+    [
+      4.963,
+      "Dir verstitt e Wuert net. Da frot Dir: Wat heescht dat?",
+      "Если вы не понимаете слово, спросите «Что это значит?»",
+      "If you don’t understand a word, ask “What does that mean?”"
+    ],
+    [
+      9.752,
+      "Ech schwätzen ze séier. Wat sot Dir?",
+      "Я говорю слишком быстро. Что вы скажете?",
+      "I’m speaking too fast. What do you say?"
+    ],
+    [
+      16.865,
+      "Kënnt Dir dat widderhuelen, wannechgelift?",
+      "Не могли бы Вы повторить это, пожалуйста?",
+      "Could you repeat that, please?"
+    ],
+    [
+      20.353,
+      "An elo frot eng Frëndin ëm Hëllef.",
+      "А теперь попросите подругу о помощи.",
+      "Now ask a friend for help."
+    ],
+    [
+      27.187,
+      "Kanns du mir hëllefen? Bei der Léierin heescht et: Kënnt Dir mir hëllefen?",
+      "Можешь мне помочь? А к преподавательнице обращаемся на «Вы». Можете мне помочь?",
+      "Can you help me? With your teacher, use the polite form. Could you help me?"
+    ],
+    [
+      32.464,
+      "Lauschtert! Liest! Schwätzt! Dat kennt Dir elo schonn.",
+      "Слушайте! Читайте! Говорите! Эти команды вы уже знаете.",
+      "Listen! Read! Speak! You know these instructions now."
+    ],
+    [
+      36.207,
+      "Merci a bis déi nächst Kéier!",
+      "Спасибо и до следующей встречи!",
+      "Thank you and see you next time!"
+    ]
+  ],
+  "moien": [
+    [
+      0.0,
+      "Zum Schluss widderhuele mir nach eng Kéier zesummen. Lauschtert a schwätzt an der Paus.",
+      "В конце повторим вместе. Слушайте и отвечайте в паузах.",
+      "Let’s review together. Listen and speak during the pauses."
+    ],
+    [
+      5.741,
+      "Et ass moies. Wéi begréisst Dir mech?",
+      "Сейчас утро. Как вы со мной поздороваетесь?",
+      "It’s morning. How do you greet me?"
+    ],
+    [
+      14.017,
+      "Gudde Moien!",
+      "Доброе утро!",
+      "Good morning!"
+    ],
+    [
+      16.007,
+      "Mir gesinn eis muer erëm. Wat sot Dir elo beim Äddi soen?",
+      "Мы увидимся завтра. Что скажете на прощание?",
+      "We’ll meet again tomorrow. How do you say goodbye?"
+    ],
+    [
+      25.223,
+      "Äddi, bis muer!",
+      "Пока, до завтра!",
+      "Bye, see you tomorrow!"
+    ],
+    [
+      27.631,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "feeling": [
+    [
+      0.0,
+      "Zum Schluss widderhuele mir nach eng Kéier zesummen. Lauschtert a schwätzt an der Paus.",
+      "В конце повторим вместе. Слушайте и отвечайте в паузах.",
+      "Let’s review together. Listen and speak during the pauses."
+    ],
+    [
+      5.741,
+      "Wéi geet et Iech? Äntwert positiv.",
+      "Как у вас дела? Ответьте, что всё хорошо.",
+      "How are you? Give a positive answer."
+    ],
+    [
+      14.237,
+      "Mir geet et gutt, merci.",
+      "Всё хорошо, спасибо.",
+      "I’m well, thank you."
+    ],
+    [
+      16.727,
+      "An elo frot mech, wéi et mir geet.",
+      "А теперь спросите, как у меня дела.",
+      "Now ask how I am."
+    ],
+    [
+      24.293,
+      "An Iech?",
+      "А у вас?",
+      "And you?"
+    ],
+    [
+      26.156,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "name": [
+    [
+      0.0,
+      "Zum Schluss widderhuele mir nach eng Kéier zesummen. Lauschtert a schwätzt an der Paus.",
+      "В конце повторим вместе. Слушайте и отвечайте в паузах.",
+      "Let’s review together. Listen and speak during the pauses."
+    ],
+    [
+      5.741,
+      "Dir sidd d’Anna Weber. Wéi stellt Dir Iech vir?",
+      "Вы Анна Вебер. Как вы представитесь?",
+      "You’re Anna Weber. Introduce yourself."
+    ],
+    [
+      14.597,
+      "Mäin Numm ass Anna Weber.",
+      "Меня зовут Анна Вебер.",
+      "My name is Anna Weber."
+    ],
+    [
+      17.005,
+      "Frot mech elo no mengem Numm.",
+      "Теперь спросите моё имя.",
+      "Now ask my name."
+    ],
+    [
+      23.991,
+      "Wéi heescht Dir?",
+      "Как вас зовут?",
+      "What’s your name?"
+    ],
+    [
+      25.854,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "alphabet": [
+    [
+      0.0,
+      "Zum Schluss widderhuele mir nach eng Kéier zesummen. Lauschtert a schwätzt an der Paus.",
+      "В конце повторим вместе. Слушайте и отвечайте в паузах.",
+      "Let’s review together. Listen and speak during the pauses."
+    ],
+    [
+      5.741,
+      "Dir hutt en Numm héieren. Wéi frot Dir, wéi een e schreift?",
+      "Вы услышали имя. Как узнать, как оно пишется?",
+      "You’ve heard a name. How do you ask how to write it?"
+    ],
+    [
+      14.667,
+      "Wéi schreift een dat?",
+      "Как это пишется?",
+      "How do you spell that?"
+    ],
+    [
+      17.087,
+      "Frot mech elo, den Numm ze buschtawéieren.",
+      "Попросите меня назвать имя по буквам.",
+      "Ask me to spell the name."
+    ],
+    [
+      24.839,
+      "Kënnt Dir dat buschtawéieren, wannechgelift?",
+      "Не могли бы вы произнести это по буквам?",
+      "Could you spell that, please?"
+    ],
+    [
+      28.165,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "who": [
+    [
+      0.0,
+      "Zum Schluss widderhuele mir nach eng Kéier zesummen. Lauschtert a schwätzt an der Paus.",
+      "В конце повторим вместе. Слушайте и отвечайте в паузах.",
+      "Let’s review together. Listen and speak during the pauses."
+    ],
+    [
+      5.741,
+      "Ech weisen op den Tom. Wien ass dat?",
+      "Я показываю на Тома. Кто это?",
+      "I’m pointing at Tom. Who is that?"
+    ],
+    [
+      14.26,
+      "Dat ass den Tom.",
+      "Это Том.",
+      "That’s Tom."
+    ],
+    [
+      16.413,
+      "An hei gesitt Dir d’Anna. Wien ass dat?",
+      "А вот Анна. Кто это?",
+      "Here’s Anna. Who is that?"
+    ],
+    [
+      24.712,
+      "Dat ass d’Anna.",
+      "Это Анна.",
+      "That’s Anna."
+    ],
+    [
+      26.61,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "origin": [
+    [
+      0.0,
+      "Zum Schluss widderhuele mir nach eng Kéier zesummen. Lauschtert a schwätzt an der Paus.",
+      "В конце повторим вместе. Слушайте и отвечайте в паузах.",
+      "Let’s review together. Listen and speak during the pauses."
+    ],
+    [
+      5.741,
+      "Dir kommt vu Metz. Vu wou kommt Dir?",
+      "Вы из Меца. Откуда вы?",
+      "You’re from Metz. Where are you from?"
+    ],
+    [
+      14.191,
+      "Ech komme vu Metz.",
+      "Я из Меца.",
+      "I’m from Metz."
+    ],
+    [
+      16.379,
+      "Wéi eng Faarwen huet de Lëtzebuerger Fändel?",
+      "Какие цвета у флага Люксембурга?",
+      "What colours are on Luxembourg’s flag?"
+    ],
+    [
+      24.038,
+      "De Fändel ass rout, wäiss an hellblo.",
+      "Красный, белый и голубой.",
+      "The flag is red, white and light blue."
+    ],
+    [
+      27.247,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "languages": [
+    [
+      0.0,
+      "Zum Schluss widderhuele mir nach eng Kéier zesummen. Lauschtert a schwätzt an der Paus.",
+      "В конце повторим вместе. Слушайте и отвечайте в паузах.",
+      "Let’s review together. Listen and speak during the pauses."
+    ],
+    [
+      5.741,
+      "Dir schwätzt Englesch. Wéi sot Dir dat?",
+      "Вы говорите по-английски. Как это сказать?",
+      "You speak English. How do you say that?"
+    ],
+    [
+      14.028,
+      "Ech schwätzen Englesch.",
+      "Я говорю по-английски.",
+      "I speak English."
+    ],
+    [
+      16.309,
+      "A wéi sot Dir, datt Dir kee Spuenesch schwätzt?",
+      "Как сказать, что вы не говорите по-испански?",
+      "How do you say you don’t speak Spanish?"
+    ],
+    [
+      24.537,
+      "Ech schwätze kee Spuenesch.",
+      "Я не говорю по-испански.",
+      "I don’t speak Spanish."
+    ],
+    [
+      27.085,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "school": [
+    [
+      0.0,
+      "Zum Schluss widderhuele mir nach eng Kéier zesummen. Lauschtert a schwätzt an der Paus.",
+      "В конце повторим вместе. Слушайте и отвечайте в паузах.",
+      "Let’s review together. Listen and speak during the pauses."
+    ],
+    [
+      5.741,
+      "Dir wëllt eng Persoun duzen. Wat sot Dir?",
+      "Вы хотите перейти на «ты». Что скажете?",
+      "How do you suggest using the informal form?"
+    ],
+    [
+      14.075,
+      "Komm, mir duzen eis.",
+      "Давай на «ты».",
+      "Let’s use the informal form."
+    ],
+    [
+      16.692,
+      "An elo frot déi Persoun, vu wou se kënnt.",
+      "Теперь спросите собеседника, откуда он.",
+      "Now ask where the person comes from."
+    ],
+    [
+      24.711,
+      "Vu wou kënns du?",
+      "Откуда ты?",
+      "Where are you from?"
+    ],
+    [
+      26.841,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "overview1": [
+    [
+      0.0,
+      "Zum Schluss widderhuele mir nach eng Kéier zesummen. Lauschtert a schwätzt an der Paus.",
+      "В конце повторим вместе. Слушайте и отвечайте в паузах.",
+      "Let’s review together. Listen and speak during the pauses."
+    ],
+    [
+      5.741,
+      "Frot mech héiflech no mengem Numm.",
+      "Вежливо спросите моё имя.",
+      "Ask my name politely."
+    ],
+    [
+      12.913,
+      "Wéi heescht Dir?",
+      "Как вас зовут?",
+      "What’s your name? (formal)"
+    ],
+    [
+      14.776,
+      "An elo frot e Frënd, wéi en heescht.",
+      "Теперь спросите друга, как его зовут.",
+      "Now ask a friend’s name."
+    ],
+    [
+      22.447,
+      "Wéi heeschs du?",
+      "Как тебя зовут?",
+      "What’s your name? (informal)"
+    ],
+    [
+      24.309,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "country": [
+    [
+      0.0,
+      "Zum Schluss widderhuele mir nach eng Kéier zesummen. Lauschtert a schwätzt an der Paus.",
+      "В конце повторим вместе. Слушайте и отвечайте в паузах.",
+      "Let’s review together. Listen and speak during the pauses."
+    ],
+    [
+      5.741,
+      "Den Tom wunnt zu Iechternach. A wéi enger Stad wunnt hien?",
+      "Том живёт в Эхтернахе. В каком городе он живёт?",
+      "Tom lives in Echternach. Which town does he live in?"
+    ],
+    [
+      15.166,
+      "Hie wunnt zu Iechternach.",
+      "Он живёт в Эхтернахе.",
+      "He lives in Echternach."
+    ],
+    [
+      17.656,
+      "Wéi eng Sprooch léiere mir hei am Cours?",
+      "Какой язык мы учим на курсе?",
+      "What language are we learning in class?"
+    ],
+    [
+      25.582,
+      "Mir léiere Lëtzebuergesch.",
+      "Мы учим люксембургский.",
+      "We’re learning Luxembourgish."
+    ],
+    [
+      28.083,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "seasons": [
+    [
+      0.0,
+      "Zum Schluss widderhuele mir nach eng Kéier zesummen. Lauschtert a schwätzt an der Paus.",
+      "В конце повторим вместе. Слушайте и отвечайте в паузах.",
+      "Let’s review together. Listen and speak during the pauses."
+    ],
+    [
+      5.741,
+      "Wéi eng Joreszäit ass et am Juli?",
+      "Какое время года в июле?",
+      "What season is it in July?"
+    ],
+    [
+      13.157,
+      "Am Juli ass et Summer.",
+      "В июле лето.",
+      "It’s summer in July."
+    ],
+    [
+      15.693,
+      "A wéi eng Joreszäit ass et am Januar?",
+      "А в январе?",
+      "And in January?"
+    ],
+    [
+      23.596,
+      "Am Januar ass et Wanter.",
+      "В январе зима.",
+      "It’s winter in January."
+    ],
+    [
+      26.295,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "numbers": [
+    [
+      0.0,
+      "Zum Schluss widderhuele mir nach eng Kéier zesummen. Lauschtert a schwätzt an der Paus.",
+      "В конце повторим вместе. Слушайте и отвечайте в паузах.",
+      "Let’s review together. Listen and speak during the pauses."
+    ],
+    [
+      5.741,
+      "Wat kënnt no zwanzeg?",
+      "Что идёт после двадцати?",
+      "What comes after twenty?"
+    ],
+    [
+      12.53,
+      "No zwanzeg kënnt eenanzwanzeg.",
+      "После двадцати идёт двадцать один.",
+      "Twenty-one comes after twenty."
+    ],
+    [
+      15.635,
+      "A wat kënnt no eenandrësseg?",
+      "А после тридцати одного?",
+      "And after thirty-one?"
+    ],
+    [
+      22.981,
+      "No eenandrësseg kënnt zweeandrësseg.",
+      "После тридцати одного идёт тридцать два.",
+      "Thirty-two comes after thirty-one."
+    ],
+    [
+      26.364,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "phone": [
+    [
+      0.0,
+      "Zum Schluss widderhuele mir nach eng Kéier zesummen. Lauschtert a schwätzt an der Paus.",
+      "В конце повторим вместе. Слушайте и отвечайте в паузах.",
+      "Let’s review together. Listen and speak during the pauses."
+    ],
+    [
+      5.741,
+      "Frot mech no menger Telefonsnummer.",
+      "Спросите мой номер телефона.",
+      "Ask for my phone number."
+    ],
+    [
+      13.017,
+      "Wéi ass Är Telefonsnummer?",
+      "Какой у вас номер телефона?",
+      "What’s your phone number?"
+    ],
+    [
+      15.542,
+      "Ech hunn ze séier geschwat. Wat sot Dir?",
+      "Я говорила слишком быстро. Что скажете?",
+      "I spoke too fast. What do you say?"
+    ],
+    [
+      23.736,
+      "Nach eng Kéier, wannechgelift.",
+      "Ещё раз, пожалуйста.",
+      "Once more, please."
+    ],
+    [
+      26.69,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "days": [
+    [
+      0.0,
+      "Zum Schluss widderhuele mir nach eng Kéier zesummen. Lauschtert a schwätzt an der Paus.",
+      "В конце повторим вместе. Слушайте и отвечайте в паузах.",
+      "Let’s review together. Listen and speak during the pauses."
+    ],
+    [
+      5.741,
+      "Haut ass Mëttwoch. Wat fir en Dag war gëschter?",
+      "Сегодня среда. Какой день был вчера?",
+      "It’s Wednesday. What day was yesterday?"
+    ],
+    [
+      14.435,
+      "Gëschter war Dënschdeg.",
+      "Вчера был вторник.",
+      "Yesterday was Tuesday."
+    ],
+    [
+      16.738,
+      "A wat fir en Dag ass muer?",
+      "А какой день завтра?",
+      "What day is tomorrow?"
+    ],
+    [
+      23.608,
+      "Muer ass Donneschdeg.",
+      "Завтра четверг.",
+      "Tomorrow is Thursday."
+    ],
+    [
+      25.959,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "birthday": [
+    [
+      0.0,
+      "Zum Schluss widderhuele mir nach eng Kéier zesummen. Lauschtert a schwätzt an der Paus.",
+      "В конце повторим вместе. Слушайте и отвечайте в паузах.",
+      "Let’s review together. Listen and speak during the pauses."
+    ],
+    [
+      5.741,
+      "Dir hutt drësseg Joer. Wéi äntwert Dir op d’Fro, wéi al Dir sidd?",
+      "Вам тридцать. Как вы ответите на вопрос о возрасте?",
+      "You’re thirty. How do you answer a question about your age?"
+    ],
+    [
+      14.969,
+      "Ech hunn drësseg Joer.",
+      "Мне тридцать лет.",
+      "I’m thirty years old."
+    ],
+    [
+      17.261,
+      "Frot elo e Frënd, wéini hie Gebuertsdag huet.",
+      "Спросите друга, когда у него день рождения.",
+      "Ask a friend when his birthday is."
+    ],
+    [
+      25.327,
+      "Wéini hues du Gebuertsdag?",
+      "Когда у тебя день рождения?",
+      "When is your birthday?"
+    ],
+    [
+      27.886,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "address": [
+    [
+      0.0,
+      "Zum Schluss widderhuele mir nach eng Kéier zesummen. Lauschtert a schwätzt an der Paus.",
+      "В конце повторим вместе. Слушайте и отвечайте в паузах.",
+      "Let’s review together. Listen and speak during the pauses."
+    ],
+    [
+      5.741,
+      "Dir wunnt zu Esch. Wou wunnt Dir?",
+      "Вы живёте в Эше. Где вы живёте?",
+      "You live in Esch. Where do you live?"
+    ],
+    [
+      13.692,
+      "Ech wunnen zu Esch.",
+      "Я живу в Эше.",
+      "I live in Esch."
+    ],
+    [
+      15.798,
+      "An elo frot eng Frëndin, wou si wunnt.",
+      "А теперь спросите подругу, где она живёт.",
+      "Now ask a friend where she lives."
+    ],
+    [
+      23.852,
+      "Wou wunns du?",
+      "Где ты живёшь?",
+      "Where do you live?"
+    ],
+    [
+      25.901,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "email": [
+    [
+      0.0,
+      "Zum Schluss widderhuele mir nach eng Kéier zesummen. Lauschtert a schwätzt an der Paus.",
+      "В конце повторим вместе. Слушайте и отвечайте в паузах.",
+      "Let’s review together. Listen and speak during the pauses."
+    ],
+    [
+      5.741,
+      "Frot mech no menger E-Mail-Adress.",
+      "Спросите мой электронный адрес.",
+      "Ask for my email address."
+    ],
+    [
+      13.075,
+      "Wéi ass Är E-Mail-Adress?",
+      "Какой у вас электронный адрес?",
+      "What’s your email address?"
+    ],
+    [
+      15.681,
+      "Dir hutt d’Adress net verstanen. Wat sot Dir?",
+      "Вы не расслышали адрес. Что скажете?",
+      "You didn’t catch the address. What do you say?"
+    ],
+    [
+      24.444,
+      "Kënnt Dir dat widderhuelen, wannechgelift?",
+      "Не могли бы вы повторить, пожалуйста?",
+      "Could you repeat that, please?"
+    ],
+    [
+      27.863,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "family": [
+    [
+      0.0,
+      "Zum Schluss widderhuele mir nach eng Kéier zesummen. Lauschtert a schwätzt an der Paus.",
+      "В конце повторим вместе. Слушайте и отвечайте в паузах.",
+      "Let’s review together. Listen and speak during the pauses."
+    ],
+    [
+      5.741,
+      "Stellt Iech vir, Dir hutt ee Kand. Hutt Dir Kanner?",
+      "Представьте, что у вас один ребёнок. У вас есть дети?",
+      "Imagine you have one child. Do you have children?"
+    ],
+    [
+      15.421,
+      "Jo, ech hunn ee Kand.",
+      "Да, у меня один ребёнок.",
+      "Yes, I have one child."
+    ],
+    [
+      18.132,
+      "An elo äntwert mat Nee.",
+      "А теперь ответьте отрицательно.",
+      "Now answer in the negative."
+    ],
+    [
+      25.152,
+      "Nee, ech hu keng Kanner.",
+      "Нет, у меня нет детей.",
+      "No, I don’t have children."
+    ],
+    [
+      27.712,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "citizen": [
+    [
+      0.0,
+      "Zum Schluss widderhuele mir nach eng Kéier zesummen. Lauschtert a schwätzt an der Paus.",
+      "В конце повторим вместе. Слушайте и отвечайте в паузах.",
+      "Let’s review together. Listen and speak during the pauses."
+    ],
+    [
+      5.741,
+      "Dir sidd um Bierger-Center. Dir wëllt Iech umellen. Wat sot Dir?",
+      "Вы в центре обслуживания граждан и хотите зарегистрироваться. Что скажете?",
+      "You’re at the citizen service centre to register. What do you say?"
+    ],
+    [
+      16.455,
+      "Ech wëll mech umellen.",
+      "Я хочу зарегистрироваться.",
+      "I’d like to register."
+    ],
+    [
+      18.806,
+      "Dir verstitt eng Fro net. Wat sot Dir?",
+      "Вы не поняли вопрос. Что скажете?",
+      "You don’t understand a question. What do you say?"
+    ],
+    [
+      27.023,
+      "Kënnt Dir dat widderhuelen?",
+      "Не могли бы вы повторить?",
+      "Could you repeat that?"
+    ],
+    [
+      29.652,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "overview2": [
+    [
+      0.0,
+      "Zum Schluss widderhuele mir nach eng Kéier zesummen. Lauschtert a schwätzt an der Paus.",
+      "В конце повторим вместе. Слушайте и отвечайте в паузах.",
+      "Let’s review together. Listen and speak during the pauses."
+    ],
+    [
+      5.741,
+      "Ech äntweren: zu Esch. Wéi war d’Fro?",
+      "Я отвечаю «В Эше». Как звучал вопрос?",
+      "I answer “In Esch.” What was the question?"
+    ],
+    [
+      14.353,
+      "Wou wunnt Dir?",
+      "Где вы живёте?",
+      "Where do you live?"
+    ],
+    [
+      16.239,
+      "Ech äntweren: drësseg Joer. Wéi war d’Fro?",
+      "Я отвечаю «Тридцать лет». Какой был вопрос?",
+      "I answer “Thirty years.” What was the question?"
+    ],
+    [
+      24.979,
+      "Wéi al sidd Dir?",
+      "Сколько вам лет?",
+      "How old are you?"
+    ],
+    [
+      27.144,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "festivals": [
+    [
+      0.0,
+      "Zum Schluss widderhuele mir nach eng Kéier zesummen. Lauschtert a schwätzt an der Paus.",
+      "В конце повторим вместе. Слушайте и отвечайте в паузах.",
+      "Let’s review together. Listen and speak during the pauses."
+    ],
+    [
+      5.741,
+      "Wat feiere mir de sechsten Dezember?",
+      "Что мы отмечаем шестого декабря?",
+      "What do we celebrate on 6 December?"
+    ],
+    [
+      13.215,
+      "De sechsten Dezember ass Kleeserchersdag.",
+      "Шестого декабря — День святого Николая.",
+      "6 December is Saint Nicholas Day."
+    ],
+    [
+      17.109,
+      "A wéini ass Nationalfeierdag?",
+      "А когда национальный праздник?",
+      "When is National Day?"
+    ],
+    [
+      24.409,
+      "Den dräianzwanzegste Juni ass Nationalfeierdag.",
+      "Национальный праздник — двадцать третьего июня.",
+      "National Day is on 23 June."
+    ],
+    [
+      28.663,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ]
+}

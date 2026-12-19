@@ -1,7 +1,9 @@
 import {useEffect,useRef,useState} from 'react';
 import {Volume2} from 'lucide-react';
 import type {useSpeech} from './useSpeech';
-import cues from './cours-recap.json';
+import endings from './recaps.json';
+import reading from './reading-notes.json';
+const glosses:Record<string,Record<string,string>>=reading;
 import {recording} from './pronunciation';
 type Speech=ReturnType<typeof useSpeech>;
 const notes:Record<string,string>={
@@ -21,21 +23,26 @@ const notes:Record<string,string>={
  'Hues du e Blat fir mech?':'Hues du — «у тебя есть?», e Blat — «лист», fir mech — «для меня». Blat пишется с прописной буквы, как и другие существительные.',
  'Kann ech eng Kopie kréien, wannechgelift?':'Kann ech — «могу я», eng Kopie — «копию», kréien — «получить». Здесь просьбу снова смягчает wannechgelift.'
 };
-export function Breakdown({text,speech}:{text:string;speech:Speech}){
- const hint=notes[text];if(!hint)return null;
+export function Breakdown({text,speech,lesson}:{text:string;speech:Speech;lesson:string}){
+ const hint=lesson==="cours"?notes[text]:glosses[lesson]?.[text];if(!hint)return null;
  const ref=text==='Schreift!'?text:text==='Kräizt un!'?'ukräizen':'';
  return <div className="read-help"><p>{hint}</p>
  {ref&&<div><button onClick={()=>speech.speak(ref,true)} disabled={speech.busy}><Volume2 size={15}/>LOD · {ref===text?'команда в предложении':'формы глагола'}</button>
  <p lang="lb">{recording(ref)?.spoken}</p>{ref===text?'«Напишите своё имя на экзаменационном листе». Слушайте первое слово.':'Слышны начальная форма и причастие. Отдельной записи команды здесь нет.'}</div>}
  </div>
 }
-export function Farewell({speech}:{speech:Speech}){
+export function Farewell({speech,lesson}:{speech:Speech;lesson:string}){
+ const cues=(endings as Record<string,(string|number)[][]>)[lesson];
  const ref=useRef<HTMLAudioElement>(null),[time,set]=useState(0),[lang,choose]=useState(()=>localStorage.getItem('lux-captions')||'ru');
- const cue=cues.filter(c=>Number(c[0])<=time).at(-1)??cues[0];
+ const [error,fail]=useState(false);
+ const cue=cues?.filter(c=>Number(c[0])<=time).at(-1)??cues?.[0];
  useEffect(()=>{if(speech.busy||speech.playing)ref.current?.pause()},[speech.busy,speech.playing]);
  useEffect(()=>{if(ref.current)ref.current.playbackRate=speech.speed},[speech.speed]);
- return <section className="lecture closing"><div className="lecture-head"><strong>Итоги с преподавателем<small>Maxine · синтез речи</small></strong><select value={lang} aria-label="Перевод итогов" onChange={e=>choose(e.target.value)}><option value="ru">Русский</option><option value="en">English</option><option value="off">Выкл.</option></select></div>
+ if(!cue)return null;
+ return <section className="lecture closing"><div className="lecture-head"><strong>Итоги с преподавателем<small>Maxine · синтез речи</small></strong><select value={lang} aria-label="Перевод итогов" onChange={e=>{choose(e.target.value);localStorage.setItem('lux-captions',e.target.value)}}><option value="ru">Русский</option><option value="en">English</option><option value="off">Выкл.</option></select></div>
  <div className="caption"><div lang="lb">{cue[1]}</div>{lang!=='off'&&<div lang={lang}>{cue[lang==='ru'?2:3]}</div>}</div>
- <audio ref={ref} controls preload="metadata" src="./lectures/cours-recap.mp3" onPlay={speech.stop} onTimeUpdate={e=>set(e.currentTarget.currentTime)} aria-label="Слушать итоги урока"/>
- <small>В двух паузах попробуйте сами попросить повторить и попросить о помощи. Затем сравните с ответом.</small></section>
+ <audio ref={ref} controls preload="metadata" src={'./lectures/'+lesson+'-recap.mp3'} onPlay={speech.stop} onError={()=>fail(true)} onTimeUpdate={e=>set(e.currentTarget.currentTime)} aria-label="Слушать итоги урока"/>
+ <small>В паузах ответьте вслух. Затем сравните свой вариант с ответом преподавателя.</small>
+ {error&&<p role="alert">Запись недоступна. Ниже можно прочитать все реплики.</p>}
+ <details><summary>Текст итогов</summary>{cues.map(([at,lb,ru,en])=><button className="cue" key={at} onClick={()=>{const a=ref.current!;a.currentTime=+at;void a.play().catch(()=>fail(true))}}><span className="cue-index">{Math.floor(+at/60)}:{String(Math.floor(+at%60)).padStart(2,'0')}</span><span lang="lb">{lb}{lang!=='off'&&<small lang={lang}>{lang==='ru'?ru:en}</small>}</span></button>)}</details></section>
 }

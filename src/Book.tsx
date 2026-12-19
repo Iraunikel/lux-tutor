@@ -11,7 +11,7 @@ import {resumePoint,statusOf} from './Account';
 import {Introduction} from './Introduction';
 import {AudioSource} from './AudioSource';
 import {recording} from './pronunciation';
-import {Breakdown,Farewell} from './FirstLesson';
+import {Breakdown,Farewell} from './LessonSupport';
 import {Recorder} from './Recorder';
 type Speech=ReturnType<typeof useSpeech>;
 type Practice={course:Course;speech:Speech;review:(id:string,ok:boolean)=>Promise<void>;record:(skill:string,result:string,item?:string)=>void;next:()=>void;nextName?:string;skip?:()=>void;round?:(kind:Stage,action:string,id?:string,remembered?:boolean)=>Promise<void>};
@@ -76,8 +76,8 @@ function Finish({l,state,p,open,home}:{l:Lesson;state:State;p:Practice;open:Open
  const ids=[...new Set([...rs.recap.ids,...rs.mix.ids])];
  const due=ids.map(id=>state.reviews[id]?.due).filter(Boolean).sort()[0];
  return <><div className="meta">✓ Занятие завершено</div><h2>{l.title}</h2><p>{l.goal}</p>
- {l.id==='cours'&&<Farewell speech={p.speech}/>}
- <details><summary>Слова и фразы урока</summary>{l.blocks.filter(b=>b.items?.length).map(b=><div key={b.title}><h3>{b.title}</h3>{b.items?.map(x=><Line key={x.lb} {...x} speech={p.speech}/>)}</div>)}</details>
+ <Farewell lesson={l.id} speech={p.speech}/>
+ <details><summary>Слова и фразы урока</summary>{l.blocks.filter(b=>b.items?.length).map(b=><div key={b.title}><h3>{b.title}</h3>{b.items?.map(x=>x.symbol?<p key={x.symbol} lang="lb">{x.symbol} — {x.lb}</p>:<Line key={x.lb} {...x} speech={p.speech}/>)}</div>)}</details>
  <TestSummary l={l} state={state}/>
  <div className="meta">Карточки · ваша самооценка</div><Result title="Этот урок" r={rs.recap} course={p.course}/><Result title="Общее повторение" r={rs.mix} course={p.course}/>
  <p>Практика вслух {state.orals?.[l.id]==='said'?'выполнена по вашей отметке.':'пропущена.'} Самооценка карточек хранится отдельно от ответов на тесты.</p>
@@ -111,7 +111,7 @@ function Recall({cards,p}:{cards:Card[];p:Practice}){
  return <><div className="meta">Карточка {i+1} / {cards.length}</div><RetrievalCard originals={p.speech.originals} key={i} card={card} onSpeak={p.speech.speak} onRate={async(id,b)=>{await p.review(id,b);set(true)}}/>{rated&&<Next label={i<cards.length-1?'Дальше · ещё карточка':p.nextName?'Дальше · '+p.nextName:'Дальше'} next={()=>{p.speech.stop();if(i===cards.length-1)p.next();else{set(false);advance(i+1)}}}/>}</>
 }
 // Track 10 has a spoken introduction followed by one utterance per letter.
-function Vocab({items,kind,p,note,first}:{first:boolean;items:StudyItem[];kind:string;p:Practice;note?:string}){
+function Vocab({items,kind,p,note,lesson}:{lesson:string;items:StudyItem[];kind:string;p:Practice;note?:string}){
  const [mode,set]=useState(0),[aided,aid]=useState(false),[n]=useState(()=>Math.floor(Math.random()*items.length));
  const target=items[n],letters=kind==='letters',marked=kind==='marks',audio=useLetters();
  const change=(x:number)=>{p.speech.stop();audio.stop();set(x)};
@@ -128,7 +128,7 @@ function Vocab({items,kind,p,note,first}:{first:boolean;items:StudyItem[];kind:s
  <button className="link" onClick={()=>{skip(true);change(2)}}>К карточке без проверки слуха</button></>;
  if(mode===2)return <Recall cards={[p.course.cards.find(c=>c.id===recall.cardId)!]} p={letters?{...p,speech:{...p.speech,speak:async()=>{audio.play(recall.symbol!);return true}}}:p}/>;
  return <>{mode===0?<>{note&&<div className="facts"><p>{note}</p></div>}<p>{letters?'Wéi heescht dëse Buschtaf? — «Как называется эта буква?» Сверху буква, под ней её название. Нажмите на букву и повторите за диктором. Для диктовки имени нужны именно названия букв.':marked?'При диктовке сначала назовите букву, затем знак. Mat значит «с». Trema — две точки, Accent aigu — наклон вправо, Accent grave — наклон влево.':'Послушайте и прочитайте. Повторите вслух, пока перед глазами есть образец.'}</p>
- {letters||marked?<><div className="letter-grid">{items.map(x=><button key={x.symbol} disabled={marked&&p.speech.originals} aria-label={'Послушать '+x.symbol} className={audio.active===x.symbol!+x.symbol!?'active':''} onClick={()=>letters?audio.play(x.symbol!):p.speech.speak(x.lb)}><b>{x.symbol}</b><span>{x.lb}</span><Volume2 size={17}/></button>)}</div>{letters?<div className="action-row"><button className="button outline" onClick={()=>audio.active?audio.stop():audio.play(items[0].symbol!,items.at(-1)!.symbol!)}>{audio.active?'Остановить':'Послушать всю группу'}</button><small>INLL · запись 10</small></div>:<small>{p.speech.originals?'Синтез отключён. Названия букв со знаками даны для чтения.':'Синтез речи · в названиях знаков есть французские слова.'}</small>}</>:items.map(x=><div key={x.lb}><Line {...x} speech={p.speech}/>{first&&<Breakdown text={x.lb} speech={p.speech}/>}</div>)}
+ {letters||marked?<><Breakdown lesson={lesson} text={items[0].symbol!} speech={p.speech}/><div className="letter-grid">{items.map(x=><button key={x.symbol} disabled={marked&&p.speech.originals} aria-label={'Послушать '+x.symbol} className={audio.active===x.symbol!+x.symbol!?'active':''} onClick={()=>letters?audio.play(x.symbol!):p.speech.speak(x.lb)}><b>{x.symbol}</b><span>{x.lb}</span><Volume2 size={17}/></button>)}</div>{letters?<div className="action-row"><button className="button outline" onClick={()=>audio.active?audio.stop():audio.play(items[0].symbol!,items.at(-1)!.symbol!)}>{audio.active?'Остановить':'Послушать всю группу'}</button><small>INLL · запись 10</small></div>:<small>{p.speech.originals?'Синтез отключён. Названия букв со знаками даны для чтения.':'Синтез речи · в названиях знаков есть французские слова.'}</small>}</>:items.map(x=><div key={x.lb}><Line {...x} speech={p.speech}/><Breakdown lesson={lesson} text={x.lb} speech={p.speech}/></div>)}
  <Next next={()=>change(1)} label="Дальше · мини-тест"/></>:<>
  <div className="meta">Микротест · {target.symbol?'Выберите название буквы':'Выберите подходящий перевод'}</div><h3 lang="lb">{letters||marked?'Wéi heescht dëse Buschtaf?':'Wat passt?'}</h3>
  {target.symbol?<div className="big-letter">{target.symbol}</div>:<p>{cue}</p>}
@@ -317,7 +317,7 @@ export function Book({l,step,state,open,home,p}:{l:Lesson;step:number;state:Stat
  </>:<>
  {kind!=='end'&&<div className="waypoint"><span>Шаг {step} из {total} · {part?.label}</span>
  {doneAt(step)&&kind!=='recap'&&kind!=='mix'&&<button className="link" onClick={()=>open(l.id,step+1)}>Пройдено · дальше →</button>}</div>}
- {b.items&&<><h2>{b.title}</h2><Vocab first={l.id==='cours'} items={b.items} kind={b.kind} note={b.note} p={p}/></>}
+ {b.items&&<><h2>{b.title}</h2><Vocab lesson={l.id} items={b.items} kind={b.kind} note={b.note} p={p}/></>}
  {b.kind==='spell'&&<><h2>Диктуем имя</h2><Spell p={p}/></>}
  {b.kind==='grammar'&&<Rule lesson={l} g={g} p={p}/>}
  {b.kind==='story'&&<Story t={p.course.microtexts.find(t=>t.id===b.textId)!} p={p}/>}

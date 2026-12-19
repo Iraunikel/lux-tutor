@@ -24,9 +24,11 @@ test('Local API validates writes, persists retrieval separately from grammar, an
    assert.match(media.headers.get('content-range'),/^bytes 0-31\/9\d{5}$/);
    assert.equal(Buffer.from(await media.arrayBuffer()).subarray(0,3).toString(),'ID3');
   }
-  const ending=await fetch(base+'/lectures/cours-recap.mp3',{headers:{Range:'bytes=0-31'}});
+  for(const lesson of c.lessons){
+  const ending=await fetch(base+'/lectures/'+lesson.id+'-recap.mp3',{headers:{Range:'bytes=0-31'}});
   assert.equal(ending.status,206);
   assert.equal(ending.headers.get('content-type'),'audio/mpeg');
+  }
   assert.equal((await fetch(base+'/lectures/cours.mp3',{headers:{Range:'bytes=2000000-'}})).status,416);
   assert.equal((await post('review',{id:'invented',remembered:true})).status,400);
   assert.equal((await post('review',{id:c.cards[0].id,remembered:true},{Origin:'https://other.invalid'})).status,403);

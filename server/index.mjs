@@ -37,9 +37,9 @@ const server=http.createServer(async(req,res)=>{
   if(!allowedHosts.has(hostname))return json(res,403,{error:'Неизвестный адрес приложения.'});
   const abort=new AbortController();res.on('close',()=>{if(!res.writableEnded)abort.abort(new Error('Client disconnected'));});
   try{
-    const lecture=/^\/lectures\/([a-z0-9]+|cours-recap)\.mp3$/.exec(url.pathname);
+    const lecture=/^\/lectures\/([a-z0-9]+(?:-recap)?)\.mp3$/.exec(url.pathname);
     if(lecture&&['GET','HEAD'].includes(req.method)){
-      if(lecture[1]!=='cours-recap'&&!validId(lecture[1]))return json(res,404,{error:'Урок не найден.'});
+      if(!validId(lecture[1].replace(/-recap$/,'')))return json(res,404,{error:'Урок не найден.'});
       const bytes=await readFile(resolve(root,'content','lectures',lecture[1]+'.mp3'));
       const size=bytes.length,range=req.headers.range;
       let start=0,end=size-1;
