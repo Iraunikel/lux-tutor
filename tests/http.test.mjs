@@ -1,0 +1,77 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {once} from 'node:events';
+
+test('Local API validates writes, persists retrieval separately from grammar, and rejects cross-origin changes',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'lux-http-'));
+ const child=spawn(process.execPath,['server/index.mjs'],{cwd:new URL('..',import.meta.url),env:{...process.env,NODE_ENV:'production',PORT:'0',DATA_DIR:dir},stdio:['ignore','pipe','pipe']});
+ let stderr='';child.stderr.on('data',d=>stderr+=d);
+ const base=await new Promise((resolve,reject)=>{
+  let buffer='';const timer=setTimeout(()=>reject(new Error('Server did not start: '+stderr)),10000);
+  child.stdout.on('data',chunk=>{buffer+=chunk;const match=buffer.match(/Local: (http:\/\/[^\s]+)/);if(match){clearTimeout(timer);resolve(match[1]);}});
+  child.once('error',reject);child.once('exit',code=>{if(code)reject(new Error('Server exited: '+stderr));});
+ });
+ const post=(path,value,extra={})=>fetch(base+'/api/'+path,{method:'POST',headers:{'Content-Type':'application/json',...extra},body:JSON.stringify(value)});
+ try{
+  const response=await fetch(base+'/api/course');assert.equal(response.status,200);const c=await response.json();assert.equal(c.cards.length,372);
+  for(const l of c.lessons){
+   const media=await fetch(base+'/lectures/'+l.id+'.mp3',{headers:{Range:'bytes=0-31'}});
+   assert.equal(media.status,206);assert.equal(media.headers.get('content-type'),'audio/mpeg');
+   assert.match(media.headers.get('content-range'),/^bytes 0-31\/9\d{5}$/);
+   assert.equal(Buffer.from(await media.arrayBuffer()).subarray(0,3).toString(),'ID3');
+  }
+  const ending=await fetch(base+'/lectures/cours-recap.mp3',{headers:{Range:'bytes=0-31'}});
+  assert.equal(ending.status,206);
+  assert.equal(ending.headers.get('content-type'),'audio/mpeg');
+  assert.equal((await fetch(base+'/lectures/cours.mp3',{headers:{Range:'bytes=2000000-'}})).status,416);
+  assert.equal((await post('review',{id:'invented',remembered:true})).status,400);
+  assert.equal((await post('review',{id:c.cards[0].id,remembered:true},{Origin:'https://other.invalid'})).status,403);
+  assert.equal((await post('review',{id:c.cards[0].id,remembered:false})).status,200);
+  const grammar=await post('events',{lessonId:'who',skill:'grammar',result:'correct',step:4});assert.equal(grammar.status,200);
+  const state=await(await fetch(base+'/api/state')).json();assert.equal(state.skills['who:grammar'].correct,1);assert.equal(state.reviews[c.cards[0].id].box,1);
+  assert.equal((await fetch(base+'/api/speech/asr',{method:'POST',headers:{'Content-Type':'text/plain'},body:'private audio must not become text'})).status,415);
+  assert.equal((await post('speech/tts',{text:'Moien!',voice:'invented'})).status,400);
+  assert.equal((await fetch(base+'/api/state',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({lessonId:'who',step:999})})).status,400);
+  const studied=await (await post('studied',{lessonId:'moien',step:1})).json();
+  assert.deepEqual(studied.introduced,['moien:0','moien:1','moien:2']);
+  const bookmark=await (await fetch(base+'/api/state',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({lessonId:'alphabet',step:14})})).json();
+  assert.equal(bookmark.bookmarks.alphabet,14);
+  assert.deepEqual(bookmark.introduced,studied.introduced);
+  assert.equal((await post('studied',{lessonId:'moien',step:99})).status,400);
+  const firstTry={lessonId:'feeling',step:4,item:'grammar0',skill:'grammar'};
+  await post('events',{...firstTry,result:'attempted'});
+  const correction=await (await post('events',{...firstTry,result:'correct'})).json();
+  assert.equal(correction.checks.feeling['4.grammar0'],false);
+  assert.equal((await post('round',{lessonId:'feeling',kind:'mix',action:'start'})).status,409);
+  const unit=c.lessons.find(l=>l.id==='feeling');
+  for(let i=1;i<unit.blocks.findIndex(b=>b.kind==='recap');i++)assert.equal((await post('studied',{lessonId:'feeling',step:i})).status,200);
+  const intro=await(await post('round',{lessonId:'feeling',kind:'recap',action:'start'})).json();
+  const id=intro.rounds.feeling.recap.ids[0];
+  const answer={action:'answer',lessonId:'feeling',kind:'recap',id,remembered:false};
+  assert.equal((await post('round',answer)).status,200);
+  assert.equal((await post('round',answer)).status,409);
+  const reloaded=await(await fetch(base+'/api/state')).json();
+  assert.deepEqual(reloaded.rounds.feeling.recap.answers,[false]);
+  assert.equal(reloaded.reviews[id].lastRecall,false);
+  const exported=await(await fetch(base+'/api/export')).json();assert.equal(exported.reviews[c.cards[0].id].lapses,1);assert.equal(JSON.stringify(exported).includes('audio_data'),false);
+  const trainingId='train:feeling:grammar:rule';
+  assert.equal((await post('review',{id:'train:family:talk:talk',remembered:true})).status,400);
+  for(const remembered of [false,false,false,true,true,true]){
+   assert.equal((await post('review',{id:trainingId,remembered})).status,200);
+  }
+  assert.equal((await (await fetch(base+'/api/state')).json()).reviews[trainingId].streak,3);
+  const before=await(await fetch(base+'/api/state')).json();
+  const reset=await(await fetch(base+'/api/state',{method:'DELETE'})).json();
+  assert.ok(reset.revision>before.revision);
+  assert.deepEqual(reset,await(await fetch(base+'/api/state')).json());
+  assert.equal(reset.lessonId,'cours');assert.equal(reset.step,0);
+  for(const key of ['reviews','skills','visited','checks','rounds','completed','finished','bookmarks','orals','introduced'])assert.equal(Object.keys(reset[key]||{}).length,0);
+  const resumed=await(await post('studied',{lessonId:'moien',step:1})).json();
+  assert.ok(resumed.revision>reset.revision);
+  assert.deepEqual(resumed.completed,{moien:[1]});
+ }finally{child.kill('SIGTERM');await once(child,'exit');rmSync(dir,{recursive:true,force:true});}
+});

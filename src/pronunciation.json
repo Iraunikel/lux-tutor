@@ -1,0 +1,2371 @@
+{
+  "aacht": {
+    "id": "AACHT1",
+    "ipa": "aːχt",
+    "spoken": "aacht",
+    "url": "https://lod.lu/uploads/AAC/aacht1.m4a"
+  },
+  "aarbecht": {
+    "id": "AARBECHT1",
+    "ipa": "ˈaːbəɕt",
+    "spoken": "Aarbecht, Aarbechten",
+    "url": "https://lod.lu/uploads/AAC/aarbecht1.m4a"
+  },
+  "abrëll": {
+    "id": "ABRELL1",
+    "ipa": "ɑbʀˈəl",
+    "spoken": "Abrëll, Abrëller",
+    "url": "https://lod.lu/uploads/AAC/abrell1.m4a"
+  },
+  "accent": {
+    "id": "ACCENT1",
+    "ipa": "ˈɑksɑ̃ː",
+    "spoken": "Accent, Accenten",
+    "url": "https://lod.lu/uploads/AAC/accent1.m4a"
+  },
+  "achtzeg": {
+    "id": "ACHTZEG1",
+    "ipa": "ˈɑχtsəɕ",
+    "spoken": "achtzeg",
+    "url": "https://lod.lu/uploads/AAC/achtzeg1.m4a"
+  },
+  "adress": {
+    "id": "ADRESS1",
+    "ipa": "ɑdʀˈæs",
+    "spoken": "Adress, Adressen",
+    "url": "https://lod.lu/uploads/AAC/adress1.m4a"
+  },
+  "al": {
+    "id": "AL1",
+    "ipa": "aːl",
+    "spoken": "al",
+    "url": "https://lod.lu/uploads/AAC/al1.m4a"
+  },
+  "alphabet": {
+    "id": "ALPHABET1",
+    "ipa": "ɑlfaːbˈeːt",
+    "spoken": "Alphabet, Alphabeten, Alphabeter",
+    "url": "https://lod.lu/uploads/AAC/alphabet1.m4a"
+  },
+  "alter": {
+    "id": "ALTER1",
+    "ipa": "ˈɑltɐ",
+    "spoken": "Alter",
+    "url": "https://lod.lu/uploads/AAC/alter1.m4a"
+  },
+  "am": {
+    "context": true,
+    "id": "PRINZIPIELL2",
+    "spoken": "Prinzipiell fréiert et am Juni net méi",
+    "url": "https://lod.lu/uploads/examples/AAC/f4/f46315c9ca77b19630bb1cbb7f328705.m4a"
+  },
+  "am abrëll": {
+    "context": true,
+    "id": "ONBERECHENBAR1",
+    "spoken": "Am Abrëll ass d’Wieder dacks onberechenbar",
+    "url": "https://lod.lu/uploads/examples/AAC/b6/b6ef65e31b95a6ee6a9178457c107e9a.m4a"
+  },
+  "am dezember": {
+    "context": true,
+    "id": "DEZEMBER1",
+    "spoken": "D’Nopere fueren am Dezember an de Wantersport",
+    "url": "https://lod.lu/uploads/examples/AAC/d0/d0e8efde24e4caa42e200c391c6dcd33.m4a"
+  },
+  "am juni": {
+    "context": true,
+    "id": "PRINZIPIELL2",
+    "spoken": "Prinzipiell fréiert et am Juni net méi",
+    "url": "https://lod.lu/uploads/examples/AAC/f4/f46315c9ca77b19630bb1cbb7f328705.m4a"
+  },
+  "an": {
+    "id": "AN3",
+    "ipa": "ɑn",
+    "spoken": "an",
+    "url": "https://lod.lu/uploads/AAC/an3.m4a"
+  },
+  "an der belsch": {
+    "context": true,
+    "id": "BELSCH1",
+    "spoken": "Ech war schonn dräimol an der Belsch",
+    "url": "https://lod.lu/uploads/examples/AAC/73/739604484ec365924dbfc66ca4ace767.m4a"
+  },
+  "an der stad": {
+    "context": true,
+    "id": "STADLETZEBUERG1",
+    "ogg": "https://lod.lu/uploads/examples/OGG/92/92290c643c823902d6a93c296f85e1ae.ogg",
+    "spoken": "Ech wunnen an der Stad Lëtzebuerg",
+    "url": "https://lod.lu/uploads/examples/AAC/92/92290c643c823902d6a93c296f85e1ae.m4a"
+  },
+  "arel": {
+    "id": "AREL1",
+    "ipa": "ˈaːʀəl",
+    "spoken": "Arel",
+    "url": "https://lod.lu/uploads/AAC/arel1.m4a"
+  },
+  "ass": {
+    "context": true,
+    "id": "SINN1",
+    "spoken": "Et ass Fréijoer!",
+    "url": "https://lod.lu/uploads/examples/AAC/a2/a26a739ac3eb37670093f5afe2be0492.m4a"
+  },
+  "at": {
+    "id": "AT1",
+    "spoken": "At, Atten",
+    "url": "https://lod.lu/uploads/AAC/at1.m4a"
+  },
+  "athen": {
+    "id": "ATHEN1",
+    "spoken": "Athen",
+    "url": "https://lod.lu/uploads/AAC/athen1.m4a"
+  },
+  "august": {
+    "id": "AUGUST1",
+    "ipa": "ɑʊɡˈust",
+    "spoken": "August, Augusten",
+    "url": "https://lod.lu/uploads/AAC/august1.m4a"
+  },
+  "aus": {
+    "id": "AUS2",
+    "ipa": "æːʊs",
+    "spoken": "aus",
+    "url": "https://lod.lu/uploads/AAC/aus2.m4a"
+  },
+  "ausstellung": {
+    "id": "AUSSTELLUNG1",
+    "ipa": "ˈæːʊsʃtæluŋ",
+    "spoken": "Ausstellung, Ausstellungen",
+    "url": "https://lod.lu/uploads/AAC/ausstellung1.m4a"
+  },
+  "awar": {
+    "id": "AWAR1",
+    "ipa": "ɑvˈaːʀ",
+    "spoken": "Awar",
+    "url": "https://lod.lu/uploads/AAC/awar1.m4a"
+  },
+  "bass": {
+    "context": true,
+    "id": "EEMOLEG1",
+    "spoken": "Du bass eemoleg!",
+    "url": "https://lod.lu/uploads/examples/AAC/4f/4f06be654507baeadf0d802a6cf52a70.m4a"
+  },
+  "begréissen": {
+    "id": "BEGREISSEN1",
+    "ipa": "bəɡʀˈɜɪsən",
+    "spoken": "begréissen, begréisst",
+    "url": "https://lod.lu/uploads/AAC/begreissen1.m4a"
+  },
+  "belsch": {
+    "id": "BELSCH1",
+    "ipa": "bælʃ",
+    "spoken": "Belsch",
+    "url": "https://lod.lu/uploads/AAC/belsch1.m4a"
+  },
+  "bestuet": {
+    "id": "BESTUET1",
+    "ipa": "bəʃtˈuət",
+    "spoken": "bestuet",
+    "url": "https://lod.lu/uploads/AAC/bestuet1.m4a"
+  },
+  "bicher": {
+    "id": "BUCH1",
+    "spoken": "Buch, Bicher",
+    "url": "https://lod.lu/uploads/AAC/buch1.m4a",
+    "variant": true
+  },
+  "bindestréch": {
+    "id": "BINDESTRECH1",
+    "ipa": "bˈindəʃtʀeɕ",
+    "spoken": "Bindestréch, Bindestrécher",
+    "url": "https://lod.lu/uploads/AAC/bindestrech1.m4a"
+  },
+  "bis": {
+    "id": "BIS1",
+    "ipa": "bis",
+    "spoken": "bis",
+    "url": "https://lod.lu/uploads/AAC/bis1.m4a"
+  },
+  "bis muer": {
+    "context": true,
+    "id": "BIS1",
+    "spoken": "Äddi a bis muer den Owend!",
+    "url": "https://lod.lu/uploads/examples/AAC/a2/a2e4416dfd356a21dde5773f0603a5ec.m4a"
+  },
+  "blat": {
+    "id": "BLAT1",
+    "ipa": "blaːt",
+    "spoken": "Blat, Blieder, Blat",
+    "url": "https://lod.lu/uploads/AAC/blat1.m4a"
+  },
+  "blo": {
+    "id": "BLO1",
+    "ipa": "bloː",
+    "spoken": "blo",
+    "url": "https://lod.lu/uploads/AAC/blo1.m4a"
+  },
+  "bläistëfter": {
+    "context": true,
+    "id": "BLAISTEFT1",
+    "spoken": "Mëll Bläistëfter muss een dacks spëtzen",
+    "url": "https://lod.lu/uploads/examples/AAC/48/48ceba366f3b1c21e0ca6542f0d02a12.m4a"
+  },
+  "brong": {
+    "id": "BRONG1",
+    "ipa": "bʀoŋ",
+    "spoken": "brong",
+    "url": "https://lod.lu/uploads/AAC/brong1.m4a"
+  },
+  "buch": {
+    "id": "BUCH1",
+    "ipa": "buχ",
+    "spoken": "Buch, Bicher",
+    "url": "https://lod.lu/uploads/AAC/buch1.m4a"
+  },
+  "buschtaf": {
+    "id": "BUSCHTAF1",
+    "ipa": "bˈuʃtaːf",
+    "spoken": "Buschtaf, Buschtawen",
+    "url": "https://lod.lu/uploads/AAC/buschtaf1.m4a"
+  },
+  "buschtawen": {
+    "id": "BUSCHTAF1",
+    "spoken": "Buschtaf, Buschtawen",
+    "url": "https://lod.lu/uploads/AAC/buschtaf1.m4a",
+    "variant": true
+  },
+  "buschtawéieren": {
+    "id": "BUSCHTAWEIEREN1",
+    "ipa": "buʃtaːvˈɜɪəʀən",
+    "spoken": "buschtawéieren, buschtawéiert",
+    "url": "https://lod.lu/uploads/AAC/buschtaweieren1.m4a"
+  },
+  "buttek": {
+    "id": "BUTTEK1",
+    "ipa": "bˈutek",
+    "spoken": "Buttek, Butteker",
+    "url": "https://lod.lu/uploads/AAC/buttek1.m4a"
+  },
+  "bësse": {
+    "context": true,
+    "id": "HUNN1",
+    "spoken": "Hief e bësse Gedold!",
+    "url": "https://lod.lu/uploads/examples/AAC/6f/6f2717ac95ade9ba20e6b89552269977.m4a"
+  },
+  "bëssen": {
+    "id": "BESSEN1",
+    "ipa": "bəsən",
+    "spoken": "bëssen",
+    "url": "https://lod.lu/uploads/AAC/bessen1.m4a"
+  },
+  "chrëschtdag": {
+    "id": "CHRESCHTDAG1",
+    "ipa": "kʀˈəʃtdaːχ",
+    "spoken": "Chrëschtdag",
+    "url": "https://lod.lu/uploads/AAC/chreschtdag1.m4a"
+  },
+  "cours": {
+    "id": "COURS1",
+    "ipa": "kuːɐ̯",
+    "spoken": "Cours, Coursen",
+    "url": "https://lod.lu/uploads/AAC/cours1.m4a"
+  },
+  "dag": {
+    "id": "DAG1",
+    "ipa": "daːχ",
+    "spoken": "Dag, Deeg",
+    "url": "https://lod.lu/uploads/AAC/dag1.m4a"
+  },
+  "dat": {
+    "id": "DAT1",
+    "ipa": "daːt",
+    "spoken": "dat",
+    "url": "https://lod.lu/uploads/AAC/dat1.m4a"
+  },
+  "datum": {
+    "id": "DATUM1",
+    "ipa": "dˈaːtum",
+    "spoken": "Datum, Datumen, Datumer",
+    "url": "https://lod.lu/uploads/AAC/datum1.m4a"
+  },
+  "dausend": {
+    "id": "DAUSEND1",
+    "ipa": "dˈɑʊzənt",
+    "spoken": "dausend",
+    "url": "https://lod.lu/uploads/AAC/dausend1.m4a"
+  },
+  "de": {
+    "context": true,
+    "id": "LAFEN1",
+    "spoken": "De Kéis leeft",
+    "url": "https://lod.lu/uploads/examples/AAC/42/42e96b2bbde40da232d455003c4e93b5.m4a"
+  },
+  "de sechsten dezember": {
+    "context": true,
+    "id": "KLEESERCHERSDAG1",
+    "ogg": "https://lod.lu/uploads/examples/OGG/9a/9a8b07195c76f18ec74abd1daf75c003.ogg",
+    "spoken": "De 6. Dezember ass Kleeserchersdag",
+    "url": "https://lod.lu/uploads/examples/AAC/9a/9a8b07195c76f18ec74abd1daf75c003.m4a"
+  },
+  "den": {
+    "context": true,
+    "id": "AUTOMAT1",
+    "spoken": "Den Automat ass futti",
+    "url": "https://lod.lu/uploads/examples/AAC/05/057b9a41c9cb59d882a091e982576113.m4a"
+  },
+  "den zweeten": {
+    "context": true,
+    "id": "KOMMEN1",
+    "spoken": "D’Strëmp kommen an den zweeten Tirang",
+    "url": "https://lod.lu/uploads/examples/AAC/02/02845bd626a64c652eb73ee34195f92b.m4a"
+  },
+  "den éischten": {
+    "context": true,
+    "id": "VERPUFFEN1",
+    "spoken": "Den éischten Äifer war séier verpufft",
+    "url": "https://lod.lu/uploads/examples/AAC/10/10c9e703c9372982dd74a73432fd031e.m4a"
+  },
+  "deng": {
+    "id": "DENG2",
+    "ipa": "dˈeŋ",
+    "spoken": "deng",
+    "url": "https://lod.lu/uploads/AAC/deng2.m4a"
+  },
+  "der": {
+    "id": "DER4",
+    "ipa": "dɐ",
+    "spoken": "der",
+    "url": "https://lod.lu/uploads/AAC/der4.m4a"
+  },
+  "dezember": {
+    "id": "DEZEMBER1",
+    "ipa": "detsˈæmbɐ",
+    "spoken": "Dezember, Dezemberen",
+    "url": "https://lod.lu/uploads/AAC/dezember1.m4a"
+  },
+  "diddeleng": {
+    "id": "DIDDELENG1",
+    "ipa": "dˈidəleŋ",
+    "spoken": "Diddeleng",
+    "url": "https://lod.lu/uploads/AAC/diddeleng1.m4a"
+  },
+  "dikrech": {
+    "id": "DIKRECH1",
+    "ipa": "dˈikʀəɕ",
+    "spoken": "Dikrech",
+    "url": "https://lod.lu/uploads/AAC/dikrech1.m4a"
+  },
+  "dir": {
+    "id": "DIR3",
+    "ipa": "diːɐ̯",
+    "spoken": "Dir",
+    "url": "https://lod.lu/uploads/AAC/dir3.m4a"
+  },
+  "dir hutt": {
+    "context": true,
+    "id": "DIR3",
+    "spoken": "Dir hutt Recht!",
+    "url": "https://lod.lu/uploads/examples/AAC/35/350002a2af6fc1f08836d42bc47d69c9.m4a"
+  },
+  "dir sidd": {
+    "context": true,
+    "id": "DIR3",
+    "spoken": "Dir sidd eng léif Persoun",
+    "url": "https://lod.lu/uploads/examples/AAC/91/91e46c220a314ea51af0f627197fd9a8.m4a"
+  },
+  "donkelblo": {
+    "id": "DONKELBLO1",
+    "ipa": "doŋkəlblˈoː",
+    "spoken": "donkelblo",
+    "url": "https://lod.lu/uploads/AAC/donkelblo1.m4a"
+  },
+  "donneschdeg": {
+    "id": "DONNESCHDEG1",
+    "ipa": "dˈonəʃdəɕ",
+    "spoken": "Donneschdeg, Donneschdeger",
+    "url": "https://lod.lu/uploads/AAC/donneschdeg1.m4a"
+  },
+  "dräi": {
+    "id": "DRAI1",
+    "ipa": "dʀæːɪ",
+    "spoken": "dräi",
+    "url": "https://lod.lu/uploads/AAC/drai1.m4a"
+  },
+  "dräianzwanzeg": {
+    "id": "DRAIANZWANZEG1",
+    "ipa": "dʀæːɪɑntswˈɑntsəɕ",
+    "spoken": "dräianzwanzeg",
+    "url": "https://lod.lu/uploads/AAC/draianzwanzeg1.m4a"
+  },
+  "dräianzwanzegste": {
+    "context": true,
+    "id": "DRAIANZWANZEGST1",
+    "spoken": "Eréischt beim dräianzwanzegste Versuch ass d’Experiment perfekt gelongen",
+    "url": "https://lod.lu/uploads/examples/AAC/6b/6b33a448a970d7883e6e77fddf370818.m4a"
+  },
+  "dräizéng": {
+    "id": "DRAIZENG1",
+    "ipa": "dʀˈæːɪtseŋ",
+    "spoken": "dräizéng",
+    "url": "https://lod.lu/uploads/AAC/draizeng1.m4a"
+  },
+  "drësseg": {
+    "id": "DRESSEG1",
+    "ipa": "dʀˈəsəɕ",
+    "spoken": "drësseg",
+    "url": "https://lod.lu/uploads/AAC/dresseg1.m4a"
+  },
+  "drëtte": {
+    "context": true,
+    "id": "WUNNENG1",
+    "spoken": "Meng Wunneng ass um drëtte Stack",
+    "url": "https://lod.lu/uploads/examples/AAC/0f/0f6bbd87c9694419ddc5f5f2df2f90ef.m4a"
+  },
+  "drëtten": {
+    "context": true,
+    "id": "COURSE1",
+    "spoken": "Ech si bei der Course als Drëtten iwwer d’Arrivée gefuer",
+    "url": "https://lod.lu/uploads/examples/AAC/9a/9af56c6321af1bdfdbc64fca6e6f66d4.m4a"
+  },
+  "du": {
+    "id": "DU2",
+    "ipa": "duː",
+    "spoken": "du",
+    "url": "https://lod.lu/uploads/AAC/du2.m4a"
+  },
+  "du bass": {
+    "context": true,
+    "id": "EEMOLEG1",
+    "spoken": "Du bass eemoleg!",
+    "url": "https://lod.lu/uploads/examples/AAC/4f/4f06be654507baeadf0d802a6cf52a70.m4a"
+  },
+  "du hues": {
+    "context": true,
+    "id": "JO1",
+    "spoken": "Jo, du hues Recht!",
+    "url": "https://lod.lu/uploads/examples/AAC/5b/5b4fd0e93f8ba342e3b1d44d0278d26a.m4a"
+  },
+  "du kënns": {
+    "context": true,
+    "id": "GELL1",
+    "spoken": "Gell, du kënns den Owend!",
+    "url": "https://lod.lu/uploads/examples/AAC/25/256599467ca91df79015dd45cdfcd168.m4a"
+  },
+  "duerf": {
+    "id": "DUERF1",
+    "ipa": "duːɐ̯f",
+    "spoken": "Duerf, Dierfer",
+    "url": "https://lod.lu/uploads/AAC/duerf1.m4a"
+  },
+  "duzen": {
+    "id": "DUZEN1",
+    "ipa": "dˈuːtsən",
+    "spoken": "duzen, geduuzt",
+    "url": "https://lod.lu/uploads/AAC/duzen1.m4a"
+  },
+  "däitsch": {
+    "id": "DAITSCH3",
+    "ipa": "dæːɪtʃ",
+    "spoken": "Däitsch",
+    "url": "https://lod.lu/uploads/AAC/daitsch3.m4a"
+  },
+  "däitschland": {
+    "id": "DAITSCHLAND1",
+    "ipa": "dˈæːɪtʃlɑnt",
+    "spoken": "Däitschland",
+    "url": "https://lod.lu/uploads/AAC/daitschland1.m4a"
+  },
+  "dënschdeg": {
+    "id": "DENSCHDEG1",
+    "ipa": "dˈənʃdəɕ",
+    "spoken": "Dënschdeg, Dënschdeger",
+    "url": "https://lod.lu/uploads/AAC/denschdeg1.m4a"
+  },
+  "d’": {
+    "context": true,
+    "id": "AUS1",
+    "spoken": "D’Feier ass aus",
+    "url": "https://lod.lu/uploads/examples/AAC/8e/8e91581eb4ca4c56b23f16411361a6a5.m4a"
+  },
+  "e bëssen": {
+    "context": true,
+    "id": "KUCKEN1",
+    "spoken": "Solle mer e bëssen Tëlee kucken?",
+    "url": "https://lod.lu/uploads/examples/AAC/5f/5f1942dbaaf8163cb25c207e3ac457fe.m4a"
+  },
+  "e kand": {
+    "context": true,
+    "id": "KREIEN2",
+    "spoken": "Meng Tatta kritt e Kand",
+    "url": "https://lod.lu/uploads/examples/AAC/20/20272cd70d8f4ebe742f4a44d5ee41b6.m4a"
+  },
+  "e-mail": {
+    "id": "EMAIL3",
+    "ipa": "ˈiːmɜɪl",
+    "spoken": "E-Mail, E-Mailen",
+    "url": "https://lod.lu/uploads/AAC/email3.m4a"
+  },
+  "e-mail-adress": {
+    "id": "EMAILADRESS1",
+    "spoken": "E-Mail-Adress, E-Mail-Adressen",
+    "url": "https://lod.lu/uploads/AAC/emailadress1.m4a"
+  },
+  "ech": {
+    "id": "ECH1",
+    "ipa": "əɕ",
+    "spoken": "ech",
+    "url": "https://lod.lu/uploads/AAC/ech1.m4a"
+  },
+  "ech hunn": {
+    "context": true,
+    "id": "BRUDDER1",
+    "spoken": "Ech hunn zwee Bridder",
+    "url": "https://lod.lu/uploads/examples/AAC/66/664f9e6cdb071ea114f39a505ff60f3f.m4a"
+  },
+  "ech komme vu lëtzebuerg": {
+    "id": "LETZEBUERG1",
+    "spoken": "Ech komme vu Lëtzebuerg",
+    "url": "https://lod.lu/uploads/examples/AAC/c8/c8b0265285e9c6ff2371c1a390018f79.m4a"
+  },
+  "ech kommen aus der belsch": {
+    "id": "BELSCH1",
+    "spoken": "Ech kommen aus der Belsch",
+    "url": "https://lod.lu/uploads/examples/AAC/b2/b24eef85bbd9ff6cdf1db9951f3781d3.m4a"
+  },
+  "ech kommen aus däitschland": {
+    "id": "DAITSCHLAND1",
+    "spoken": "Ech kommen aus Däitschland",
+    "url": "https://lod.lu/uploads/examples/AAC/3e/3e56aa8cca59bf088aa4cda9588c2a85.m4a"
+  },
+  "ech kommen aus frankräich": {
+    "id": "FRANKRAICH1",
+    "spoken": "Ech kommen aus Frankräich",
+    "url": "https://lod.lu/uploads/examples/AAC/76/76efe8ad6ead39607b146e6ef8a1016f.m4a"
+  },
+  "ech kommen aus italien": {
+    "id": "ITALIEN1",
+    "spoken": "Ech kommen aus Italien",
+    "url": "https://lod.lu/uploads/examples/AAC/fb/fb63d421ec6de0e34a6194aec79b633e.m4a"
+  },
+  "ech kommen aus russland": {
+    "id": "RUSSLAND1",
+    "spoken": "Ech kommen aus Russland",
+    "url": "https://lod.lu/uploads/examples/AAC/ec/ec545b54e36aa877a24fa2ed4502e4b7.m4a"
+  },
+  "ech sinn": {
+    "context": true,
+    "id": "ECH1",
+    "ogg": "https://lod.lu/uploads/examples/OGG/4a/4a9401f4a2d94b7b397b12dec3547cc0.ogg",
+    "spoken": "Ech sinn hongereg",
+    "url": "https://lod.lu/uploads/examples/AAC/4a/4a9401f4a2d94b7b397b12dec3547cc0.m4a"
+  },
+  "ech wunnen zu dikrech": {
+    "id": "DIKRECH1",
+    "spoken": "Ech wunnen zu Dikrech",
+    "url": "https://lod.lu/uploads/examples/AAC/18/18b368f4b1a848bfed76901cc4b89a0d.m4a"
+  },
+  "ee": {
+    "context": true,
+    "id": "EWELL1",
+    "spoken": "Dat ass ewell ee Joer hier",
+    "url": "https://lod.lu/uploads/examples/AAC/61/616f05137216e02daed7a083c90407da.m4a"
+  },
+  "eelef": {
+    "id": "EELEF1",
+    "ipa": "ˈeːləf",
+    "spoken": "eelef",
+    "url": "https://lod.lu/uploads/AAC/eelef1.m4a"
+  },
+  "een": {
+    "id": "EEN2",
+    "ipa": "eːn",
+    "spoken": "een",
+    "url": "https://lod.lu/uploads/AAC/een2.m4a"
+  },
+  "eenandrësseg": {
+    "id": "EENANDRESSEG1",
+    "ipa": "eːnɑndʀˈəsəɕ",
+    "spoken": "eenandrësseg",
+    "url": "https://lod.lu/uploads/AAC/eenandresseg1.m4a"
+  },
+  "eenanzwanzeg": {
+    "id": "EENANZWANZEG1",
+    "ipa": "eːnɑntswˈɑntsəɕ",
+    "spoken": "eenanzwanzeg",
+    "url": "https://lod.lu/uploads/AAC/eenanzwanzeg1.m4a"
+  },
+  "eent": {
+    "id": "EENT2",
+    "ipa": "eːnt",
+    "spoken": "eent",
+    "url": "https://lod.lu/uploads/AAC/eent2.m4a"
+  },
+  "eis": {
+    "id": "EIS1",
+    "ipa": "ɑɪs",
+    "spoken": "eis",
+    "url": "https://lod.lu/uploads/AAC/eis1.m4a"
+  },
+  "elo": {
+    "id": "ELO1",
+    "ipa": "əlˈoː",
+    "spoken": "elo",
+    "url": "https://lod.lu/uploads/AAC/elo1.m4a"
+  },
+  "eng": {
+    "id": "ENG1",
+    "ipa": "æŋ",
+    "spoken": "eng",
+    "url": "https://lod.lu/uploads/AAC/eng1.m4a"
+  },
+  "englesch": {
+    "id": "ENGLESCH2",
+    "ipa": "ˈæŋləʃ",
+    "spoken": "Englesch",
+    "url": "https://lod.lu/uploads/AAC/englesch2.m4a"
+  },
+  "esch": {
+    "id": "ESCH1",
+    "ipa": "æʃ",
+    "spoken": "Esch",
+    "url": "https://lod.lu/uploads/AAC/esch1.m4a"
+  },
+  "esch-uelzecht": {
+    "id": "ESCHUELZECHT1",
+    "ipa": "æʃˈuəltsəɕt",
+    "spoken": "Esch-Uelzecht",
+    "url": "https://lod.lu/uploads/AAC/eschuelzecht1.m4a"
+  },
+  "et": {
+    "id": "ET1",
+    "ipa": "ət",
+    "spoken": "et",
+    "url": "https://lod.lu/uploads/AAC/et1.m4a"
+  },
+  "et freet mech": {
+    "id": "FREEEN1",
+    "spoken": "Et freet mech",
+    "url": "https://lod.lu/uploads/examples/AAC/4d/4dc284fc0a6f8c9794c9f43705cf8d26.m4a"
+  },
+  "faarf": {
+    "id": "FAARF1",
+    "ipa": "faːf",
+    "spoken": "Faarf, Faarwen",
+    "url": "https://lod.lu/uploads/AAC/faarf1.m4a"
+  },
+  "famill": {
+    "id": "FAMILL1",
+    "ipa": "fɑmˈil",
+    "spoken": "Famill, Famillen, Familljen",
+    "url": "https://lod.lu/uploads/AAC/famill1.m4a"
+  },
+  "familljennumm": {
+    "id": "FAMILLJENNUMM1",
+    "ipa": "fɑmˈili̯ənum",
+    "spoken": "Familljennumm, Familljennimm",
+    "url": "https://lod.lu/uploads/AAC/familljennumm1.m4a"
+  },
+  "februar": {
+    "id": "FEBRUAR1",
+    "ipa": "fˈeːbʀuaːʀ",
+    "spoken": "Februar, Februaren",
+    "url": "https://lod.lu/uploads/AAC/februar1.m4a"
+  },
+  "fir": {
+    "id": "FIR2",
+    "ipa": "fiːɐ̯",
+    "spoken": "fir",
+    "url": "https://lod.lu/uploads/AAC/fir2.m4a"
+  },
+  "fofzeg": {
+    "id": "FOFZEG1",
+    "ipa": "fˈoftsəɕ",
+    "spoken": "fofzeg",
+    "url": "https://lod.lu/uploads/AAC/fofzeg1.m4a"
+  },
+  "fofzéng": {
+    "id": "FOFZENG1",
+    "ipa": "fˈoftseŋ",
+    "spoken": "fofzéng",
+    "url": "https://lod.lu/uploads/AAC/fofzeng1.m4a"
+  },
+  "frankräich": {
+    "id": "FRANKRAICH1",
+    "ipa": "fʀˈɑŋkʀæːɪɕ",
+    "spoken": "Frankräich",
+    "url": "https://lod.lu/uploads/AAC/frankraich1.m4a"
+  },
+  "franséisch": {
+    "id": "FRANSEISCH2",
+    "ipa": "fʀɑnzˈɜɪʃ",
+    "spoken": "Franséisch",
+    "url": "https://lod.lu/uploads/AAC/franseisch2.m4a"
+  },
+  "freet": {
+    "context": true,
+    "id": "FREEEN1",
+    "spoken": "Et freet mech",
+    "url": "https://lod.lu/uploads/examples/AAC/4d/4dc284fc0a6f8c9794c9f43705cf8d26.m4a"
+  },
+  "freideg": {
+    "id": "FREIDEG1",
+    "ipa": "fʀˈɑɪdəɕ",
+    "spoken": "Freideg, Freideger",
+    "url": "https://lod.lu/uploads/AAC/freideg1.m4a"
+  },
+  "fro": {
+    "id": "FRO1",
+    "ipa": "fʀoː",
+    "spoken": "Fro, Froen",
+    "url": "https://lod.lu/uploads/AAC/fro1.m4a"
+  },
+  "froen": {
+    "id": "FROEN1",
+    "ipa": "fʀˈoːən",
+    "spoken": "froen, gefrot",
+    "url": "https://lod.lu/uploads/AAC/froen1.m4a"
+  },
+  "fréijoer": {
+    "id": "FREIJOER1",
+    "ipa": "fʀˈɜɪjoːɐ",
+    "spoken": "Fréijoer, Fréijoren",
+    "url": "https://lod.lu/uploads/AAC/freijoer1.m4a"
+  },
+  "frëndin": {
+    "id": "FRENDIN1",
+    "ipa": "fʀˈəndin",
+    "spoken": "Frëndin, Frëndinnen",
+    "url": "https://lod.lu/uploads/AAC/frendin1.m4a"
+  },
+  "fändel": {
+    "id": "FANDEL1",
+    "ipa": "fˈændəl",
+    "spoken": "Fändel, Fändelen",
+    "url": "https://lod.lu/uploads/AAC/fandel1.m4a"
+  },
+  "fënnef": {
+    "id": "FENNEF1",
+    "ipa": "fˈənəf",
+    "spoken": "fënnef",
+    "url": "https://lod.lu/uploads/AAC/fennef1.m4a"
+  },
+  "ganz": {
+    "id": "GANZ2",
+    "ipa": "ɡɑnts",
+    "spoken": "ganz",
+    "url": "https://lod.lu/uploads/AAC/ganz2.m4a"
+  },
+  "ganz gutt": {
+    "context": true,
+    "id": "GUTT2",
+    "spoken": "Dat ass eng ganz gutt Nouvelle!",
+    "url": "https://lod.lu/uploads/examples/AAC/50/50f5669031e76bd0a1a3363450b088b2.m4a"
+  },
+  "gebuer": {
+    "context": true,
+    "id": "GEBIEREN1",
+    "spoken": "Hie gouf op Niklosdag gebuer",
+    "url": "https://lod.lu/uploads/examples/AAC/01/01b6d34cd35336fb5f284aa6cf9926ab.m4a"
+  },
+  "gebuertsdag": {
+    "id": "GEBUERTSDAG1",
+    "ipa": "ɡəbˈuːɐ̯tsdaːχ",
+    "spoken": "Gebuertsdag, Gebuertsdeeg",
+    "url": "https://lod.lu/uploads/AAC/gebuertsdag1.m4a"
+  },
+  "gebuertsdatum": {
+    "id": "GEBUERTSDATUM1",
+    "ipa": "ɡəbˈuːɐ̯tsdaːtum",
+    "spoken": "Gebuertsdatum, Gebuertsdatumen, Gebuertsdatumer",
+    "url": "https://lod.lu/uploads/AAC/gebuertsdatum1.m4a"
+  },
+  "gees": {
+    "context": true,
+    "id": "OCH1",
+    "spoken": "Gees du och mat an de Kino?",
+    "url": "https://lod.lu/uploads/examples/AAC/a9/a9c8e3ec53c0b8daa651f4cab3db8515.m4a"
+  },
+  "geet": {
+    "context": true,
+    "id": "MOIEN2",
+    "ogg": "https://lod.lu/uploads/examples/OGG/f2/f20e0cdaccb6c76c06f8720ac34ac7a9.ogg",
+    "spoken": "Moien, wéi geet et?",
+    "url": "https://lod.lu/uploads/examples/AAC/f2/f20e0cdaccb6c76c06f8720ac34ac7a9.m4a"
+  },
+  "geléiert": {
+    "id": "LEIEREN2",
+    "spoken": "léieren, geléiert",
+    "url": "https://lod.lu/uploads/AAC/leieren2.m4a",
+    "variant": true
+  },
+  "gescheet": {
+    "id": "SCHEEDEN1",
+    "spoken": "scheeden, gescheet",
+    "url": "https://lod.lu/uploads/AAC/scheeden1.m4a",
+    "variant": true
+  },
+  "geschitt": {
+    "context": true,
+    "id": "GAR1",
+    "spoken": "(et ass) gär geschitt!",
+    "url": "https://lod.lu/uploads/examples/AAC/75/756e0736759431b3cdebe98b493c2e76.m4a"
+  },
+  "geschriwwen": {
+    "id": "SCHREIWEN1",
+    "spoken": "schreiwen, geschriwwen",
+    "url": "https://lod.lu/uploads/AAC/schreiwen1.m4a",
+    "variant": true
+  },
+  "gespréich": {
+    "id": "GESPREICH1",
+    "ipa": "ɡəʃpʀˈɜɪɕ",
+    "spoken": "Gespréich, Gespréicher",
+    "url": "https://lod.lu/uploads/AAC/gespreich1.m4a"
+  },
+  "giel": {
+    "id": "GIEL1",
+    "ipa": "ɡiəl",
+    "spoken": "giel",
+    "url": "https://lod.lu/uploads/AAC/giel1.m4a"
+  },
+  "ginn": {
+    "context": true,
+    "id": "HEEMZOU1",
+    "ogg": "https://lod.lu/uploads/examples/OGG/d9/d9852d3df4cb4e94d46b7cbbacf6ffa9.ogg",
+    "spoken": "Mir ginn op heemzou",
+    "url": "https://lod.lu/uploads/examples/AAC/d9/d9852d3df4cb4e94d46b7cbbacf6ffa9.m4a"
+  },
+  "gitt": {
+    "context": true,
+    "id": "FEIL1",
+    "spoken": "Gitt de Feiler no!",
+    "url": "https://lod.lu/uploads/examples/AAC/2f/2f424aa6d5c2a3dc9035760b0a0822ff.m4a"
+  },
+  "gläichfalls": {
+    "id": "GLAICHFALLS1",
+    "ipa": "ɡlˈæːɪɕfɑls",
+    "spoken": "gläichfalls",
+    "url": "https://lod.lu/uploads/AAC/glaichfalls1.m4a"
+  },
+  "goen": {
+    "id": "GOEN1",
+    "ipa": "ɡˈoːən",
+    "spoken": "goen, gaangen, gaang",
+    "url": "https://lod.lu/uploads/AAC/goen1.m4a"
+  },
+  "gro": {
+    "id": "GRO1",
+    "ipa": "ɡʀoː",
+    "spoken": "gro",
+    "url": "https://lod.lu/uploads/AAC/gro1.m4a"
+  },
+  "gréng": {
+    "id": "GRENG1",
+    "ipa": "ɡʀeŋ",
+    "spoken": "gréng",
+    "url": "https://lod.lu/uploads/AAC/greng1.m4a"
+  },
+  "gudde": {
+    "context": true,
+    "id": "MOIEN1",
+    "ogg": "https://lod.lu/uploads/examples/OGG/ee/ee04cddd4072d1d7a63aef7f1c667f6f.ogg",
+    "spoken": "Gudde Moien, Madamm, wat kann ech fir Iech maachen?",
+    "url": "https://lod.lu/uploads/examples/AAC/ee/ee04cddd4072d1d7a63aef7f1c667f6f.m4a"
+  },
+  "gudde moien": {
+    "context": true,
+    "id": "MOIEN1",
+    "ogg": "https://lod.lu/uploads/examples/OGG/ee/ee04cddd4072d1d7a63aef7f1c667f6f.ogg",
+    "spoken": "Gudde Moien, Madamm, wat kann ech fir Iech maachen?",
+    "url": "https://lod.lu/uploads/examples/AAC/ee/ee04cddd4072d1d7a63aef7f1c667f6f.m4a"
+  },
+  "gudden": {
+    "context": true,
+    "id": "OWEND1",
+    "spoken": "Gudden Owend, wéi geet et Iech?",
+    "url": "https://lod.lu/uploads/examples/AAC/9a/9a4981c8b5b541ca3318b9a165f6c700.m4a"
+  },
+  "gudden owend": {
+    "context": true,
+    "id": "OWEND1",
+    "spoken": "Gudden Owend, wéi geet et Iech?",
+    "url": "https://lod.lu/uploads/examples/AAC/9a/9a4981c8b5b541ca3318b9a165f6c700.m4a"
+  },
+  "guichet": {
+    "id": "GUICHET1",
+    "ipa": "ɡˈiʃeː",
+    "spoken": "Guichet, Guicheten",
+    "url": "https://lod.lu/uploads/AAC/guichet1.m4a"
+  },
+  "gutt": {
+    "id": "GUTT2",
+    "ipa": "ɡut",
+    "spoken": "gutt",
+    "url": "https://lod.lu/uploads/AAC/gutt2.m4a"
+  },
+  "guttland": {
+    "id": "GUTTLAND1",
+    "ipa": "ɡˈutlɑnt",
+    "spoken": "Guttland",
+    "url": "https://lod.lu/uploads/AAC/guttland1.m4a"
+  },
+  "gär": {
+    "id": "GAR1",
+    "ipa": "ɡɛːɐ̯",
+    "spoken": "gär",
+    "url": "https://lod.lu/uploads/AAC/gar1.m4a"
+  },
+  "gär geschitt": {
+    "context": true,
+    "id": "GAR1",
+    "spoken": "(et ass) gär geschitt!",
+    "url": "https://lod.lu/uploads/examples/AAC/75/756e0736759431b3cdebe98b493c2e76.m4a"
+  },
+  "gëschter": {
+    "id": "GESCHTER1",
+    "ipa": "ɡˈəʃtɐ",
+    "spoken": "gëschter",
+    "url": "https://lod.lu/uploads/AAC/geschter1.m4a"
+  },
+  "handysnummer": {
+    "id": "HANDYSNUMMER1",
+    "ipa": "hˈændiːsnumɐ",
+    "spoken": "Handysnummer, Handysnummeren",
+    "url": "https://lod.lu/uploads/AAC/handysnummer1.m4a"
+  },
+  "hatt": {
+    "context": true,
+    "id": "AL1",
+    "spoken": "Hatt ass drësseg Joer al",
+    "url": "https://lod.lu/uploads/examples/AAC/05/05d730015f1b75b520369738114c093d.m4a"
+  },
+  "haut": {
+    "id": "HAUT1",
+    "ipa": "hɑʊt",
+    "spoken": "haut",
+    "url": "https://lod.lu/uploads/AAC/haut1.m4a"
+  },
+  "heeschen": {
+    "id": "HEESCHEN1",
+    "ipa": "hˈeːʃən",
+    "spoken": "heeschen, geheescht",
+    "url": "https://lod.lu/uploads/AAC/heeschen1.m4a"
+  },
+  "heeschs": {
+    "context": true,
+    "id": "HEESCHEN1",
+    "spoken": "Wéi heeschs du?",
+    "url": "https://lod.lu/uploads/examples/AAC/1b/1b3d09cd6408058d530540cd16c578a6.m4a"
+  },
+  "heescht": {
+    "context": true,
+    "id": "HEESCHEN1",
+    "spoken": "Wat heescht dat do?",
+    "url": "https://lod.lu/uploads/examples/AAC/a6/a6f1b6ac91cef3ee492e058721b6fd19.m4a"
+  },
+  "hellblo": {
+    "id": "HELLBLO1",
+    "ipa": "hælblˈoː",
+    "spoken": "hellblo",
+    "url": "https://lod.lu/uploads/AAC/hellblo1.m4a"
+  },
+  "hie": {
+    "context": true,
+    "id": "BAU1",
+    "spoken": "Hie schafft um Bau",
+    "url": "https://lod.lu/uploads/examples/AAC/0a/0aecd7fc58c7a0b01bd1f78dab5dc897.m4a"
+  },
+  "hien": {
+    "id": "HIEN1",
+    "ipa": "hiən",
+    "spoken": "hien",
+    "url": "https://lod.lu/uploads/AAC/hien1.m4a"
+  },
+  "hierscht": {
+    "id": "HIERSCHT1",
+    "ipa": "hˈiːɐ̯ʃt",
+    "spoken": "Hierscht, Hierschter",
+    "url": "https://lod.lu/uploads/AAC/hierscht1.m4a"
+  },
+  "honnert": {
+    "id": "HONNERT1",
+    "ipa": "hˈonɐt",
+    "spoken": "honnert",
+    "url": "https://lod.lu/uploads/AAC/honnert1.m4a"
+  },
+  "hu": {
+    "context": true,
+    "id": "FRA1",
+    "spoken": "Ech hu Fra a Kanner",
+    "url": "https://lod.lu/uploads/examples/AAC/8f/8f7cd445d5ee2b9e3d32f770d13e16ae.m4a"
+  },
+  "hues": {
+    "context": true,
+    "id": "JO1",
+    "spoken": "Jo, du hues Recht!",
+    "url": "https://lod.lu/uploads/examples/AAC/5b/5b4fd0e93f8ba342e3b1d44d0278d26a.m4a"
+  },
+  "huet": {
+    "context": true,
+    "id": "HUNN1",
+    "spoken": "Hien huet 36 Joer",
+    "url": "https://lod.lu/uploads/examples/AAC/17/170945b42cbcfd53ac6c9df41e23df4a.m4a"
+  },
+  "hunn": {
+    "id": "HUNN1",
+    "ipa": "hun",
+    "spoken": "hunn, gehat",
+    "url": "https://lod.lu/uploads/AAC/hunn1.m4a"
+  },
+  "hutt": {
+    "context": true,
+    "id": "DIR3",
+    "spoken": "Dir hutt Recht!",
+    "url": "https://lod.lu/uploads/examples/AAC/35/350002a2af6fc1f08836d42bc47d69c9.m4a"
+  },
+  "hëllef": {
+    "id": "HELLEF1",
+    "ipa": "hˈələf",
+    "spoken": "Hëllef, Hëllefen",
+    "url": "https://lod.lu/uploads/AAC/hellef1.m4a"
+  },
+  "hëllefen": {
+    "id": "HELLEFEN1",
+    "ipa": "hˈələfən",
+    "spoken": "hëllefen, gehollef",
+    "url": "https://lod.lu/uploads/AAC/hellefen1.m4a"
+  },
+  "iech": {
+    "id": "IECH2",
+    "ipa": "iəɕ",
+    "spoken": "Iech",
+    "url": "https://lod.lu/uploads/AAC/iech2.m4a"
+  },
+  "iechternach": {
+    "id": "IECHTERNACH1",
+    "ipa": "ˈiəɕtɐnɑχ",
+    "spoken": "Iechternach",
+    "url": "https://lod.lu/uploads/AAC/iechternach1.m4a"
+  },
+  "italien": {
+    "id": "ITALIEN1",
+    "ipa": "itˈaːliən",
+    "spoken": "Italien",
+    "url": "https://lod.lu/uploads/AAC/italien1.m4a"
+  },
+  "iwwermuer": {
+    "id": "IWWERMUER1",
+    "ipa": "ivɐmˈuːɐ̯",
+    "spoken": "iwwermuer",
+    "url": "https://lod.lu/uploads/AAC/iwwermuer1.m4a"
+  },
+  "januar": {
+    "id": "JANUAR1",
+    "ipa": "jˈɑnuaːʀ",
+    "spoken": "Januar, Januaren",
+    "url": "https://lod.lu/uploads/AAC/januar1.m4a"
+  },
+  "japanesch": {
+    "id": "JAPANESCH1",
+    "ipa": "jɑpˈaːnəʃ",
+    "spoken": "japanesch",
+    "url": "https://lod.lu/uploads/AAC/japanesch1.m4a"
+  },
+  "jo": {
+    "id": "JO1",
+    "ipa": "jɔː",
+    "spoken": "jo",
+    "url": "https://lod.lu/uploads/AAC/jo1.m4a"
+  },
+  "joer": {
+    "id": "JOER1",
+    "ipa": "jˈoːɐ",
+    "spoken": "Joer, Joer, Joren",
+    "url": "https://lod.lu/uploads/AAC/joer1.m4a"
+  },
+  "juli": {
+    "id": "JULI1",
+    "ipa": "jˈuːliː",
+    "spoken": "Juli, Julien",
+    "url": "https://lod.lu/uploads/AAC/juli1.m4a"
+  },
+  "juni": {
+    "id": "JUNI1",
+    "ipa": "jˈuːniː",
+    "spoken": "Juni, Junien",
+    "url": "https://lod.lu/uploads/AAC/juni1.m4a"
+  },
+  "kaddoen": {
+    "context": true,
+    "id": "AUSPAKEN1",
+    "ogg": "https://lod.lu/uploads/examples/OGG/01/01adfdc57a45a8f60bb827311200c595.ogg",
+    "spoken": "D’Kanner paken d’Kaddoen aus",
+    "url": "https://lod.lu/uploads/examples/AAC/01/01adfdc57a45a8f60bb827311200c595.m4a"
+  },
+  "kafen": {
+    "id": "KAFEN1",
+    "ipa": "kˈaːfən",
+    "spoken": "kafen, kaaft, kaf",
+    "url": "https://lod.lu/uploads/AAC/kafen1.m4a"
+  },
+  "kand": {
+    "id": "KAND1",
+    "ipa": "kɑnt",
+    "spoken": "Kand, Kanner",
+    "url": "https://lod.lu/uploads/AAC/kand1.m4a"
+  },
+  "kann": {
+    "context": true,
+    "id": "WEI3",
+    "spoken": "Wéi kann ech Iech hëllefen?",
+    "url": "https://lod.lu/uploads/examples/AAC/58/589cc21fe1babb19a85ba9de9e184076.m4a"
+  },
+  "kanner": {
+    "id": "KAND1",
+    "spoken": "Kand, Kanner",
+    "url": "https://lod.lu/uploads/AAC/kand1.m4a",
+    "variant": true
+  },
+  "kanns": {
+    "context": true,
+    "id": "ZEECHNEN1",
+    "spoken": "Kanns du gutt zeechnen?",
+    "url": "https://lod.lu/uploads/examples/AAC/f3/f31c82e6d4760d328a90a9284893c70f.m4a"
+  },
+  "kanns du": {
+    "context": true,
+    "id": "ZEECHNEN1",
+    "spoken": "Kanns du gutt zeechnen?",
+    "url": "https://lod.lu/uploads/examples/AAC/f3/f31c82e6d4760d328a90a9284893c70f.m4a"
+  },
+  "kee": {
+    "context": true,
+    "id": "REI4",
+    "spoken": "Ech iesse kee Réi",
+    "url": "https://lod.lu/uploads/examples/AAC/ad/ade1fb4693f9255b2fb93ac96d1a37c0.m4a"
+  },
+  "keen": {
+    "id": "KEEN1",
+    "ipa": "keːn",
+    "spoken": "keen",
+    "url": "https://lod.lu/uploads/AAC/keen1.m4a"
+  },
+  "keng": {
+    "id": "KENG3",
+    "ipa": "kæŋ",
+    "spoken": "keng",
+    "url": "https://lod.lu/uploads/AAC/keng3.m4a"
+  },
+  "kierchbierg": {
+    "id": "KIERCHBIERG1",
+    "ipa": "kiːɐ̯ɕbˈiːɐ̯ɕ",
+    "spoken": "Kierchbierg",
+    "url": "https://lod.lu/uploads/AAC/kierchbierg1.m4a"
+  },
+  "kleeserchersdag": {
+    "id": "KLEESERCHERSDAG1",
+    "ipa": "klˈeːzəɕɐsdaːχ",
+    "spoken": "Kleeserchersdag",
+    "url": "https://lod.lu/uploads/AAC/kleeserchersdag1.m4a"
+  },
+  "kombinéieren": {
+    "id": "KOMBINEIEREN1",
+    "ipa": "kombinˈɜɪəʀən",
+    "spoken": "kombinéieren, kombinéiert",
+    "url": "https://lod.lu/uploads/AAC/kombineieren1.m4a"
+  },
+  "kombinéiert": {
+    "context": true,
+    "id": "KOMBINEIEREN1",
+    "spoken": "Hatt huet hell an donkel Kleeder flott matenee kombinéiert",
+    "url": "https://lod.lu/uploads/examples/AAC/3c/3ce162bc3274162bd0c42201aac8f501.m4a"
+  },
+  "komm": {
+    "context": true,
+    "id": "APAKEN1",
+    "ogg": "https://lod.lu/uploads/examples/OGG/64/6403adbd215f136e268f3f52f9bccb8b.ogg",
+    "spoken": "Komm, pak an!",
+    "url": "https://lod.lu/uploads/examples/AAC/64/6403adbd215f136e268f3f52f9bccb8b.m4a"
+  },
+  "komme": {
+    "context": true,
+    "id": "LETZEBUERG1",
+    "spoken": "Ech komme vu Lëtzebuerg",
+    "url": "https://lod.lu/uploads/examples/AAC/c8/c8b0265285e9c6ff2371c1a390018f79.m4a"
+  },
+  "kommen": {
+    "id": "KOMMEN1",
+    "ipa": "kˈomən",
+    "spoken": "kommen, komm",
+    "url": "https://lod.lu/uploads/AAC/kommen1.m4a"
+  },
+  "kommt": {
+    "context": true,
+    "id": "BESICHEN1",
+    "spoken": "Kommt eis dach emol besichen!",
+    "url": "https://lod.lu/uploads/examples/AAC/5a/5a64ac7759757a0cde7ebe05a4dc2837.m4a"
+  },
+  "kopie": {
+    "id": "KOPIE1",
+    "ipa": "kˈopiː",
+    "spoken": "Kopie, Kopien",
+    "url": "https://lod.lu/uploads/AAC/kopie1.m4a"
+  },
+  "kritt": {
+    "id": "KREIEN2",
+    "spoken": "kréien, kritt",
+    "url": "https://lod.lu/uploads/AAC/kreien2.m4a",
+    "variant": true
+  },
+  "kréie": {
+    "context": true,
+    "id": "STONN1",
+    "spoken": "Ech kréie Stonnen am Däitschen",
+    "url": "https://lod.lu/uploads/examples/AAC/a4/a4d4c85072d7d86622228a3d2d02cba1.m4a"
+  },
+  "kréien": {
+    "id": "KREIEN2",
+    "ipa": "kʀˈɜɪən",
+    "spoken": "kréien, kritt",
+    "url": "https://lod.lu/uploads/AAC/kreien2.m4a"
+  },
+  "kuerz": {
+    "id": "KUERZ1",
+    "ipa": "kuːɐ̯ts",
+    "spoken": "kuerz",
+    "url": "https://lod.lu/uploads/AAC/kuerz1.m4a"
+  },
+  "kéier": {
+    "id": "KEIER1",
+    "ipa": "kˈɜɪɐ",
+    "spoken": "Kéier, Kéieren",
+    "url": "https://lod.lu/uploads/AAC/keier1.m4a"
+  },
+  "kënnen": {
+    "id": "KENNEN1",
+    "ipa": "kˈənən",
+    "spoken": "kënnen, kënnen",
+    "url": "https://lod.lu/uploads/AAC/kennen1.m4a"
+  },
+  "kënns": {
+    "context": true,
+    "id": "GELL1",
+    "spoken": "Gell, du kënns den Owend!",
+    "url": "https://lod.lu/uploads/examples/AAC/25/256599467ca91df79015dd45cdfcd168.m4a"
+  },
+  "kënnt": {
+    "context": true,
+    "id": "AWECKELEN1",
+    "spoken": "Kënnt Dir mir de Kaddo awéckelen?",
+    "url": "https://lod.lu/uploads/examples/AAC/72/725b94cadbc3832c7f2de007a98e6928.m4a"
+  },
+  "kënnt dir": {
+    "context": true,
+    "id": "AWECKELEN1",
+    "spoken": "Kënnt Dir mir de Kaddo awéckelen?",
+    "url": "https://lod.lu/uploads/examples/AAC/72/725b94cadbc3832c7f2de007a98e6928.m4a"
+  },
+  "land": {
+    "id": "LAND1",
+    "ipa": "lɑnt",
+    "spoken": "Land, Länner",
+    "url": "https://lod.lu/uploads/AAC/land1.m4a"
+  },
+  "lauschteren": {
+    "id": "LAUSCHTEREN1",
+    "ipa": "lˈæːʊʃtəʀən",
+    "spoken": "lauschteren, gelauschtert",
+    "url": "https://lod.lu/uploads/AAC/lauschteren1.m4a"
+  },
+  "lauschtert": {
+    "context": true,
+    "id": "KLASSIK1",
+    "spoken": "Hie lauschtert gäre Klassik",
+    "url": "https://lod.lu/uploads/examples/AAC/37/374ecae98d1ff9b3e0d1058fb0ea388f.m4a"
+  },
+  "liesen": {
+    "id": "LIESEN1",
+    "ipa": "lˈiəzən",
+    "spoken": "liesen, gelies",
+    "url": "https://lod.lu/uploads/AAC/liesen1.m4a"
+  },
+  "liest": {
+    "context": true,
+    "id": "KRIMI1",
+    "spoken": "Si liest a kuckt nëmme Krimien",
+    "url": "https://lod.lu/uploads/examples/AAC/32/321edb3746ff3f9e0a70d35cd16a9bcd.m4a"
+  },
+  "liichtmëssdag": {
+    "id": "LIICHTMESSDAG1",
+    "ipa": "lˈiːɕtməsdaːχ",
+    "spoken": "Liichtmëssdag",
+    "url": "https://lod.lu/uploads/AAC/liichtmessdag1.m4a"
+  },
+  "léiere": {
+    "context": true,
+    "id": "LATAIN1",
+    "ogg": "https://lod.lu/uploads/examples/OGG/61/61f70e1b0ed63fc94c63a1768a9b51ce.ogg",
+    "spoken": "Ëmmer manner Schüler léiere Latäin",
+    "url": "https://lod.lu/uploads/examples/AAC/61/61f70e1b0ed63fc94c63a1768a9b51ce.m4a"
+  },
+  "léieren": {
+    "id": "LEIEREN2",
+    "ipa": "lˈɜɪəʀən",
+    "spoken": "léieren, geléiert",
+    "url": "https://lod.lu/uploads/AAC/leieren2.m4a"
+  },
+  "lëtzebuerg": {
+    "id": "LETZEBUERG1",
+    "ipa": "lˈətsəbuːɐ̯ɕ",
+    "spoken": "Lëtzebuerg",
+    "url": "https://lod.lu/uploads/AAC/letzebuerg1.m4a"
+  },
+  "lëtzebuergesch": {
+    "id": "LETZEBUERGESCH2",
+    "ipa": "lˈətsəbuːɐ̯jəʃ",
+    "spoken": "Lëtzebuergesch",
+    "url": "https://lod.lu/uploads/AAC/letzebuergesch2.m4a"
+  },
+  "madamm": {
+    "id": "MADAMM1",
+    "ipa": "mɑdˈɑm",
+    "spoken": "Madamm, Madammen",
+    "url": "https://lod.lu/uploads/AAC/madamm1.m4a"
+  },
+  "mann": {
+    "id": "MANN1",
+    "ipa": "mɑn",
+    "spoken": "Mann, Männer, Mann",
+    "url": "https://lod.lu/uploads/AAC/mann1.m4a"
+  },
+  "mat": {
+    "id": "MAT1",
+    "ipa": "mɑt",
+    "spoken": "mat",
+    "url": "https://lod.lu/uploads/AAC/mat1.m4a"
+  },
+  "mech": {
+    "id": "MECH1",
+    "ipa": "meɕ",
+    "spoken": "mech",
+    "url": "https://lod.lu/uploads/AAC/mech1.m4a"
+  },
+  "mee": {
+    "id": "MEE1",
+    "spoken": "Mee, Meeën",
+    "url": "https://lod.lu/uploads/AAC/mee1.m4a"
+  },
+  "meng": {
+    "id": "MENG1",
+    "ipa": "meŋ",
+    "spoken": "meng",
+    "url": "https://lod.lu/uploads/AAC/meng1.m4a"
+  },
+  "merci": {
+    "id": "MERCI2",
+    "ipa": "mˈɛʀsiː",
+    "spoken": "merci",
+    "url": "https://lod.lu/uploads/AAC/merci2.m4a"
+  },
+  "merci gläichfalls": {
+    "id": "GLAICHFALLS1",
+    "spoken": "Merci, gläichfalls!",
+    "url": "https://lod.lu/uploads/examples/AAC/a3/a3db74e8307f5b8edfd45883544c350b.m4a"
+  },
+  "metz": {
+    "id": "METZ1",
+    "ipa": "mæts",
+    "spoken": "Metz",
+    "url": "https://lod.lu/uploads/AAC/metz1.m4a"
+  },
+  "millioun": {
+    "id": "MILLIOUN1",
+    "ipa": "mili̯ˈəʊn",
+    "spoken": "Millioun, Milliounen",
+    "url": "https://lod.lu/uploads/AAC/millioun1.m4a"
+  },
+  "mir": {
+    "id": "MIR1",
+    "ipa": "miːɐ̯",
+    "spoken": "mir",
+    "url": "https://lod.lu/uploads/AAC/mir1.m4a"
+  },
+  "mof": {
+    "id": "MOF1",
+    "ipa": "moːf",
+    "spoken": "mof",
+    "url": "https://lod.lu/uploads/AAC/mof1.m4a"
+  },
+  "moien": {
+    "id": "MOIEN2",
+    "ipa": "mˈojən",
+    "spoken": "moien",
+    "url": "https://lod.lu/uploads/AAC/moien2.m4a"
+  },
+  "moies": {
+    "id": "MOIES1",
+    "ipa": "mˈojəs",
+    "spoken": "moies",
+    "url": "https://lod.lu/uploads/AAC/moies1.m4a"
+  },
+  "moment": {
+    "id": "MOMENT1",
+    "ipa": "momˈænt",
+    "spoken": "Moment, Momenter",
+    "url": "https://lod.lu/uploads/AAC/moment1.m4a"
+  },
+  "mount": {
+    "id": "MOUNT1",
+    "ipa": "məʊnt",
+    "spoken": "Mount, Méint",
+    "url": "https://lod.lu/uploads/AAC/mount1.m4a"
+  },
+  "muer": {
+    "id": "MUER1",
+    "ipa": "muːɐ̯",
+    "spoken": "muer",
+    "url": "https://lod.lu/uploads/AAC/muer1.m4a"
+  },
+  "mäerz": {
+    "id": "MAERZ1",
+    "ipa": "mɛːɐ̯ts",
+    "spoken": "Mäerz, Mäerzer",
+    "url": "https://lod.lu/uploads/AAC/maerz1.m4a"
+  },
+  "mäi": {
+    "context": true,
+    "id": "JODELEN1",
+    "spoken": "Mäi Monni ka jodelen",
+    "url": "https://lod.lu/uploads/examples/AAC/d9/d9ed2c371913fd2df9cb43eff9a2cb15.m4a"
+  },
+  "mäin": {
+    "id": "MAIN1",
+    "ipa": "mæːɪn",
+    "spoken": "mäin",
+    "url": "https://lod.lu/uploads/AAC/main1.m4a"
+  },
+  "méindeg": {
+    "id": "MEINDEG1",
+    "ipa": "mˈɜɪndəɕ",
+    "spoken": "Méindeg, Méindeger",
+    "url": "https://lod.lu/uploads/AAC/meindeg1.m4a"
+  },
+  "méint": {
+    "id": "MOUNT1",
+    "spoken": "Mount, Méint",
+    "url": "https://lod.lu/uploads/AAC/mount1.m4a",
+    "variant": true
+  },
+  "mëtteg": {
+    "id": "METTEG1",
+    "ipa": "mˈətəɕ",
+    "spoken": "Mëtteg, Mëtteger",
+    "url": "https://lod.lu/uploads/AAC/metteg1.m4a"
+  },
+  "mëttes": {
+    "id": "METTES1",
+    "ipa": "mˈətəs",
+    "spoken": "mëttes",
+    "url": "https://lod.lu/uploads/AAC/mettes1.m4a"
+  },
+  "mëttwoch": {
+    "id": "METTWOCH1",
+    "ipa": "mˈətvoχ",
+    "spoken": "Mëttwoch, Mëttwocher",
+    "url": "https://lod.lu/uploads/AAC/mettwoch1.m4a"
+  },
+  "nach": {
+    "id": "NACH1",
+    "ipa": "nɑχ",
+    "spoken": "nach",
+    "url": "https://lod.lu/uploads/AAC/nach1.m4a"
+  },
+  "natierlech": {
+    "id": "NATIERLECH2",
+    "ipa": "nɑtˈiːɐ̯ləɕ",
+    "spoken": "natierlech",
+    "url": "https://lod.lu/uploads/AAC/natierlech2.m4a"
+  },
+  "nationalfeierdag": {
+    "id": "NATIONALFEIERDAG1",
+    "ipa": "nɑtsi̯onaːlfˈɑɪɐdaːχ",
+    "spoken": "Nationalfeierdag",
+    "url": "https://lod.lu/uploads/AAC/nationalfeierdag1.m4a"
+  },
+  "nationalitéit": {
+    "id": "NATIONALITEIT1",
+    "ipa": "nɑtsi̯onɑlitˈɜɪt",
+    "spoken": "Nationalitéit, Nationalitéiten",
+    "url": "https://lod.lu/uploads/AAC/nationaliteit1.m4a"
+  },
+  "nee": {
+    "id": "NEE1",
+    "ipa": "neː",
+    "spoken": "nee",
+    "url": "https://lod.lu/uploads/AAC/nee1.m4a"
+  },
+  "nei": {
+    "id": "NEI1",
+    "ipa": "nɑɪ",
+    "spoken": "nei",
+    "url": "https://lod.lu/uploads/AAC/nei1.m4a"
+  },
+  "net": {
+    "id": "NET1",
+    "ipa": "nət",
+    "spoken": "net",
+    "url": "https://lod.lu/uploads/AAC/net1.m4a"
+  },
+  "nimm": {
+    "id": "NUMM1",
+    "spoken": "Numm, Nimm",
+    "url": "https://lod.lu/uploads/AAC/numm1.m4a",
+    "variant": true
+  },
+  "no": {
+    "id": "NO1",
+    "ipa": "noː",
+    "spoken": "no",
+    "url": "https://lod.lu/uploads/AAC/no1.m4a"
+  },
+  "nonzeg": {
+    "id": "NONZEG1",
+    "ipa": "nˈontsəɕ",
+    "spoken": "nonzeg",
+    "url": "https://lod.lu/uploads/AAC/nonzeg1.m4a"
+  },
+  "nonzéng": {
+    "id": "NONZENG1",
+    "ipa": "nˈontseŋ",
+    "spoken": "nonzéng",
+    "url": "https://lod.lu/uploads/AAC/nonzeng1.m4a"
+  },
+  "notéiert": {
+    "context": true,
+    "id": "NOTEIEREN1",
+    "spoken": "Dat do ass notéiert!",
+    "url": "https://lod.lu/uploads/examples/AAC/be/be4816f80be42123cd9bb4cc1321e591.m4a"
+  },
+  "november": {
+    "id": "NOVEMBER1",
+    "ipa": "novˈæmbɐ",
+    "spoken": "November, Novemberen",
+    "url": "https://lod.lu/uploads/AAC/november1.m4a"
+  },
+  "nuecht": {
+    "id": "NUECHT1",
+    "ipa": "nuəɕt",
+    "spoken": "Nuecht, Nuechten",
+    "url": "https://lod.lu/uploads/AAC/nuecht1.m4a"
+  },
+  "null": {
+    "id": "NULL2",
+    "ipa": "nul",
+    "spoken": "null",
+    "url": "https://lod.lu/uploads/AAC/null2.m4a"
+  },
+  "numm": {
+    "id": "NUMM1",
+    "ipa": "num",
+    "spoken": "Numm, Nimm",
+    "url": "https://lod.lu/uploads/AAC/numm1.m4a"
+  },
+  "nummer": {
+    "id": "NUMMER1",
+    "ipa": "nˈumɐ",
+    "spoken": "Nummer, Nummeren",
+    "url": "https://lod.lu/uploads/AAC/nummer1.m4a"
+  },
+  "néng": {
+    "id": "NENG1",
+    "ipa": "neŋ",
+    "spoken": "néng",
+    "url": "https://lod.lu/uploads/AAC/neng1.m4a"
+  },
+  "och": {
+    "id": "OCH1",
+    "ipa": "oχ",
+    "spoken": "och",
+    "url": "https://lod.lu/uploads/AAC/och1.m4a"
+  },
+  "oktober": {
+    "id": "OKTOBER1",
+    "ipa": "oktˈoːbɐ",
+    "spoken": "Oktober, Oktoberen",
+    "url": "https://lod.lu/uploads/AAC/oktober1.m4a"
+  },
+  "op": {
+    "id": "OP2",
+    "ipa": "op",
+    "spoken": "op",
+    "url": "https://lod.lu/uploads/AAC/op2.m4a"
+  },
+  "orange": {
+    "id": "ORANGE2",
+    "ipa": "ˈoʀɑ̃ːʃ",
+    "spoken": "orange",
+    "url": "https://lod.lu/uploads/AAC/orange2.m4a"
+  },
+  "owend": {
+    "id": "OWEND1",
+    "ipa": "ˈoːvənt",
+    "spoken": "Owend, Owenter, Owender",
+    "url": "https://lod.lu/uploads/AAC/owend1.m4a"
+  },
+  "owes": {
+    "id": "OWES1",
+    "ipa": "ˈoːvəs",
+    "spoken": "owes",
+    "url": "https://lod.lu/uploads/AAC/owes1.m4a"
+  },
+  "portugal": {
+    "id": "PORTUGAL1",
+    "ipa": "pˈɔʀtuɡɑl",
+    "spoken": "Portugal",
+    "url": "https://lod.lu/uploads/AAC/portugal1.m4a"
+  },
+  "portugisesch": {
+    "id": "PORTUGISESCH2",
+    "ipa": "pɔʀtuːɡˈiːzəʃ",
+    "spoken": "Portugisesch",
+    "url": "https://lod.lu/uploads/AAC/portugisesch2.m4a"
+  },
+  "portugisin": {
+    "id": "PORTUGISIN1",
+    "ipa": "pɔʀtuːɡˈiːzin",
+    "spoken": "Portugisin, Portugisinnen",
+    "url": "https://lod.lu/uploads/AAC/portugisin1.m4a"
+  },
+  "punkt": {
+    "id": "PUNKT1",
+    "ipa": "puŋt",
+    "spoken": "Punkt, Punkten",
+    "url": "https://lod.lu/uploads/AAC/punkt1.m4a"
+  },
+  "rosa": {
+    "id": "ROSA1",
+    "ipa": "ʀˈoːzaː",
+    "spoken": "rosa",
+    "url": "https://lod.lu/uploads/AAC/rosa1.m4a"
+  },
+  "roum": {
+    "id": "ROUM1",
+    "spoken": "Roum",
+    "url": "https://lod.lu/uploads/AAC/roum1.m4a"
+  },
+  "rout": {
+    "id": "ROUT1",
+    "ipa": "ʀəʊt",
+    "spoken": "rout",
+    "url": "https://lod.lu/uploads/AAC/rout1.m4a"
+  },
+  "russesch": {
+    "id": "RUSSESCH1",
+    "ipa": "ʀˈusəʃ",
+    "spoken": "russesch",
+    "url": "https://lod.lu/uploads/AAC/russesch1.m4a"
+  },
+  "russland": {
+    "id": "RUSSLAND1",
+    "ipa": "ʀˈuslɑnt",
+    "spoken": "Russland",
+    "url": "https://lod.lu/uploads/AAC/russland1.m4a"
+  },
+  "samschdeg": {
+    "id": "SAMSCHDEG1",
+    "ipa": "zˈɑmʃdəɕ",
+    "spoken": "Samschdeg, Samschdeger",
+    "url": "https://lod.lu/uploads/AAC/samschdeg1.m4a"
+  },
+  "saz": {
+    "id": "SAZ1",
+    "ipa": "zaːts",
+    "spoken": "Saz, Sätz",
+    "url": "https://lod.lu/uploads/AAC/saz1.m4a"
+  },
+  "schaffen": {
+    "id": "SCHAFFEN3",
+    "ipa": "ʃˈɑfən",
+    "spoken": "schaffen, geschafft",
+    "url": "https://lod.lu/uploads/AAC/schaffen3.m4a"
+  },
+  "scheeden": {
+    "id": "SCHEEDEN1",
+    "ipa": "ʃˈeːdən",
+    "spoken": "scheeden, gescheet",
+    "url": "https://lod.lu/uploads/AAC/scheeden1.m4a"
+  },
+  "schreift": {
+    "context": true,
+    "id": "SCHREIWEN1",
+    "spoken": "Schreift ären Numm op d’Prüfungsblat!",
+    "url": "https://lod.lu/uploads/examples/AAC/94/94e7d4938db8666313e2e24b19190039.m4a"
+  },
+  "schreiwen": {
+    "id": "SCHREIWEN1",
+    "ipa": "ʃʀˈɑɪvən",
+    "spoken": "schreiwen, geschriwwen",
+    "url": "https://lod.lu/uploads/AAC/schreiwen1.m4a"
+  },
+  "schueberfouer": {
+    "id": "SCHUEBERFOUER1",
+    "ipa": "ʃˈuəbɐfəʊɐ",
+    "spoken": "Schueberfouer",
+    "url": "https://lod.lu/uploads/AAC/schueberfouer1.m4a"
+  },
+  "schwaarz": {
+    "id": "SCHWAARZ1",
+    "ipa": "ʃwaːʀts",
+    "spoken": "schwaarz",
+    "url": "https://lod.lu/uploads/AAC/schwaarz1.m4a"
+  },
+  "schwätz": {
+    "context": true,
+    "id": "BILD1",
+    "spoken": "Du schwätz a Biller",
+    "url": "https://lod.lu/uploads/examples/AAC/b6/b62978ca08ab453dddb1d88ff124fb14.m4a"
+  },
+  "schwätze": {
+    "context": true,
+    "id": "HAUTDESDAAGS1",
+    "spoken": "Hautdesdaags schwätze vill Leit Englesch",
+    "url": "https://lod.lu/uploads/examples/AAC/c4/c4bb4bad48f931a72dbe4ffadd20c4ef.m4a"
+  },
+  "schwätzen": {
+    "id": "SCHWATZEN1",
+    "ipa": "ʃwˈætsən",
+    "spoken": "schwätzen, geschwat",
+    "url": "https://lod.lu/uploads/AAC/schwatzen1.m4a"
+  },
+  "schwätzt": {
+    "context": true,
+    "id": "NUES1",
+    "ogg": "https://lod.lu/uploads/examples/OGG/11/1142d9f4e3b1bfdf4b4795e1da222387.ogg",
+    "spoken": "Hie schwätzt duerch d’Nues",
+    "url": "https://lod.lu/uploads/examples/AAC/11/1142d9f4e3b1bfdf4b4795e1da222387.m4a"
+  },
+  "schéin": {
+    "id": "SCHEIN1",
+    "ipa": "ʃɜɪn",
+    "spoken": "schéin",
+    "url": "https://lod.lu/uploads/AAC/schein1.m4a"
+  },
+  "sech": {
+    "id": "SECH1",
+    "ipa": "zeɕ",
+    "spoken": "sech",
+    "url": "https://lod.lu/uploads/AAC/sech1.m4a"
+  },
+  "sechs": {
+    "id": "SECHS1",
+    "ipa": "zæks",
+    "spoken": "sechs",
+    "url": "https://lod.lu/uploads/AAC/sechs1.m4a"
+  },
+  "sechste": {
+    "context": true,
+    "id": "SECHST1",
+    "spoken": "D’Schüler ginn zum Schluss vum sechste Schouljoer orientéiert",
+    "url": "https://lod.lu/uploads/examples/AAC/69/69fcfa20f21378ef2b862f0c5373b907.m4a"
+  },
+  "sechsten": {
+    "context": true,
+    "id": "KLEESERCHERSDAG1",
+    "ogg": "https://lod.lu/uploads/examples/OGG/9a/9a8b07195c76f18ec74abd1daf75c003.ogg",
+    "spoken": "De 6. Dezember ass Kleeserchersdag",
+    "url": "https://lod.lu/uploads/examples/AAC/9a/9a8b07195c76f18ec74abd1daf75c003.m4a"
+  },
+  "september": {
+    "id": "SEPTEMBER1",
+    "ipa": "zæptˈæmbɐ",
+    "spoken": "September, Septemberen",
+    "url": "https://lod.lu/uploads/AAC/september1.m4a"
+  },
+  "si": {
+    "id": "SI1",
+    "ipa": "ziː",
+    "spoken": "si",
+    "url": "https://lod.lu/uploads/AAC/si1.m4a"
+  },
+  "sidd": {
+    "context": true,
+    "id": "DIR3",
+    "spoken": "Dir sidd eng léif Persoun",
+    "url": "https://lod.lu/uploads/examples/AAC/91/91e46c220a314ea51af0f627197fd9a8.m4a"
+  },
+  "siechzeg": {
+    "id": "SIECHZEG1",
+    "ipa": "zˈiəɕtsəɕ",
+    "spoken": "siechzeg",
+    "url": "https://lod.lu/uploads/AAC/siechzeg1.m4a"
+  },
+  "siechzéng": {
+    "id": "SIECHZENG1",
+    "ipa": "zˈiəɕtseŋ",
+    "spoken": "siechzéng",
+    "url": "https://lod.lu/uploads/AAC/siechzeng1.m4a"
+  },
+  "sinn": {
+    "id": "SINN1",
+    "ipa": "zin",
+    "spoken": "sinn, gewiescht",
+    "url": "https://lod.lu/uploads/AAC/sinn1.m4a"
+  },
+  "siwen": {
+    "id": "SIWEN1",
+    "ipa": "zˈiːvən",
+    "spoken": "siwen",
+    "url": "https://lod.lu/uploads/AAC/siwen1.m4a"
+  },
+  "siwwenzeg": {
+    "id": "SIWWENZEG1",
+    "ipa": "zˈivəntsəɕ",
+    "spoken": "siwwenzeg",
+    "url": "https://lod.lu/uploads/AAC/siwwenzeg1.m4a"
+  },
+  "siwwenzéng": {
+    "id": "SIWWENZENG1",
+    "ipa": "zˈivəntseŋ",
+    "spoken": "siwwenzéng",
+    "url": "https://lod.lu/uploads/AAC/siwwenzeng1.m4a"
+  },
+  "soen": {
+    "id": "SOEN1",
+    "ipa": "zˈoːən",
+    "spoken": "soen, gesot",
+    "url": "https://lod.lu/uploads/AAC/soen1.m4a"
+  },
+  "sonndeg": {
+    "id": "SONNDEG1",
+    "ipa": "zˈondəɕ",
+    "spoken": "Sonndeg, Sonndeger",
+    "url": "https://lod.lu/uploads/AAC/sonndeg1.m4a"
+  },
+  "sprooch": {
+    "id": "SPROOCH1",
+    "ipa": "ʃpʀoːχ",
+    "spoken": "Sprooch, Sproochen",
+    "url": "https://lod.lu/uploads/AAC/sprooch1.m4a"
+  },
+  "sprooche": {
+    "context": true,
+    "id": "RULLEN2",
+    "spoken": "A verschiddene Sprooche gëtt den R gerullt",
+    "url": "https://lod.lu/uploads/examples/AAC/17/179a2c02a7e7f9e2e4b0a515faf7393a.m4a"
+  },
+  "sproochen": {
+    "id": "SPROOCH1",
+    "spoken": "Sprooch, Sproochen",
+    "url": "https://lod.lu/uploads/AAC/sprooch1.m4a",
+    "variant": true
+  },
+  "spuenesch": {
+    "id": "SPUENESCH1",
+    "ipa": "ʃpˈuənəʃ",
+    "spoken": "spuenesch",
+    "url": "https://lod.lu/uploads/AAC/spuenesch1.m4a"
+  },
+  "spuenien": {
+    "id": "SPUENIEN1",
+    "ipa": "ʃpˈuəniən",
+    "spoken": "Spuenien",
+    "url": "https://lod.lu/uploads/AAC/spuenien1.m4a"
+  },
+  "stad": {
+    "id": "STAD2",
+    "ipa": "ʃtaːt",
+    "spoken": "Stad",
+    "url": "https://lod.lu/uploads/AAC/stad2.m4a"
+  },
+  "stonn": {
+    "id": "STONN1",
+    "ipa": "ʃton",
+    "spoken": "Stonn, Stonnen",
+    "url": "https://lod.lu/uploads/AAC/stonn1.m4a"
+  },
+  "summer": {
+    "id": "SUMMER1",
+    "ipa": "zˈumɐ",
+    "spoken": "Summer, Summeren",
+    "url": "https://lod.lu/uploads/AAC/summer1.m4a"
+  },
+  "telefon": {
+    "id": "TELEFON1",
+    "ipa": "tˈələfoːn",
+    "spoken": "Telefon, Telefonen",
+    "url": "https://lod.lu/uploads/AAC/telefon1.m4a"
+  },
+  "telefonsnummer": {
+    "id": "TELEFONSNUMMER1",
+    "ipa": "tˈələfoːnsnumɐ",
+    "spoken": "Telefonsnummer, Telefonsnummeren",
+    "url": "https://lod.lu/uploads/AAC/telefonsnummer1.m4a"
+  },
+  "ticket": {
+    "id": "TICKET1",
+    "ipa": "tˈikeː",
+    "spoken": "Ticket, Ticketen",
+    "url": "https://lod.lu/uploads/AAC/ticket1.m4a"
+  },
+  "trema": {
+    "id": "TREMA1",
+    "ipa": "tʀˈeːmaː",
+    "spoken": "Trema, Tremaen",
+    "url": "https://lod.lu/uploads/AAC/trema1.m4a"
+  },
+  "uechtzéng": {
+    "id": "UECHTZENG1",
+    "ipa": "ˈuəɕtseŋ",
+    "spoken": "uechtzéng",
+    "url": "https://lod.lu/uploads/AAC/uechtzeng1.m4a"
+  },
+  "ukräizen": {
+    "id": "UKRAIZEN1",
+    "ipa": "ˈukʀæːɪtsən",
+    "spoken": "ukräizen, ugekräizt",
+    "url": "https://lod.lu/uploads/AAC/ukraizen1.m4a"
+  },
+  "um": {
+    "id": "UM2",
+    "ipa": "um",
+    "spoken": "um",
+    "url": "https://lod.lu/uploads/AAC/um2.m4a"
+  },
+  "umellen": {
+    "id": "UMELLEN1",
+    "ipa": "ˈumælən",
+    "spoken": "umellen, ugemellt",
+    "url": "https://lod.lu/uploads/AAC/umellen1.m4a"
+  },
+  "un": {
+    "id": "UN1",
+    "ipa": "un",
+    "spoken": "un",
+    "url": "https://lod.lu/uploads/AAC/un1.m4a"
+  },
+  "verstanen": {
+    "id": "VERSTOEN1",
+    "spoken": "verstoen, verstanen, verstan",
+    "url": "https://lod.lu/uploads/AAC/verstoen1.m4a",
+    "variant": true
+  },
+  "verstinn": {
+    "context": true,
+    "id": "TEXT1",
+    "ogg": "https://lod.lu/uploads/examples/OGG/97/97a06ec89a5c3bf26e312b11b393a8c6.ogg",
+    "spoken": "Ech verstinn de Sënn vun deem Text net",
+    "url": "https://lod.lu/uploads/examples/AAC/97/97a06ec89a5c3bf26e312b11b393a8c6.m4a"
+  },
+  "verstoen": {
+    "id": "VERSTOEN1",
+    "ipa": "fɐʃtˈoːən",
+    "spoken": "verstoen, verstanen, verstan",
+    "url": "https://lod.lu/uploads/AAC/verstoen1.m4a"
+  },
+  "virgëschter": {
+    "id": "VIRGESCHTER1",
+    "ipa": "fˈiːɐ̯ɡəʃtɐ",
+    "spoken": "virgëschter",
+    "url": "https://lod.lu/uploads/AAC/virgeschter1.m4a"
+  },
+  "virnumm": {
+    "id": "VIRNUMM1",
+    "ipa": "fˈiːɐ̯num",
+    "spoken": "Virnumm, Virnimm",
+    "url": "https://lod.lu/uploads/AAC/virnumm1.m4a"
+  },
+  "virwal": {
+    "id": "VIRWAL1",
+    "ipa": "fˈiːɐ̯vaːl",
+    "spoken": "Virwal, Virwalen",
+    "url": "https://lod.lu/uploads/AAC/virwal1.m4a"
+  },
+  "vu": {
+    "context": true,
+    "id": "LETZEBUERG1",
+    "spoken": "Ech komme vu Lëtzebuerg",
+    "url": "https://lod.lu/uploads/examples/AAC/c8/c8b0265285e9c6ff2371c1a390018f79.m4a"
+  },
+  "vu wou": {
+    "context": true,
+    "id": "WOU1",
+    "spoken": "Vu wou bléist de Wand?",
+    "url": "https://lod.lu/uploads/examples/AAC/6e/6edc5865363879fb0e1d6e5c6a440e41.m4a"
+  },
+  "vun": {
+    "id": "VUN1",
+    "ipa": "fun",
+    "spoken": "vun",
+    "url": "https://lod.lu/uploads/AAC/vun1.m4a"
+  },
+  "véier": {
+    "id": "VEIER1",
+    "ipa": "fˈɜɪɐ",
+    "spoken": "véier",
+    "url": "https://lod.lu/uploads/AAC/veier1.m4a"
+  },
+  "véieranzwanzeg": {
+    "id": "VEIERANZWANZEG1",
+    "ipa": "fɜɪəʀɑntswˈɑntsəɕ",
+    "spoken": "véieranzwanzeg",
+    "url": "https://lod.lu/uploads/AAC/veieranzwanzeg1.m4a"
+  },
+  "véierzeg": {
+    "id": "VEIERZEG1",
+    "ipa": "fˈɜɪɐtsəɕ",
+    "spoken": "véierzeg",
+    "url": "https://lod.lu/uploads/AAC/veierzeg1.m4a"
+  },
+  "véierzéng": {
+    "id": "VEIERZENG1",
+    "ipa": "fˈɜɪɐtseŋ",
+    "spoken": "véierzéng",
+    "url": "https://lod.lu/uploads/AAC/veierzeng1.m4a"
+  },
+  "waars": {
+    "context": true,
+    "id": "ASS1",
+    "spoken": "Du waars ëmmer en Ass am Kapprechnen!",
+    "url": "https://lod.lu/uploads/examples/AAC/99/99e2b22a33cc21d7a9e1f7a2522740f4.m4a"
+  },
+  "waart": {
+    "context": true,
+    "id": "ARER1",
+    "spoken": "Dir waart zu ärer sechs",
+    "url": "https://lod.lu/uploads/examples/AAC/64/648bb5732ce93717082d2283f07c8f8d.m4a"
+  },
+  "wannechgelift": {
+    "id": "WANNECHGELIFT1",
+    "ipa": "vɑnəɕɡəlˈift",
+    "spoken": "wannechgelift",
+    "url": "https://lod.lu/uploads/AAC/wannechgelift1.m4a"
+  },
+  "wanter": {
+    "id": "WANTER1",
+    "ipa": "vˈɑntɐ",
+    "spoken": "Wanter, Wanteren",
+    "url": "https://lod.lu/uploads/AAC/wanter1.m4a"
+  },
+  "war": {
+    "context": true,
+    "id": "EENZEG1",
+    "ogg": "https://lod.lu/uploads/examples/OGG/46/4680de05eb84b34aee8ded44f606db7d.ogg",
+    "spoken": "Ech war eenzegt Kand",
+    "url": "https://lod.lu/uploads/examples/AAC/46/4680de05eb84b34aee8ded44f606db7d.m4a"
+  },
+  "waren": {
+    "context": true,
+    "id": "ZAIT1",
+    "spoken": "Dat waren nach Zäiten!",
+    "url": "https://lod.lu/uploads/examples/AAC/ab/abcf556fadb9e769992f0e4f08b9be17.m4a"
+  },
+  "wat": {
+    "id": "WAT1",
+    "ipa": "vaːt",
+    "spoken": "wat",
+    "url": "https://lod.lu/uploads/AAC/wat1.m4a"
+  },
+  "wat heescht dat": {
+    "context": true,
+    "id": "HEESCHEN1",
+    "spoken": "Wat heescht dat do?",
+    "url": "https://lod.lu/uploads/examples/AAC/a6/a6f1b6ac91cef3ee492e058721b6fd19.m4a"
+  },
+  "weisen": {
+    "id": "WEISEN1",
+    "ipa": "vˈɑɪzən",
+    "spoken": "weisen, gewisen",
+    "url": "https://lod.lu/uploads/AAC/weisen1.m4a"
+  },
+  "widderhuelen": {
+    "id": "WIDDERHUELEN1",
+    "ipa": "vidɐhˈuələn",
+    "spoken": "widderhuelen, widderholl",
+    "url": "https://lod.lu/uploads/AAC/widderhuelen1.m4a"
+  },
+  "wien": {
+    "id": "WIEN1",
+    "ipa": "viən",
+    "spoken": "wien",
+    "url": "https://lod.lu/uploads/AAC/wien1.m4a"
+  },
+  "wierder": {
+    "id": "WUERT2",
+    "spoken": "Wuert, Wierder, Wuert",
+    "url": "https://lod.lu/uploads/AAC/wuert2.m4a",
+    "variant": true
+  },
+  "woch": {
+    "id": "WOCH1",
+    "ipa": "voχ",
+    "spoken": "Woch, Wochen",
+    "url": "https://lod.lu/uploads/AAC/woch1.m4a"
+  },
+  "wou": {
+    "id": "WOU1",
+    "ipa": "vəʊ",
+    "spoken": "wou",
+    "url": "https://lod.lu/uploads/AAC/wou1.m4a"
+  },
+  "wuert": {
+    "id": "WUERT2",
+    "ipa": "vuːɐ̯t",
+    "spoken": "Wuert, Wierder, Wuert",
+    "url": "https://lod.lu/uploads/AAC/wuert2.m4a"
+  },
+  "wunnen": {
+    "id": "WUNNEN1",
+    "ipa": "vˈunən",
+    "spoken": "wunnen, gewunnt",
+    "url": "https://lod.lu/uploads/AAC/wunnen1.m4a"
+  },
+  "wunns": {
+    "context": true,
+    "id": "NUETSEIL1",
+    "spoken": "Zënter s de net méi bei dengen Eltere wunns, bass de eng richteg Nuetseil ginn",
+    "url": "https://lod.lu/uploads/examples/AAC/4a/4ab067b533f21bf50acf53053ce715ae.m4a"
+  },
+  "wunnt": {
+    "context": true,
+    "id": "NOPERSCHAFT1",
+    "spoken": "Hie wunnt an der Noperschaft",
+    "url": "https://lod.lu/uploads/examples/AAC/d1/d112917d2c04b4ae8cbd80fee3566d38.m4a"
+  },
+  "wunnuert": {
+    "id": "WUNNUERT1",
+    "ipa": "vˈunuːɐ̯t",
+    "spoken": "Wunnuert, Wunnuerter",
+    "url": "https://lod.lu/uploads/AAC/wunnuert1.m4a"
+  },
+  "wäiss": {
+    "id": "WAISS1",
+    "ipa": "væːɪs",
+    "spoken": "wäiss",
+    "url": "https://lod.lu/uploads/AAC/waiss1.m4a"
+  },
+  "wéi": {
+    "id": "WEI3",
+    "ipa": "vɜɪ",
+    "spoken": "wéi",
+    "url": "https://lod.lu/uploads/AAC/wei3.m4a"
+  },
+  "wéi al": {
+    "context": true,
+    "id": "HALEN1",
+    "spoken": "Fir wéi al häls de mech?",
+    "url": "https://lod.lu/uploads/examples/AAC/a0/a0ddc571cfba6e7f3ae6f7f05d94e1f7.m4a"
+  },
+  "wéi geet et": {
+    "context": true,
+    "id": "MOIEN2",
+    "ogg": "https://lod.lu/uploads/examples/OGG/f2/f20e0cdaccb6c76c06f8720ac34ac7a9.ogg",
+    "spoken": "Moien, wéi geet et?",
+    "url": "https://lod.lu/uploads/examples/AAC/f2/f20e0cdaccb6c76c06f8720ac34ac7a9.m4a"
+  },
+  "wéi geet et iech": {
+    "context": true,
+    "id": "OWEND1",
+    "spoken": "Gudden Owend, wéi geet et Iech?",
+    "url": "https://lod.lu/uploads/examples/AAC/9a/9a4981c8b5b541ca3318b9a165f6c700.m4a"
+  },
+  "wéi heeschs du": {
+    "id": "HEESCHEN1",
+    "spoken": "Wéi heeschs du?",
+    "url": "https://lod.lu/uploads/examples/AAC/1b/1b3d09cd6408058d530540cd16c578a6.m4a"
+  },
+  "wéi kann ech iech hëllefen": {
+    "id": "WEI3",
+    "spoken": "Wéi kann ech Iech hëllefen?",
+    "url": "https://lod.lu/uploads/examples/AAC/58/589cc21fe1babb19a85ba9de9e184076.m4a"
+  },
+  "wéi schreift een dat": {
+    "context": true,
+    "id": "SCHREIWEN1",
+    "spoken": "Wéi schreift een dat Wuert?",
+    "url": "https://lod.lu/uploads/examples/AAC/5a/5ab48f2f098df9e826f7925478057d41.m4a"
+  },
+  "wéini": {
+    "id": "WEINI1",
+    "ipa": "vˈɜɪniː",
+    "spoken": "wéini",
+    "url": "https://lod.lu/uploads/AAC/weini1.m4a"
+  },
+  "wëll": {
+    "context": true,
+    "id": "HANDWIERK1",
+    "spoken": "Ech wëll en Handwierk léieren",
+    "url": "https://lod.lu/uploads/examples/AAC/33/331b4dfd2388763fbb44aa015e825a90.m4a"
+  },
+  "wëllen": {
+    "id": "WELLEN1",
+    "ipa": "vˈələn",
+    "spoken": "wëllen, gewollt, wollt",
+    "url": "https://lod.lu/uploads/AAC/wellen1.m4a"
+  },
+  "wëllkomm": {
+    "id": "WELLKOMM1",
+    "ipa": "vˈəlkom",
+    "spoken": "wëllkomm",
+    "url": "https://lod.lu/uploads/AAC/wellkomm1.m4a"
+  },
+  "zeechen": {
+    "id": "ZEECHEN1",
+    "ipa": "tsˈeːɕən",
+    "spoken": "Zeechen, Zeechen",
+    "url": "https://lod.lu/uploads/AAC/zeechen1.m4a"
+  },
+  "ziffer": {
+    "id": "ZIFFER1",
+    "ipa": "tsˈifɐ",
+    "spoken": "Ziffer, Zifferen",
+    "url": "https://lod.lu/uploads/AAC/ziffer1.m4a"
+  },
+  "zifferen": {
+    "id": "ZIFFER1",
+    "spoken": "Ziffer, Zifferen",
+    "url": "https://lod.lu/uploads/AAC/ziffer1.m4a",
+    "variant": true
+  },
+  "zu": {
+    "id": "ZU1",
+    "ipa": "tsuː",
+    "spoken": "zu",
+    "url": "https://lod.lu/uploads/AAC/zu1.m4a"
+  },
+  "zwanzeg": {
+    "id": "ZWANZEG1",
+    "ipa": "tswˈɑntsəɕ",
+    "spoken": "zwanzeg",
+    "url": "https://lod.lu/uploads/AAC/zwanzeg1.m4a"
+  },
+  "zwee": {
+    "id": "ZWEE2",
+    "ipa": "tsweː",
+    "spoken": "zwee",
+    "url": "https://lod.lu/uploads/AAC/zwee2.m4a"
+  },
+  "zweeandrësseg": {
+    "id": "ZWEEANDRESSEG1",
+    "ipa": "tsweːɑndʀˈəsəɕ",
+    "spoken": "zweeandrësseg",
+    "url": "https://lod.lu/uploads/AAC/zweeandresseg1.m4a"
+  },
+  "zweeanzwanzeg": {
+    "id": "ZWEEANZWANZEG1",
+    "ipa": "tsweːɑntswˈɑntsəɕ",
+    "spoken": "zweeanzwanzeg",
+    "url": "https://lod.lu/uploads/AAC/zweeanzwanzeg1.m4a"
+  },
+  "zweete": {
+    "context": true,
+    "id": "SCHONG1",
+    "spoken": "Ech fanne mäin zweete Schong net!",
+    "url": "https://lod.lu/uploads/examples/AAC/37/37d834bfcab062f49684aa2b23443a68.m4a"
+  },
+  "zweeten": {
+    "context": true,
+    "id": "KOMMEN1",
+    "spoken": "D’Strëmp kommen an den zweeten Tirang",
+    "url": "https://lod.lu/uploads/examples/AAC/02/02845bd626a64c652eb73ee34195f92b.m4a"
+  },
+  "zwielef": {
+    "id": "ZWIELEF1",
+    "ipa": "tswˈiələf",
+    "spoken": "zwielef",
+    "url": "https://lod.lu/uploads/AAC/zwielef1.m4a"
+  },
+  "zäit": {
+    "id": "ZAIT1",
+    "ipa": "tsæːɪt",
+    "spoken": "Zäit, Zäiten",
+    "url": "https://lod.lu/uploads/AAC/zait1.m4a"
+  },
+  "zéng": {
+    "id": "ZENG1",
+    "ipa": "tseŋ",
+    "spoken": "zéng",
+    "url": "https://lod.lu/uploads/AAC/zeng1.m4a"
+  },
+  "äddi": {
+    "id": "ADDI2",
+    "ipa": "ˈædiː",
+    "spoken": "äddi",
+    "url": "https://lod.lu/uploads/AAC/addi2.m4a"
+  },
+  "äntwert": {
+    "id": "ANTWERT1",
+    "ipa": "ˈæntvɐt",
+    "spoken": "Äntwert, Äntwerten",
+    "url": "https://lod.lu/uploads/AAC/antwert1.m4a"
+  },
+  "äppel": {
+    "context": true,
+    "id": "ROMPEL1",
+    "spoken": "Eis Äppel kréie scho Rompelen",
+    "url": "https://lod.lu/uploads/examples/AAC/63/6335c42040470b17d10be10ee6469742.m4a"
+  },
+  "är": {
+    "id": "AR3",
+    "ipa": "ɛːɐ̯",
+    "spoken": "Är",
+    "url": "https://lod.lu/uploads/AAC/ar3.m4a"
+  },
+  "äre": {
+    "context": true,
+    "id": "GREISSEN1",
+    "spoken": "Gréisst mer Äre Papp!",
+    "url": "https://lod.lu/uploads/examples/AAC/4a/4a90854ce88dde9e0ca0f5bb88860f41.m4a"
+  },
+  "ärem": {
+    "id": "AREM3",
+    "ipa": "ˈɛːʀəm",
+    "spoken": "Ärem",
+    "url": "https://lod.lu/uploads/AAC/arem3.m4a"
+  },
+  "ären": {
+    "id": "AREN2",
+    "ipa": "ˈɛːʀən",
+    "spoken": "Ären",
+    "url": "https://lod.lu/uploads/AAC/aren2.m4a"
+  },
+  "éischte": {
+    "context": true,
+    "id": "SCHLOFKUMMER1",
+    "spoken": "Eis Schlofkummer ass um éischte Stack",
+    "url": "https://lod.lu/uploads/examples/AAC/f1/f1d61bc4dee8efc0a8e90c4e14585a93.m4a"
+  },
+  "éischten": {
+    "context": true,
+    "id": "VERPUFFEN1",
+    "spoken": "Den éischten Äifer war séier verpufft",
+    "url": "https://lod.lu/uploads/examples/AAC/10/10c9e703c9372982dd74a73432fd031e.m4a"
+  },
+  "éislek": {
+    "id": "EISLEK1",
+    "ipa": "ˈɜɪslek",
+    "spoken": "Éislek",
+    "url": "https://lod.lu/uploads/AAC/eislek1.m4a"
+  },
+  "ënnersträichen": {
+    "id": "ENNERSTRAICHEN1",
+    "ipa": "ənɐʃtʀˈæːɪɕən",
+    "spoken": "ënnersträichen, ënnerstrach",
+    "url": "https://lod.lu/uploads/AAC/ennerstraichen1.m4a"
+  },
+  "ënnersträicht": {
+    "context": true,
+    "id": "ENNERSTRAICHEN1",
+    "spoken": "D’Joffer ënnersträicht d’Feeler mat engem roude Bic",
+    "url": "https://lod.lu/uploads/examples/AAC/e4/e40581f8aa40ffb24ff38c0be5954f61.m4a"
+  },
+  "übung": {
+    "id": "UBUNG1",
+    "ipa": "ˈyːbuŋ",
+    "spoken": "Übung, Übungen",
+    "url": "https://lod.lu/uploads/AAC/ubung1.m4a"
+  },
+  "übungen": {
+    "id": "UBUNG1",
+    "spoken": "Übung, Übungen",
+    "url": "https://lod.lu/uploads/AAC/ubung1.m4a",
+    "variant": true
+  }
+}

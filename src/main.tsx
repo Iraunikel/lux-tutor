@@ -1,0 +1,141 @@
+import React,{useEffect,useState} from 'react';
+import {createRoot} from 'react-dom/client';
+import {BookOpen,Mic,Volume2,RotateCcw,ChartNoAxesColumn,Check,Headphones,MessageCircle,Settings2,ExternalLink,Bookmark,Play,Square,Menu,X,LoaderCircle,ChevronLeft,ChevronRight,Download,ShieldCheck,FlaskConical,Info} from 'lucide-react';
+import {api,send} from './api';
+import {useSpeech} from './useSpeech';
+import {Recorder} from './Recorder';
+import {RetrievalCard} from './RetrievalCard';
+import type {Course,Lesson,State,Comparison,Microtext,Grammar} from './types';
+import './styles.css';
+import './practice.css';
+
+import {Archive,Book,Library,useLetters} from './Book';
+import './archive.css';
+import {AudioSource} from './AudioSource';
+import {recording} from './pronunciation';
+import {Trainer} from './Trainer';
+import {Account} from './Account';
+import './learning.css';
+import './mobile.css';
+import {SoundIndex} from './SoundIndex';
+type View='trainer'|'lectures'|'lesson'|'curriculum'|'texts'|'speaking'|'dictionary'|'review'|'progress'|'sources';
+type Speech=ReturnType<typeof useSpeech>;
+const nav:[View,string][]=[['curriculum','Уроки'],['lectures','Вступления'],['texts','Микротексты'],['review','Карточки'],['trainer','Тренажёр'],['speaking','Вслух'],['dictionary','Словарь'],['progress','Личный кабинет']];
+const getPrefs=()=>{try{return JSON.parse(localStorage.getItem('lux-prefs')||'{}');}catch{return {};}};
+
+function App(){
+ const [course,setCourse]=useState<Course|null>(null),[state,setState]=useState<State|null>(null),[view,setView]=useState<View>('curriculum'),[error,setError]=useState(''),[settings,setSettings]=useState(false),[voice,setVoice]=useState<string>(getPrefs().voice||'maxine'),[speed,setSpeed]=useState<number>(getPrefs().speed||1);
+ const [menu,showMenu]=useState(false); const originals=false;
+ const [route,go]=useState(location.hash);
+ const [resetting,resetBusy]=useState(false),[notice,announce]=useState('');
+ const resetProgress=async()=>{
+  if(resetting)return;
+  resetBusy(true);setError('');
+  try{
+   speech.stop();
+   const fresh=await api<State>('state',{method:'DELETE'});
+   setState(fresh);setSettings(false);navigate('progress');
+   announce('Прогресс сброшен. Можно начать со вступления к первому уроку.');
+   try{localStorage.setItem('lux-reset',String(fresh.revision))}catch{}
+  }catch{setError('Сброс не подтверждён. Проверьте соединение и повторите попытку.');setSettings(false)}
+  finally{resetBusy(false)}
+ };
+ useEffect(()=>{
+  const changed=(e:StorageEvent)=>{if(e.key==='lux-reset'){location.replace('#progress');location.reload()}};
+  window.addEventListener('storage',changed);return()=>window.removeEventListener('storage',changed);
+ },[]);
+ useEffect(()=>{const changed=()=>{speech.stop();go(location.hash)};window.addEventListener('hashchange',changed);return()=>window.removeEventListener('hashchange',changed)},[]);
+ useEffect(()=>{showMenu(false);const path=route.slice(1).split('/')[0] as View;setView(nav.some(([k])=>k===path)||path==='lesson'||path==='sources'?path:'curriculum');window.scrollTo(0,0)},[route]);
+ const speech=useSpeech(voice,speed);
+ useEffect(()=>{Promise.all([api<Course>('course'),api<State>('state')]).then(([c,s])=>{setCourse(c);setState(s);}).catch(e=>setError(e.message));},[]);
+ useEffect(()=>{
+  let live=true;
+  const refresh=()=>{void api<State>('state').then(fresh=>{if(live)setState(old=>!old||(fresh.revision??0)>=(old.revision??0)?fresh:old)}).catch(()=>{})};
+  window.addEventListener('focus',refresh);
+  if(view==='progress'||view==='trainer')refresh();
+  return ()=>{live=false;window.removeEventListener('focus',refresh)};
+ },[view]);
+ useEffect(()=>{localStorage.setItem('lux-prefs',JSON.stringify({voice,speed,originals}));},[voice,speed,originals]);
+ const update=async(promise:Promise<State>)=>{try{const next=await promise;setState(previous=>!previous||(next.revision||0)>=(previous.revision||0)?next:previous);}catch(e){setError((e as Error).message);throw e;}};
+ if(!course||!state)return <div className="startup"><BookOpen size={36}/><h1>Schwätz mat mir</h1><p>{error||'Открываем ваш курс…'}</p>{error&&<button className="button primary" onClick={()=>location.reload()}>Попробовать ещё раз</button>}</div>;
+
+ const [,lessonId,number]=route.slice(1).split('/');
+ const lesson=course.lessons.find(l=>l.id===lessonId)||course.lessons[0];
+ const step=Number.isInteger(+number)&&lesson.blocks[+number]?+number:0;
+ const navigate=(v:View|'review/hard'|'review/all')=>{showMenu(false);speech.stop();location.hash=v;setView(v.split('/')[0] as View);window.scrollTo(0,0)};
+ const openLesson=(id:string,n=0)=>{announce('');speech.stop();location.hash='lesson/'+id+'/'+n;window.scrollTo(0,0);void update(send('state',{lessonId:id,step:n},'PUT')).catch(()=>{});};
+ const record=(key:string,result:string,item?:string)=>{const [skill,topic]=key.split('@');void update(send('events',{lessonId:topic||lesson.id,step:topic?course.lessons.find(l=>l.id===topic)?.blocks.findIndex(b=>b.kind==='story'):step,skill,result,item:topic?undefined:item})).catch(()=>{})};
+ const review=(id:string,remembered:boolean)=>update(send('review',{id,remembered}));
+ 
+ const recap=lesson.blocks.findIndex(b=>b.kind==='recap');
+ const nextIndex=step+1;
+ const advance=async(skipped=false)=>{try{
+  if(step>0&&step<recap){await update(send('studied',{lessonId:lesson.id,step,skipped}));record('familiarity','viewed')}
+  openLesson(lesson.id,nextIndex)
+ }catch{}};
+ const round=async(kind:string,action:string,id?:string,remembered?:boolean)=>{
+  try{await update(send('round',{lessonId:lesson.id,kind,action,id,remembered}));}
+  catch(e){
+   const current=await api<State>('state');
+   setState(current);
+   const saved=current.rounds?.[lesson.id]?.[kind as 'recap'|'mix'];
+   if(saved&&(action==='start'||(id&&saved.ids.slice(0,saved.answers.length).includes(id)))){setError('');return}
+   throw e;
+  }
+ };
+ const practice={course,speech,record,review,next:()=>advance(),skip:()=>advance(true),nextName:lesson.blocks[nextIndex]?.title,round};
+ return <div className="edition"><header className="mast"><button className="logotype" onClick={()=>navigate('curriculum')}>Schwätz mat mir</button><button className="mobile-toggle" aria-expanded={menu} aria-controls="course-nav" onClick={()=>showMenu(!menu)}>{menu?<X size={19}/>:<Menu size={19}/>}Меню</button><nav id="course-nav" className={menu?'open':''}>{nav.map(([key,label],i)=><React.Fragment key={key}>{i?<span className="nav-comma">, </span>:null}<button aria-current={key===view||(key==='curriculum'&&view==='lesson')?'page':undefined} onClick={()=>navigate(key)}>{label}</button></React.Fragment>)}</nav><button className="preferences" onClick={()=>{showMenu(false);setSettings(true)}}>{originals?'Звук · LOD':'Звук ↗'}</button></header>
+ {error&&<div role="alert" className="global-error">{error} <button className="link" onClick={()=>location.reload()}>Загрузить сохранённое место</button><button onClick={()=>setError('')} aria-label="Закрыть ошибку"><X size={16}/></button></div>}
+ {notice&&<div className="notice" role="status">{notice}<button onClick={()=>announce('')} aria-label="Закрыть сообщение">×</button></div>}
+ <main>
+ {view==='curriculum'&&<Archive course={course} state={state} open={openLesson}/>}
+ {view==='lesson'&&<Book key={lesson.id+':'+step} l={lesson} step={step} state={state} open={openLesson} home={()=>navigate('curriculum')} p={practice}/>}
+ {view==='lectures'&&<div className="wide-page"><PageHeader eyebrow="Lëtzebuergesch · A1" title="Вступления к урокам" subtitle="Голос Maxine · синтез речи. Сначала послушайте вступление. Следите за словами и ответьте вслух во время паузы. Перевод можно переключить или скрыть."/>
+ <div className="recordings">{course.lessons.map((l,i)=><button key={l.id} onClick={()=>openLesson(l.id,0)}><span className="meta">{String(i+1).padStart(2,'0')}</span><b lang="lb">{l.title}</b><span>{l.subtitle}</span><span className="meta">2:00 ↗</span></button>)}</div></div>}
+ {view==='texts'&&<Library course={course} p={practice} open={openLesson}/>}
+   {view==='speaking'&&<div className="wide-page narrow"><PageHeader eyebrow="Sproochmaschinn" title="Практика вслух" subtitle="Введите фразу, послушайте её и повторите вслух. Можно записать себя и сравнить с образцом."/><Playground speech={speech}/></div>}
+   {view==='dictionary'&&route==='#dictionary/sounds'&&<SoundIndex course={course} speech={speech}/>}
+   {view==='dictionary'&&route!=='#dictionary/sounds'&&<div className="wide-page"><PageHeader eyebrow="Личный словарь · LOD" title="Словарь LOD" subtitle="Проверьте написание, перевод и произношение в официальном словаре. В разделе «Произношение по урокам» можно найти оригинальные записи и посмотреть, где остался синтез."/><a className="button outline" href="#dictionary/sounds">Произношение по урокам →</a><Dictionary course={course} speech={speech}/></div>}
+   {view==='trainer'&&<Trainer course={course} state={state} review={review} speech={speech} open={openLesson}/>}
+   {view==='review'&&<div className="wide-page narrow"><PageHeader eyebrow="Интервальное повторение" title="Карточки" subtitle="Здесь только материал из пройденных блоков. Повторения через 1, 3, 7, 14 и 30 дней."/><ReviewCards key={route} initial={route.split('/')[1]} course={course} state={state} speech={speech} onReview={(id,remembered)=>update(send('review',{id,remembered}))}/></div>}
+   {view==='progress'&&<Account course={course} state={state} open={openLesson} review={(difficult,today)=>navigate(today?'review':difficult?'review/hard':'review/all')} settings={()=>setSettings(true)}/>}
+   {view==='sources'&&<div className="wide-page"><PageHeader eyebrow="Проверено 17 декабря 2026" title="Откуда берётся каждый урок." subtitle="Отдельно отмечаем проверенные подключения, ограничения и работу, которая ещё впереди."/><div className="source-banner"><ShieldCheck/><div><strong>Речь настоящая. Оценки произношения нет.</strong><p>TTS и ASR подключены к ZLS. Совпадение расшифровки с образцом не оценивает звуки, ударение или интонацию.</p></div></div><div className="source-grid">{course.sources.map(s=><article className="source-card" key={s.id}><span className="eyebrow">{s.state}</span><h2>{s.name}</h2><p>{s.scope}</p><small>{s.license}</small><a href={s.url} target="_blank" rel="noreferrer">Открыть источник<ExternalLink size={14}/></a></article>)}</div><div className="remaining"><h2>Что проверим на практике</h2><p>Текущая версия охватывает темы первых двух глав: микротексты, карточки и практику вслух. Все упражнения исходного учебника пока не перенесены. Следующие проверки — удобство на вашем смартфоне, качество озвучки и полезность повторения. Фонетические баллы и сложный AI-диалог исключены из MVP по вашему выбору. Главы 3–6 добавим после проверки этой версии.</p></div></div>}
+
+ </main><footer className="colophon"><button onClick={()=>navigate('curriculum')}>Schwätz mat mir ↑</button><button onClick={()=>navigate('sources')}>Источники и доступ</button><button onClick={()=>setSettings(true)}>Настройки</button></footer>
+  {settings&&<div className="modal-backdrop" onClick={()=>setSettings(false)}><section className="settings-modal" role="dialog" aria-modal="true" aria-label="Настройки" onClick={e=>e.stopPropagation()}><button autoFocus className="modal-close icon-button" aria-label="Закрыть настройки" onClick={()=>setSettings(false)}><X/></button><h2>Звук и данные</h2><p className="microcopy">Фразы уроков озвучивает Sproochmaschinn. Ссылки LOD помогают сверить отдельные слова и формы.</p><label>Голос в упражнениях<select disabled={originals} value={voice} onChange={e=>{speech.stop();setVoice(e.target.value);}}><option value="maxine">Maxine · женский</option><option value="max">Max · мужской</option><option value="claude">Claude · мужской</option></select></label><label>Скорость воспроизведения<select value={speed} onChange={e=>{speech.stop();setSpeed(Number(e.target.value));}}><option value={1}>Обычная · 1×</option><option value={0.8}>Медленнее · 0,8×</option><option value={0.65}>Очень медленно · 0,65×</option></select></label><p className="microcopy">Выбор голоса действует на фразы упражнений. Скорость меняется и во вступлениях. Их озвучивает Maxine.</p><hr/><h3>Ваши данные</h3><p>Прогресс сохраняется в локальной базе. Голосовые записи остаются в текущей вкладке до удаления или перехода к другому шагу. Известные фразы урока могут кешироваться на 30 дней.</p><div className="settings-actions"><a className="button outline" href="./api/export" download>Скачать прогресс</a><button className="button outline" onClick={async()=>{try{await api('audio-cache',{method:'DELETE'});setError('');setSettings(false);}catch(e){setError((e as Error).message);}}}>Удалить кеш озвучки</button><details className="delete-confirm"><summary>Удалить весь прогресс</summary><p>Удалятся результаты заданий, отметки карточек и сохранённое место во всех уроках. Записи вступлений и сам курс останутся. Действие нельзя отменить.</p><button className="button danger" disabled={resetting} onClick={resetProgress}>{resetting?'Сбрасываем…':'Удалить мои данные'}</button></details></div></section></div>}
+ </div>;
+}
+
+function PageHeader({eyebrow,title,subtitle}:{eyebrow:string;title:string;subtitle:string}){return <div className="page-header"><div className="eyebrow">{eyebrow}</div><h1>{title}</h1><p className="page-subtitle">{subtitle}</p></div>;}
+function SoundButton({text,speech,label='Послушать'}:{text:string;speech:Speech;label?:string}){return <button className="button outline sound-button" onClick={()=>speech.playing?speech.stop():speech.speak(text)} disabled={speech.busy}>{speech.busy?<LoaderCircle className="spin" size={18}/>:speech.playing?<Square size={18}/>:<Volume2 size={18}/>} {speech.busy?'Готовим аудио…':speech.playing?'Остановить':label}</button>;}
+function SpeechError({speech}:{speech:Speech}){return speech.error?<p role="alert" className="error">{speech.error}</p>:null;}
+function Playground({speech}:{speech:Speech}){const [text,setText]=useState('Moien! Ech léiere Lëtzebuergesch.');return <><section className="panel"><div className="card-kicker">Liesmaschinn · текст в речь<Volume2 size={18}/></div><h2>Послушать фразу</h2><label className="field-label" htmlFor="speech-text">Текст на люксембургском</label><textarea id="speech-text" value={text} maxLength={1000} rows={3} onChange={e=>setText(e.target.value)}/>{(!speech.originals||recording(text))&&<SoundButton text={text} speech={speech} label="Слушать"/>}<AudioSource text={text} onSpeak={speech.speak} originals={speech.originals}/><SpeechError speech={speech}/><p className="microcopy">Произвольный текст не сохраняется в кеше. Текст озвучивает Sproochmaschinn. В словаре доступны справочные записи LOD.</p></section><section className="panel"><div className="card-kicker">Schreifmaschinn · речь в текст<Mic size={18}/></div><h2>Теперь ваша очередь.</h2><Recorder onSound={speech.stop} onAttempt={()=>{}}/></section></>;}
+
+type Entry={id:string;lemma:string;ipa:string;partOfSpeech:string;nRuleForm?:string;audio?:string;translations:{en:string;fr:string;de:string}[];url:string;checkedAt:string};
+function Dictionary({course,speech}:{course:Course;speech:Speech}){
+ const [query,setQuery]=useState(''),[results,setResults]=useState<{id:string;word_lb:string;pos:string}[]>([]),[entry,setEntry]=useState<Entry|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ const search=async(q:string)=>{if(!q.trim())return;setQuery(q);setBusy(true);setError('');setEntry(null);try{const data=await api<{results:typeof results}>(`lod?q=${encodeURIComponent(q)}`);setResults(data.results);if(data.results.length===0)setError('Точного результата пока нет. Попробуйте начальную форму слова.');}catch(e){setError((e as Error).message);}finally{setBusy(false);}};
+ const lookup=async(id:string)=>{setBusy(true);setError('');try{setEntry(await api<Entry>(`lod/entry/${encodeURIComponent(id)}`));}catch(e){setError((e as Error).message);}finally{setBusy(false);}};
+ return <><form className="search-form" onSubmit={e=>{e.preventDefault();search(query);}}><label htmlFor="word-search" className="sr-only">Слово в LOD</label><input id="word-search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Например: moien, hëllefen, Numm" maxLength={80}/><button className="button primary" disabled={busy||!query.trim()}>{busy?'Ищем…':'Проверить в LOD'}</button></form>{error&&<p role="alert" className="error">{error}</p>}{results.length>0&&<div className="search-results">{results.map(r=><button key={r.id} onClick={()=>lookup(r.id)} disabled={busy}>{r.word_lb}<small>{r.pos}</small></button>)}</div>}{entry&&<article className="lod-entry"><div className="eyebrow">Официальный LOD · {entry.id}</div><h2 lang="lb">{entry.lemma}</h2><p className="ipa">/{entry.ipa}/ <span>{entry.partOfSpeech}</span></p>{entry.nRuleForm&&<p>Форма по n-Reegel: <strong>{entry.nRuleForm}</strong></p>}{entry.translations.map((t,i)=><div className="lod-translations" key={i}>{['en','fr','de'].map(lang=><p key={lang}><span>{lang.toUpperCase()}</span>{t[lang as keyof typeof t]||'—'}</p>)}</div>)}{entry.audio&&<div className="native-audio"><span>Запись слова · LOD · носитель</span><audio controls src={entry.audio} onPlay={()=>speech.stop()}/></div>}<a href={entry.url} target="_blank" rel="noreferrer">Открыть полную статью, формы и примеры<ExternalLink size={14}/></a><small>Получено из LOD {new Date(entry.checkedAt).toLocaleDateString('ru-RU')}. Переводы на русский в карточках курса подготовлены отдельно.</small></article>}<h2 className="section-title">Фразы из ваших уроков</h2><PhraseCatalog course={course} speech={speech} onSearch={search}/><SpeechError speech={speech}/></>;
+}
+
+function PhraseCatalog({course,speech,onSearch}:{course:Course;speech:Speech;onSearch:(query:string)=>void}){
+ const letters=useLetters();
+ const [filter,setFilter]=useState(''),[page,setPage]=useState(0);
+ const phrases=course.cards.filter(c=>c.kind==='phrase'&&(c.lb+' '+c.ru+' '+c.topic).toLocaleLowerCase().includes(filter.toLocaleLowerCase()));
+ const count=Math.max(1,Math.ceil(phrases.length/8));const visible=phrases.slice(page*8,(page+1)*8);
+ return <><label className="field-label" htmlFor="course-word-filter">Найти среди фраз курса</label><input id="course-word-filter" className="catalog-filter" value={filter} onChange={e=>{setFilter(e.target.value);setPage(0);}} placeholder="Слово, перевод или тема"/><div className="dictionary-grid">{visible.map(p=><div className="dictionary-card" key={p.id}><span className="eyebrow">{p.topic}</span><strong lang="lb">{p.lb}</strong><p>{p.ru}</p>{/^letter:[A-Z]$/.test(p.id)?<button className="button text" onClick={()=>{speech.stop();letters.play(p.id.slice(-1))}}><Volume2 size={16}/>Слушать · INLL</button>:<><AudioSource text={p.lb} onSpeak={speech.speak} originals={speech.originals}/>{(!speech.originals||recording(p.lb))&&<button className="button text" disabled={speech.busy} onClick={()=>{letters.stop();speech.speak(p.lb)}}><Volume2 size={16}/>Послушать</button>}</>}<div><button className="button text" onClick={()=>onSearch(p.term)}>Проверить слово</button></div></div>)}</div>{letters.err&&<p role="alert">{letters.err}</p>}{!phrases.length&&<p className="note">Такой фразы пока нет. Для новых слов используйте поиск LOD выше.</p>}<div className="catalog-pages"><button className="button outline" disabled={page===0} onClick={()=>setPage(page-1)}>Предыдущие</button><span>{page+1} / {count}</span><button className="button outline" disabled={page>=count-1} onClick={()=>setPage(page+1)}>Следующие</button></div></>;
+}
+
+function ReviewCards({course,state,speech,onReview,initial}:{initial?:string;course:Course;state:State;speech:Speech;onReview:(id:string,remembered:boolean)=>Promise<void>}){
+ const [index,setIndex]=useState(0),[all,setAll]=useState(initial==='all'||initial==='hard'),[filter,setFilter]=useState(initial==='hard'?'hard':'all');
+ const letters=useLetters();
+ const available=course.cards.filter(c=>state.introduced?.includes(c.id)||state.reviews[c.id]);
+ const [sessionIds]=useState(()=>{const due=available.filter(c=>state.reviews[c.id]&&Date.parse(state.reviews[c.id].due)<=Date.now());const fresh=available.filter(c=>!state.reviews[c.id]);return [...due,...fresh.filter(c=>c.kind==='grammar').slice(0,4),...fresh.filter(c=>c.kind==='phrase').slice(0,6)].slice(0,10).map(c=>c.id);});
+ const cards=available.filter(p=>(filter==='all'||p.kind===filter||(filter==='hard'&&state.reviews[p.id]?.lastRecall===false))&&(all||sessionIds.includes(p.id))&&(all||!state.reviews[p.id]||new Date(state.reviews[p.id].due).getTime()<=Date.now()));
+ const card=cards[index%Math.max(1,cards.length)];
+ const rate=async(id:string,remembered:boolean)=>{speech.stop();await onReview(id,remembered);};
+ return <><div className="review-toolbar"><span>{cards.length} карточек {all?'для практики':'на сегодня'}</span><button className="button text" onClick={()=>{setAll(!all);if(filter==='hard')setFilter('all');setIndex(0);}}>{all?'Только на сегодня':'Всё изученное'}</button></div><div className="filter-tabs">{[['all','Все'],['phrase','Слова и фразы'],['grammar','Грамматика'],['hard','Ещё учу']].map(([value,label])=><button className={filter===value?'selected':''} key={value} onClick={()=>{setFilter(value);if(value==='hard')setAll(true);setIndex(0);}}>{label}</button>)}</div>{card?<><div className="eyebrow">{card.topic} · {card.kind==='grammar'?'Применение правила':'Самостоятельное вспоминание'}</div><RetrievalCard originals={speech.originals} key={card.id+':'+index} card={card} onRate={rate} onSpeak={text=>{if(/^letter:[A-Z]$/.test(card.id))letters.play(card.id.slice(-1));else speech.speak(text)}}/><div className="action-row"><button className="button outline" onClick={()=>{speech.stop();setIndex(index+1);}}>{cards.length===1?'Повторить карточку':'Следующая карточка'}</button><span className="microcopy">Уровень {state.reviews[card.id]?.box||0} из 5</span></div><SpeechError speech={speech}/></>:<div className="empty-state"><Check size={36}/><h2>Пока нет карточек.</h2><p>После первого блока урока здесь появятся знакомые фразы. Для досрочного повторения выберите «Всё изученное».</p></div>}<p className="microcopy">Повторение раньше срока не повышает уровень карточки. Просмотр ответа без вспоминания — это знакомство, а не знание.</p></>;
+}
+
+createRoot(document.getElementById('root')!).render(<App/>);

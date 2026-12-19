@@ -1,0 +1,30 @@
+// Authored questions for the INLL recordings. The reading alternative is a short
+// summary, never a purported transcript. Only stream from the publisher on demand.
+const prompts={
+ cours:[0,'Сравните просьбу к преподавателю и просьбу к соседу.','Wéi frot Dir d’Madamm Weber ëm Hëllef?','Как попросить помощи у госпожи Вебер?','Kënnt Dir mir hëllefen?','Kanns du mir hëllefen?','Merci!','С преподавателем используем Kënnt Dir. Просьба к другу начинается с Kanns du.'],
+ moien:[2,'Во втором мини-диалоге прощаются с Мартиной. Уловите два слова после имени.','Wat kënnt nom Numm Martine?','Что говорят сразу после имени Martine?','Bis muer!','Gutt Nuecht!','Gudde Mëtteg!','С Мартиной прощаются до завтра. Muer означает «завтра».'],
+ feeling:[4,'В первом разговоре госпожу Шильц спрашивают, как у неё дела.','Wéi geet et der Madamm Schiltz?','Как дела у госпожи Шильц?','Ganz gutt.','Et geet.','Net gutt.','В первом ответе ganz усиливает gutt. У госпожи Шильц всё очень хорошо.'],
+ name:[5,'Послушайте, как представляется мужчина. Отделите личное имя от фамилии.','Wéi ass säi Virnumm?','Какое у него личное имя?','Paul','Tom','Marc','Он представляется как Paul Wirion. Paul — личное имя, Wirion — фамилия.'],
+ alphabet:[12,'Сначала прозвучит полное имя. Затем собеседник назовёт буквы. Слушайте, какие буквы идут между N и L.','Wéi schreift een de Virnumm?','Как пишется личное имя?','Niels','Neils','Nils','Имя продиктовано N – I – E – L – S. Между N и L слышны две буквы.'],
+ who:[17,'Сосредоточьтесь на второй реплике. Какое короткое слово слышно перед именем?','Wat héiert Dir virum Numm Tom?','Что слышно перед именем Том?','den','de','d’','Перед t в Tom сохраняется конечное n, поэтому звучит den.'],
+ origin:[19,'Во втором описании говорится о флаге Испании. Назовите два цвета.','Wéi eng Faarwen huet de Fändel vu Spuenien?','Какие цвета у испанского флага?','rout a giel','rout a wäiss','giel a gréng','У испанского флага в описании два цвета — красный и жёлтый. Перед g союз an теряет n.'],
+ languages:[28,'В начале Юко перечисляет языки, а потом один отрицает. Прислушайтесь к kee.','Wat fir eng Sprooch schwätzt d’Yuko net?','На каком языке Юко не говорит?','Franséisch','Englesch','Japanesch','После kee звучит Franséisch. Японский и английский она перечисляет среди знакомых языков.'],
+ school:[29,'В кафе двое знакомятся. Сначала звучит Dir. Найдите предложение перейти на «ты».','Wien seet «Komm, mir duzen eis»?','Кто предлагает перейти на «ты»?','D’Isabel.','De Markus.','D’Anna.','Сразу после своего имени Изабель предлагает перейти на «ты». В следующем вопросе уже звучит du.'],
+ overview1:[29,'Маркус предполагает, что Изабель из Италии. Прослушайте ответ до конца.','Vu wou kënnt d’Isabel?','Откуда Изабель?','Aus Portugal.','Aus Italien.','Aus Däitschland.','Перед aus Italien слышно net. Следом Изабель называет Португалию.'],
+ country:[32,'Уловите два названия регионов. Norden — север, Süden — юг.','Wat läit am Norden?','Какой регион на севере?','D’Éislek.','D’Guttland.','De Minett.','Éislek находится на севере, Guttland — на юге.'],
+ seasons:[35,'После времён года прозвучат месяцы. Дождитесь марта и следующего слова.','Wat kënnt nom Mäerz?','Какой месяц после марта?','Abrëll','Mee','Februar','В ряду месяцев за Mäerz следует Abrëll, потом Mee.'],
+ numbers:[37,'В первом примере речь о детях госпожи Вебер. Слушайте число перед Kanner.','Wéi vill Kanner huet d’Madamm Weber?','Сколько детей у госпожи Вебер?','dräi','zwee','véier','Перед Kanner прозвучало dräi — трое.'],
+ phone:[38,'Дождитесь повтора номера по одной цифре. Слушайте только первые две.','Wat sinn déi éischt zwou Zifferen?','Какие первые две цифры?','véier, siwen','siwen, véier','véier, sechs','При повторе сначала звучит véier, затем siwen. Номер начинается с 47.'],
+ days:[42,'Найдите вторник и запомните следующий день недели.','Wat kënnt nom Dënschdeg?','Какой день после вторника?','Mëttwoch','Donneschdeg','Méindeg','Dënschdeg — вторник, Mëttwoch — среда, Donneschdeg — четверг.'],
+ birthday:[46,'В первом предложении называют дату дня рождения. Слушайте первое название месяца.','A wéi engem Mount huet déi éischt Persoun Gebuertsdag?','В каком месяце день рождения у первого собеседника?','Am Abrëll.','Am Juni.','Am August.','Первая дата — 1 апреля. Следующий пример уже про июнь.'],
+ address:[47,'Фабьен и Марко живут в разных городах. Отделите рассказ Фабьен от ответа Марко.','Wou wunnt de Marco?','Где живёт Марко?','Zu Esch.','Zu Mailand.','Zu Metz.','В Милане живёт Фабьен. Марко подтверждает, что живёт в Эше.'],
+ email:[49,'В конце Мишель диктует адрес. Прислушайтесь к знаку между inter и net.','Wat héiert Dir tëschent «inter» an «net»?','Какой знак между inter и net?','Bindestréch','Punkt','at','Между этими частями стоит дефис. Punkt звучит позже, перед L и U.'],
+ family:[56,'В конце рассказа Надя говорит о семье. Обратите внимание на слово после hunn.','Wéi vill Kanner huet d’Nadia?','Сколько детей у Нади?','Ee Kand.','Zwee Kanner.','Keng Kanner.','Надя говорит, что у неё один ребёнок. Для одного ребёнка употребляется Kand.'],
+ citizen:[60,'Сотрудник уточняет, кто ещё живёт по тому же адресу. Слушайте ответ матери.','Wéi vill Kanner huet d’Sandy?','Сколько детей у Сэнди?','Zwee Kanner.','Ee Kand.','Keng Kanner.','Сэнди говорит о двух детях, затем называет даты рождения дочери и сына.'],
+ overview2:[60,'Сотрудник спрашивает имя, затем дату рождения и адрес. Найдите месяц в дате самой посетительницы.','A wéi engem Mount ass d’Sandy gebuer?','В каком месяце родилась Сэнди?','Am Januar.','Am August.','Am Dezember.','Сэнди родилась в январе. Декабрь и август относятся к детям.'],
+ festivals:[61,'Найдите короткий рассказ о святом Николае. Слушайте число перед Dezember.','Wéini ass Kleeserchersdag?','Когда отмечают день святого Николая?','De sechsten Dezember.','Den éischte Mee.','De fënnefanzwanzegsten Dezember.','День святого Николая приходится на 6 декабря. 25 декабря отмечают Рождество.']
+};
+export function listening(l){
+ const [track,focus,question,translation,a,b,c,explanation]=prompts[l.id];
+ Object.assign(l.study,{track,focus,question,translation,options:[a,b,c],explanation});
+}

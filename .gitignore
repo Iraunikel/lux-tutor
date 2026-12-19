@@ -1,0 +1,17 @@
+node_modules/
+dist/
+data/
+.env
+private-sources/
+
+.env.*
+!.env.example
+evidence/
+.DS_Store
+*.sqlite*
+*.pem
+*.key
+*.log
+pronunciation.html
+docs/brief-retrieved.md
+docs/verification.md

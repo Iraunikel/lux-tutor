@@ -1,0 +1,843 @@
+{
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:2b8b0ee3-a1f5-4d93-8b35-d75d52cfda05": {
+    "chapters": [
+      1
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:929fb9b1-7f99-4289-89d1-86768bd246b6": {
+    "chapters": [
+      1
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_VOCABULARY_IWWER_D_NATIONALITEIT_AN_D_SPROOCHE_SCHWATZEN_PARTIE_1": {
+    "chapters": [
+      1
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_VOCABULARY_SECH_VIRSTELLEN_PARTIE_1": {
+    "chapters": [
+      1
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:60044338-8eee-4a56-8251-368a239ad354": {
+    "chapters": [
+      2
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:5af8753e-c7ba-4176-8da5-db8e4bd6b9f7": {
+    "chapters": [
+      2
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:c125cebb-89c4-4135-a185-4bcae89c6979": {
+    "chapters": [
+      2
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:cd2abeab-4a11-4fc1-b61d-8c8069bf6c79": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:26ecdc30-1e29-4ee9-b981-eb117399037d": {
+    "chapters": [
+      1
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:0df1a1bb-88b3-407f-a2e8-cad101d97732": {
+    "chapters": [
+      2
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_VOCABULARY_D_ALPHABET_PARTIE_1": {
+    "chapters": [
+      0,
+      1,
+      2
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_VOCABULARY_D_FAARWEN_PARTIE_1": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_VOCABULARY_D_ZUELEN_PARTIE_1": {
+    "chapters": [
+      2
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_VOCABULARY_EN_NORMALEN_DAG_PARTIE_1": {
+    "chapters": [
+      4
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:e5302487-ed97-4800-85e2-b63b8a162075": {
+    "chapters": [
+      5
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:5ae849ff-5de9-457e-bef0-d038fa18429f": {
+    "chapters": [
+      5
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:10b1cea8-87e7-4727-8f79-8ba3fd7af266": {
+    "chapters": [
+      5
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:acf07724-edc4-47f5-a8ea-a3be19436c93": {
+    "chapters": [
+      5
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:5c7cc003-ac29-48db-833d-26047d4b5ed4": {
+    "chapters": [
+      5
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_VOCABULARY_AM_RESTAURANT_PARTIE_1": {
+    "chapters": [
+      5
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_VOCABULARY_IWWER_IESSEN_A_GEDRENKS_SCHWATZEN_PARTIE_1": {
+    "chapters": [
+      5
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_VOCABULARY_IWWER_D_VIRLEIFTEN_AN_D_IESSGEWUNNECHTE_SCHWATZEN_PARTIE_1": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:ee759a33-2059-465b-a0d7-3ad471b4dd71": {
+    "chapters": [
+      4
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_VOCABULARY_DE_WEEKEND_PARTIE_1": {
+    "chapters": [
+      4
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_VOCABULARY_E_RENDEZ_VOUS_AUSMAACHEN_AN_DE_KINO_INVITEIEREN_PARTIE_1": {
+    "chapters": [
+      4
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_VOCABULARY_IWWER_D_VAKANZ_SCHWATZEN_PARTIE_1": {
+    "chapters": [
+      4
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_VOCABULARY_IWWER_SENG_FRAIZAITAKTIVITEITE_SCHWATZEN_PARTIE_1": {
+    "chapters": [
+      4
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_VOCABULARY_AKAFE_GOEN_AN_DER_EPICERIE_PARTIE_1": {
+    "chapters": [
+      5
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:10b27d96-3fbc-42c4-ae1d-41790f592cc1": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:14da5a43-4a2c-40f9-add6-287c90d8077e": {
+    "chapters": [
+      2,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:38c869ea-d3ad-459a-b8ef-46f6d2ce620d": {
+    "chapters": [
+      3
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:cbe70e8d-50b1-4652-b74e-e918b109f6e6": {
+    "chapters": [
+      1
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:2862016d-b076-4ced-a60d-90f6999e9e8d": {
+    "chapters": [
+      1
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_VOCABULARY_ENG_PERSOUN_VIRSTELLEN_PARTIE_1": {
+    "chapters": [
+      1
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_VOCABULARY_IWWER_SENG_FAMILL_A_FRENN_SCHWATZEN_PARTIE_1": {
+    "chapters": [
+      2,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_VOCABULARY_SENG_FAMILL_VIRSTELLEN_PARTIE_1": {
+    "chapters": [
+      1
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:90a49432-3b7a-4ef6-89f2-e48b8c11ad03": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:a11da4f7-b7c3-4b82-9f4d-8ac1abf366e6": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:bbdf3e34-492a-4adc-bd34-e13de710747b": {
+    "chapters": [
+      0,
+      1,
+      2
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:23eca3b6-9026-4027-8540-9cadcdadf1ca": {
+    "chapters": [
+      0,
+      1,
+      2
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:18bfc42c-80a9-4ce9-be61-9beccb6d1c8a": {
+    "chapters": [
+      0,
+      1,
+      2
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:c5e4537b-bdee-4c14-b611-08a0d870ec02": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:59a0f9c8-a5ce-424e-9882-3f4c98854d0a": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:ba186d40-215b-42a3-a24b-1bd50a95d959": {
+    "chapters": [
+      0,
+      1,
+      2
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:6e942780-c302-4137-824f-6dfad0f4442b": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/urn:lesson:lb-lu:25a42efc-842c-4619-8b03-dd34a23e8c90": {
+    "chapters": [
+      3
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_VOCABULARY_DE_BERUFF_AN_D_AARBECHTSPLAZEN_PARTIE_1": {
+    "chapters": [
+      3
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_VOCABULARY_IWWER_SENG_AARBECHT_SCHWATZEN_PARTIE_1": {
+    "chapters": [
+      3
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_VOCABULARY_IWWER_SENG_AARBECHTSZAITE_SCHWATZEN_PARTIE_1": {
+    "chapters": [
+      3
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_ADVERBEN": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_ADVERB_GAR_MODAL": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_ORDINALZUELEN": {
+    "chapters": [
+      2
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_LOKAL_PREPOSITIOUNE_FIR_LANNER_AN_UERTSCHAFTEN": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_LOKAL_PREPOSITIOUNE_FIR_PERSOUNEN_A_PLAZEN_D_WIESSELPREPOSITIOUNEN_AN_OP_BEI_AKKUSA": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_LOKAL_PREPOSITIOUNE_FIR_PERSOUNEN_A_PLAZEN_D_WIESSELPREPOSITIOUNEN_AN_OP_BEI_DATIV": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_LOKAL_PREPOSITIOUNE_FIR_PERSOUNEN_A_PLAZEN_WIDDERHUELUNG_WIESSELPREPOSITIOUNEN_AN_O": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_TEMPORAL_PREPOSITIOUNEN_AN_INDIKATIOUNE_FIR_D_ZAIT": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_ARTIKEL_VIRNUMM": {
+    "chapters": [
+      1
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_BESTEMMTEN_AN_ONBESTEMMTEN_ARTIKEL": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_POSSESSIVARTIKEL": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_PERSONALPRONOMEN_NOMINATIV": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_WEI_GEET_ET_PERSONALPRONOMEN_DATIV": {
+    "chapters": [
+      1
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_NEGATIOUN_MAT_KEEN_KENG_AN_NET": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_GENUS_MANNLECH_WEIBLECH_A_SACHLECH": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_NATIONALITEIT_MANNLECH_A_WEIBLECH_FORMEN": {
+    "chapters": [
+      1
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_NUMERUS_SINGULIER_A_PLURIEL": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_HAAPTSAZ": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_HAAPTSAZ_AN_INVERSIOUN": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_JO_NEE_FROEN": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_KONJUNKTIOUNEN_AN_AWER_MEE_ODER": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_VERBSTELLUNG": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_W_FRO_VU_WOU": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_W_FRO_WAT": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_W_FRO_WAT_FIR": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_W_FRO_WOU": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_W_FRO_WUER_WOUHIN": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_W_FRO_WEINI": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_W_FROEN_WIDDERHUELUNG": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_DE_GEBRAUCH_VUM_PRESENT": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_ONREEGELMEISSEG_VERBEN_VERBE_MAT_VOKALWIESSEL_GENERELL_REEGEL": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_ONREEGELMEISSEG_VERBEN_WIDDERHUELUNG": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_ONREEGELMEISSEG_VERBEN_GOEN": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_ONREEGELMEISSEG_VERBEN_HUELEN": {
+    "chapters": [
+      5
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_ONREEGELMEISSEG_VERBEN_HUNN": {
+    "chapters": [
+      2
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_ONREEGELMEISSEG_VERBEN_SCHLOFEN": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_ONREEGELMEISSEG_VERBEN_SINN": {
+    "chapters": [
+      1
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_ONREEGELMEISSEG_VERBEN_FUEREN": {
+    "chapters": [
+      3
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_ONREEGELMEISSEG_VERBEN_IESSEN": {
+    "chapters": [
+      5
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_ONREEGELMEISSEG_VERBEN_KOMMEN": {
+    "chapters": [
+      1
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_ONREEGELMEISSEG_VERBEN_MAACHEN": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_REEGELMEISSEG_VERBEN_WIDDERHUELUNG": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_REEGELMEISSEG_VERBEN_GENERELL_REEGEL": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_REEGELMEISSEG_VERBEN_HEESCHEN": {
+    "chapters": [
+      1
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_REEGELMEISSEG_VERBEN_LAUSCHTEREN": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_REEGELMEISSEG_VERBEN_SCHAFFEN": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_REEGELMEISSEG_VERBEN_SPILLEN": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_REEGELMEISSEG_VERBEN_DRENKEN": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_REEGELMEISSEG_VERBEN_LEIEREN": {
+    "chapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  },
+  "https://llo.lu/en/learn/lessons/LB_LU_A1_GRAMMAR_N_REEGEL": {
+    "chapters": [
+      1
+    ],
+    "basis": "Topic relevance inferred from official catalog title; lesson body not copied"
+  }
+}
