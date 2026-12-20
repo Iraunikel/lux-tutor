@@ -14,16 +14,17 @@ export function useSpeech(voice:string,speed:number,originals=false){
  const stop=()=>{release();setActive('');setPlaying(false);setBusy(false);setError('')};
  useEffect(()=>release,[]);
  useEffect(()=>{if(player.current)player.current.playbackRate=speed},[speed]);
- const speak=async(text:string,native=false)=>{
+ const speak=async(text:string,native=false,assignedVoice?:string,clip?:string)=>{
   stop();setBusy(true);
   const current=new AbortController();controller.current=current;
   const source=native||originals?recording(text):undefined;
   try{
    let url=source?.ogg&&new Audio().canPlayType('audio/ogg; codecs="vorbis"')?source.ogg:source?.url;
    if(!url&&(originals||native)){stop();setError('Для этого текста нет записи LOD.');return false}
+   if(clip&&!originals&&!native)url='./lectures/'+clip+'.mp3';
    setActive(text);
    if(!url){
-    const res=await fetch('./api/speech/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,voice}),signal:current.signal});
+    const res=await fetch('./api/speech/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,voice:assignedVoice??voice}),signal:current.signal});
     if(!res.ok)throw new Error((await res.json()).error);
     const file=await res.blob();if(current.signal.aborted)return false;
     url=address.current=URL.createObjectURL(file);

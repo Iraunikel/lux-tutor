@@ -18,6 +18,12 @@ test('Local API validates writes, persists retrieval separately from grammar, an
  const post=(path,value,extra={})=>fetch(base+'/api/'+path,{method:'POST',headers:{'Content-Type':'application/json',...extra},body:JSON.stringify(value)});
  try{
   const response=await fetch(base+'/api/course');assert.equal(response.status,200);const c=await response.json();assert.equal(c.cards.length,768);
+  for(const t of c.microtexts.filter(t=>t.dialogue)){
+   const response=await fetch(base+'/lectures/'+t.dialogue+'-dialogue.mp3',{headers:{Range:'bytes=0-31'}});
+   assert.equal(response.status,206,t.id);
+   assert.equal(Buffer.from(await response.arrayBuffer()).subarray(0,3).toString(),'ID3');
+  }
+  assert.equal((await fetch(base+'/lectures/unknown-dialogue.mp3')).status,404);
   for(const l of c.lessons){
    const media=await fetch(base+'/lectures/'+l.id+'.mp3',{headers:{Range:'bytes=0-31'}});
    assert.equal(media.status,206);assert.equal(media.headers.get('content-type'),'audio/mpeg');
@@ -70,7 +76,7 @@ test('Local API validates writes, persists retrieval separately from grammar, an
   for(const remembered of [false,false,false,true,true,true]){
    assert.equal((await post('review',{id:trainingId,remembered})).status,200);
   }
-  assert.equal((await (await fetch(base+'/api/state')).json()).reviews[trainingId].streak,3);
+  assert.equal((await (await fetch(base+'/api/state')).json()).reviews[trainingId].streak,0);
   const before=await(await fetch(base+'/api/state')).json();
   const reset=await(await fetch(base+'/api/state',{method:'DELETE'})).json();
   assert.ok(reset.revision>before.revision);

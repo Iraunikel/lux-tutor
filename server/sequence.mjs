@@ -1,17 +1,7 @@
 import {nextReview} from './language.mjs';
 
-export function blockCards(course,l,b) {
- if(b.items)return b.items.map(i=>i.cardId);
- if(b.kind==='grammar'){
-  const g=course.grammar.find(g=>g.lessonIds.includes(l.id));
-  return g.checks.map((_,i)=>'grammar:'+g.id+':'+i);
- }
- if(b.kind==='story'){
-  const t=course.microtexts.find(t=>t.id===b.textId);
-  return t.lines.map(line=>course.cards.find(c=>c.lb.toLowerCase()===line.lb.toLowerCase()).id);
- }
- return [];
-}
+import {blockCards} from '../content/training.mjs';
+export {blockCards};
 export function markBlock(course,s,l,step,skipped=false){
  const b=l.blocks[step];
  if(!b||!Number.isInteger(step)||['start','recap','mix','end'].includes(b.kind))return false;

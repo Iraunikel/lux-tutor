@@ -18,6 +18,10 @@ const port=Number(process.env.PORT||4317),host=process.env.HOST||'127.0.0.1';
 const json=(res,status,value)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value));};
 async function body(req,limit=24000){const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>limit)throw Object.assign(new Error('Файл слишком большой.'),{status:413});chunks.push(chunk);}return Buffer.concat(chunks);}
 async function data(req){try{return JSON.parse((await body(req)).toString());}catch(e){if(e.status)throw e;throw Object.assign(new Error('Некорректные данные запроса.'),{status:400});}}
+const media=new Set([
+ ...lessons.flatMap(l=>[l.id,l.id+'-recap',...(l.study.clip?[l.study.clip]:[])]),
+ ...course.microtexts.filter(t=>t.dialogue).map(t=>t.dialogue+'-dialogue')
+]);
 const validId=id=>typeof id==='string'&&lessons.some(l=>l.id===id);
 const text=(value,max=1000)=>typeof value==='string'&&value.trim()&&value.length<=max;
 const bucket=[];
@@ -37,9 +41,9 @@ const server=http.createServer(async(req,res)=>{
   if(!allowedHosts.has(hostname))return json(res,403,{error:'Неизвестный адрес приложения.'});
   const abort=new AbortController();res.on('close',()=>{if(!res.writableEnded)abort.abort(new Error('Client disconnected'));});
   try{
-    const lecture=/^\/lectures\/([a-z0-9]+(?:-(?:recap|listen))?)\.mp3$/.exec(url.pathname);
+    const lecture=/^\/lectures\/([a-z0-9-]+)\.mp3$/.exec(url.pathname);
     if(lecture&&['GET','HEAD'].includes(req.method)){
-      if(!validId(lecture[1].replace(/-(?:recap|listen)$/,'')))return json(res,404,{error:'Урок не найден.'});
+      if(!media.has(lecture[1]))return json(res,404,{error:'Урок не найден.'});
       const bytes=await readFile(resolve(root,'content','lectures',lecture[1]+'.mp3'));
       const size=bytes.length,range=req.headers.range;
       let start=0,end=size-1;

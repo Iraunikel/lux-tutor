@@ -20,9 +20,11 @@ export function compareTranscript(expected, actual) {
 const days=[1,3,7,14,30];
 export function nextReview(previous, remembered, now=Date.now()) {
   const early=previous&&Date.parse(previous.due)>now;
-  const box=remembered?(early?previous.box:Math.min(5,(previous?.box||0)+1)):1;
   const old=memory(previous);
-  const streak=remembered?old.streak+1:0;
+  // An early success is practice. A miss always breaks the run.
+  const streak=remembered?Math.min(3,old.streak+(early?0:1)):0;
+  // Restart the spacing ladder after a miss, including the first day.
+  const box=!remembered?1:early?previous.box||1:old.streak<3?streak:Math.min(5,previous.box+1);
   const misses=streak>=3?0:old.misses+(remembered?0:1);
-  return {streak,misses,lastRecall:remembered,box,due:remembered&&early?previous.due:new Date(now+days[box-1]*86400000).toISOString(),reviews:(previous?.reviews||0)+1,lapses:(previous?.lapses||0)+(remembered?0:1),lastReviewed:new Date(now).toISOString()};
+  return {scheduled:true,streak,misses,lastRecall:remembered,box,due:remembered&&early?previous.due:new Date(now+days[box-1]*86400000).toISOString(),reviews:(previous?.reviews||0)+1,lapses:(previous?.lapses||0)+(remembered?0:1),lastReviewed:new Date(now).toISOString()};
 }

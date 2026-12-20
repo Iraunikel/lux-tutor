@@ -1,3 +1,4 @@
+import {secured} from '../content/training.mjs';
 import {useLetters} from './useLetters';
 export {useLetters} from './useLetters';
 import {createPortal} from 'react-dom';
@@ -29,7 +30,7 @@ export function Archive({course,state,open}:{course:Course;state:State;open:Open
  return <div className="archive"><div className="index-title"><b>Уроки ({matches.length})</b><button className="resume" onClick={()=>open(recent.id,place)}>{place?'Продолжить':'Начать'} → {recent.title}</button></div>
  <div className="tools"><button onClick={()=>toggle(!filters)} aria-expanded={filters}>{chapter===-1?'Все главы':chapter?'Глава '+chapter:'Введение'} {filters?'−':'+'}</button><input type="search" aria-label="Поиск по урокам" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Поиск по теме, слову или странице…"/><div><button aria-pressed={!rows} onClick={()=>setRows(false)}>Афиши</button> / <button aria-pressed={rows} onClick={()=>setRows(true)}>Список</button></div></div>
  {filters&&<div className="chapters">{['Все',...course.roadmap.map(ch=>ch.chapter?'Глава '+ch.chapter:'Введение')].map((name,i)=><button key={name} aria-pressed={chapter===i-1} onClick={()=>{filter(i-1);toggle(false)}}>{name}</button>)}</div>}
- <div className={rows?'prints list':'prints'}>{matches.map(l=><button className="print" key={l.id} onClick={()=>open(l.id)}><span className="folio"><span>{l.chapter?'Гл. '+l.chapter:'Введение'}</span><span>с. {l.pages}</span></span>{!rows&&<Poster lesson={l}/>}<b lang="lb">{l.title}</b><span>{l.subtitle}</span>{rows&&<span>{grammar(course,l).title}</span>}{state.finished?.[l.id]?<small>✓ Занятие завершено</small>:!!state.bookmarks?.[l.id]&&<small>↳ {l.blocks[state.bookmarks[l.id]].title}</small>}</button>)}</div>
+ <div className={rows?'prints list':'prints'}>{matches.map(l=><button className="print" key={l.id} onClick={()=>open(l.id)}><span className="folio"><span>{l.chapter?'Гл. '+l.chapter:'Введение'}</span><span>с. {l.pages}</span></span>{!rows&&<Poster lesson={l}/>}<b lang="lb">{l.title}</b><span>{l.subtitle}</span>{rows&&<span>{grammar(course,l).title}</span>}{state.finished?.[l.id]?<small>Пройдено · закреплено {secured(l.cardIds,state.reviews)} из {l.cardIds.length} карточек</small>:!!state.bookmarks?.[l.id]&&<small>↳ {l.blocks[state.bookmarks[l.id]].title}</small>}</button>)}</div>
  {!matches.length&&<p>Ничего не найдено. <button onClick={()=>{setSearch('');filter(-1)}}>Сбросить фильтры</button></p>}</div>;
 }
 
@@ -59,7 +60,7 @@ function Consolidate({l,state,p,kind,open}:{l:Lesson;state:State;p:Practice;kind
  const i=r.answers.length,c=p.course.cards.find(c=>c.id===r.ids[i])!;
  return <><div className="meta">{mixed?'Общее повторение':'Повторение урока'}</div>
  <p className="round-hint" role="status">{i+1===r.ids.length?'Последняя карточка':'Карточка '+(i+1)+' из '+r.ids.length}</p>
- <RetrievalCard originals={p.speech.originals} key={c.id} last={i+1===r.ids.length} card={c} onSpeak={text=>{if(/^letter:[A-Z]$/.test(c.id))letters.play(c.id.slice(-1));else p.speech.speak(text)}} onRate={async(id,b)=>{p.speech.stop();letters.stop();await p.round!(kind,'answer',id,b);window.scrollTo(0,0)}}/>
+ <RetrievalCard originals={p.speech.originals} key={c.id} last={i+1===r.ids.length} card={c} onSpeak={text=>{if(/^letter:[A-Z]$/.test(c.id))letters.play(c.id.slice(-1));else p.speech.speak(text,false,c.voice)}} onRate={async(id,b)=>{p.speech.stop();letters.stop();await p.round!(kind,'answer',id,b);window.scrollTo(0,0)}}/>
  {letters.err&&<p role="alert">{letters.err}</p>}</>
 }
 function TestSummary({l,state}:{l:Lesson;state:State}){
@@ -73,10 +74,12 @@ function TestSummary({l,state}:{l:Lesson;state:State}){
 }
 function Finish({l,state,p,open,home}:{l:Lesson;state:State;p:Practice;open:Open;home:()=>void}){
  const first=l.blocks.findIndex(x=>x.kind==='recap'),rs=state.rounds?.[l.id],next=p.course.lessons[p.course.lessons.indexOf(l)+1];
- if(!rs?.recap?.finished||!rs?.mix?.finished)return <><h2>Осталось закрепить материал</h2><p>Итоги появятся после повторения урока и общей проверки.</p><Next label="Продолжить занятие" next={()=>open(l.id,first+(rs?.recap?.finished?1:0))}/></>;
- const ids=[...new Set([...rs.recap.ids,...rs.mix.ids])];
+ if(!rs?.recap?.finished||!rs?.mix?.finished)return <><h2>Осталось пройти повторение</h2><p>Итоги появятся после повторения урока и общей проверки.</p><Next label="Продолжить занятие" next={()=>open(l.id,first+(rs?.recap?.finished?1:0))}/></>;
+ const ids=l.cardIds;
+ const learned=secured(ids,state.reviews);
  const due=ids.map(id=>state.reviews[id]?.due).filter(Boolean).sort()[0];
- return <><div className="meta">✓ Занятие завершено</div><h2>{l.title}</h2><p>{l.goal}</p>
+ return <><div className="meta">Урок пройден</div><h2>{l.title}</h2>
+ <p><b>Закреплено карточек — {learned} из {ids.length}.</b> {learned<ids.length?'Вспомните каждую карточку без подсказки трижды по графику. Повторить для практики можно в любое время.':'Все карточки урока удалось вспомнить трижды по графику.'}</p>
  <Farewell lesson={l.id} speech={p.speech}/>
  <details><summary>Слова и фразы урока</summary>{l.blocks.filter(b=>b.items?.length).map(b=><div key={b.title}><h3>{b.title}</h3>{b.items?.map(x=>x.symbol?<p key={x.symbol} lang="lb">{x.symbol} — {x.lb}</p>:<Line key={x.lb} {...x} speech={p.speech}/>)}</div>)}</details>
  <TestSummary l={l} state={state}/>
@@ -86,14 +89,14 @@ function Finish({l,state,p,open,home}:{l:Lesson;state:State;p:Practice;open:Open
  <details><summary>Сверить фразы и правило</summary><Line lb={l.plan.response} ru={l.plan.translation} speech={p.speech}/><p>{l.plan.grammar}</p></details>
  {next?<><h3>Следующий урок</h3><p>{next.title} · с. {next.pages}<br/>{next.goal}</p><Next label={'Следующий урок · '+next.title} next={()=>open(next.id)}/></>:<Next label="К списку уроков" next={home}/>}</>
 }
-function Hear({text,speech}:{text:string;speech:Speech}){
+function Hear({text,speech,voice}:{text:string;speech:Speech;voice?:string}){
  if(speech.originals&&!recording(text))return <div className="silent-line" aria-label="Нет записи целиком">—</div>;
  const same=speech.active===text&&speech.playing;
- return <button className="listen"  aria-label={'Послушать '+text} title="Sproochmaschinn" disabled={speech.busy} onClick={()=>same?speech.stop():speech.speak(text)}>{same?<Square size={17}/>:<Volume2 size={21}/>}</button>
+ return <button className="listen"  aria-label={'Послушать '+text} title="Sproochmaschinn" disabled={speech.busy} onClick={()=>same?speech.stop():speech.speak(text,false,voice)}>{same?<Square size={17}/>:<Volume2 size={21}/>}</button>
 }
-function Line({lb,ru,speech,role}:{lb:string;ru:string;speech:Speech;role?:string}){
+function Line({lb,ru,speech,role,voice}:{lb:string;ru:string;speech:Speech;role?:string;voice?:string}){
  
- return <div className="line"><Hear text={lb} speech={speech}/><div>{role&&<small className="speaker">{role}</small>}<strong lang="lb"><Swatch word={lb}/>{lb}</strong><span>{ru}</span>
+ return <div className="line"><Hear text={lb} speech={speech} voice={voice}/><div>{role&&<small className="speaker">{role}</small>}<strong lang="lb"><Swatch word={lb}/>{lb}</strong><span>{ru}</span>
  <AudioSource text={lb} onSpeak={speech.speak} originals={speech.originals}/>
  {lb==='ledig'&&<div className="pronunciation">Для этого слова нет подтверждённой записи. Можно сказать «Ech sinn net bestuet» — «Я не замужем / не женат».</div>}
  
@@ -109,7 +112,7 @@ function Quiz({values,answer,feedback,done,record,skill='reading',helped=false,l
 function Recall({cards,p}:{cards:Card[];p:Practice}){
  const [i,advance]=useState(0),[rated,set]=useState(false);
  const card=cards[i];
- return <><div className="meta">Карточка {i+1} / {cards.length}</div><RetrievalCard originals={p.speech.originals} key={i} card={card} onSpeak={p.speech.speak} onRate={async(id,b)=>{await p.review(id,b);set(true)}}/>{rated&&<Next label={i<cards.length-1?'Дальше · ещё карточка':p.nextName?'Дальше · '+p.nextName:'Дальше'} next={()=>{p.speech.stop();if(i===cards.length-1)p.next();else{set(false);advance(i+1)}}}/>}</>
+ return <><div className="meta">Карточка {i+1} / {cards.length}</div><RetrievalCard originals={p.speech.originals} key={i} card={card} onSpeak={text=>p.speech.speak(text,false,card.voice)} onRate={async(id,b)=>{await p.review(id,b);set(true)}}/>{rated&&<Next label={i<cards.length-1?'Дальше · ещё карточка':p.nextName?'Дальше · '+p.nextName:'Дальше'} next={()=>{p.speech.stop();if(i===cards.length-1)p.next();else{set(false);advance(i+1)}}}/>}</>
 }
 // Track 10 has a spoken introduction followed by one utterance per letter.
 function Vocab({items,kind,p,note,lesson}:{lesson:string;items:StudyItem[];kind:string;p:Practice;note?:string}){
@@ -228,11 +231,13 @@ export function Rule({g,p,lesson}:{g:Grammar;p:Practice;lesson:Lesson}){
 export function Story({t,p}:{t:Microtext;p:Practice}){
  const [mode,go]=useState(0),[heard,listen]=useState(false),[read,show]=useState(false),[hinted,hint]=useState(false);
  const proof=t.lines[t.evidence],whole=t.lines.map(x=>x.lb).join(' ');
- if(mode===2)return <Recall cards={t.lines.slice(0,2).map(x=>getCard(p.course,x.lb))} p={p}/>;
+ const playingWhole=p.speech.playing&&p.speech.active===whole;
+ const playAll=!p.speech.originals&&<button className="button primary" disabled={p.speech.busy} onClick={async()=>{if(playingWhole)p.speech.stop();else if(await p.speech.speak(whole,false,t.lines[0]?.voice,t.dialogue&&t.dialogue+'-dialogue'))listen(true)}}><Volume2 size={18}/>{playingWhole?'Остановить':p.speech.busy?'Готовим запись…':t.dialogue?'Послушать диалог целиком':'Послушать целиком · синтез'}</button>;
+ if(mode===2)return <Recall cards={t.lines.slice(0,2).map(x=>({...getCard(p.course,x.lb),voice:x.voice}))} p={p}/>;
  return <><div className="meta">Микротекст · {t.level}</div><h2>{t.title}</h2>
- {mode===0?<><p>Прочитайте и послушайте по одной фразе. Затем ответьте на вопрос по памяти.</p><div className="facts prep"><b lang="lb">{t.question}</b><p>{t.gloss}</p><p>{t.note}</p></div>{t.lines.map((x,i)=><Line key={i} {...x} speech={p.speech}/>)}<Next next={()=>{p.speech.stop();go(1)}} label="Скрыть текст и перейти к вопросу"/></>:<>
+ {mode===0?<><p>Прочитайте и послушайте по одной фразе. Затем ответьте на вопрос по памяти.</p><div className="facts prep"><b lang="lb">{t.question}</b><p>{t.gloss}</p><p>{t.note}</p></div>{t.dialogue&&playAll}{t.lines.map((x,i)=><Line key={i} {...x} speech={p.speech}/>)}<Next next={()=>{p.speech.stop();go(1)}} label="Скрыть текст и перейти к вопросу"/></>:<>
  <h3 lang="lb">{t.question}</h3><details><summary>Перевод вопроса</summary>{t.gloss}</details>
- <div className="action-row">{!p.speech.originals&&<button className="button primary" disabled={p.speech.busy} onClick={async()=>{if(p.speech.playing)p.speech.stop();else if(await p.speech.speak(whole))listen(true)}}><Volume2 size={18}/>{p.speech.playing?'Остановить':p.speech.busy?'Готовим запись…':'Послушать целиком · синтез'}</button>}<button className="link" onClick={()=>{show(true);hint(true);go(0);p.speech.stop()}}>Прочитать снова</button></div>
+ <div className="action-row">{playAll}<button className="link" onClick={()=>{show(true);hint(true);go(0);p.speech.stop()}}>Прочитать снова</button></div>
  {(heard||read)&&<Quiz key={t.id} values={t.options} answer={t.options[t.answer]} record={p.record} helped={hinted} skill={read?'reading':'listening'} feedback={proof.lb+' — '+proof.ru+(t.id==='monday'?' После вторника идёт среда.':'')} done={()=>{p.speech.stop();go(2)}}/>}
  {!heard&&!read&&<button className="link" onClick={()=>show(true)}>Ответить по памяти без аудио</button>}</>}</>
 }
@@ -257,7 +262,7 @@ function Lab({l,p}:{l:Lesson;p:Practice}){
  <Next label="Скрыть текст и ответить" next={()=>move('quiz')}/></>;
  return <><h2>{reading?'Ответьте по памяти':'Послушайте запись'}</h2>
  <h3 lang="lb">{s.question}</h3><details><summary>Перевод вопроса</summary>{s.translation}</details>
- {!reading&&<><div className="meta">{s.clip?'Диалог · Maxine · синтез речи':'INLL · аудио '+two(s.track)+' · оригинальная запись'}</div><audio ref={player} controls preload="none" src={s.clip?'./lectures/'+s.clip+'.mp3':track(s.track)} onPlay={()=>p.speech.stop()} onPlaying={()=>listen(true)} onError={()=>fail(true)}/>{failed&&<p role="alert">Запись недоступна. Можно выполнить задание по тексту.</p>}
+ {!reading&&<><div className="meta">{s.clip?'Диалог · Max и Maxine · синтез речи':'INLL · аудио '+two(s.track)+' · оригинальная запись'}</div><audio ref={player} controls preload="none" src={s.clip?'./lectures/'+s.clip+'.mp3':track(s.track)} onPlay={()=>p.speech.stop()} onPlaying={()=>listen(true)} onError={()=>fail(true)}/>{failed&&<p role="alert">Запись недоступна. Можно выполнить задание по тексту.</p>}
  <button className="link" onClick={()=>{read(true);move('read')}}>Прочитать пример вместо аудио</button></>}
  {(heard||reading)&&<Quiz key={reading?'text':'sound'} values={s.options} answer={s.options[0]} record={p.record} skill={reading?'reading':'listening'} helped={helped} feedback={s.explanation} done={()=>move('card')}/>}
  {reading&&(s.track>0||s.clip)&&<button className="link" onClick={()=>{help(true);move('read')}}>Прочитать снова</button>}

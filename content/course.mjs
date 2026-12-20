@@ -1,3 +1,5 @@
+import {cast} from './dialogues.mjs';
+import {blockCards} from './training.mjs';
 import {extendCourse} from './units.mjs';
 import {addParadigms} from './paradigms.mjs';
 import {structure} from './structures.mjs';
@@ -132,6 +134,13 @@ registerCards(lessons,microtexts,grammar);
 const counts=[lessons.length,microtexts.length,grammar.length];
 extendCourse({lessons,roadmap,microtexts,grammar,inll});
 registerCards(lessons.slice(counts[0]),microtexts.slice(counts[1]),grammar.slice(counts[2]));
+// Keep the listener’s preferred voice outside a dialogue, except for
+// phrases where the speaker explicitly introduces themselves.
+for(const t of microtexts)cast(t);
+for(const item of [...cards,...lessons.flatMap(l=>l.blocks.flatMap(b=>b.items??[]))]){
+ const identity=/(?:Ech heeschen|Ech sinn|Mäin Numm ass) (?:den |d[’'])?(Tom|Anna)\b/i.exec(item.lb);
+ if(identity)item.voice=identity[1].toLowerCase()==='tom'?'max':'maxine';
+}
 // A translation alone cannot distinguish synonymous constructions during mixed review.
 for(const c of cards){
  if(/^Mäin Numm ass (Anna|Tom)\.$/.test(c.lb))c.task='Представьтесь через «моё имя».';
@@ -141,3 +150,7 @@ for(const c of cards){
  if(c.lb==='T, O, M.')c.task='Продиктуйте имя Tom названиями букв. Сверьте порядок букв.';
 }
 export const course={lessons,alphabet,roadmap,microtexts,grammar,cards,sources:sourceCatalog,stage:'learning-preview',note:'Курс A1 · 6 глав, микротексты, карточки и практика вслух. После смысловых блоков — вспоминание и применение грамматики к новому примеру. Фонетические оценки и свободный AI-диалог не входят в текущий объём. Это не полная цифровая копия всех упражнений учебника.'};
+
+// Include shared phrases once per lesson, regardless of which lesson first
+// introduced them. The account totals use unique card IDs across lessons.
+for(const l of lessons)l.cardIds=[...new Set(l.blocks.flatMap(b=>blockCards(course,l,b)))];
