@@ -4,19 +4,20 @@ import {useState} from 'react';
 import {ArrowRight} from 'lucide-react';
 import type {Course,Lesson,State} from './types';
 import {Poster} from './Posters';
-type Open=(id:string,step?:number,writing?:boolean)=>void;
+type Open=(id:string,step?:number,writing?:boolean,audio?:number)=>void;
 const shortDate=(s:string)=>new Date(s).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
 export function statusOf(l:Lesson,s:State){
  const finished=!!s.finished?.[l.id],rs=s.rounds?.[l.id];
  const done=l.blocks.map((b,i)=>b.kind==='recap'||b.kind==='mix'?!!rs?.[b.kind]?.finished:!!s.completed?.[l.id]?.includes(i));
  const count=done.slice(1,-1).filter(Boolean).length,total=l.blocks.length-2;
  const active=!!(count||s.bookmarks?.[l.id]||s.checks?.[l.id]||s.visited[l.id]?.length||rs);
- const step=finished?l.blocks.length-1:done.findIndex((v,i)=>i>0&&!v);
+ const audio=finished?undefined:l.textbook.find(t=>!t.integrated&&t.first===s.audioBookmarks?.[l.id]&&t.after===s.bookmarks?.[l.id]);
+ const step=audio?audio.after:finished?l.blocks.length-1:done.findIndex((v,i)=>i>0&&!v);
  const phase=l.blocks[step].kind;
  const round=phase==='mix'||phase==='recap'?rs?.[phase]:null;
  const position=round?' · сохранено '+round.answers.length+' из '+round.ids.length:'';
  const grammarStep=l.blocks.findIndex(b=>b.kind==='grammar');
- return {finished,active,count,total,step:active?step:0,round,position,done,grammarStep,rule:done[grammarStep]};
+ return {finished,active,count,total,audio,step:active?step:0,round,position,done,grammarStep,rule:done[grammarStep]};
 }
 export function resumePoint(c:Course,s:State){
  const last=c.lessons.findIndex(l=>l.id===s.lessonId);
@@ -44,8 +45,8 @@ export function Account({course,state,open,review,settings}:{course:Course;state
  <div className="mini-print"><Poster lesson={next.l}/></div>
  <div className="return-to"><div className="meta">{allDone?'Курс пройден':next.active?'Продолжить занятие':'Следующее занятие'} · с. {next.l.pages}</div>
  <h2>{next.l.title}</h2><p>{next.l.subtitle}</p>
- {!allDone&&next.active&&<><progress max={next.total} value={next.count} aria-label="Завершённые шаги"/><p className="meta">Шаг {next.step} из {next.total} · {next.l.blocks[next.step].title}{next.position}</p></>}
- <button className="button primary" onClick={()=>allDone?review(false):open(next.l.id,next.step)}>{allDone?'Повторить карточки':next.round?'Продолжить повторение':next.active?'Продолжить урок':'Начать со вступления'}<ArrowRight size={18}/></button>
+ {!allDone&&next.active&&<><progress max={next.total} value={next.count} aria-label="Завершённые шаги"/><p className="meta">Шаг {next.step} из {next.total} · {next.audio?.title||next.l.blocks[next.step].title}{next.position}</p></>}
+ <button className="button primary" onClick={()=>allDone?review(false):open(next.l.id,next.step,false,next.audio?.first)}>{allDone?'Повторить карточки':next.round?'Продолжить повторение':next.active?'Продолжить урок':'Начать со вступления'}<ArrowRight size={18}/></button>
  {next.active&&!allDone&&<button className="link" onClick={()=>open(next.l.id,0)}>Послушать вступление</button>}</div>
  <aside className="study-totals">
  <div><b>{completed} / {rows.length}</b><span>Уроков пройдено</span></div>
@@ -62,14 +63,14 @@ export function Account({course,state,open,review,settings}:{course:Course;state
   const group=rows.filter(x=>x.l.chapter===ch.chapter),shown=visible.filter(x=>x.l.chapter===ch.chapter);
   if(!shown.length)return null;
   return <section className="profile-chapter" key={ch.chapter}><div className="chapter-label"><span>{ch.chapter?'Глава '+ch.chapter+' · ':''}{ch.title}</span><span>{group.filter(x=>x.finished).length} / {group.length}</span></div>
-  {shown.map(({l,finished,active,count,total,step,position,done,grammarStep,rule})=>{
+  {shown.map(({l,finished,active,count,total,step,position,done,grammarStep,rule,audio})=>{
    const checks=Object.entries(state.checks?.[l.id]||{}),misses=[...new Set(checks.filter(([,ok])=>!ok).map(([k])=>Number(k.split('.')[0])))];
    const rs=state.rounds?.[l.id];
    return <details key={l.id} className="profile-lesson"><summary><span className="meta">с. {l.pages}</span><b>{filter==='Грамматика'?l.structure.title:l.title}</b><span>{filter==='Грамматика'?l.title:l.subtitle}</span>
    <span className="meta">{finished?'Пройдено':active?count+' из '+total+' шагов':'Впереди'} <span className="expand-symbol" aria-hidden="true"/></span></summary>
    <div className="profile-body"><div><p>{l.goal}</p><p><b>{rule?'✓ Правило пройдено':'Грамматика'}</b> · {l.structure.title}</p>
-   <p>{finished?'Пройдено '+shortDate(state.finished![l.id]):active?'Дальше — '+l.blocks[step].title+position:'Сначала прослушайте вступление к уроку.'}</p>
-   <div className="action-row"><button className="button primary" onClick={()=>open(l.id,filter==='Грамматика'?grammarStep:step)}>{filter==='Грамматика'?'Повторить правило':finished?'Итоги урока':active?'Продолжить':'Начать урок'} →</button>
+   <p>{finished?'Пройдено '+shortDate(state.finished![l.id]):active?'Дальше — '+(audio?.title||l.blocks[step].title)+position:'Сначала прослушайте вступление к уроку.'}</p>
+   <div className="action-row"><button className="button primary" onClick={()=>open(l.id,filter==='Грамматика'?grammarStep:step,false,filter==='Грамматика'?undefined:audio?.first)}>{filter==='Грамматика'?'Повторить правило':finished?'Итоги урока':active?'Продолжить':'Начать урок'} →</button>
    <button className="link" onClick={()=>open(l.id,0)}>Вступление · 2 мин</button></div></div>
    <div>{active&&<p>Закреплено карточек — {secured(l.cardIds,state.reviews)} из {l.cardIds.length}.</p>}{(active||l.cardIds.some(id=>state.reviews[id]||state.recognized?.[id]))&&<CardProgress l={l} state={state} course={course}/>}
    {finished&&<button className="link" onClick={()=>open(l.id,l.blocks.length-1,true)}><WritingStatus l={l} state={state}/> →</button>}

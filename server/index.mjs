@@ -74,7 +74,14 @@ const server=http.createServer(async(req,res)=>{
       const input=await data(req);
       if(!validId(input.lessonId)||!Number.isInteger(input.step)||input.step<0||input.step>=lessons.find(l=>l.id===input.lessonId).blocks.length)return json(res,400,{error:'Неизвестный шаг урока.'});
       const state=store.get();state.lessonId=input.lessonId;state.step=input.step;
-      if(input.step>0){state.bookmarks??={};state.bookmarks[input.lessonId]=input.step;}
+      if(input.step>0){
+        const {lessonId,step,audio}=input;
+        if(audio!==undefined&&!lessons.find(l=>l.id===lessonId).textbook.some(t=>!t.integrated&&t.after===step&&t.first===audio))
+          return json(res,400,{error:'Неизвестное аудиозадание.'});
+        state.bookmarks??={};state.bookmarks[lessonId]=step;
+        if(audio){state.audioBookmarks??={};state.audioBookmarks[lessonId]=audio;}
+        else if(state.audioBookmarks)delete state.audioBookmarks[lessonId];
+      }
       store.save(state);return reply(state);
     }
     if(url.pathname==='/api/events'&&req.method==='POST'){

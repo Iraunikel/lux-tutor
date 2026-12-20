@@ -65,19 +65,23 @@ function App(){
 
  const login=state.viewer.login;
  const protectedPage=!login&&locked(view);
- const [,lessonId,number]=route.slice(1).split('/');
+ const [,lessonId,number,segment,trackId]=route.slice(1).split('/');
  const lesson=course.lessons.find(l=>l.id===lessonId)||course.lessons[0];
  const step=Number.isInteger(+number)&&lesson.blocks[+number]?+number:0;
+ // Audio practice is nested under stable block numbers used by existing accounts.
+ const stops=lesson.textbook.filter(t=>!t.integrated&&t.after===step);
+ const audio=segment==='inll'?stops.find(t=>t.first===Number(trackId)):undefined;
+ const upcoming=stops[audio?stops.indexOf(audio)+1:0];
  const navigate=(v:View|'review/hard'|'review/all')=>{showMenu(false);speech.stop();location.hash=v;setView(v.split('/')[0] as View);window.scrollTo(0,0)};
- const openLesson=(id:string,n=0,writing=false)=>{announce('');speech.stop();location.hash='lesson/'+id+'/'+n+(writing?'/homework':'');window.scrollTo(0,0);void update(send('state',{lessonId:id,step:n},'PUT')).catch(()=>{});};
+ const openLesson=(id:string,n=0,writing=false,audio?:number)=>{announce('');speech.stop();location.hash='lesson/'+id+'/'+n+(writing?'/homework':audio?'/inll/'+audio:'');window.scrollTo(0,0);void update(send('state',{lessonId:id,step:n,audio},'PUT')).catch(()=>{});};
  const record=(key:string,result:string,item?:string,cardId?:string)=>{const [skill,topic]=key.split('@');void update(send('events',{lessonId:topic||lesson.id,step:topic?course.lessons.find(l=>l.id===topic)?.blocks.findIndex(b=>b.kind==='story'):step,skill,result,cardId,item:topic?undefined:item})).catch(()=>{})};
  const review=(id:string,remembered:boolean)=>update(send('review',{id,remembered}));
  
  const recap=lesson.blocks.findIndex(b=>b.kind==='recap');
  const nextIndex=step+1;
  const advance=async(skipped=false)=>{try{
-  if(step>0&&step<recap){await update(send('studied',{lessonId:lesson.id,step,skipped}));record('familiarity','viewed')}
-  openLesson(lesson.id,nextIndex)
+  if(!audio&&step>0&&step<recap){await update(send('studied',{lessonId:lesson.id,step,skipped}));record('familiarity','viewed')}
+  if(upcoming)openLesson(lesson.id,step,false,upcoming.first);else openLesson(lesson.id,nextIndex)
  }catch{}};
  const round=async(kind:string,action:string,id?:string,remembered?:boolean)=>{
   try{await update(send('round',{lessonId:lesson.id,kind,action,id,remembered}));}
@@ -90,7 +94,7 @@ function App(){
   }
  };
  const practice={course,speech,record,review,
-  write:(id:string,answer:string,reveal:boolean)=>update(send('homework',{lessonId:lesson.id,id,answer,reveal})),next:()=>advance(),skip:()=>advance(true),nextName:lesson.blocks[nextIndex]?.title,round};
+  write:(id:string,answer:string,reveal:boolean)=>update(send('homework',{lessonId:lesson.id,id,answer,reveal})),next:()=>advance(),skip:()=>advance(true),nextName:upcoming?upcoming.title:lesson.blocks[nextIndex]?.title,round};
  return <div className="edition"><header className="mast"><button className="logotype" onClick={()=>navigate('curriculum')}>Schwätz mat mir</button><button className="mobile-toggle" aria-expanded={menu} aria-controls="course-nav" onClick={()=>showMenu(!menu)}>{menu?<X size={19}/>:<Menu size={19}/>}Меню</button><nav id="course-nav" className={menu?'open':''}>{nav.map(([key,label],i)=><React.Fragment key={key}>{i?<span className="nav-comma">, </span>:null}<button disabled={!login&&locked(key)} title={!login&&locked(key)?'Доступно после входа':undefined} aria-current={key===view||(key==='curriculum'&&view==='lesson')?'page':undefined} onClick={()=>navigate(key)}>{!login&&locked(key)&&<><LockKeyhole size={12} aria-label="После входа"/> </>}{label}</button></React.Fragment>)}
  {!login&&<><span className="nav-comma">, </span><button className="access-nav" onClick={()=>navigate('login')}>Войти</button></>}</nav><button className="preferences" onClick={()=>{showMenu(false);setSettings(true)}}>{originals?'Звук · LOD':'Звук ↗'}</button></header>
  {error&&<div role="alert" className="global-error">{error} <button className="link" onClick={()=>location.reload()}>Загрузить сохранённое место</button><button onClick={()=>setError('')} aria-label="Закрыть ошибку"><X size={16}/></button></div>}
@@ -100,7 +104,7 @@ function App(){
  {(protectedPage||view==='login'||view==='register'||view==='change')&&(login&&view!=='change'?<div className="guest">{login}<a href="#progress">Личный кабинет →</a><SignOut/></div>:<Access key={view} login={login} mode={login?'change':view==='register'?'register':'login'}/>)}
  {login&&view==='progress'&&<div className="session-actions"><strong>{login}</strong><a href="#change">Сменить пароль</a><SignOut/></div>}
  {view==='curriculum'&&<Archive course={course} state={state} open={openLesson}/>}
- {view==='lesson'&&<Book key={lesson.id+':'+step} l={lesson} step={step} state={state} open={openLesson} home={()=>navigate('curriculum')} p={practice}/>}
+ {view==='lesson'&&<Book key={lesson.id+':'+step+':'+audio?.first} audio={audio} l={lesson} step={step} state={state} open={openLesson} home={()=>navigate('curriculum')} p={practice}/>}
  {view==='lectures'&&<div className="wide-page"><PageHeader eyebrow="Lëtzebuergesch · A1" title="Вступления к урокам" subtitle="Голос Maxine · синтез речи. Сначала послушайте вступление. Следите за словами и ответьте вслух во время паузы. Перевод можно переключить или скрыть."/>
  <div className="recordings">{course.lessons.map((l,i)=><button key={l.id} onClick={()=>openLesson(l.id,0)}><span className="meta">{String(i+1).padStart(2,'0')}</span><b lang="lb">{l.title}</b><span>{l.subtitle}</span><span className="meta">2:00 ↗</span></button>)}</div></div>}
  {view==='texts'&&<Library course={course} p={practice} open={openLesson}/>}

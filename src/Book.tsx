@@ -1,10 +1,10 @@
-import {Textbook,track} from './Textbook';
+import {Textbook,track,range,type Exercise} from './Textbook';
 import {Homework,CardProgress} from './Homework';
 import {secured} from '../content/training.mjs';
 import {useLetters} from './useLetters';
 export {useLetters} from './useLetters';
-import {createPortal} from 'react-dom';
-import {useContext,useEffect,useRef,useState} from 'react';
+import {Next} from './Next';
+import {Fragment,useEffect,useRef,useState} from 'react';
 import {Volume2,ArrowRight,ArrowLeft,Check,Square} from 'lucide-react';
 import type {Course,Lesson,State,StudyItem,Grammar,Microtext,Card,Round} from './types';
 import {useSpeech} from './useSpeech';
@@ -19,7 +19,7 @@ import {Breakdown,Farewell} from './LessonSupport';
 import {Recorder} from './Recorder';
 type Speech=ReturnType<typeof useSpeech>;
 type Practice={course:Course;speech:Speech;review:(id:string,ok:boolean)=>Promise<void>;write:(id:string,answer:string,reveal:boolean)=>Promise<void>;record:(skill:string,result:string,item?:string,cardId?:string)=>void;next:()=>void;nextName?:string;skip?:()=>void;round?:(kind:Stage,action:string,id?:string,remembered?:boolean)=>Promise<void>};
-type Open=(id:string,step?:number)=>void;
+type Open=(id:string,step?:number,writing?:boolean,audio?:number)=>void;
 const grammar=(c:Course,l:Lesson)=>c.grammar.find(g=>g.lessonIds.includes(l.id))!;
 const two=(n:number)=>String(n).padStart(2,'0');
 const getCard=(course:Course,lb:string)=>course.cards.find(c=>c.lb.toLowerCase()===lb.toLowerCase())!;
@@ -27,20 +27,14 @@ const shuffle=<T,>(arr:T[])=>{const x=[...arr];for(let i=x.length-1;i>0;i--){con
 export function Archive({course,state,open}:{course:Course;state:State;open:Open}){
  const [rows,setRows]=useState(false),[search,setSearch]=useState(''),[chapter,filter]=useState(-1),[filters,toggle]=useState(false);
  const matches=course.lessons.filter(l=>(chapter===-1||l.chapter===chapter)&&[l.title,l.subtitle,l.pages,l.structure.title,grammar(course,l).title,...l.phrases.flatMap(p=>[p.lb,p.ru])].join(' ').toLowerCase().includes(search.trim().toLowerCase()));
- const {l:recent,step:place}=resumePoint(course,state);
- return <div className="archive"><div className="index-title"><b>Уроки ({matches.length})</b><button className="resume" onClick={()=>open(recent.id,place)}>{place?'Продолжить':'Начать'} → {recent.title}</button></div>
+ const {l:recent,step:place,audio:resumeAudio}=resumePoint(course,state);
+ return <div className="archive"><div className="index-title"><b>Уроки ({matches.length})</b><button className="resume" onClick={()=>open(recent.id,place,false,resumeAudio?.first)}>{place?'Продолжить':'Начать'} → {recent.title}</button></div>
  <div className="tools"><button onClick={()=>toggle(!filters)} aria-expanded={filters}>{chapter===-1?'Все главы':chapter?'Глава '+chapter:'Введение'} {filters?'−':'+'}</button><input type="search" aria-label="Поиск по урокам" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Поиск по теме, слову или странице…"/><div><button aria-pressed={!rows} onClick={()=>setRows(false)}>Афиши</button> / <button aria-pressed={rows} onClick={()=>setRows(true)}>Список</button></div></div>
  {filters&&<div className="chapters">{['Все',...course.roadmap.map(ch=>ch.chapter?'Глава '+ch.chapter:'Введение')].map((name,i)=><button key={name} aria-pressed={chapter===i-1} onClick={()=>{filter(i-1);toggle(false)}}>{name}</button>)}</div>}
- <div className={rows?'prints list':'prints'}>{matches.map(l=><button className="print" key={l.id} onClick={()=>open(l.id)}><span className="folio"><span>{l.chapter?'Гл. '+l.chapter:'Введение'}</span><span>с. {l.pages}</span></span>{!rows&&<Poster lesson={l}/>}<b lang="lb">{l.title}</b><span>{l.subtitle}</span>{rows&&<span>{grammar(course,l).title}</span>}{state.finished?.[l.id]?<small>Пройдено · закреплено {secured(l.cardIds,state.reviews)} из {l.cardIds.length} карточек</small>:!!state.bookmarks?.[l.id]&&<small>↳ {l.blocks[state.bookmarks[l.id]].title}</small>}</button>)}</div>
+ <div className={rows?'prints list':'prints'}>{matches.map(l=><button className="print" key={l.id} onClick={()=>open(l.id)}><span className="folio"><span>{l.chapter?'Гл. '+l.chapter:'Введение'}</span><span>с. {l.pages}</span></span>{!rows&&<Poster lesson={l}/>}<b lang="lb">{l.title}</b><span>{l.subtitle}</span>{rows&&<span>{grammar(course,l).title}</span>}{state.finished?.[l.id]?<small>Пройдено · закреплено {secured(l.cardIds,state.reviews)} из {l.cardIds.length} карточек</small>:!!state.bookmarks?.[l.id]&&<small>↳ {statusOf(l,state).audio?.title||l.blocks[state.bookmarks[l.id]].title}</small>}</button>)}</div>
  {!matches.length&&<p>Ничего не найдено. <button onClick={()=>{setSearch('');filter(-1)}}>Сбросить фильтры</button></p>}</div>;
 }
 
-function Next({next,label='Дальше'}:{next:()=>void;label?:string}){
- const dock=useContext(Dock);
- const [busy,lock]=useState(false);
- const button=<button className="button primary proceed" disabled={busy} onClick={async()=>{if(busy)return;lock(true);try{await next();window.scrollTo(0,0)}catch{/* The app shows the save error and keeps the current step. */}finally{lock(false)}}}>{label}<ArrowRight size={18}/></button>;
- return dock?createPortal(button,dock):button;
-}
 type Stage='recap'|'mix';
 function Result({r,course,title}:{r:Round;course:Course;title:string}){
  const missed=r.ids.filter((_,i)=>!r.answers[i]);
@@ -252,24 +246,27 @@ export function Story({t,p}:{t:Microtext;p:Practice}){
  {!heard&&!read&&<button className="link" onClick={()=>show(true)}>Ответить по памяти без аудио</button>}</>}</>
 }
 function Lab({l,p}:{l:Lesson;p:Practice}){
- const s=l.study,[failed,fail]=useState(false),[phase,setPhase]=useState<'learn'|'read'|'quiz'|'card'>('learn');
+ const s=l.study,[failed,fail]=useState(false),[phase,setPhase]=useState<'learn'|'practice'|'read'|'quiz'|'card'>('learn');
  const [heard,listen]=useState(false),[reading,read]=useState(!s.track&&!s.clip),[helped,help]=useState(false);
  const player=useRef<HTMLAudioElement>(null);
  const src=l.sources.filter(a=>a.title.startsWith('LLO'));
  const sample=getCard(p.course,s.sample);
  const move=(step:typeof phase)=>{player.current?.pause();p.speech.stop();setPhase(step);window.scrollTo(0,0)};
  if(phase==='card')return <Recall cards={[sample]} p={p}/>;
- if(phase==='learn')return <><Textbook l={l} speech={p.speech} expanded/><h2>{s.track||s.clip?'Что нужно услышать':'Как попросить помощи'}</h2>
+ const row=l.textbook.find(r=>r.integrated);
+ if(phase==='practice'&&row)return <Textbook row={row} speech={p.speech} label={'К мини-тесту · запись '+two(s.track)} next={()=>move('quiz')}
+ quiz={{track:s.track,question:s.translation,heard:()=>listen(true),help:()=>help(true),read:()=>{read(true);move('read')}}}/>;
+ if(phase==='learn')return <><h2>{s.track||s.clip?'Что нужно услышать':'Как попросить помощи'}</h2>
  <p>{s.focus}</p><div className="facts prep"><b lang="lb">{s.question}</b><p>{s.translation}</p><p>{s.note}</p></div>
  {s.track||s.clip?<p>Послушайте запись или прочитайте короткий учебный пример. Для ответа достаточно уловить нужную деталь.</p>:p.course.grammar[0].examples.map((lb,i)=><Line key={lb} lb={lb} ru={p.course.grammar[0].translations[i]} speech={p.speech}/>)}
  {src.length>0&&<details><summary>Дополнительно · {src[0].title}</summary><p>{s.extension}</p>{src.map(x=><p key={x.url}><a href={x.url} target="_blank" rel="noreferrer">{x.title} ↗</a></p>)}<p>Откроется отдельная вкладка. Выполните задание и вернитесь к этому шагу. Для продолжения достаточно материалов урока.</p></details>}
- <Next label={s.track||s.clip?'Дальше · запись или текст':'Скрыть примеры и ответить'} next={()=>move('quiz')}/></>;
+ <Next label={row?'Дальше · INLL '+range(row):s.clip?'Дальше · запись или текст':'Скрыть примеры и ответить'} next={()=>move(row?'practice':'quiz')}/></>;
  if(phase==='read')return <><div className="meta">{s.clip?'Чтение · диалог из урока':'Чтение · учебный пример по мотивам записи'}</div>
  <h3 lang="lb">{s.question}</h3><p>{s.translation}</p><p className="example" lang="lb">{s.passage}</p>
  <Next label="Скрыть текст и ответить" next={()=>move('quiz')}/></>;
- return <><h2>{reading?'Ответьте по памяти':'Послушайте запись'}</h2>
+ return <><h2>{reading?'Ответьте по памяти':heard&&s.track?'Вопрос по записи '+two(s.track):'Послушайте запись'}</h2>
  <h3 lang="lb">{s.question}</h3><details><summary>Перевод вопроса</summary>{s.translation}</details>
- {!reading&&<><div className="meta">{s.clip?'Диалог · Max и Maxine · синтез речи':'INLL · аудио '+two(s.track)+' · оригинальная запись'}</div><audio ref={player} controls preload="none" src={s.clip?'./lectures/'+s.clip+'.mp3':track(s.track)} onPlay={()=>p.speech.stop()} onPlaying={()=>listen(true)} onError={()=>fail(true)}/>{failed&&<p role="alert">Запись недоступна. Можно выполнить задание по тексту.</p>}
+ {!reading&&<><div className="meta">{s.clip?'Диалог · Max и Maxine · синтез речи':heard?'Послушать ещё раз · INLL '+two(s.track):'INLL · аудио '+two(s.track)+' · оригинальная запись'}</div><audio ref={player} controls preload="none" src={s.clip?'./lectures/'+s.clip+'.mp3':track(s.track)} onPlay={()=>p.speech.stop()} onPlaying={()=>listen(true)} onError={()=>fail(true)}/>{failed&&<p role="alert">Запись недоступна. Можно выполнить задание по тексту.</p>}
  <button className="link" onClick={()=>{read(true);move('read')}}>Прочитать пример вместо аудио</button></>}
  {(heard||reading)&&<Quiz key={reading?'text':'sound'} values={s.options} answer={s.options[0]} record={p.record} skill={reading?'reading':'listening'} helped={helped} feedback={s.explanation} done={()=>move('card')}/>}
  {reading&&(s.track>0||s.clip)&&<button className="link" onClick={()=>{help(true);move('read')}}>Прочитать снова</button>}
@@ -294,20 +291,34 @@ function partsOf(l:Lesson,prior:boolean):Part[]{
  ];
  return parts.map(({label,description,kinds})=>({label,description,steps:l.blocks.flatMap((b,i)=>kinds.includes(b.kind)?[i]:[])}));
 }
+function AudioLinks({l,i,open,current}:{l:Lesson;i:number;open:Open;current?:Exercise}){
+ return <>{l.textbook.filter(t=>t.after===i&&!t.integrated).map(t=>
+ <li key={t.first} className="inll-entry"><button aria-current={current===t?'step':undefined} onClick={()=>open(l.id,i,false,t.first)}>
+ <span>♪</span><span>{t.title} · INLL {range(t)}</span>{current===t?'←':'→'}</button></li>)}</>
+}
+function labLabel(l:Lesson,i:number){
+ const row=l.textbook.find(t=>t.integrated&&t.after===i);
+ return row?row.title+' · INLL '+range(row):l.blocks[i].title;
+}
 function LessonPlan({parts,lesson,open,doneAt}:{parts:Part[];lesson:Lesson;open:Open;doneAt:(step:number)=>unknown}){
  return <section className="lesson-plan" id="lesson-plan" tabIndex={-1}>
  <h2>План занятия</h2>
  <ol>{parts.map(part=><li key={part.label}><details>
  <summary><b>{part.label}</b><span>{part.description}</span></summary>
- <ol className="contents">{part.steps.map(i=><li key={i}><button onClick={()=>open(lesson.id,i)}><span>{two(i)}</span><span>{lesson.blocks[i].kind==='grammar'?lesson.structure.title:lesson.blocks[i].title}</span>{doneAt(i)?'✓':'→'}</button></li>)}</ol>
+ <ol className="contents">{part.steps.map(i=><Fragment key={i}><li><button onClick={()=>open(lesson.id,i)}><span>{two(i)}</span><span>{lesson.blocks[i].kind==='grammar'?lesson.structure.title:labLabel(lesson,i)}</span>{doneAt(i)?'✓':'→'}</button></li><AudioLinks l={lesson} i={i} open={open}/></Fragment>)}</ol>
  </details></li>)}</ol>
  </section>
 }
-export function Book({l,step,state,open,home,p}:{l:Lesson;step:number;state:State;open:Open;home:()=>void;p:Practice}){
+export function Book({l,step,state,open,home,p,audio}:{audio?:Exercise;l:Lesson;step:number;state:State;open:Open;home:()=>void;p:Practice}){
  const b=l.blocks[step],g=grammar(p.course,l),saved=state.bookmarks?.[l.id]||0;
- const resume=statusOf(l,state).step||1;
+ const status=statusOf(l,state),resume=status.step||1;
+ const activities=l.textbook.filter(t=>!t.integrated&&t.after===step);
+ const back=()=>{
+  const prev=audio?activities[activities.indexOf(audio)-1]:l.textbook.filter(t=>!t.integrated&&t.after===step-1).at(-1);
+  open(l.id,audio?step:step-1,false,prev?.first);
+ };
  const index=p.course.lessons.indexOf(l);
- const name=(i:number)=>{const a=l.blocks[i];return a.kind==='end'?'Итоги и домашнее задание':a.kind==='grammar'?'Грамматика':a.title};
+ const name=(i:number)=>{const a=l.blocks[i];return a.kind==='end'?'Итоги и домашнее задание':a.kind==='grammar'?'Грамматика':labLabel(l,i)};
  const [expand,toggle]=useState(false),[dock,setDock]=useState<HTMLDivElement|null>(null);
  const done=state.completed?.[l.id]||[];
  const doneAt=(i:number)=>{const k=l.blocks[i].kind;return k==='recap'||k==='mix'?state.rounds?.[l.id]?.[k]?.finished:k==='end'?state.finished?.[l.id]:done.includes(i)};
@@ -318,7 +329,7 @@ export function Book({l,step,state,open,home,p}:{l:Lesson;step:number;state:Stat
  const summary=kind==='end';
  const position=summary?statusOf(l,state).count:step;
  const progressLabel=summary?'Пройдено шагов':'Шаг';
- const steps=(ids:number[])=><ol key={ids[0]} className="contents">{ids.map(i=><li key={i}><button aria-current={step===i?'step':undefined} onClick={()=>open(l.id,i)}><span>{i===0?'·':i===total+1?'→':two(i)}</span><span>{name(i)}</span>{step===i?'←':doneAt(i)?'✓':''}</button></li>)}</ol>;
+ const steps=(ids:number[])=><ol key={ids[0]} className="contents">{ids.map(i=><Fragment key={i}><li><button aria-current={!audio&&step===i?'step':undefined} onClick={()=>open(l.id,i)}><span>{i===0?'·':i===total+1?'→':two(i)}</span><span>{name(i)}</span>{!audio&&step===i?'←':doneAt(i)?'✓':''}</button></li><AudioLinks l={l} i={i} open={open} current={audio}/></Fragment>)}</ol>;
  const map=<nav className="lesson-map" aria-label="Шаги занятия">
  <button className="intro-return" onClick={()=>open(l.id,0)}>Вступление и план</button>
  {parts.map(group=>group.steps.length===1?steps(group.steps):<details key={group.label} open={group===part}>
@@ -333,12 +344,12 @@ export function Book({l,step,state,open,home,p}:{l:Lesson;step:number;state:Stat
  {step===0?<><h1 lang="lb">{l.title}</h1><p className="lead">{l.goal}</p>
  <Introduction lesson={l} speech={p.speech}/>
  <LessonPlan parts={parts} lesson={l} doneAt={doneAt} open={open}/>
- <Textbook l={l} speech={p.speech}/>
  <GrammarReference lesson={l} g={g} speech={p.speech}/>{p.speech.error&&<p role="alert" className="error">{p.speech.error}</p>}
- <div className="action-row launch">{saved>0?<><Next next={()=>open(l.id,resume)} label={'Продолжить · '+name(resume)}/><button className="link" onClick={p.next}>С первого шага →</button></>:<Next next={p.next} label={'Начать урок · '+name(1)}/>}</div>
+ <div className="action-row launch">{saved>0?<><Next next={()=>open(l.id,resume,false,status.audio?.first)} label={'Продолжить · '+(status.audio?.title||name(resume))}/><button className="link" onClick={p.next}>С первого шага →</button></>:<Next next={p.next} label={'Начать урок · '+name(1)}/>}</div>
  </>:<>
- {kind!=='end'&&<div className="waypoint"><span>Шаг {step} из {total} · {part?.label}</span>
- {doneAt(step)&&kind!=='recap'&&kind!=='mix'&&<button className="link" onClick={()=>open(l.id,step+1)}>Пройдено · дальше →</button>}</div>}
+ {kind!=='end'&&<div className="waypoint"><span>Шаг {step} из {total} · {audio?'Практика INLL'+(activities.length>1?' · '+(activities.indexOf(audio)+1)+' из '+activities.length:''):part?.label}</span>
+ {!audio&&doneAt(step)&&kind!=='recap'&&kind!=='mix'&&<button className="link" onClick={()=>activities.length?open(l.id,step,false,activities[0].first):open(l.id,step+1)}>Пройдено · дальше →</button>}</div>}
+ {audio?<Textbook row={audio} speech={p.speech} label={'Дальше · '+p.nextName} next={p.next}/>:<>
  {b.items&&<><h2>{b.title}</h2><Vocab lesson={l.id} items={b.items} kind={b.kind} note={b.note} p={p}/></>}
  {b.kind==='spell'&&<><h2>Диктуем имя</h2><Spell p={p}/></>}
  {b.kind==='grammar'&&<Rule lesson={l} g={g} p={p}/>}
@@ -346,12 +357,12 @@ export function Book({l,step,state,open,home,p}:{l:Lesson;step:number;state:Stat
  {b.kind==='lab'&&<Lab l={l} p={p}/>}
  {b.kind==='talk'&&<Talk l={l} p={p}/>}
  {(kind==='recap'||kind==='mix')&&<Consolidate kind={kind} p={p} state={state} l={l} open={open}/>}
- {kind==='end'&&<Finish l={l} state={state} p={p} open={open} home={home}/>}
+ {kind==='end'&&<Finish l={l} state={state} p={p} open={open} home={home}/>}</>}
  {p.speech.error&&<p role="alert" className="error">{p.speech.error}</p>}
  </>}
  </section></Dock.Provider></div>
  {step>0&&<div className="step-dock">
- <button className="previous" onClick={()=>open(l.id,step-1)}><ArrowLeft size={16}/> Назад</button>
+ <button className="previous" onClick={back}><ArrowLeft size={16}/> Назад</button>
  <div className="dock-detail"><progress aria-label={summary?progressLabel:"Текущий шаг урока"} value={position} max={total}/><span>{progressLabel} {position} из {total}</span></div>
  <div className="dock-actions" ref={setDock}/>
  </div>}</article>

@@ -47,3 +47,24 @@ test('Every original INLL recording is placed once at its printed page, with opt
  }
  assert.deepEqual(all,Array.from({length:156},(_,i)=>i+1));
 });
+
+test('INLL tasks follow taught material and reuse each matching quiz exactly once',()=>{
+ for(const lesson of course.lessons){
+  const lab=lesson.blocks.findIndex(b=>b.kind==='lab');
+  const main=lesson.study.track;
+  const rows=lesson.textbook;
+  assert.equal(rows.filter(t=>t.integrated).length,main?1:0,lesson.id);
+  for(const t of rows){
+   assert.ok(Number.isInteger(t.after)&&t.after>0&&t.after<=lab,lesson.id);
+   assert.ok(t.title&&t.prompt.length>20,lesson.id);
+   assert.equal(t.integrated,!!main&&main>=t.first&&main<=t.last,lesson.id);
+   if(t.integrated)assert.equal(t.after,lab);
+   if(t.related)assert.notEqual(t.prompt,t.instruction);
+  }
+ }
+ const alphabet=course.lessons.find(l=>l.id==='alphabet');
+ const z=alphabet.blocks.findIndex(b=>b.title==='V – Z');
+ assert.deepEqual(alphabet.textbook.filter(t=>t.after===z).map(t=>t.first),[10,11]);
+ const names=alphabet.textbook.find(t=>t.first===12);
+ assert.ok(names.integrated&&names.last===15&&names.after>alphabet.blocks.findIndex(b=>b.kind==='spell'));
+});

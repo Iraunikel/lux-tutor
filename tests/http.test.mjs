@@ -71,6 +71,15 @@ test('Local API validates writes, persists retrieval separately from grammar, an
   assert.equal(bookmark.bookmarks.alphabet,14);
   assert.deepEqual(bookmark.introduced,studied.introduced);
   assert.equal((await post('studied',{lessonId:'moien',step:99})).status,400);
+  const place=(step,audio)=>fetch(base+'/api/state',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({lessonId:'alphabet',step,audio})});
+  assert.equal((await place(4,10)).status,400);
+  assert.equal((await place(13,12)).status,400);
+  const practice=await (await place(5,11)).json();
+  assert.equal(practice.audioBookmarks.alphabet,11);
+  assert.deepEqual(practice.completed,bookmark.completed);
+  assert.deepEqual(practice.reviews,bookmark.reviews);
+  assert.equal((await (await place(0)).json()).audioBookmarks.alphabet,11);
+  assert.equal((await (await place(6)).json()).audioBookmarks.alphabet,undefined);
   const firstTry={lessonId:'feeling',step:4,item:'grammar0',skill:'grammar'};
   await post('events',{...firstTry,result:'attempted'});
   const correction=await (await post('events',{...firstTry,result:'correct'})).json();

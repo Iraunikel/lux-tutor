@@ -1,40 +1,60 @@
 import {useEffect,useRef,useState} from 'react';
+import {Next} from './Next';
 import type {Lesson} from './types';
 import type {useSpeech} from './useSpeech';
+
+export type Exercise=Lesson['textbook'][number];
 const number=(n:number)=>String(n).padStart(2,'0');
 export const track=(n:number)=>'https://sdl.inll.lu/wp-content/uploads/2023/03/Audio-'+number(n)+'.mp3';
+export const range=(row:Exercise)=>number(row.first)+(row.first===row.last?'':'–'+number(row.last));
 const book='https://sdl.inll.lu/wp-content/uploads/2026/12/SDL-A1-2026-%C2%A9-INLL-All-Rechter-virbehalen.pdf#page=';
-export function Textbook({l,speech,expanded=false}:{l:Lesson;speech:ReturnType<typeof useSpeech>;expanded?:boolean}){
- const rows=l.textbook,first=rows[0],last=rows.at(-1);
- const [n,set]=useState(first?.first),[failed,fail]=useState(false);
+// Names as dictated in the INLL transcripts, printed pages 127–128.
+const names:Record<number,string[]>={12:['Niels','Hartjes'],13:['Stephanopoulos'],14:['Bruno','Bianchi'],15:['Sandrine','Zeimetz-Winandy']};
+const normalize=(value:string)=>value.toLowerCase().replace(/[\s.‐‑–—-]/gu,'');
+type Props={row:Exercise;speech:ReturnType<typeof useSpeech>;next:()=>void;label:string;
+ quiz?:{track:number;question:string;heard:()=>void;help:()=>void;read:()=>void}};
+export function Textbook({row,speech,next,label,quiz}:Props){
+ const [n,set]=useState(row.first),[failed,fail]=useState(false);
+ const [notes,write]=useState<Record<number,string>>({}),[checked,check]=useState<Record<number,boolean>>({});
  const player=useRef<HTMLAudioElement>(null);
  useEffect(()=>{
-  const pause=(event:Event)=>{if(event.target!==player.current)player.current?.pause()};
+  const el=player.current;
+  const pause=(event:Event)=>{if(event.target!==el)el?.pause()};
   document.addEventListener('play',pause,true);
-  return ()=>document.removeEventListener('play',pause,true);
- },[]);
+  return ()=>{el?.pause();document.removeEventListener('play',pause,true)};
+ },[n]);
  useEffect(()=>{if(speech.busy||speech.playing)player.current?.pause()},[speech.busy,speech.playing]);
- if(!first||!last)return null;
- const row=rows.find(x=>n>=x.first&&n<=x.last)!;
- const range=number(first.first)+(first.first!==last.last?'–'+number(last.last):'');
- return <details className="textbook" open={expanded} onToggle={e=>{if(!e.currentTarget.open)player.current?.pause()}}>
- <summary>Аудио из учебника INLL · {range}</summary>
- <div className="inll-body">
- {first.related&&<p>На этих страницах нет отдельной записи. Для практики по теме возьмём упражнение со страницы {row.page}.</p>}
- {first.first!==last.last&&<div className="inll-tracks" aria-label="Записи урока">{Array.from({length:last.last-first.first+1},(_,i)=>i+first.first).map(k=>
- <button key={k} type="button" aria-pressed={k===n} aria-label={'Запись INLL '+k} onClick={()=>{if(n!==k){player.current?.pause();set(k);fail(false)}}}>{number(k)}</button>)}</div>}
- <div className="meta">Запись {number(n)} · с. {row.page} · упр. {row.exercise}
+ const select=(k:number)=>{player.current?.pause();set(k);fail(false)};
+ const answer=names[n],letters=n===10||n===11;
+ const prompt=answer?(answer.length===1?'Фамилия':n===14?'Имя и фамилия · сначала продиктуют фамилию':'Имя и фамилия'):row.first===38?'Номер телефона':'Ваши заметки';
+ const correct=answer&&normalize(notes[n]||'')===normalize(answer.join(' '));
+ return <div className="inll-body">
+ <h2>{row.title}</h2>
+ <div className="meta">INLL · запись {number(n)} · с. {row.page} · упр. {row.exercise}
  {row.last>row.first?' · часть '+(n-row.first+1)+' из '+(row.last-row.first+1):''}</div>
- <p>{row.instruction}</p>
- <audio ref={player} key={n} aria-label={'Оригинал INLL '+n} controls preload="none" src={track(n)} onPlay={()=>{
-  speech.stop();document.querySelectorAll('audio').forEach(el=>{if(el!==player.current)el.pause()});
- }} onError={()=>fail(true)}/>
+ {row.related&&<small>Дополнительная практика по теме · с. {row.page}</small>}
+ <p>{row.prompt}</p>
+ {row.prompt!==row.instruction&&<details className="inll-print"><summary>Задание в учебнике · с. {row.page}</summary><p>{row.instruction}</p><a href={book+(row.page+1)} target="_blank" rel="noreferrer">Открыть упражнение {row.exercise} ↗</a></details>}
+ {letters&&<div className="inll-alphabet" lang="lb">{['ABCDE','FGHIJ','KLMNOP','QRSTU','VWXYZ'].map(group=><span key={group}>{group.split('').join(' ')}</span>)}</div>}
+ {row.first!==row.last&&<div className="inll-tracks" role="group" aria-label="Части упражнения">{Array.from({length:row.last-row.first+1},(_,i)=>i+row.first).map(k=>
+ <button key={k} type="button" aria-pressed={k===n} aria-label={'Запись INLL '+k} onClick={()=>{if(n!==k)select(k)}}>{number(k)}</button>)}</div>}
+ {quiz&&n===quiz.track&&<p><b>Для мини-теста</b> · {quiz.question}</p>}
+ <audio ref={player} key={n} aria-label={'Оригинал INLL '+n} controls preload="none" src={track(n)}
+ onPlay={()=>speech.stop()} onPlaying={()=>{if(n===quiz?.track)quiz.heard()}} onError={()=>fail(true)}/>
  {failed&&<p role="status">Запись не загрузилась. Откройте её на странице INLL под номером {number(n)}.</p>}
+ {!letters&&<div className="inll-writing">
+ <label>{prompt}
+ <textarea key={n} rows={answer?1:2} maxLength={800} autoComplete="off" autoCorrect="off" spellCheck={false} lang="lb"
+ value={notes[n]||''} onChange={e=>{write({...notes,[n]:e.target.value});check({...checked,[n]:false})}}/></label>
+ {answer&&<><button className="link" disabled={!notes[n]?.trim()} onClick={()=>{check({...checked,[n]:true});if(n===quiz?.track)quiz.help()}}>Проверить написание</button>
+ <div role="status">{checked[n]&&(correct?'Верно!':<>Сверьте с записью · <b lang="lb">{answer.join(' ')}</b></>)}</div></>}
+ <small>При выходе из упражнения поле очистится.</small></div>}
  <div className="inll-links">
  <a href={book+(row.page+1)} target="_blank" rel="noreferrer">Страница {row.page} ↗</a>
  <a href={row.source} target="_blank" rel="noreferrer">Аудио на INLL ↗</a>
- <a href={row.answers} target="_blank" rel="noreferrer">Ответы к разделу ↗</a>
+ {!letters&&<a href={row.answers} onClick={quiz?.help} target="_blank" rel="noreferrer">Ответы к разделу ↗</a>}
  </div>
- {expanded&&<small>{l.study.clip?'Дальше будет отдельный мини-тест по диалогу курса.':'В мини-тесте слушайте запись '+number(l.study.track)+' и ответьте на вопрос урока.'}</small>}
- </div></details>
+ {quiz&&<button className="link" onClick={quiz.read}>Прочитать пример вместо аудио</button>}
+ <Next label={n<row.last?'Дальше · запись '+number(n+1):label} next={()=>n<row.last?select(n+1):next()}/>
+ </div>
 }
