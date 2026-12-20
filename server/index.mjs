@@ -1,3 +1,4 @@
+import {checkWriting} from '../content/homework.mjs';
 import {available} from '../content/training.mjs';
 import {markBlock,roundAction} from './sequence.mjs';
 import http from 'node:http';
@@ -9,7 +10,7 @@ import {course,lessons} from '../content/course.mjs';
 import {Sproochmaschinn} from './speech.mjs';
 import {LodDictionary} from './lod.mjs';
 import {createStore} from './store.mjs';
-import {compareTranscript} from './language.mjs';
+import {compareTranscript,nextReview} from './language.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const store=createStore(process.env.DATA_DIR||resolve(root,'data'));
@@ -77,6 +78,13 @@ const server=http.createServer(async(req,res)=>{
         const key=input.step+'.'+input.item;
         state.checks[input.lessonId][key]??=input.result==='correct';
       }
+      // Recognition is useful feedback, but choosing an option is not a recall.
+      if(input.result==='correct'&&input.skill==='reading'&&typeof input.cardId==='string'){
+        const block=lessons.find(l=>l.id===input.lessonId).blocks[input.step];
+        if(block?.items?.some(item=>item.cardId===input.cardId)){
+          state.recognized??={};state.recognized[input.cardId]=true;
+        }
+      }
       state.skills[key]??={attempts:0,correct:0,selfReported:0};state.skills[key].attempts++;if(input.result==='correct')state.skills[key].correct++;if(input.result==='self-reported')state.skills[key].selfReported++;
       state.visited[input.lessonId]??=[];if(Number.isInteger(input.step)&&input.step>=0&&input.step<lessons.find(l=>l.id===input.lessonId).blocks.length&&!state.visited[input.lessonId].includes(input.step))state.visited[input.lessonId].push(input.step);
       store.save(state);return json(res,200,state);
@@ -92,6 +100,24 @@ const server=http.createServer(async(req,res)=>{
       const l=lessons.find(x=>x.id===input.lessonId);
       if(!l||!roundAction(course,state,l,input))return json(res,409,{error:'Проверьте, все ли задания выполнены. Если эта карточка уже сохранена, обновите страницу.'});
       store.save(state);return json(res,200,state);
+    }
+    if(url.pathname==='/api/homework'&&req.method==='POST'){
+      const input=await data(req),s=store.get();
+      const l=lessons.find(l=>l.id===input.lessonId);
+      const task=l?.homework.find(t=>t.id===input.id);
+      if(!task||!s.finished?.[l.id]||!(input.reveal===true||text(input.answer,300)))
+        return json(res,400,{error:'Сначала пройдите урок и выберите задание из него.'});
+      const card=course.cards.find(c=>c.id===task.id);
+      s.writing??={};
+      const first=s.writing[l.id]??={};
+      if(!Object.hasOwn(first,card.id)){
+        const ok=input.reveal!==true&&checkWriting(card.lb,input.answer).ok;
+        first[card.id]=ok;
+        s.reviews[card.id]=nextReview(s.reviews[card.id],ok);
+        store.save(s);
+      }
+      // Never retain typed text. Corrections and duplicate requests are practice.
+      return json(res,200,s);
     }
     if(url.pathname==='/api/review'&&req.method==='POST'){
       const input=await data(req);const ids=(String(input.id).startsWith('train:')?available(course,store.get()):course.cards).map(p=>p.id);

@@ -77,8 +77,37 @@ test('Local API validates writes, persists retrieval separately from grammar, an
    assert.equal((await post('review',{id:trainingId,remembered})).status,200);
   }
   assert.equal((await (await fetch(base+'/api/state')).json()).reviews[trainingId].streak,0);
+  const lessonId='moien',moien=c.lessons.find(l=>l.id===lessonId);
+  const hw={lessonId,id:'moien:0',answer:'moien'};
+  const recognized=await(await post('events',{lessonId,step:1,skill:'reading',result:'correct',item:'reading',cardId:hw.id})).json();
+  assert.equal(recognized.recognized[hw.id],true);
+  assert.equal(recognized.reviews[hw.id],undefined);
+  assert.equal((await post('homework',hw)).status,400);
+  for(let i=1;i<moien.blocks.findIndex(b=>b.kind==='recap');i++)await post('studied',{lessonId,step:i});
+  for(const kind of ['recap','mix']){
+   const st=await(await post('round',{lessonId,kind,action:'start'})).json();
+   for(const id of st.rounds.moien[kind].ids)await post('round',{lessonId,kind,action:'answer',id,remembered:true});
+  }
+  assert.equal((await post('homework',{...hw,id:'feeling:0'})).status,400);
+  assert.equal((await post('homework',{...hw,answer:'   '})).status,400);
+  const first=await(await post('homework',hw)).json();
+  assert.equal(first.writing.moien[hw.id],true);
+  assert.equal(first.reviews[hw.id].streak,1);
+  const duplicate=await(await post('homework',{...hw,reveal:true})).json();
+  assert.equal(duplicate.revision,first.revision);
+  const gap=moien.homework[1].id;
+  const miss=await(await post('homework',{lessonId,id:gap,answer:'privat-test-string'})).json();
+  assert.equal(miss.writing.moien[gap],false);
+  assert.equal(miss.reviews[gap].streak,0);
+  assert.ok(!JSON.stringify(miss).includes('privat-test-string'));
+  const retry=await(await post('homework',{lessonId,id:gap,answer:'Gudden'})).json();
+  assert.deepEqual(retry.reviews[gap],miss.reviews[gap]);
+  assert.equal(retry.writing.moien[gap],false);
+  const show=await(await post('homework',{lessonId,id:moien.homework[2].id,reveal:true})).json();
+  assert.equal(show.writing.moien[moien.homework[2].id],false);
   const before=await(await fetch(base+'/api/state')).json();
   const reset=await(await fetch(base+'/api/state',{method:'DELETE'})).json();
+  assert.equal(reset.writing,undefined);assert.equal(reset.recognized,undefined);
   assert.ok(reset.revision>before.revision);
   assert.deepEqual(reset,await(await fetch(base+'/api/state')).json());
   assert.equal(reset.lessonId,'cours');assert.equal(reset.step,0);

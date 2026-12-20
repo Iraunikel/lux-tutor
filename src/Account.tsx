@@ -1,9 +1,10 @@
+import {CardProgress,WritingStatus} from './Homework';
 import {secured} from '../content/training.mjs';
 import {useState} from 'react';
 import {ArrowRight} from 'lucide-react';
 import type {Course,Lesson,State} from './types';
 import {Poster} from './Posters';
-type Open=(id:string,step?:number)=>void;
+type Open=(id:string,step?:number,writing?:boolean)=>void;
 const shortDate=(s:string)=>new Date(s).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
 export function statusOf(l:Lesson,s:State){
  const finished=!!s.finished?.[l.id],rs=s.rounds?.[l.id];
@@ -70,7 +71,9 @@ export function Account({course,state,open,review,settings}:{course:Course;state
    <p>{finished?'Пройдено '+shortDate(state.finished![l.id]):active?'Дальше — '+l.blocks[step].title+position:'Сначала прослушайте вступление к уроку.'}</p>
    <div className="action-row"><button className="button primary" onClick={()=>open(l.id,filter==='Грамматика'?grammarStep:step)}>{filter==='Грамматика'?'Повторить правило':finished?'Итоги урока':active?'Продолжить':'Начать урок'} →</button>
    <button className="link" onClick={()=>open(l.id,0)}>Вступление · 2 мин</button></div></div>
-   <div>{active&&<p>Закреплено карточек — {secured(l.cardIds,state.reviews)} из {l.cardIds.length}.</p>}{checks.length>0&&<p>Мини-тесты с первой попытки — {checks.filter(([,ok])=>ok).length} из {checks.length}.</p>}
+   <div>{active&&<p>Закреплено карточек — {secured(l.cardIds,state.reviews)} из {l.cardIds.length}.</p>}{(active||l.cardIds.some(id=>state.reviews[id]||state.recognized?.[id]))&&<CardProgress l={l} state={state} course={course}/>}
+   {finished&&<button className="link" onClick={()=>open(l.id,l.blocks.length-1,true)}><WritingStatus l={l} state={state}/> →</button>}
+   {checks.length>0&&<p>Мини-тесты с первой попытки — {checks.filter(([,ok])=>ok).length} из {checks.length}.</p>}
    {misses.length>0&&<div>Стоит повторить {misses.map(i=><button className="link" key={i} onClick={()=>open(l.id,i)}>{l.blocks[i].title} ↗</button>)}</div>}
    {(['recap','mix'] as const).map(k=>{const r=rs?.[k];return r?<p key={k}>{k==='mix'?'Общее повторение':'Повторение урока'} · {r.finished?'сама вспомнила '+r.answers.filter(Boolean).length:'сохранено '+r.answers.length} из {r.ids.length}</p>:null})}
    {state.orals?.[l.id]&&<p>Устная практика · {state.orals[l.id]==='said'?'выполнена по вашей отметке':'пропущена'}</p>}
@@ -78,7 +81,7 @@ export function Account({course,state,open,review,settings}:{course:Course;state
    </details>
   })}</section>
  })}
- <p className="profile-foot">Урок считается пройденным после двух повторений. Закрепление карточек учитывается отдельно, в том числе в следующих уроках. Карточки вы оцениваете сами, а мини-тесты проверяет приложение.</p>
+ <p className="profile-foot">Урок считается пройденным после двух повторений. Закрепление карточек учитывается отдельно, в том числе в следующих уроках. Мини-тесты и письменные задания проверяет приложение. Устное вспоминание вы оцениваете сами.</p>
  <div className="action-row"><a href="./api/export" download>Скачать прогресс ↗</a><button className="link" onClick={settings}>Настройки и сброс прогресса</button></div>
  </div>
 }

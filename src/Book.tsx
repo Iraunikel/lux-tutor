@@ -1,3 +1,4 @@
+import {Homework,CardProgress} from './Homework';
 import {secured} from '../content/training.mjs';
 import {useLetters} from './useLetters';
 export {useLetters} from './useLetters';
@@ -16,7 +17,7 @@ import examples from './recap-examples.json';
 import {Breakdown,Farewell} from './LessonSupport';
 import {Recorder} from './Recorder';
 type Speech=ReturnType<typeof useSpeech>;
-type Practice={course:Course;speech:Speech;review:(id:string,ok:boolean)=>Promise<void>;record:(skill:string,result:string,item?:string)=>void;next:()=>void;nextName?:string;skip?:()=>void;round?:(kind:Stage,action:string,id?:string,remembered?:boolean)=>Promise<void>};
+type Practice={course:Course;speech:Speech;review:(id:string,ok:boolean)=>Promise<void>;write:(id:string,answer:string,reveal:boolean)=>Promise<void>;record:(skill:string,result:string,item?:string,cardId?:string)=>void;next:()=>void;nextName?:string;skip?:()=>void;round?:(kind:Stage,action:string,id?:string,remembered?:boolean)=>Promise<void>};
 type Open=(id:string,step?:number)=>void;
 const grammar=(c:Course,l:Lesson)=>c.grammar.find(g=>g.lessonIds.includes(l.id))!;
 const two=(n:number)=>String(n).padStart(2,'0');
@@ -43,8 +44,14 @@ function Next({next,label='Дальше'}:{next:()=>void;label?:string}){
 type Stage='recap'|'mix';
 function Result({r,course,title}:{r:Round;course:Course;title:string}){
  const missed=r.ids.filter((_,i)=>!r.answers[i]);
+ const recalled=r.ids.filter((_,i)=>r.answers[i]);
+ const entries=(ids:string[])=>ids.map(id=>{
+  const c=course.cards.find(c=>c.id===id)!;
+  return <p key={id}>{c.ru} → <b lang="lb">{c.lb}</b></p>
+ });
  return <section className="score"><h3>{title}</h3><div><b>{r.answers.filter(Boolean).length} из {r.ids.length}</b> вспомнила сама</div>
- {missed.length>0?<details><summary>Ещё учу ({missed.length})</summary>{missed.map(id=>{const c=course.cards.find(c=>c.id===id)!;return <p key={id}>{c.ru} → <b lang="lb">{c.lb}</b></p>})}</details>:<p>Все ответы вспомнились без подсказки.</p>}</section>;
+ {!!recalled.length&&<details><summary>Вспомнила сама ({recalled.length})</summary>{entries(recalled)}</details>}
+ {!!missed.length&&<details><summary>Ещё учу ({missed.length})</summary>{entries(missed)}</details>}</section>;
 }
 function Consolidate({l,state,p,kind,open}:{l:Lesson;state:State;p:Practice;kind:Stage;open:Open}){
  const r=state.rounds?.[l.id]?.[kind],mixed=kind==='mix';
@@ -80,7 +87,9 @@ function Finish({l,state,p,open,home}:{l:Lesson;state:State;p:Practice;open:Open
  const due=ids.map(id=>state.reviews[id]?.due).filter(Boolean).sort()[0];
  return <><div className="meta">Урок пройден</div><h2>{l.title}</h2>
  <p><b>Закреплено карточек — {learned} из {ids.length}.</b> {learned<ids.length?'Вспомните каждую карточку без подсказки трижды по графику. Повторить для практики можно в любое время.':'Все карточки урока удалось вспомнить трижды по графику.'}</p>
+ <CardProgress l={l} state={state} course={p.course}/>
  <Farewell lesson={l.id} speech={p.speech}/>
+ <Homework l={l} course={p.course} state={state} write={p.write} speech={p.speech}/>
  <details><summary>Слова и фразы урока</summary>{l.blocks.filter(b=>b.items?.length).map(b=><div key={b.title}><h3>{b.title}</h3>{b.items?.map(x=>x.symbol?<p key={x.symbol} lang="lb">{x.symbol} — {x.lb}</p>:<Line key={x.lb} {...x} speech={p.speech}/>)}</div>)}</details>
  <TestSummary l={l} state={state}/>
  <div className="meta">Карточки · ваша самооценка</div><Result title="Этот урок" r={rs.recap} course={p.course}/><Result title="Общее повторение" r={rs.mix} course={p.course}/>
@@ -103,10 +112,10 @@ function Line({lb,ru,speech,role,voice}:{lb:string;ru:string;speech:Speech;role?
 
  </div></div>
 }
-function Quiz({values,answer,feedback,done,record,skill='reading',helped=false,label='Дальше · карточка'}:{label?:string;values:string[];answer:string;feedback:string;done:()=>void;record:Practice['record'];skill?:string;helped?:boolean}){
+function Quiz({values,answer,feedback,done,record,cardId,skill='reading',helped=false,label='Дальше · карточка'}:{cardId?:string;label?:string;values:string[];answer:string;feedback:string;done:()=>void;record:Practice['record'];skill?:string;helped?:boolean}){
  const [order]=useState(()=>shuffle(values)),[pick,setPick]=useState(''),[missed,miss]=useState(false);
  const solved=pick===answer;
- return <><div className="answers">{order.map((v,i)=><button lang="lb" key={i} className={v===pick?(solved?'right':'wrong'):''} disabled={solved} onClick={()=>{setPick(v);if(v!==answer)miss(true);record(skill,v===answer&&!missed&&!helped?'correct':'attempted',!missed?skill:undefined);}}><span>{two(i+1)}</span>{v}{v===pick&&solved&&<Check size={19}/>}</button>)}</div>
+ return <><div className="answers">{order.map((v,i)=><button lang="lb" key={i} className={v===pick?(solved?'right':'wrong'):''} disabled={solved} onClick={()=>{setPick(v);if(v!==answer)miss(true);record(skill,v===answer&&!missed&&!helped?'correct':'attempted',!missed?skill:undefined,cardId);}}><span>{two(i+1)}</span>{v}{v===pick&&solved&&<Check size={19}/>}</button>)}</div>
  <div aria-live="polite">{pick&&<p className="reply">{solved?<>{missed||helped?'Получилось с помощью. ':'Richteg! '}{feedback}</>:'Попробуйте ещё раз или откройте разбор ответа.'}</p>}</div>{missed&&!solved&&<button className="link" onClick={()=>setPick(answer)}>Показать ответ и разбор</button>}{solved&&<Next next={done} label={label}/>}</>
 }
 function Recall({cards,p}:{cards:Card[];p:Practice}){
@@ -141,7 +150,7 @@ function Vocab({items,kind,p,note,lesson}:{lesson:string;items:StudyItem[];kind:
  <Next next={()=>change(1)} label="Дальше · мини-тест"/></>:<>
  <div className="meta">Микротест · {target.symbol?'Выберите название буквы':'Выберите подходящий перевод'}</div><h3 lang="lb">{letters||marked?'Wéi heescht dëse Buschtaf?':'Wat passt?'}</h3>
  {target.symbol?<div className="big-letter">{target.symbol}</div>:<p>{cue}</p>}
- <Quiz values={items.map(x=>x.lb)} answer={target.lb} record={p.record} helped={aided} feedback={target.lb+' — '+target.ru} label={letters?'Узнать букву на слух':'Дальше · карточка'} done={()=>change(letters?3:2)}/>
+ <Quiz cardId={target.cardId} values={items.map(x=>x.lb)} answer={target.lb} record={p.record} helped={aided} feedback={target.lb+' — '+target.ru} label={letters?'Узнать букву на слух':'Дальше · карточка'} done={()=>change(letters?3:2)}/>
  <button className="link" onClick={()=>{aid(true);change(0)}}>Вернуться к разбору</button></>}
  {audio.err&&<p role="alert">{audio.err}</p>}</>
 }
@@ -300,7 +309,7 @@ export function Book({l,step,state,open,home,p}:{l:Lesson;step:number;state:Stat
  const b=l.blocks[step],g=grammar(p.course,l),saved=state.bookmarks?.[l.id]||0;
  const resume=statusOf(l,state).step||1;
  const index=p.course.lessons.indexOf(l);
- const name=(i:number)=>{const a=l.blocks[i];return a.kind==='grammar'?'Грамматика':a.title};
+ const name=(i:number)=>{const a=l.blocks[i];return a.kind==='end'?'Итоги и домашнее задание':a.kind==='grammar'?'Грамматика':a.title};
  const [expand,toggle]=useState(false),[dock,setDock]=useState<HTMLDivElement|null>(null);
  const done=state.completed?.[l.id]||[];
  const doneAt=(i:number)=>{const k=l.blocks[i].kind;return k==='recap'||k==='mix'?state.rounds?.[l.id]?.[k]?.finished:k==='end'?state.finished?.[l.id]:done.includes(i)};

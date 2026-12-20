@@ -1,3 +1,4 @@
+import {writingTasks} from './homework.mjs';
 import {cast} from './dialogues.mjs';
 import {blockCards} from './training.mjs';
 import {extendCourse} from './units.mjs';
@@ -154,3 +155,5 @@ export const course={lessons,alphabet,roadmap,microtexts,grammar,cards,sources:s
 // Include shared phrases once per lesson, regardless of which lesson first
 // introduced them. The account totals use unique card IDs across lessons.
 for(const l of lessons)l.cardIds=[...new Set(l.blocks.flatMap(b=>blockCards(course,l,b)))];
+
+for(const l of lessons)l.homework=writingTasks(course,l);

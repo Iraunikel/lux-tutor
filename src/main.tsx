@@ -64,8 +64,8 @@ function App(){
  const lesson=course.lessons.find(l=>l.id===lessonId)||course.lessons[0];
  const step=Number.isInteger(+number)&&lesson.blocks[+number]?+number:0;
  const navigate=(v:View|'review/hard'|'review/all')=>{showMenu(false);speech.stop();location.hash=v;setView(v.split('/')[0] as View);window.scrollTo(0,0)};
- const openLesson=(id:string,n=0)=>{announce('');speech.stop();location.hash='lesson/'+id+'/'+n;window.scrollTo(0,0);void update(send('state',{lessonId:id,step:n},'PUT')).catch(()=>{});};
- const record=(key:string,result:string,item?:string)=>{const [skill,topic]=key.split('@');void update(send('events',{lessonId:topic||lesson.id,step:topic?course.lessons.find(l=>l.id===topic)?.blocks.findIndex(b=>b.kind==='story'):step,skill,result,item:topic?undefined:item})).catch(()=>{})};
+ const openLesson=(id:string,n=0,writing=false)=>{announce('');speech.stop();location.hash='lesson/'+id+'/'+n+(writing?'/homework':'');window.scrollTo(0,0);void update(send('state',{lessonId:id,step:n},'PUT')).catch(()=>{});};
+ const record=(key:string,result:string,item?:string,cardId?:string)=>{const [skill,topic]=key.split('@');void update(send('events',{lessonId:topic||lesson.id,step:topic?course.lessons.find(l=>l.id===topic)?.blocks.findIndex(b=>b.kind==='story'):step,skill,result,cardId,item:topic?undefined:item})).catch(()=>{})};
  const review=(id:string,remembered:boolean)=>update(send('review',{id,remembered}));
  
  const recap=lesson.blocks.findIndex(b=>b.kind==='recap');
@@ -84,7 +84,8 @@ function App(){
    throw e;
   }
  };
- const practice={course,speech,record,review,next:()=>advance(),skip:()=>advance(true),nextName:lesson.blocks[nextIndex]?.title,round};
+ const practice={course,speech,record,review,
+  write:(id:string,answer:string,reveal:boolean)=>update(send('homework',{lessonId:lesson.id,id,answer,reveal})),next:()=>advance(),skip:()=>advance(true),nextName:lesson.blocks[nextIndex]?.title,round};
  return <div className="edition"><header className="mast"><button className="logotype" onClick={()=>navigate('curriculum')}>Schwätz mat mir</button><button className="mobile-toggle" aria-expanded={menu} aria-controls="course-nav" onClick={()=>showMenu(!menu)}>{menu?<X size={19}/>:<Menu size={19}/>}Меню</button><nav id="course-nav" className={menu?'open':''}>{nav.map(([key,label],i)=><React.Fragment key={key}>{i?<span className="nav-comma">, </span>:null}<button aria-current={key===view||(key==='curriculum'&&view==='lesson')?'page':undefined} onClick={()=>navigate(key)}>{label}</button></React.Fragment>)}</nav><button className="preferences" onClick={()=>{showMenu(false);setSettings(true)}}>{originals?'Звук · LOD':'Звук ↗'}</button></header>
  {error&&<div role="alert" className="global-error">{error} <button className="link" onClick={()=>location.reload()}>Загрузить сохранённое место</button><button onClick={()=>setError('')} aria-label="Закрыть ошибку"><X size={16}/></button></div>}
  {notice&&<div className="notice" role="status">{notice}<button onClick={()=>announce('')} aria-label="Закрыть сообщение">×</button></div>}
