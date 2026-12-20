@@ -102,6 +102,9 @@ export function Poster({lesson:l}:{lesson:Lesson}){
   overview1:'Повторение первой главы',overview2:'Повторение второй главы',
   citizen:'Сотрудник за окном приёмной Bierger-Center приветствует посетителя',
   family:'Семейный портрет Анны, её мужа и двоих детей',
+  looks:'Портрет в профиль с красной серьгой',
+  friends:'Реплики двух друзей со знаками вопроса и восклицания',
+  people:'Плёночная кинокамера на штативе',
   festivals:'23 июня — Национальный день Люксембурга'
  };
  return <svg className="poster" viewBox="0 0 300 406" role="img" aria-label={descriptions[l.id]??l.subtitle}><defs><pattern id={uid} width="4" height="4" patternUnits="userSpaceOnUse">{dot(2,2,.81,'#777')}</pattern></defs>{l.chapter>2?<UnitPoster lesson={l}/>:art()}</svg>

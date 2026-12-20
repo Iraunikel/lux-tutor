@@ -50,11 +50,30 @@ export function UnitPoster({lesson:l}:{lesson:Lesson}){
  case 'party':return panel(blue,repeat(3,i=><g transform={`translate(${i*80} 0)`}>{box(56,112,26,130,white)}<path d="M69 14Q9 99 69 102Q124 96 69 14Z" fill={yellow}/></g>),box(10,207,280,176,pink,16),box(10,277,280,32,red));
  case 'tree':return panel(white,line('M72 77H228M150 77V210M56 312V210H244V312M150 210V312'),face(78,77,65,pink),face(222,77,65,sky),repeat(3,i=>face(54+i*96,312,44,[yellow,red,pink][i])));
  case 'roots':return panel(blue,dot(150,172,140,sky),repeat(3,i=><ellipse cx="150" cy="172" rx={39+48*i} ry="139" stroke={blue} strokeWidth="6" fill="none"/>),line('M10 172H290M33 95H267M33 249H267',blue,6),word('Famill',391,88,white));
- case 'looks':return panel(yellow,box(0,0,300,106,black),line('M0 212H300',black,16),repeat(2,i=><g transform={`translate(${74+i*152} 212)`}>{dot(0,0,69,black)}{dot(0,0,56,white)}{dot(12,0,27,green)}{dot(12,0,13,black)}</g>),line('M86 328Q150 402 214 328',black,13));
+ case 'looks':return panel(pink,
+  <path fill={black} d="M8 306V134H121V306Z"/>,
+  <path fill={white} d="M121 79H192V111H247V163L278 208H247V258Q247 285 220 285H184V359H89L121 281Z"/>,
+  <path fill={black} d="M8 135H163L184 79V135H258Q250 17 129 17C62 17 8 71 8 135Z"/>,
+  <path fill={black} d="M192 162H240L216 178Z"/>,
+  <path fill={red} d="M209 235L247 224L258 235L247 246Z"/>,
+  <path fill={blue} d="M0 406A134 95 0 0 1 268 406Z"/>,
+  <circle cx="119" cy="248" r="37" fill="none" stroke={red} strokeWidth="14"/>);
  case 'doctor':return panel(white,box(8,99,284,94,red),box(103,4,94,284,red),word('16:30',391,102));
  case 'pain':return panel(blue,face(150,254,128,yellow),repeat(5,i=><g transform={`rotate(${i*34-68} 150 254)`}>{line('M150 2L134 55H165L150 111',white,11)}</g>),box(88,276,124,71,yellow),line('M103 327Q150 273 197 327',black,9));
- case 'friends':return panel(green,face(91,106,94,sky),face(209,300,94,pink),word('?',97,95,white,248),word('!',369,116,white,50));
- case 'people':return panel(black,repeat(2,i=><g transform={`translate(0 ${i*199})`}>{box(32,9,236,189,i?red:sky)}{face(150,104,85,i?pink:yellow)}</g>),repeat(12,i=><g>{box(7,7+i*33,16,19,white)}{box(277,7+i*33,16,19,white)}</g>));
+ case 'friends':return panel(green,
+  <path fill={sky} d="M13 18H228V181H83L38 226V181H13Z"/>,
+  <path fill={pink} d="M287 388H72V225H217L262 180V225H287Z"/>,
+  word('?',158,164,black,120),word('!',366,164,black,180));
+ case 'people':return panel(red,
+  line('M42 412L121 264L200 412M121 264V412',black,17),
+  box(85,264,72,31,black),box(22,144,191,128,black),
+  box(0,164,30,23,black),box(202,180,36,55,black),
+  <path fill={black} d="M231 180L288 150V265L231 235Z"/>,
+  box(42,163,61,10,white),box(42,183,61,10,white),box(42,203,61,10,white),
+  repeat(2,i=><g transform={i?'translate(208 79) scale(1.12)':'translate(71 88)'}>
+   {dot(0,0,62,black)}{dot(0,0,7,white)}
+   {repeat(5,j=><g transform={`rotate(${j*72+18*i})`}>{dot(0,-36,15,red)}</g>)}
+  </g>));
  case 'review14':case 'review56':return panel(l.id==='review14'?black:blue,flower(l.id==='review14'?pink:yellow,white),word(l.id==='review14'?'1–4':'5–6',230,62));
  case 'overview3':case 'overview4':case 'overview5':case 'overview6':
  return panel([red,blue,green,black][l.chapter-3],repeat(8,i=><g transform={`rotate(${i*45} 150 203)`}>{line('M150 10V108',white,10)}</g>),word('0'+l.chapter,245,123,white));
