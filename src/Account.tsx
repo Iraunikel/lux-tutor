@@ -25,7 +25,7 @@ export function resumePoint(c:Course,s:State){
  return {l,...statusOf(l,s)};
 }
 export function Account({course,state,open,review,settings}:{course:Course;state:State;open:Open;review:(difficult:boolean,today?:boolean)=>void;settings:()=>void}){
- const [filter,choose]=useState('Все'),[name,rename]=useState(()=>localStorage.getItem('lux-display')||''),[edit,setEdit]=useState(false);
+ const [filter,choose]=useState('Все'),[name,rename]=useState(()=>localStorage.getItem('lux-display:'+state.viewer.login)||''),[edit,setEdit]=useState(false);
  const rows=course.lessons.map(l=>({l,...statusOf(l,state)}));
  const next=resumePoint(course,state),allDone=rows.every(r=>r.finished);
  const completed=rows.filter(x=>x.finished).length;
@@ -39,7 +39,7 @@ export function Account({course,state,open,review,settings}:{course:Course;state
  return <div className="account">
  <div className="account-top"><h1>{name?name+' · мой курс':'Личный кабинет'}</h1>
  <button className="link" onClick={()=>setEdit(!edit)}>{edit?'Закрыть':name?'Изменить имя':'Добавить имя'}</button></div>
- {edit&&<form className="set-name" onSubmit={e=>{e.preventDefault();const n=String(new FormData(e.currentTarget).get('name')||'').trim();localStorage.setItem('lux-display',n);rename(n);setEdit(false)}}><label>Имя в этом браузере<input name="name" maxLength={32} defaultValue={name}/></label><button className="button primary">Сохранить</button></form>}
+ {edit&&<form className="set-name" onSubmit={e=>{e.preventDefault();const n=String(new FormData(e.currentTarget).get('name')||'').trim();localStorage.setItem('lux-display:'+state.viewer.login,n);rename(n);setEdit(false)}}><label>Имя в этом браузере<input name="name" maxLength={32} defaultValue={name}/></label><button className="button primary">Сохранить</button></form>}
  <div className="account-hero">
  <div className="mini-print"><Poster lesson={next.l}/></div>
  <div className="return-to"><div className="meta">{allDone?'Курс пройден':next.active?'Продолжить занятие':'Следующее занятие'} · с. {next.l.pages}</div>

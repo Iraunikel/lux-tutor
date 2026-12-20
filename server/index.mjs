@@ -13,12 +13,12 @@ import {createStore} from './store.mjs';
 import {compareTranscript,nextReview} from './language.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const store=createStore(process.env.DATA_DIR||resolve(root,'data'));
+const shared=createStore(process.env.DATA_DIR||resolve(root,'data'));
 const speech=new Sproochmaschinn(); const lod=new LodDictionary();
 const port=Number(process.env.PORT||4317),host=process.env.HOST||'127.0.0.1';
 const json=(res,status,value)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value));};
 async function body(req,limit=24000){const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>limit)throw Object.assign(new Error('Файл слишком большой.'),{status:413});chunks.push(chunk);}return Buffer.concat(chunks);}
-async function data(req){try{return JSON.parse((await body(req)).toString());}catch(e){if(e.status)throw e;throw Object.assign(new Error('Некорректные данные запроса.'),{status:400});}}
+async function data(req,max){try{const input=JSON.parse((await body(req,max)).toString());if(!input||typeof input!=='object'||Array.isArray(input))throw Error();return input;}catch(e){if(e.status)throw e;throw Object.assign(new Error('Некорректные данные запроса.'),{status:400});}}
 const media=new Set([
  ...lessons.flatMap(l=>[l.id,l.id+'-recap',...(l.study.clip?[l.study.clip]:[])]),
  ...course.microtexts.filter(t=>t.dialogue).map(t=>t.dialogue+'-dialogue')
@@ -61,13 +61,21 @@ const server=http.createServer(async(req,res)=>{
     }
     if(url.pathname==='/api/course'&&req.method==='GET')return json(res,200,course);
     if(url.pathname==='/api/status'&&req.method==='GET')return json(res,200,{stage:course.stage,speech:{provider:'Sproochmaschinn',mode:'live',lastSuccess:speech.lastCheck,phoneticAssessment:false},teacher:{mode:'prepared-lessons',dynamic:false},storage:'local SQLite',audioRetention:'Recordings are not stored; verified lesson TTS cache expires after 30 days.'});
-    if(url.pathname==='/api/state'&&req.method==='GET')return json(res,200,store.get());
+    const personal=/^\/api\/(state|events|studied|round|homework|review|export|auth\/(?:login|register|logout|change))$/.test(url.pathname);
+    const session=personal?shared.accounts.identify(req,res,url.pathname==='/api/state'&&req.method==='GET'):null;
+    const store=session?.scoped;
+    const reply=s=>json(res,200,{...s,viewer:session.viewer});
+    if(session&&url.pathname.startsWith('/api/auth/')&&req.method==='POST'){
+      await session.auth(url.pathname.split('/').pop(),await data(req,2048));return json(res,200,{ok:true});
+    }
+    if(session&&!session.viewer.login&&(url.pathname==='/api/export'||req.method==='DELETE'))return json(res,401,{error:'Сначала войдите в личный кабинет.'});
+    if(url.pathname==='/api/state'&&req.method==='GET')return reply(store.get());
     if(url.pathname==='/api/state'&&req.method==='PUT'){
       const input=await data(req);
       if(!validId(input.lessonId)||!Number.isInteger(input.step)||input.step<0||input.step>=lessons.find(l=>l.id===input.lessonId).blocks.length)return json(res,400,{error:'Неизвестный шаг урока.'});
       const state=store.get();state.lessonId=input.lessonId;state.step=input.step;
       if(input.step>0){state.bookmarks??={};state.bookmarks[input.lessonId]=input.step;}
-      store.save(state);return json(res,200,state);
+      store.save(state);return reply(state);
     }
     if(url.pathname==='/api/events'&&req.method==='POST'){
       const input=await data(req);
@@ -87,19 +95,19 @@ const server=http.createServer(async(req,res)=>{
       }
       state.skills[key]??={attempts:0,correct:0,selfReported:0};state.skills[key].attempts++;if(input.result==='correct')state.skills[key].correct++;if(input.result==='self-reported')state.skills[key].selfReported++;
       state.visited[input.lessonId]??=[];if(Number.isInteger(input.step)&&input.step>=0&&input.step<lessons.find(l=>l.id===input.lessonId).blocks.length&&!state.visited[input.lessonId].includes(input.step))state.visited[input.lessonId].push(input.step);
-      store.save(state);return json(res,200,state);
+      store.save(state);return reply(state);
     }
     if(url.pathname==='/api/studied'&&req.method==='POST'){
       const input=await data(req);const state=store.get();
       const l=lessons.find(x=>x.id===input.lessonId);
       if(!l||!markBlock(course,state,l,input.step,input.skipped===true))return json(res,400,{error:'Неизвестный материал.'});
-      store.save(state);return json(res,200,state);
+      store.save(state);return reply(state);
     }
     if(url.pathname==='/api/round'&&req.method==='POST'){
       const input=await data(req),state=store.get();
       const l=lessons.find(x=>x.id===input.lessonId);
       if(!l||!roundAction(course,state,l,input))return json(res,409,{error:'Проверьте, все ли задания выполнены. Если эта карточка уже сохранена, обновите страницу.'});
-      store.save(state);return json(res,200,state);
+      store.save(state);return reply(state);
     }
     if(url.pathname==='/api/homework'&&req.method==='POST'){
       const input=await data(req),s=store.get();
@@ -117,31 +125,32 @@ const server=http.createServer(async(req,res)=>{
         store.save(s);
       }
       // Never retain typed text. Corrections and duplicate requests are practice.
-      return json(res,200,s);
+      return reply(s);
     }
     if(url.pathname==='/api/review'&&req.method==='POST'){
-      const input=await data(req);const ids=(String(input.id).startsWith('train:')?available(course,store.get()):course.cards).map(p=>p.id);
+      const input=await data(req);
+      if(!session.viewer.login&&String(input.id).startsWith('train:'))return json(res,401,{error:'Для тренажёра нужен вход.'});
+      const ids=(String(input.id).startsWith('train:')?available(course,store.get()):course.cards).map(p=>p.id);
       if(!ids.includes(input.id)||typeof input.remembered!=='boolean')return json(res,400,{error:'Карточка не найдена.'});
-      return json(res,200,store.review(input.id,input.remembered));
+      return reply(store.review(input.id,input.remembered));
     }
     if(url.pathname==='/api/export'&&req.method==='GET'){res.setHeader('Content-Disposition','attachment; filename="lux-tutor-progress.json"');return json(res,200,store.get());}
-    if(url.pathname==='/api/state'&&req.method==='DELETE')return json(res,200,store.clear());
-    if(url.pathname==='/api/audio-cache'&&req.method==='DELETE'){store.clearAudio();return json(res,200,{ok:true});}
+    if(url.pathname==='/api/state'&&req.method==='DELETE')return reply(store.clear());
     if(url.pathname==='/api/speech/tts'&&req.method==='POST'){
       const input=await data(req);
       if(!text(input.text)||!['maxine','max','claude'].includes(input.voice))return json(res,400,{error:'Нужны текст (до 1000 знаков) и голос.'});
       // Cache only published course text, never arbitrary playground input or personal answers.
       const known=course.grammar.some(g=>g.examples.includes(input.text))||lessons.some(l=>[...l.introduction.map(c=>c[0]),l.structure.example,l.plan.response,l.study.model,l.listen.text,l.speaking.expected,l.transfer.model,l.guided.answer,...l.phrases.map(p=>p.lb)].includes(input.text))||course.microtexts.some(t=>t.lines.map(l=>l.lb).join(' ')===input.text||t.lines.some(l=>l.lb===input.text))||course.cards.some(c=>c.lb===input.text);
       const key=createHash('sha256').update(input.voice+':'+input.text).digest('hex');
-      const cached=known?store.audio(key):null;let bytes=cached;
-      if(!bytes){limit();const result=await speech.synthesize(input.text,input.voice,abort.signal);bytes=result.bytes;if(known)store.cache(key,bytes);}
+      const cached=known?shared.audio(key):null;let bytes=cached;
+      if(!bytes){limit();const result=await speech.synthesize(input.text,input.voice,abort.signal);bytes=result.bytes;if(known)shared.cache(key,bytes);}
       res.writeHead(200,{'Content-Type':'audio/wav','Cache-Control':'no-store','X-Audio-Source':'Sproochmaschinn','X-Audio-Cache':cached?'hit':'miss'});return res.end(bytes);
     }
     if(url.pathname==='/api/speech/asr'&&req.method==='POST'){
       const mime=(req.headers['content-type']||'').split(';')[0];
       if(!['audio/webm','audio/mp4','audio/aac','audio/ogg','audio/wav','audio/x-wav','audio/mpeg','audio/flac'].includes(mime))return json(res,415,{error:'Поддерживаются WebM, M4A/AAC, Ogg, WAV, MP3 и FLAC.'});
       const bytes=await body(req,5*1024*1024);if(bytes.length<100)return json(res,400,{error:'Запись слишком короткая.'});
-      const result=await speech.transcribe(bytes,mime,abort.signal);return json(res,200,result);
+      limit();const result=await speech.transcribe(bytes,mime,abort.signal);return json(res,200,result);
     }
     if(url.pathname==='/api/compare'&&req.method==='POST'){
       const input=await data(req);const lesson=lessons.find(l=>l.id===input.lessonId);
@@ -162,8 +171,8 @@ const server=http.createServer(async(req,res)=>{
     let info;try{info=await stat(path);}catch{}if(!info?.isFile())path=resolve(dist,'index.html');
     const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.json':'application/json'}[extname(path)]||'application/octet-stream';
     res.writeHead(200,{'Content-Type':mime,'Cache-Control':'no-cache'});res.end(await readFile(path));
-  }catch(error){if(!res.writableEnded&&!res.destroyed)json(res,error.status||502,{error:error.message||'Не удалось выполнить действие.'});}
+  }catch(error){if(!res.writableEnded&&!res.destroyed)json(res,error.status||502,{error:error.status?error.message:'Не удалось выполнить действие.'});}
 });
 server.requestTimeout=180000;
 server.listen(port,host,()=>console.log(`Local: http://${host}:${server.address().port}`));
-for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>server.close(async()=>{store.close();await vite?.close();process.exit(0);}));
+for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>server.close(async()=>{shared.close();await vite?.close();process.exit(0);}));

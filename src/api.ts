@@ -1,5 +1,10 @@
+let key='';
+export function bindSession(value:string){
+ if(key&&value!==key){location.reload();throw Error('Сеанс изменился.')}
+ key=value;
+}
 export async function api<T>(url:string,options:RequestInit={}):Promise<T>{
-  const res=await fetch('./api/'+url,{...options,headers:options.body&&typeof options.body==='string'?{'Content-Type':'application/json',...options.headers}:options.headers});
+  const res=await fetch('./api/'+url,{...options,headers:{...(options.method&&options.method!=='GET'?{'X-Course-Session':key}:{}),...(typeof options.body==='string'?{'Content-Type':'application/json'}:{}),...options.headers}});
   if(!res.ok){const data=await res.json().catch(()=>({}));throw new Error(data.error||`Не удалось выполнить действие (${res.status}).`);}
   return res.json();
 }

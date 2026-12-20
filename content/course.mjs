@@ -1,3 +1,4 @@
+import {textbook} from './inll.mjs';
 import {writingTasks} from './homework.mjs';
 import {cast} from './dialogues.mjs';
 import {blockCards} from './training.mjs';
@@ -95,12 +96,12 @@ export const roadmap=[
 ];
 
 export const sourceCatalog=[
- {id:'book',name:'Ваш учебник INLL A1',state:'Скан доступен и просмотрен',scope:'Введение и главы 1–6. Новые занятия следуют темам страниц 36–99 официального издания. Упражнения и диалоги адаптированы для самостоятельного обучения. Справочные приложения не выделены в уроки.',url:'https://sdl.inll.lu/wp-content/uploads/2026/12/SDL-A1-2026-site.pdf',license:'Личный учебный скан; страницы не включены в приложение. Ссылка ведёт на текущую официальную редакцию.'},
+ {id:'book',name:'Учебник INLL A1',state:'Официальное издание',scope:'Введение и главы 1–6. Новые занятия следуют темам страниц 36–99 официального издания. Упражнения и диалоги адаптированы для самостоятельного обучения. Справочные приложения не выделены в уроки.',url:'https://sdl.inll.lu/wp-content/uploads/2026/12/SDL-A1-2026-%C2%A9-INLL-All-Rechter-virbehalen.pdf',license:'Страницы не включены в приложение. Ссылка ведёт на официальную редакцию для личного некоммерческого использования.'},
  {id:'commentary',name:'INLL Commentaire 2017–2021',state:'Прочитан официальный PDF',scope:'Приоритет устной речи; подготовка → понимание → практика → перенос в личную ситуацию; раздельное развитие рецептивных и продуктивных навыков.',url:'https://sdl.inll.lu/wp-content/uploads/2023/03/inl-a1_2021-commentaire-1.1.pdf',license:'Официальная публикация; открытая лицензия не обнаружена'},
  {id:'speech',name:'Sproochmaschinn',state:'Реальные TTS и ASR проверены',scope:'Сессия без API-ключа. Голоса Claude, Max, Maxine. Распознавание в режиме verbatim. Фонетическая оценка не предоставляется.',url:'https://sproochmaschinn.lu/',license:'API — некоммерческое использование. 10 TTS запросов в минуту на сессию.'},
  {id:'lod',name:'LOD · словарь и аудио',state:'API и запись слова проверены',scope:'Написание, IPA, переводы, формы и грамматика из статьи. Данные API — CC0. Для аудио примеров нужно отдельно проверять набор и лицензию; они здесь не импортируются.',url:'https://data.public.lu/en/datasets/letzebuerger-online-dictionnaire-lod-linguistesch-daten/',license:'Данные CC0; примеры: женский голос CC0, мужской CC BY-NC'},
  {id:'llo',name:'LLO · программа A1',state:'Алфавит и каталог проверены',scope:'16 тематических блоков A1. Алфавит: видео и четыре упражнения. Дополнительные занятия открываются на LLO. Основные задания доступны прямо в курсе. Встраивание не подтверждено.',url:'https://llo.lu/en/learn/PROGRESS_IN_THE_LANGUAGE_LB_LU/A1',license:'Копирование запрещено без письменного разрешения; только ссылки'},
- {id:'inll-audio',name:'INLL · аудио и дополнительные задания',state:'Проверены каталоги шести глав',scope:'В главах 3–6 доступно 37 дополнительных записей INLL. В основных упражнениях этих глав звучат авторские диалоги Maxine. Есть Zousazmaterial и ответы. Транскрипции — в конце учебника. Прямая публикация копий не разрешена.',url:inll,license:'Записи загружаются напрямую с сайта INLL по нажатию. Копии в приложение не включены.'},
+ {id:'inll-audio',name:'INLL · аудио и дополнительные задания',state:'Проверены каталоги шести глав',scope:'156 записей INLL распределены по страницам и упражнениям шести глав и двух разделов повторения. В мини-тестах глав 3–6 звучат авторские диалоги Max и Maxine. Есть Zousazmaterial и ответы. Транскрипции — в конце учебника. Прямая публикация копий не разрешена.',url:inll,license:'Записи загружаются напрямую с сайта INLL по нажатию. Копии в приложение не включены.'},
  {id:'lod-mcp',name:'LOD-MCP · OpenSprooch',state:'Код проверен, сервер не установлен',scope:'Сторонняя MIT-обёртка над официальным LOD API. В приложении используется прямой REST API; установка MCP не нужна.',url:'https://github.com/OpenSprooch/lod-mcp',license:'MIT (код обёртки)'},
  {id:'models',name:'Локальные речевые модели ZLS',state:'Model cards проверены',scope:'Max: CC BY-NC 4.0; Maxine: MIT; Whisper Luxembourgish: MIT. Coqui/Synthesizer и faster-whisper/CTranslate2. Минимальная RAM/VRAM не указана; локальный запуск и производительность не проверены.',url:'https://huggingface.co/ZLSCompLing',license:'Лицензия зависит от модели'}
 ];
@@ -156,4 +157,4 @@ export const course={lessons,alphabet,roadmap,microtexts,grammar,cards,sources:s
 // introduced them. The account totals use unique card IDs across lessons.
 for(const l of lessons)l.cardIds=[...new Set(l.blocks.flatMap(b=>blockCards(course,l,b)))];
 
-for(const l of lessons)l.homework=writingTasks(course,l);
+for(const l of lessons){l.homework=writingTasks(course,l);l.textbook=textbook(l)}

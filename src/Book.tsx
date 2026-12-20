@@ -1,3 +1,4 @@
+import {Textbook,track} from './Textbook';
 import {Homework,CardProgress} from './Homework';
 import {secured} from '../content/training.mjs';
 import {useLetters} from './useLetters';
@@ -21,7 +22,6 @@ type Practice={course:Course;speech:Speech;review:(id:string,ok:boolean)=>Promis
 type Open=(id:string,step?:number)=>void;
 const grammar=(c:Course,l:Lesson)=>c.grammar.find(g=>g.lessonIds.includes(l.id))!;
 const two=(n:number)=>String(n).padStart(2,'0');
-const track=(n:number)=>'https://sdl.inll.lu/wp-content/uploads/2023/03/Audio-'+two(n)+'.mp3';
 const getCard=(course:Course,lb:string)=>course.cards.find(c=>c.lb.toLowerCase()===lb.toLowerCase())!;
 const shuffle=<T,>(arr:T[])=>{const x=[...arr];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;};
 export function Archive({course,state,open}:{course:Course;state:State;open:Open}){
@@ -94,7 +94,8 @@ function Finish({l,state,p,open,home}:{l:Lesson;state:State;p:Practice;open:Open
  <TestSummary l={l} state={state}/>
  <div className="meta">Карточки · ваша самооценка</div><Result title="Этот урок" r={rs.recap} course={p.course}/><Result title="Общее повторение" r={rs.mix} course={p.course}/>
  <p>Практика вслух {state.orals?.[l.id]==='said'?'выполнена по вашей отметке.':'пропущена.'} Самооценка карточек хранится отдельно от ответов на тесты.</p>
- {due&&<p>Ближайшее повторение в разделе «Карточки» — {new Date(due).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}.</p>}
+ {!state.viewer.login&&<p><a href="#register">Создать кабинет</a>, чтобы сохранить этот урок и повторять карточки по графику.</p>}
+ {state.viewer.login&&due&&<p>Ближайшее повторение в разделе «Карточки» — {new Date(due).toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}.</p>}
  <details><summary>Сверить фразы и правило</summary><Line lb={l.plan.response} ru={l.plan.translation} speech={p.speech}/><p>{l.plan.grammar}</p></details>
  {next?<><h3>Следующий урок</h3><p>{next.title} · с. {next.pages}<br/>{next.goal}</p><Next label={'Следующий урок · '+next.title} next={()=>open(next.id)}/></>:<Next label="К списку уроков" next={home}/>}</>
 }
@@ -258,12 +259,9 @@ function Lab({l,p}:{l:Lesson;p:Practice}){
  const sample=getCard(p.course,s.sample);
  const move=(step:typeof phase)=>{player.current?.pause();p.speech.stop();setPhase(step);window.scrollTo(0,0)};
  if(phase==='card')return <Recall cards={[sample]} p={p}/>;
- if(phase==='learn')return <><h2>{s.track||s.clip?'Что нужно услышать':'Как попросить помощи'}</h2>
+ if(phase==='learn')return <><Textbook l={l} speech={p.speech} expanded/><h2>{s.track||s.clip?'Что нужно услышать':'Как попросить помощи'}</h2>
  <p>{s.focus}</p><div className="facts prep"><b lang="lb">{s.question}</b><p>{s.translation}</p><p>{s.note}</p></div>
  {s.track||s.clip?<p>Послушайте запись или прочитайте короткий учебный пример. Для ответа достаточно уловить нужную деталь.</p>:p.course.grammar[0].examples.map((lb,i)=><Line key={lb} lb={lb} ru={p.course.grammar[0].translations[i]} speech={p.speech}/>)}
- {s.inllTrack&&<details><summary>Дополнительно · оригинал INLL № {s.inllTrack}</summary>
- <p>{s.listenFor}</p><audio ref={player} controls preload="none" src={track(s.inllTrack)} onPlay={p.speech.stop}/>
- <p>В записи из учебника могут встретиться новые слова. Для мини-теста ниже используется разобранный диалог.</p></details>}
  {src.length>0&&<details><summary>Дополнительно · {src[0].title}</summary><p>{s.extension}</p>{src.map(x=><p key={x.url}><a href={x.url} target="_blank" rel="noreferrer">{x.title} ↗</a></p>)}<p>Откроется отдельная вкладка. Выполните задание и вернитесь к этому шагу. Для продолжения достаточно материалов урока.</p></details>}
  <Next label={s.track||s.clip?'Дальше · запись или текст':'Скрыть примеры и ответить'} next={()=>move('quiz')}/></>;
  if(phase==='read')return <><div className="meta">{s.clip?'Чтение · диалог из урока':'Чтение · учебный пример по мотивам записи'}</div>
@@ -335,6 +333,7 @@ export function Book({l,step,state,open,home,p}:{l:Lesson;step:number;state:Stat
  {step===0?<><h1 lang="lb">{l.title}</h1><p className="lead">{l.goal}</p>
  <Introduction lesson={l} speech={p.speech}/>
  <LessonPlan parts={parts} lesson={l} doneAt={doneAt} open={open}/>
+ <Textbook l={l} speech={p.speech}/>
  <GrammarReference lesson={l} g={g} speech={p.speech}/>{p.speech.error&&<p role="alert" className="error">{p.speech.error}</p>}
  <div className="action-row launch">{saved>0?<><Next next={()=>open(l.id,resume)} label={'Продолжить · '+name(resume)}/><button className="link" onClick={p.next}>С первого шага →</button></>:<Next next={p.next} label={'Начать урок · '+name(1)}/>}</div>
  </>:<>

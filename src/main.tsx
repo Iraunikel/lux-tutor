@@ -1,8 +1,10 @@
+import {Access,SignOut,type Mode} from './Access';
+import {LockKeyhole} from 'lucide-react';
 import {memory} from '../content/training.mjs';
 import React,{useEffect,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {BookOpen,Mic,Volume2,RotateCcw,ChartNoAxesColumn,Check,Headphones,MessageCircle,Settings2,ExternalLink,Bookmark,Play,Square,Menu,X,LoaderCircle,ChevronLeft,ChevronRight,Download,ShieldCheck,FlaskConical,Info} from 'lucide-react';
-import {api,send} from './api';
+import {api,send,bindSession} from './api';
 import {useSpeech} from './useSpeech';
 import {Recorder} from './Recorder';
 import {RetrievalCard} from './RetrievalCard';
@@ -19,9 +21,10 @@ import {Account} from './Account';
 import './learning.css';
 import './mobile.css';
 import {SoundIndex} from './SoundIndex';
-type View='trainer'|'lectures'|'lesson'|'curriculum'|'texts'|'speaking'|'dictionary'|'review'|'progress'|'sources';
+type View=Mode|'trainer'|'lectures'|'lesson'|'curriculum'|'texts'|'speaking'|'dictionary'|'review'|'progress'|'sources';
 type Speech=ReturnType<typeof useSpeech>;
 const nav:[View,string][]=[['curriculum','Уроки'],['lectures','Вступления'],['texts','Микротексты'],['review','Карточки'],['trainer','Тренажёр'],['speaking','Вслух'],['dictionary','Словарь'],['progress','Личный кабинет']];
+const locked=(key:View)=>['progress','trainer','review'].includes(key);
 const getPrefs=()=>{try{return JSON.parse(localStorage.getItem('lux-prefs')||'{}');}catch{return {};}};
 
 function App(){
@@ -42,24 +45,26 @@ function App(){
   finally{resetBusy(false)}
  };
  useEffect(()=>{
-  const changed=(e:StorageEvent)=>{if(e.key==='lux-reset'){location.replace('#progress');location.reload()}};
+  const changed=(e:StorageEvent)=>{if(e.key==='lux-session'){location.reload();return}if(e.key==='lux-reset'){location.replace('#progress');location.reload()}};
   window.addEventListener('storage',changed);return()=>window.removeEventListener('storage',changed);
  },[]);
  useEffect(()=>{const changed=()=>{speech.stop();go(location.hash)};window.addEventListener('hashchange',changed);return()=>window.removeEventListener('hashchange',changed)},[]);
- useEffect(()=>{showMenu(false);const path=route.slice(1).split('/')[0] as View;setView(nav.some(([k])=>k===path)||path==='lesson'||path==='sources'?path:'curriculum');window.scrollTo(0,0)},[route]);
+ useEffect(()=>{showMenu(false);const path=route.slice(1).split('/')[0] as View;setView(nav.some(([k])=>k===path)||path==='lesson'||path==='sources'||['login','register','change'].includes(path)?path:'curriculum');window.scrollTo(0,0)},[route]);
  const speech=useSpeech(voice,speed);
- useEffect(()=>{Promise.all([api<Course>('course'),api<State>('state')]).then(([c,s])=>{setCourse(c);setState(s);}).catch(e=>setError(e.message));},[]);
+ useEffect(()=>{Promise.all([api<Course>('course'),api<State>('state')]).then(([c,s])=>{bindSession(s.viewer.key);setCourse(c);setState(s);}).catch(e=>setError(e.message));},[]);
  useEffect(()=>{
   let live=true;
-  const refresh=()=>{void api<State>('state').then(fresh=>{if(live)setState(old=>!old||(fresh.revision??0)>=(old.revision??0)?fresh:old)}).catch(()=>{})};
+  const refresh=()=>{void api<State>('state').then(fresh=>{if(live)bindSession(fresh.viewer.key);if(live)setState(old=>!old||(fresh.revision??0)>=(old.revision??0)?fresh:old)}).catch(()=>{})};
   window.addEventListener('focus',refresh);
-  if(view==='progress'||view==='trainer')refresh();
+  if(state&&(view==='progress'||view==='trainer'))refresh();
   return ()=>{live=false;window.removeEventListener('focus',refresh)};
  },[view]);
  useEffect(()=>{localStorage.setItem('lux-prefs',JSON.stringify({voice,speed,originals}));},[voice,speed,originals]);
  const update=async(promise:Promise<State>)=>{try{const next=await promise;setState(previous=>!previous||(next.revision||0)>=(previous.revision||0)?next:previous);}catch(e){setError((e as Error).message);throw e;}};
  if(!course||!state)return <div className="startup"><BookOpen size={36}/><h1>Schwätz mat mir</h1><p>{error||'Открываем ваш курс…'}</p>{error&&<button className="button primary" onClick={()=>location.reload()}>Попробовать ещё раз</button>}</div>;
 
+ const login=state.viewer.login;
+ const protectedPage=!login&&locked(view);
  const [,lessonId,number]=route.slice(1).split('/');
  const lesson=course.lessons.find(l=>l.id===lessonId)||course.lessons[0];
  const step=Number.isInteger(+number)&&lesson.blocks[+number]?+number:0;
@@ -77,7 +82,7 @@ function App(){
  const round=async(kind:string,action:string,id?:string,remembered?:boolean)=>{
   try{await update(send('round',{lessonId:lesson.id,kind,action,id,remembered}));}
   catch(e){
-   const current=await api<State>('state');
+   const current=await api<State>('state');bindSession(current.viewer.key);
    setState(current);
    const saved=current.rounds?.[lesson.id]?.[kind as 'recap'|'mix'];
    if(saved&&(action==='start'||(id&&saved.ids.slice(0,saved.answers.length).includes(id)))){setError('');return}
@@ -86,10 +91,14 @@ function App(){
  };
  const practice={course,speech,record,review,
   write:(id:string,answer:string,reveal:boolean)=>update(send('homework',{lessonId:lesson.id,id,answer,reveal})),next:()=>advance(),skip:()=>advance(true),nextName:lesson.blocks[nextIndex]?.title,round};
- return <div className="edition"><header className="mast"><button className="logotype" onClick={()=>navigate('curriculum')}>Schwätz mat mir</button><button className="mobile-toggle" aria-expanded={menu} aria-controls="course-nav" onClick={()=>showMenu(!menu)}>{menu?<X size={19}/>:<Menu size={19}/>}Меню</button><nav id="course-nav" className={menu?'open':''}>{nav.map(([key,label],i)=><React.Fragment key={key}>{i?<span className="nav-comma">, </span>:null}<button aria-current={key===view||(key==='curriculum'&&view==='lesson')?'page':undefined} onClick={()=>navigate(key)}>{label}</button></React.Fragment>)}</nav><button className="preferences" onClick={()=>{showMenu(false);setSettings(true)}}>{originals?'Звук · LOD':'Звук ↗'}</button></header>
+ return <div className="edition"><header className="mast"><button className="logotype" onClick={()=>navigate('curriculum')}>Schwätz mat mir</button><button className="mobile-toggle" aria-expanded={menu} aria-controls="course-nav" onClick={()=>showMenu(!menu)}>{menu?<X size={19}/>:<Menu size={19}/>}Меню</button><nav id="course-nav" className={menu?'open':''}>{nav.map(([key,label],i)=><React.Fragment key={key}>{i?<span className="nav-comma">, </span>:null}<button disabled={!login&&locked(key)} title={!login&&locked(key)?'Доступно после входа':undefined} aria-current={key===view||(key==='curriculum'&&view==='lesson')?'page':undefined} onClick={()=>navigate(key)}>{!login&&locked(key)&&<><LockKeyhole size={12} aria-label="После входа"/> </>}{label}</button></React.Fragment>)}
+ {!login&&<><span className="nav-comma">, </span><button className="access-nav" onClick={()=>navigate('login')}>Войти</button></>}</nav><button className="preferences" onClick={()=>{showMenu(false);setSettings(true)}}>{originals?'Звук · LOD':'Звук ↗'}</button></header>
  {error&&<div role="alert" className="global-error">{error} <button className="link" onClick={()=>location.reload()}>Загрузить сохранённое место</button><button onClick={()=>setError('')} aria-label="Закрыть ошибку"><X size={16}/></button></div>}
  {notice&&<div className="notice" role="status">{notice}<button onClick={()=>announce('')} aria-label="Закрыть сообщение">×</button></div>}
  <main>
+ {!login&&view==='curriculum'&&<div className="guest"><span>Уроки открыты всем. Гостевой прогресс временный.</span><a href="#login">Войти</a><a href="#register">Создать кабинет</a></div>}
+ {(protectedPage||view==='login'||view==='register'||view==='change')&&(login&&view!=='change'?<div className="guest">{login}<a href="#progress">Личный кабинет →</a><SignOut/></div>:<Access key={view} login={login} mode={login?'change':view==='register'?'register':'login'}/>)}
+ {login&&view==='progress'&&<div className="session-actions"><strong>{login}</strong><a href="#change">Сменить пароль</a><SignOut/></div>}
  {view==='curriculum'&&<Archive course={course} state={state} open={openLesson}/>}
  {view==='lesson'&&<Book key={lesson.id+':'+step} l={lesson} step={step} state={state} open={openLesson} home={()=>navigate('curriculum')} p={practice}/>}
  {view==='lectures'&&<div className="wide-page"><PageHeader eyebrow="Lëtzebuergesch · A1" title="Вступления к урокам" subtitle="Голос Maxine · синтез речи. Сначала послушайте вступление. Следите за словами и ответьте вслух во время паузы. Перевод можно переключить или скрыть."/>
@@ -98,13 +107,13 @@ function App(){
    {view==='speaking'&&<div className="wide-page narrow"><PageHeader eyebrow="Sproochmaschinn" title="Практика вслух" subtitle="Введите фразу, послушайте её и повторите вслух. Можно записать себя и сравнить с образцом."/><Playground speech={speech}/></div>}
    {view==='dictionary'&&route==='#dictionary/sounds'&&<SoundIndex course={course} speech={speech}/>}
    {view==='dictionary'&&route!=='#dictionary/sounds'&&<div className="wide-page"><PageHeader eyebrow="Личный словарь · LOD" title="Словарь LOD" subtitle="Проверьте написание, перевод и произношение в официальном словаре. В разделе «Произношение по урокам» можно найти оригинальные записи и посмотреть, где остался синтез."/><a className="button outline" href="#dictionary/sounds">Произношение по урокам →</a><Dictionary course={course} speech={speech}/></div>}
-   {view==='trainer'&&<Trainer course={course} state={state} review={review} speech={speech} open={openLesson}/>}
-   {view==='review'&&<div className="wide-page narrow"><PageHeader eyebrow="Интервальное повторение" title="Карточки" subtitle="Здесь только материал из пройденных блоков. Повторения через 1, 3, 7, 14 и 30 дней."/><ReviewCards key={route} initial={route.split('/')[1]} course={course} state={state} speech={speech} onReview={(id,remembered)=>update(send('review',{id,remembered}))}/></div>}
-   {view==='progress'&&<Account course={course} state={state} open={openLesson} review={(difficult,today)=>navigate(today?'review':difficult?'review/hard':'review/all')} settings={()=>setSettings(true)}/>}
+   {login&&view==='trainer'&&<Trainer course={course} state={state} review={review} speech={speech} open={openLesson}/>}
+   {login&&view==='review'&&<div className="wide-page narrow"><PageHeader eyebrow="Интервальное повторение" title="Карточки" subtitle="Здесь только материал из пройденных блоков. Повторения через 1, 3, 7, 14 и 30 дней."/><ReviewCards key={route} initial={route.split('/')[1]} course={course} state={state} speech={speech} onReview={(id,remembered)=>update(send('review',{id,remembered}))}/></div>}
+   {login&&view==='progress'&&<Account course={course} state={state} open={openLesson} review={(difficult,today)=>navigate(today?'review':difficult?'review/hard':'review/all')} settings={()=>setSettings(true)}/>}
    {view==='sources'&&<div className="wide-page"><PageHeader eyebrow="Источники курса · A1" title="Откуда берётся каждый урок." subtitle="Отдельно отмечаем проверенные подключения, ограничения и работу, которая ещё впереди."/><div className="source-banner"><ShieldCheck/><div><strong>Речь настоящая. Оценки произношения нет.</strong><p>TTS и ASR подключены к ZLS. Совпадение расшифровки с образцом не оценивает звуки, ударение или интонацию.</p></div></div><div className="source-grid">{course.sources.map(s=><article className="source-card" key={s.id}><span className="eyebrow">{s.state}</span><h2>{s.name}</h2><p>{s.scope}</p><small>{s.license}</small><a href={s.url} target="_blank" rel="noreferrer">Открыть источник<ExternalLink size={14}/></a></article>)}</div><div className="remaining"><h2>Что проверим на практике</h2><p>Текущая версия охватывает темы первых двух глав: микротексты, карточки и практику вслух. Все упражнения исходного учебника пока не перенесены. Следующие проверки — удобство на вашем смартфоне, качество озвучки и полезность повторения. Фонетические баллы и сложный AI-диалог исключены из MVP по вашему выбору. Главы 3–6 добавим после проверки этой версии.</p></div></div>}
 
  </main><footer className="colophon"><button onClick={()=>navigate('curriculum')}>Schwätz mat mir ↑</button><button onClick={()=>navigate('sources')}>Источники и доступ</button><button onClick={()=>setSettings(true)}>Настройки</button></footer>
-  {settings&&<div className="modal-backdrop" onClick={()=>setSettings(false)}><section className="settings-modal" role="dialog" aria-modal="true" aria-label="Настройки" onClick={e=>e.stopPropagation()}><button autoFocus className="modal-close icon-button" aria-label="Закрыть настройки" onClick={()=>setSettings(false)}><X/></button><h2>Звук и данные</h2><p className="microcopy">Фразы уроков озвучивает Sproochmaschinn. Ссылки LOD помогают сверить отдельные слова и формы.</p><label>Голос в упражнениях<select disabled={originals} value={voice} onChange={e=>{speech.stop();setVoice(e.target.value);}}><option value="maxine">Maxine · женский</option><option value="max">Max · мужской</option><option value="claude">Claude · мужской</option></select></label><label>Скорость воспроизведения<select value={speed} onChange={e=>{speech.stop();setSpeed(Number(e.target.value));}}><option value={1}>Обычная · 1×</option><option value={0.8}>Медленнее · 0,8×</option><option value={0.65}>Очень медленно · 0,65×</option></select></label><p className="microcopy">Голос можно выбрать для обычных упражнений. В диалогах каждый говорит своим голосом. Вступления и итоги читает Maxine.</p><hr/><h3>Ваши данные</h3><p>Прогресс сохраняется в локальной базе. Голосовые записи остаются в текущей вкладке до удаления или перехода к другому шагу. Известные фразы урока могут кешироваться на 30 дней.</p><div className="settings-actions"><a className="button outline" href="./api/export" download>Скачать прогресс</a><button className="button outline" onClick={async()=>{try{await api('audio-cache',{method:'DELETE'});setError('');setSettings(false);}catch(e){setError((e as Error).message);}}}>Удалить кеш озвучки</button><details className="delete-confirm"><summary>Удалить весь прогресс</summary><p>Удалятся результаты заданий, отметки карточек и сохранённое место во всех уроках. Записи вступлений и сам курс останутся. Действие нельзя отменить.</p><button className="button danger" disabled={resetting} onClick={resetProgress}>{resetting?'Сбрасываем…':'Удалить мои данные'}</button></details></div></section></div>}
+  {settings&&<div className="modal-backdrop" onClick={()=>setSettings(false)}><section className="settings-modal" role="dialog" aria-modal="true" aria-label="Настройки" onClick={e=>e.stopPropagation()}><button autoFocus className="modal-close icon-button" aria-label="Закрыть настройки" onClick={()=>setSettings(false)}><X/></button><h2>Звук и данные</h2><p className="microcopy">Фразы уроков озвучивает Sproochmaschinn. Ссылки LOD помогают сверить отдельные слова и формы.</p><label>Голос в упражнениях<select disabled={originals} value={voice} onChange={e=>{speech.stop();setVoice(e.target.value);}}><option value="maxine">Maxine · женский</option><option value="max">Max · мужской</option><option value="claude">Claude · мужской</option></select></label><label>Скорость воспроизведения<select value={speed} onChange={e=>{speech.stop();setSpeed(Number(e.target.value));}}><option value={1}>Обычная · 1×</option><option value={0.8}>Медленнее · 0,8×</option><option value={0.65}>Очень медленно · 0,65×</option></select></label><p className="microcopy">Голос можно выбрать для обычных упражнений. В диалогах каждый говорит своим голосом. Вступления и итоги читает Maxine.</p><hr/><h3>Ваши данные</h3><p>{login?'Прогресс сохраняется в вашем кабинете.':'Гостевые занятия временные. Зарегистрируйтесь, чтобы сохранить их.'} Записи вашего голоса остаются в текущей вкладке до удаления или перехода к другому шагу.</p>{login?<div className="settings-actions"><a className="button outline" href="./api/export" download>Скачать прогресс</a><details className="delete-confirm"><summary>Удалить весь прогресс</summary><p>Удалятся результаты заданий, отметки карточек и сохранённое место во всех уроках. Записи вступлений и сам курс останутся. Действие нельзя отменить.</p><button className="button danger" disabled={resetting} onClick={resetProgress}>{resetting?'Сбрасываем…':'Удалить мои данные'}</button></details><SignOut/></div>:<div className="action-row"><button className="link" onClick={()=>{setSettings(false);navigate('register')}}>Создать кабинет</button><button className="link" onClick={()=>{setSettings(false);navigate('login')}}>Войти</button></div>}</section></div>}
  </div>;
 }
 

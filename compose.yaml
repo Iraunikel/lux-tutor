@@ -5,6 +5,7 @@ services:
       - "127.0.0.1:4317:4317"
     environment:
       PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://127.0.0.1:4317}
+      COOKIE_PATH: ${COOKIE_PATH:-/}
     volumes:
       - tutor-data:/app/data
     restart: unless-stopped

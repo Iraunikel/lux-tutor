@@ -11,6 +11,7 @@ FROM node:24-bookworm-slim
 WORKDIR /app
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=4317 DATA_DIR=/app/data
 COPY --from=build /app/dist ./dist
+COPY --from=build /app/node_modules/bcryptjs ./node_modules/bcryptjs
 COPY server ./server
 COPY content ./content
 RUN mkdir -p /app/data && chown -R node:node /app

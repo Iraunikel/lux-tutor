@@ -15,8 +15,24 @@ test('Local API validates writes, persists retrieval separately from grammar, an
   child.stdout.on('data',chunk=>{buffer+=chunk;const match=buffer.match(/Local: (http:\/\/[^\s]+)/);if(match){clearTimeout(timer);resolve(match[1]);}});
   child.once('error',reject);child.once('exit',code=>{if(code)reject(new Error('Server exited: '+stderr));});
  });
+ let cookie='',key='';
+ const fetch=async(url,options={})=>{
+  const result=await globalThis.fetch(url,{...options,headers:{cookie,'X-Course-Session':key,...options.headers}});
+  const set=result.headers.get('set-cookie');
+  if(set)cookie=set.split(';')[0];
+  return result;
+ };
+ const who=async()=>{const s=await(await fetch(base+'/api/state')).json();key=s.viewer.key;return s};
  const post=(path,value,extra={})=>fetch(base+'/api/'+path,{method:'POST',headers:{'Content-Type':'application/json',...extra},body:JSON.stringify(value)});
  try{
+  assert.equal((await who()).viewer.login,null);
+  assert.equal((await fetch(base+'/api/export')).status,401);
+  assert.equal((await fetch(base+'/api/state',{method:'DELETE'})).status,401);
+  assert.equal((await post('studied',{lessonId:'moien',step:1},{'X-Course-Session':'stale'})).status,403);
+  const credentials={login:'Alice.1',password:'only a local test fixture'};
+  assert.equal((await post('auth/register',{...credentials,login:'ira'})).status,409);
+  assert.equal((await post('auth/register',credentials)).status,200);
+  assert.equal((await who()).viewer.login,'alice.1');
   const response=await fetch(base+'/api/course');assert.equal(response.status,200);const c=await response.json();assert.equal(c.cards.length,768);
   for(const t of c.microtexts.filter(t=>t.dialogue)){
    const response=await fetch(base+'/lectures/'+t.dialogue+'-dialogue.mp3',{headers:{Range:'bytes=0-31'}});
@@ -115,5 +131,23 @@ test('Local API validates writes, persists retrieval separately from grammar, an
   const resumed=await(await post('studied',{lessonId:'moien',step:1})).json();
   assert.ok(resumed.revision>reset.revision);
   assert.deepEqual(resumed.completed,{moien:[1]});
+  const expired=cookie;
+  assert.equal((await post('auth/logout',{})).status,200);
+  assert.equal((await globalThis.fetch(base+'/api/export',{headers:{cookie:expired}})).status,401);
+  assert.deepEqual((await who()).reviews,{});
+  assert.equal((await post('studied',{lessonId:'alphabet',step:1})).status,200);
+  assert.deepEqual((await (await globalThis.fetch(base+'/api/state')).json()).completed,undefined);
+  assert.equal((await post('auth/register',{...credentials,login:'alice.1'})).status,409);
+  assert.equal((await post('auth/register',{...credentials,login:'bob'})).status,200);
+  assert.deepEqual((await who()).completed,{alphabet:[1]});
+  await post('auth/logout',{});await who();
+  assert.equal((await post('auth/login',{...credentials,password:'wrong password'})).status,401);
+  assert.equal((await post('auth/login',credentials)).status,200);
+  assert.deepEqual((await who()).completed,{moien:[1]});
+  assert.equal((await post('auth/change',{current:credentials.password,password:'a second test password'})).status,200);
+  await who();await post('auth/logout',{});await who();
+  assert.equal((await post('auth/login',credentials)).status,401);
+  assert.equal((await post('auth/login',{...credentials,password:'a second test password'})).status,200);
+  assert.deepEqual((await who()).completed,{moien:[1]});
  }finally{child.kill('SIGTERM');await once(child,'exit');rmSync(dir,{recursive:true,force:true});}
 });
