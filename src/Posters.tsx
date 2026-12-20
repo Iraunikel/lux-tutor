@@ -1,3 +1,4 @@
+import {UnitPoster} from './UnitPoster';
 import {useId} from 'react';
 import type {Lesson} from './types';
 const ink='#141413',paper='#f2efe5',red='#ff4228',blue='#193cdb',pink='#ff93c4',yellow='#ffda13';
@@ -103,5 +104,5 @@ export function Poster({lesson:l}:{lesson:Lesson}){
   family:'Семейный портрет Анны, её мужа и двоих детей',
   festivals:'23 июня — Национальный день Люксембурга'
  };
- return <svg className="poster" viewBox="0 0 300 406" role="img" aria-label={descriptions[l.id]??l.subtitle}><defs><pattern id={uid} width="4" height="4" patternUnits="userSpaceOnUse">{dot(2,2,.81,'#777')}</pattern></defs>{art()}</svg>
+ return <svg className="poster" viewBox="0 0 300 406" role="img" aria-label={descriptions[l.id]??l.subtitle}><defs><pattern id={uid} width="4" height="4" patternUnits="userSpaceOnUse">{dot(2,2,.81,'#777')}</pattern></defs>{l.chapter>2?<UnitPoster lesson={l}/>:art()}</svg>
 }

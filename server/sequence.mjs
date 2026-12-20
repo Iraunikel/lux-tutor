@@ -48,6 +48,19 @@ export function makeDeck(course,s,l,kind){
  }
  if(kind!=='mix')return [];
  // Include other lessons only when their material has actually been studied.
+ if(l.reviewChapters){
+  // Balance cumulative reviews across chapters the learner actually visited.
+  const pools=l.reviewChapters.map(ch=>rank(course.lessons.filter(t=>t.chapter===ch).flatMap(t=>eligible(course,s,t))));
+  const deck=new Set();
+  for(const kind of ['grammar','phrase'])for(const pool of pools){
+   const id=pool.find(id=>byId.get(id).kind===kind&&!deck.has(id));
+   if(id)deck.add(id);
+  }
+  for(let i=0;deck.size<12&&pools.some(pool=>pool.length>i);i++){
+   for(const pool of pools)if(pool[i]&&deck.size<12)deck.add(pool[i]);
+  }
+  return [...deck];
+ }
  const others=course.lessons.filter(t=>t.id!==l.id).map(t=>rank(eligible(course,s,t))).filter(a=>a.length);
  const fresh=rank(own.filter(id=>!recent.includes(id)));
  const used=new Set();

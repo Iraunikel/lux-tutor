@@ -1,5 +1,21 @@
 // Present indicative. The two uses of person 5 are separate for a beginner.
 const verbs={
+ 'schaffen':['работать','schaffen schaffs schafft schaffen schafft schaffen'],
+ 'fueren':['ехать','fueren fiers fiert fueren fuert fueren'],
+ 'sichen':['искать','sichen sichs sicht sichen sicht sichen'],
+ 'ufänken':['начинать','fänken fänks fänkt fänken fänkt fänken','un'],
+ 'ophalen':['заканчивать','halen häls hält halen haalt halen','op'],
+ 'huelen':['брать','huelen hëls hëlt huelen huelt huelen'],
+ 'maachen':['делать','maachen méchs mécht maachen maacht maachen'],
+ 'drénken':['пить','drénken drénks drénkt drénken drénkt drénken'],
+ 'iessen':['есть','iessen ëss ësst iessen iesst iessen'],
+ 'liesen':['читать','liesen lies liest liesen liest liesen'],
+ 'spillen':['играть','spillen spills spillt spillen spillt spillen'],
+ 'kréien':['получать','kréien kriss kritt kréien kritt kréien'],
+ 'kaschten':['стоить','kaschten kaschts kascht kaschten kascht kaschten'],
+ 'brauchen':['нуждаться','brauch brauchs brauch brauchen braucht brauchen'],
+ 'bestueden':['вступать в брак','bestueden bestiits bestit bestueden bestuet bestueden'],
+ 'fannen':['находить, считать','fannen fënns fënnt fannen fannt fannen'],
  'kënnen':['мочь','kann kanns kann kënnen kënnt kënnen'],
  'goen':['идти','ginn gees geet ginn gitt ginn'],
  'heeschen':['зваться','heeschen heeschs heescht heeschen heescht heeschen'],
@@ -39,12 +55,12 @@ const context={
  numbers:['Круглый десяток','drësseg','Тридцать. Нет единиц, поэтому не нужна связка an.'],
  festivals:['Другой месяц','de sechste Juni','Шестое июня. Перед j конечное n у числительного опускается.'],
 };
-export function addParadigms(l){
+export function addParadigms(l,selection=focus[l.id]){
  if(context[l.id])l.structure.forms.push([...context[l.id],true]);
- l.paradigms=(focus[l.id]||[]).map(([verb,active,note,withPast])=>{
-  const [meaning,list]=verbs[verb],forms=list.split(' ');
+ l.paradigms=(selection||[]).map(([verb,active,note,withPast])=>{
+  const [meaning,list,tail]=verbs[verb],forms=list.split(' ');
   return {verb,meaning,note,rows:people.map(([person,ru,index],i)=>({
-   person,ru,present:forms[index],past:withPast?past[index]:undefined,active:active.includes(String(i+1))
+   person,ru,present:forms[index]+(tail?' … '+tail:verb==='bestueden'?' '+['mech','dech','sech','eis','iech','sech','Iech'][i]:''),past:withPast?past[index]:undefined,active:active.includes(String(i+1))
   }))};
  });
 }

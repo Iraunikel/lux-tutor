@@ -17,7 +17,7 @@ test('Local API validates writes, persists retrieval separately from grammar, an
  });
  const post=(path,value,extra={})=>fetch(base+'/api/'+path,{method:'POST',headers:{'Content-Type':'application/json',...extra},body:JSON.stringify(value)});
  try{
-  const response=await fetch(base+'/api/course');assert.equal(response.status,200);const c=await response.json();assert.equal(c.cards.length,372);
+  const response=await fetch(base+'/api/course');assert.equal(response.status,200);const c=await response.json();assert.equal(c.cards.length,768);
   for(const l of c.lessons){
    const media=await fetch(base+'/lectures/'+l.id+'.mp3',{headers:{Range:'bytes=0-31'}});
    assert.equal(media.status,206);assert.equal(media.headers.get('content-type'),'audio/mpeg');
@@ -25,6 +25,11 @@ test('Local API validates writes, persists retrieval separately from grammar, an
    assert.equal(Buffer.from(await media.arrayBuffer()).subarray(0,3).toString(),'ID3');
   }
   for(const lesson of c.lessons){
+  if(lesson.study.clip){
+   const audio=await fetch(base+'/lectures/'+lesson.study.clip+'.mp3',{headers:{Range:'bytes=0-31'}});
+   assert.equal(audio.status,206,lesson.id);
+   assert.equal(Buffer.from(await audio.arrayBuffer()).subarray(0,3).toString(),'ID3');
+  }
   const ending=await fetch(base+'/lectures/'+lesson.id+'-recap.mp3',{headers:{Range:'bytes=0-31'}});
   assert.equal(ending.status,206);
   assert.equal(ending.headers.get('content-type'),'audio/mpeg');

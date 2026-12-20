@@ -1,3 +1,4 @@
+import {extendCourse} from './units.mjs';
 import {addParadigms} from './paradigms.mjs';
 import {structure} from './structures.mjs';
 import {turns} from './turns.mjs';
@@ -84,19 +85,19 @@ export const roadmap=[
  {chapter:0,title:'Перед первым занятием',range:'стр. 5',topics:[['cours','Sprooch am Cours','5']]},
  {chapter:1,title:'Знакомиться и рассказывать о себе',range:'стр. 8–21',topics:[['moien','Moien an Äddi','8–9'],['feeling','Wéi geet et?','10'],['name','Wéi heescht Dir?','11'],['alphabet','D’Alphabet','12'],['who','Wien ass dat? · n-Reegel','13'],['origin','Vu wou kommt Dir? · Faarwen','14–15'],['languages','Länner, Leit a Sproochen','16–17'],['school','An der Sproocheschoul','18'],['overview1','Op ee Bléck','19'],['country','D’Land Lëtzebuerg','20–21']]},
  {chapter:2,title:'Числа, даты и личные данные',range:'стр. 22–35',topics:[['seasons','1, 2, 3… · Joreszäiten','22–23'],['numbers','D’Zuelen','24'],['phone','Wéi ass d’Telefonsnummer?','25'],['days','Wat fir en Dag ass haut?','26'],['birthday','Wéini hutt Dir Gebuertsdag?','27'],['address','Wou wunnt Dir?','28'],['email','Wéi ass Är E-Mail-Adress?','29'],['family','Sidd Dir bestuet? · ue–ou–o','30–31'],['citizen','Um Bierger-Center','32'],['overview2','Op ee Bléck','33'],['festivals','Fester a Feierdeeg zu Lëtzebuerg','34–35']]},
- {chapter:3,title:'Op der Aarbecht',range:'После проверки MVP',topics:[]},
- {chapter:4,title:'Aarbecht a Fräizäit',range:'После проверки MVP',topics:[]},
- {chapter:5,title:'Am Supermarché',range:'После проверки MVP',topics:[]},
- {chapter:6,title:'Famill a Frënn',range:'После проверки MVP',topics:[]}
+ {chapter:3,title:'Op der Aarbecht',range:'стр. 36–49',topics:[]},
+ {chapter:4,title:'Aarbecht a Fräizäit',range:'стр. 50–67',topics:[]},
+ {chapter:5,title:'Am Supermarché',range:'стр. 68–81',topics:[]},
+ {chapter:6,title:'Famill a Frënn',range:'стр. 82–99',topics:[]}
 ];
 
 export const sourceCatalog=[
- {id:'book',name:'Ваш учебник INLL A1',state:'Скан доступен и просмотрен',scope:'Ваш PDF: 71 разворот. Страница 5 и страницы 8–35 просмотрены визуально. Порядок тем совпадает с текущей редакцией, в скане есть старая орфография. Используем актуальное написание и оригинальные цифровые упражнения. Полная поупражненная сверка ещё не завершена.',url:'https://sdl.inll.lu/wp-content/uploads/2026/12/SDL-A1-2026-site.pdf',license:'Личный учебный скан; страницы не включены в приложение. Ссылка ведёт на текущую официальную редакцию.'},
+ {id:'book',name:'Ваш учебник INLL A1',state:'Скан доступен и просмотрен',scope:'Введение и главы 1–6. Новые занятия следуют темам страниц 36–99 официального издания. Упражнения и диалоги адаптированы для самостоятельного обучения. Справочные приложения не выделены в уроки.',url:'https://sdl.inll.lu/wp-content/uploads/2026/12/SDL-A1-2026-site.pdf',license:'Личный учебный скан; страницы не включены в приложение. Ссылка ведёт на текущую официальную редакцию.'},
  {id:'commentary',name:'INLL Commentaire 2017–2021',state:'Прочитан официальный PDF',scope:'Приоритет устной речи; подготовка → понимание → практика → перенос в личную ситуацию; раздельное развитие рецептивных и продуктивных навыков.',url:'https://sdl.inll.lu/wp-content/uploads/2023/03/inl-a1_2021-commentaire-1.1.pdf',license:'Официальная публикация; открытая лицензия не обнаружена'},
  {id:'speech',name:'Sproochmaschinn',state:'Реальные TTS и ASR проверены',scope:'Сессия без API-ключа. Голоса Claude, Max, Maxine. Распознавание в режиме verbatim. Фонетическая оценка не предоставляется.',url:'https://sproochmaschinn.lu/',license:'API — некоммерческое использование. 10 TTS запросов в минуту на сессию.'},
  {id:'lod',name:'LOD · словарь и аудио',state:'API и запись слова проверены',scope:'Написание, IPA, переводы, формы и грамматика из статьи. Данные API — CC0. Для аудио примеров нужно отдельно проверять набор и лицензию; они здесь не импортируются.',url:'https://data.public.lu/en/datasets/letzebuerger-online-dictionnaire-lod-linguistesch-daten/',license:'Данные CC0; примеры: женский голос CC0, мужской CC BY-NC'},
  {id:'llo',name:'LLO · программа A1',state:'Алфавит и каталог проверены',scope:'16 тематических блоков A1. Алфавит: видео и четыре упражнения. Дополнительные занятия открываются на LLO. Основные задания доступны прямо в курсе. Встраивание не подтверждено.',url:'https://llo.lu/en/learn/PROGRESS_IN_THE_LANGUAGE_LB_LU/A1',license:'Копирование запрещено без письменного разрешения; только ссылки'},
- {id:'inll-audio',name:'INLL · аудио и дополнительные задания',state:'Каталог глав 1–2 проверен',scope:'Глава 1: аудио 01–32; глава 2: 33–61. Есть Zousazmaterial и ответы. Транскрипции — в конце учебника. Прямая публикация копий не разрешена.',url:inll,license:'Записи загружаются напрямую с сайта INLL по нажатию. Копии в приложение не включены.'},
+ {id:'inll-audio',name:'INLL · аудио и дополнительные задания',state:'Проверены каталоги шести глав',scope:'В главах 3–6 доступно 37 дополнительных записей INLL. В основных упражнениях этих глав звучат авторские диалоги Maxine. Есть Zousazmaterial и ответы. Транскрипции — в конце учебника. Прямая публикация копий не разрешена.',url:inll,license:'Записи загружаются напрямую с сайта INLL по нажатию. Копии в приложение не включены.'},
  {id:'lod-mcp',name:'LOD-MCP · OpenSprooch',state:'Код проверен, сервер не установлен',scope:'Сторонняя MIT-обёртка над официальным LOD API. В приложении используется прямой REST API; установка MCP не нужна.',url:'https://github.com/OpenSprooch/lod-mcp',license:'MIT (код обёртки)'},
  {id:'models',name:'Локальные речевые модели ZLS',state:'Model cards проверены',scope:'Max: CC BY-NC 4.0; Maxine: MIT; Whisper Luxembourgish: MIT. Coqui/Synthesizer и faster-whisper/CTranslate2. Минимальная RAM/VRAM не указана; локальный запуск и производительность не проверены.',url:'https://huggingface.co/ZLSCompLing',license:'Лицензия зависит от модели'}
 ];
@@ -107,9 +108,13 @@ prepareLessons(lessons,alphabet,microtexts);lessons.forEach(guide);lessons.forEa
 for(const l of lessons){addParadigms(l);l.introduction=introductions[l.id];l.timeline=timelines[l.id].map((t,i)=>({...t,prompt:turns[l.id]?.[i+1]}));l.blocks[0].title="Вступление и план";}
 lessons.sort((a,b)=>parseInt(a.pages)-parseInt(b.pages));
 const seenCards=new Set();
-export const cards=[...lessons.flatMap(l=>l.phrases.map((p,i)=>({...p,id:`${l.id}:${i}`,kind:'phrase',lessonId:l.id,topic:l.title}))),...microtexts.flatMap(t=>t.lines.map((line,i)=>({...line,id:`text:${t.id}:${i}`,kind:'phrase',lessonId:t.lessonId,topic:t.title,term:line.lb,provenance:t.source})))].filter(p=>{const key=p.lb.toLocaleLowerCase('lb').replace(/[’‘]/g,"'");if(seenCards.has(key))return false;seenCards.add(key);return true;});
-cards.push(...grammar.flatMap(g=>g.checks.map((c,i)=>({id:`grammar:${g.id}:${i}`,kind:'grammar',lessonId:g.lessonIds[0],topic:g.title,lb:c.answer,ru:c.prompt,task:c.task,term:c.answer,provenance:{source:g.source,url:inll,license:'Original teaching exercise',verification:'Source-based example'}}))));
-for(const l of lessons)for(const block of l.blocks){
+export const cards=[];
+// Register each batch completely, including block-only phrases. Later units
+// can then reuse existing review IDs without stealing their progress.
+function registerCards(units,texts,rules){
+cards.push(...[...units.flatMap(l=>l.phrases.map((p,i)=>({...p,id:`${l.id}:${i}`,kind:'phrase',lessonId:l.id,topic:l.title}))),...texts.flatMap(t=>t.lines.map((line,i)=>({...line,id:`text:${t.id}:${i}`,kind:'phrase',lessonId:t.lessonId,topic:t.title,term:line.lb,provenance:t.source})))].filter(p=>{const key=p.lb.toLocaleLowerCase('lb').replace(/[’‘]/g,"'");if(seenCards.has(key))return false;seenCards.add(key);return true;}));
+cards.push(...rules.flatMap(g=>g.checks.map((c,i)=>({id:`grammar:${g.id}:${i}`,kind:'grammar',lessonId:g.lessonIds[0],topic:g.title,lb:c.answer,ru:c.prompt,task:c.task,term:c.answer,provenance:{source:g.source,url:inll,license:'Original teaching exercise',verification:'Source-based example'}}))));
+for(const l of units)for(const block of l.blocks){
  for(const item of block.items||[]){
   const key=item.lb.toLocaleLowerCase('lb');
   const letter=!!item.symbol;
@@ -117,10 +122,16 @@ for(const l of lessons)for(const block of l.blocks){
   if(!card){
    card={...item,id:letter?'letter:'+item.symbol:l.id+':extra:'+l.blocks.indexOf(block)+':'+block.items.indexOf(item),lessonId:l.id,topic:l.title,kind:'phrase',provenance,term:item.lb};
    cards.push(card);
+   if(!letter)seenCards.add(key.replace(/[’‘]/g,"'"));
   }
   item.cardId=card.id;
  }
 }
+}
+registerCards(lessons,microtexts,grammar);
+const counts=[lessons.length,microtexts.length,grammar.length];
+extendCourse({lessons,roadmap,microtexts,grammar,inll});
+registerCards(lessons.slice(counts[0]),microtexts.slice(counts[1]),grammar.slice(counts[2]));
 // A translation alone cannot distinguish synonymous constructions during mixed review.
 for(const c of cards){
  if(/^Mäin Numm ass (Anna|Tom)\.$/.test(c.lb))c.task='Представьтесь через «моё имя».';
@@ -129,4 +140,4 @@ for(const c of cards){
  if(c.lb==='Wéi heescht Dir?')c.task='Задайте вопрос с глаголом «зваться».';
  if(c.lb==='T, O, M.')c.task='Продиктуйте имя Tom названиями букв. Сверьте порядок букв.';
 }
-export const course={lessons,alphabet,roadmap,microtexts,grammar,cards,sources:sourceCatalog,stage:'learning-preview',note:'Лёгкий MVP: 22 темы, микротексты, карточки и практика вслух. После смысловых блоков — вспоминание и применение грамматики к новому примеру. Фонетические оценки и свободный AI-диалог не входят в текущий объём. Это не полная цифровая копия всех упражнений учебника.'};
+export const course={lessons,alphabet,roadmap,microtexts,grammar,cards,sources:sourceCatalog,stage:'learning-preview',note:'Курс A1 · 6 глав, микротексты, карточки и практика вслух. После смысловых блоков — вспоминание и применение грамматики к новому примеру. Фонетические оценки и свободный AI-диалог не входят в текущий объём. Это не полная цифровая копия всех упражнений учебника.'};

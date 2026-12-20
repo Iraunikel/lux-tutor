@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import {course} from '../content/course.mjs';
 import examples from '../src/recap-examples.json' with {type:'json'};
 import notes from '../src/reading-notes.json' with {type:'json'};
-import cues from '../src/recaps.json' with {type:'json'};
+import old from '../src/recaps.json' with {type:'json'};
+import more from '../src/closing-a1.json' with {type:'json'};
+const cues={...old,...more};
 
 test('Every lesson ends with bilingual prompts and two model answers',()=>{
  for(const {id} of course.lessons){
@@ -25,7 +27,7 @@ test('Reading notes cover vocabulary and each letter group after the first lesso
   for(const {items} of blocks){
    if(!items?.length)continue;
    const keys=items[0].symbol?[items[0].symbol]:items.map(x=>x.lb);
-   for(const k of keys)assert.ok(notes[id]?.[k]?.length>20,id+' / '+k);
+   for(const k of keys)assert.ok((notes[id]?.[k]??items.find(x=>x.lb===k)?.note)?.length>20,id+' / '+k);
   }
  }
 });

@@ -1,7 +1,9 @@
 import {useEffect,useRef,useState} from 'react';
 import {Volume2} from 'lucide-react';
 import type {useSpeech} from './useSpeech';
-import endings from './recaps.json';
+import originals from './recaps.json';
+import closing from './closing-a1.json';
+const endings={...originals,...closing};
 import reading from './reading-notes.json';
 import {recording} from './pronunciation';
 const glosses:Record<string,Record<string,string>>=reading;
@@ -23,8 +25,8 @@ const notes:Record<string,string>={
  'Hues du e Blat fir mech?':'Hues du — «у тебя есть?», e Blat — «лист», fir mech — «для меня». Blat пишется с прописной буквы, как и другие существительные.',
  'Kann ech eng Kopie kréien, wannechgelift?':'Kann ech — «могу я», eng Kopie — «копию», kréien — «получить». Здесь просьбу снова смягчает wannechgelift.'
 };
-export function Breakdown({text,speech,lesson}:{text:string;speech:Speech;lesson:string}){
- const hint=lesson==="cours"?notes[text]:glosses[lesson]?.[text];if(!hint)return null;
+export function Breakdown({text,speech,lesson,note}:{note?:string;text:string;speech:Speech;lesson:string}){
+ const hint=note??(lesson==="cours"?notes[text]:glosses[lesson]?.[text]);if(!hint)return null;
  const ref=text==='Schreift!'?text:text==='Kräizt un!'?'ukräizen':'';
  return <div className="read-help"><p>{hint}</p>
  {ref&&<div><button onClick={()=>speech.speak(ref,true)} disabled={speech.busy}><Volume2 size={15}/>LOD · {ref===text?'команда в предложении':'формы глагола'}</button>

@@ -17,7 +17,7 @@ export function exercises(course){
    const t=course.microtexts.find(x=>x.id===b.textId);
    add('story',t.question,t.options[t.answer],t.gloss,{passage:t.lines.map(x=>x.lb).join(' ')});
   }
-  if(b.kind==='lab')add(l.study.track?'listening':'dialogue',l.study.question,l.study.options[0],l.study.translation,{track:l.study.track,passage:l.study.passage});
+  if(b.kind==='lab')add(l.study.track||l.study.clip?'listening':'dialogue',l.study.question,l.study.options[0],l.study.translation,{track:l.study.track,clip:l.study.clip,passage:l.study.passage});
   if(b.kind==='talk')add('talk',l.study.task,l.plan.response,l.study.scene);
  });
  return rows;

@@ -31,7 +31,7 @@ export function Trainer({course,state,speech,review,open}:Props){
  <div className="trainer-row"><button className="link" onClick={()=>begin(null)}>← Тренажёр</button><span>{item?'Задание '+(answers.length+1)+' из '+ids.length:'Серия завершена'}</span></div>
  {item?<div key={item.id+':'+answers.length}>
  <h2>{topic(item)}</h2><p className="meta">{kinds[category(item)]} · {stat(item)}</p>
- {item.track?<><audio ref={track} preload="none" controls src={'https://sdl.inll.lu/wp-content/uploads/2023/03/Audio-'+String(item.track).padStart(2,'0')+'.mp3'} onPlay={()=>speech.stop()}/><small>Запись INLL № {item.track}</small></>:null}
+ {item.clip?<><audio ref={track} preload="none" controls src={'./lectures/'+item.clip+'.mp3'} onPlay={()=>speech.stop()}/><small>Диалог · Maxine · синтез речи</small></>:item.track?<><audio ref={track} preload="none" controls src={'https://sdl.inll.lu/wp-content/uploads/2023/03/Audio-'+String(item.track).padStart(2,'0')+'.mp3'} onPlay={()=>speech.stop()}/><small>Запись INLL № {item.track}</small></>:null}
  <RetrievalCard originals={speech.originals} card={item} onRate={rate} onSpeak={say} last={answers.length+1===ids.length} passage={item.passage}/>
  {(letters.err||speech.error)&&<p role="alert">{letters.err||speech.error}</p>}
  </div>:<><h1>{answers.filter(Boolean).length} из {answers.length}</h1><p>Столько раз вы вспомнили ответ без подсказки. Все отметки сохранены.</p>

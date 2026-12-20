@@ -35,16 +35,16 @@ test('Progress and review survive restart; clearing also removes the lesson audi
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
 
-test('All first-two-chapter topics have exercises, an oral task, source metadata, and grammar transfer checks',()=>{
- const ids=new Set(course.lessons.map(l=>l.id));assert.equal(ids.size,22);
- for(const ch of course.roadmap.filter(ch=>ch.chapter<=2))for(const [id]of ch.topics)assert.ok(ids.has(id),id);
+test('All six chapters’ topics have exercises, an oral task, source metadata, and grammar transfer checks',()=>{
+ const ids=new Set(course.lessons.map(l=>l.id));assert.equal(ids.size,62);
+ for(const ch of course.roadmap)for(const [id]of ch.topics)assert.ok(ids.has(id),id);
  for(const l of course.lessons){
   assert.ok(l.speaking.expected&&l.transfer.instruction&&l.sources.length,l.id);
   assert.ok(course.grammar.some(g=>g.lessonIds.includes(l.id)),`${l.id} missing grammar`);
   assert.equal(l.guided.tokens.slice().sort().join('|'),l.guided.answer.split(' ').sort().join('|'),l.id);
   for(const p of l.phrases)assert.ok(course.cards.some(c=>c.lb.toLocaleLowerCase('lb')===p.lb.toLocaleLowerCase('lb')),p.lb);
  }
- assert.equal(course.microtexts.length,24);assert.equal(course.cards.length,372);
+ assert.equal(course.microtexts.length,64);assert.equal(course.cards.filter(c=>course.lessons.slice(0,22).some(l=>l.id===c.lessonId)).length,372);
  assert.equal(new Set(course.cards.map(c=>c.id)).size,course.cards.length);
  for(const t of course.microtexts){assert.ok(ids.has(t.lessonId));assert.ok(t.lines.length>=3&&t.options[t.answer]);}
 });

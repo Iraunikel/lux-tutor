@@ -1,0 +1,3239 @@
+[
+  {
+    "id": "work",
+    "pages": "36–37",
+    "title": "Op der Aarbecht",
+    "subtitle": "Знакомство в пекарне",
+    "chapter": 3,
+    "topic": "schaffen · профессия и место работы",
+    "rule": "После Wat («что») и Wou («где») ставьте глагол, затем собеседника. С Dir нужна форма schafft, с du — schaffs. Перед b и k конечное n в sinn отпадает.",
+    "task": "Ответьте за пекаря. Назовите профессию и место работы.",
+    "focus": "schaffen:127",
+    "items": [
+      {
+        "lb": "Wat schafft Dir?",
+        "ru": "Кем Вы работаете?",
+        "note": "Wat запрашивает профессию. В начале schafft сочетание sch звучит близко к «ш».",
+        "gap": "schafft",
+        "prompt": "Wat ___ Dir?"
+      },
+      {
+        "lb": "Ech si Bäcker.",
+        "ru": "Я пекарь.",
+        "note": "После si называем профессию без артикля. В Bäcker сочетание ck передаёт один звук [k]."
+      },
+      {
+        "lb": "Wou schafft Dir?",
+        "ru": "Где Вы работаете?",
+        "note": "Wou спрашивает о месте. В ou два гласных звука соединяются в одном слоге."
+      },
+      {
+        "lb": "Ech schaffen an enger Bäckerei.",
+        "ru": "Я работаю в пекарне.",
+        "note": "An enger — «в» перед существительным женского рода. Перед an сохраняется n в schaffen."
+      },
+      {
+        "lb": "Wat schaffs du?",
+        "ru": "Кем ты работаешь?",
+        "note": "У schaffs перед du окончание -s. Двойная f читается как один согласный.",
+        "gap": "schaffs",
+        "prompt": "Wat ___ du?"
+      },
+      {
+        "lb": "Ech si Kach.",
+        "ru": "Я повар.",
+        "note": "У Kach на конце слышен звук, близкий к «х». Сравните существительное Kach и глагол kachen — «готовить»."
+      },
+      {
+        "lb": "Ech bake Brout.",
+        "ru": "Я пеку хлеб.",
+        "note": "Baken — «печь». Перед Brout произносим bake без конечного n."
+      },
+      {
+        "lb": "Ech verkafe Brout.",
+        "ru": "Я продаю хлеб.",
+        "note": "Verkafen значит «продавать». Перед b снова опускаем n. Послушайте Brout целиком."
+      }
+    ],
+    "question": "Wat ass de Mann vu Beruff?",
+    "gloss": "Кто этот мужчина по профессии? Выражение vu Beruff значит «по профессии».",
+    "options": [
+      "Bäcker",
+      "Kach",
+      "Dokter"
+    ],
+    "evidence": 1,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "За прилавком",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_DE_BERUFF_AN_D_AARBECHTSPLAZEN_PARTIE_1",
+      "De Beruff an d'Aarbechtsplazen"
+    ],
+    "more": "Чем занимается пекарь",
+    "prep": "Варианты профессий включают слово Dokter — «врач». Не путайте место Bäckerei и профессию Bäcker.",
+    "first": "Профессия",
+    "second": "Место работы",
+    "listenFor": "Узнайте на слух хотя бы одну профессию или действие на работе.",
+    "inllTrack": 62
+  },
+  {
+    "id": "jobs",
+    "pages": "38–39",
+    "title": "Wat schaffe si?",
+    "subtitle": "Профессии в магазине",
+    "chapter": 3,
+    "topic": "Названия профессий",
+    "rule": "У Verkeefer женская форма Verkeeferin. Бывают и другие пары, например Bäcker и Bäckesch. В обоих случаях перед профессией после ass артикль не нужен.",
+    "task": "Представьте Тома и Анну и назовите их профессии.",
+    "focus": "sinn:13",
+    "items": [
+      {
+        "lb": "Wat schafft den Tom?",
+        "ru": "Кем работает Том?",
+        "note": "Den перед именем Tom сохраняет n перед t. В schafft две f дают один звук."
+      },
+      {
+        "lb": "Hien ass Verkeefer.",
+        "ru": "Он продавец.",
+        "note": "Hien — «он». В Verkeefer две e обозначают долгий гласный.",
+        "gap": "Verkeefer",
+        "prompt": "Hien ass ___."
+      },
+      {
+        "lb": "A wat schafft d’Anna?",
+        "ru": "А кем работает Анна?",
+        "note": "A в начале связывает два вопроса. Перед именем Anna слышим короткое d."
+      },
+      {
+        "lb": "Si ass Verkeeferin.",
+        "ru": "Она продавщица.",
+        "note": "Si ass — «она». У слова Verkeeferin слышно дополнительное -in.",
+        "gap": "Verkeeferin",
+        "prompt": "Si ass ___."
+      },
+      {
+        "lb": "Hien ass Bäcker.",
+        "ru": "Он пекарь.",
+        "note": "Перед гласной в ass сохраняется n в hien."
+      },
+      {
+        "lb": "Si ass Bäckesch.",
+        "ru": "Она пекарь.",
+        "note": "В конце Bäckesch сочетание sch читается как один звук [ʃ]."
+      },
+      {
+        "lb": "Hie schafft als Coiffer.",
+        "ru": "Он работает парикмахером.",
+        "note": "Als вводит профессию. Перед sch слово hien теряет n."
+      },
+      {
+        "lb": "Si schafft als Coiffeuse.",
+        "ru": "Она работает парикмахером.",
+        "note": "Coiffer и Coiffeuse — заимствованная пара. Не добавляйте -in."
+      }
+    ],
+    "question": "Wat schafft d’Anna?",
+    "gloss": "Кем работает Анна? Найдите ответ именно про неё.",
+    "options": [
+      "Verkeeferin",
+      "Bäckesch",
+      "Coiffeuse"
+    ],
+    "evidence": 3,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "Два коллеги",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_DE_BERUFF_AN_D_AARBECHTSPLAZEN_PARTIE_1",
+      "De Beruff an d'Aarbechtsplazen"
+    ],
+    "more": "Ещё две пары профессий",
+    "first": "О Томе",
+    "second": "Об Анне",
+    "listenFor": "Назовите женскую форму одной из профессий из записи.",
+    "inllTrack": 63
+  },
+  {
+    "id": "places",
+    "pages": "40–41",
+    "title": "Wou schaffe si?",
+    "subtitle": "Кабинет, клиника или банк",
+    "chapter": 3,
+    "topic": "an, bei и op",
+    "rule": "An указывает на помещение, bei — на человека, у которого работают. С банком запомните op enger Bank. После этих предлогов здесь нужны engem или enger.",
+    "task": "Расскажите, где работаете вы и где работает ваш брат.",
+    "focus": "schaffen:137",
+    "items": [
+      {
+        "lb": "Wou schafft Dir dann?",
+        "ru": "А где же Вы работаете?",
+        "note": "Dann делает вопрос разговорным. В Wou слышен один слог."
+      },
+      {
+        "lb": "Ech schaffen an enger Klinick.",
+        "ru": "Я работаю в клинике.",
+        "note": "Klinick женского рода, поэтому an enger. В конце ck звучит как [k].",
+        "gap": "an",
+        "prompt": "Ech schaffen ___ enger Klinick."
+      },
+      {
+        "lb": "A wou schafft Äre Brudder?",
+        "ru": "А где работает Ваш брат?",
+        "note": "Äre — «Ваш». Перед b у формы Ären выпадает n."
+      },
+      {
+        "lb": "Hie schafft bei engem Dokter.",
+        "ru": "Он работает у врача.",
+        "note": "Bei — «у». Слово Dokter мужского рода, поэтому engem.",
+        "gap": "bei",
+        "prompt": "Hie schafft ___ engem Dokter."
+      },
+      {
+        "lb": "Si schafft op enger Bank.",
+        "ru": "Она работает в банке.",
+        "note": "Op enger Bank выучите вместе. В конце Bank сочетание nk сохраняет звук [k]."
+      },
+      {
+        "lb": "Ech schaffen an engem Buttek.",
+        "ru": "Я работаю в магазине.",
+        "note": "Buttek мужского рода. Перед an слышно конечное n в schaffen."
+      },
+      {
+        "lb": "Ech schaffen an enger Schoul.",
+        "ru": "Я работаю в школе.",
+        "note": "В начале Schoul сочетание sch передаёт один звук, ou — один слог."
+      },
+      {
+        "lb": "Ech schaffe bei enger Coiffeuse.",
+        "ru": "Я работаю у парикмахера.",
+        "note": "Перед bei исчезает n в schaffen. После bei с Coiffeuse употребляем enger."
+      }
+    ],
+    "question": "Wou schafft de Brudder?",
+    "gloss": "Где работает брат? Слушайте слова после schafft.",
+    "options": [
+      "bei engem Dokter",
+      "op enger Bank",
+      "an enger Schoul"
+    ],
+    "evidence": 3,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "У кого и где",
+    "llo": [
+      "LB_LU_A1_GRAMMAR_LOKAL_PREPOSITIOUNE_FIR_PERSOUNEN_A_PLAZEN_D_WIESSELPREPOSITIOUNEN_AN_OP_BEI_DATIV",
+      "Lokal Prepositioune fir Persounen a Plazen: D'Wiesselprepositiounen an, op, bei + Dativ"
+    ],
+    "more": "Банк, магазин и школа",
+    "first": "Где я работаю",
+    "second": "У кого работает брат",
+    "listenFor": "Уловите предлог перед местом работы и повторите всё сочетание.",
+    "inllTrack": 64
+  },
+  {
+    "id": "commute",
+    "pages": "42",
+    "title": "Wéi fuere si op d’Aarbecht?",
+    "subtitle": "Дорога на работу",
+    "chapter": 3,
+    "topic": "fueren и goen",
+    "rule": "Fueren означает передвижение на транспорте. У du меняется гласный в fiers. Для пешего пути говорим zu Fouss с глаголом goen. Mam объединяет mat и dem.",
+    "task": "Скажите, что едете на автобусе. Подтвердите, что иногда ходите пешком.",
+    "focus": "fueren:1237,goen:12",
+    "items": [
+      {
+        "lb": "Wéi fiers du op d’Aarbecht?",
+        "ru": "Как ты добираешься до работы?",
+        "note": "Wéi спрашивает о способе. В fiers слышим i, сравните с fueren.",
+        "gap": "fiers",
+        "prompt": "Wéi ___ du op d’Aarbecht?"
+      },
+      {
+        "lb": "Ech fuere mam Bus.",
+        "ru": "Я еду на автобусе.",
+        "note": "Перед mam у fueren исчезает конечное n. Mam Bus значит «на автобусе».",
+        "gap": "fuere",
+        "prompt": "Ech ___ mam Bus."
+      },
+      {
+        "lb": "Gees du och heiansdo zu Fouss?",
+        "ru": "Ты иногда ходишь и пешком?",
+        "note": "Heiansdo — «иногда». В Fouss две s обозначают один звук [s]."
+      },
+      {
+        "lb": "Jo, heiansdo ginn ech zu Fouss.",
+        "ru": "Да, иногда я иду пешком.",
+        "note": "После heiansdo идёт глагол ginn, затем ech. Перед гласной n остаётся."
+      },
+      {
+        "lb": "Hie fiert mam Auto.",
+        "ru": "Он едет на машине.",
+        "note": "У hien перед f отпадает n. Fiert относится к одному человеку."
+      },
+      {
+        "lb": "Ech fuere mam Vëlo.",
+        "ru": "Я еду на велосипеде.",
+        "note": "В Vëlo ударение на первом слоге, а в конце слышен долгий o. Сравните mam Auto и mam Vëlo."
+      },
+      {
+        "lb": "Wéi fuert Dir schaffen?",
+        "ru": "Как Вы добираетесь на работу?",
+        "note": "Fuert — форма для Dir. Schaffen здесь называет цель поездки."
+      },
+      {
+        "lb": "Ech huelen den Zuch.",
+        "ru": "Я еду поездом.",
+        "note": "Буквально «беру поезд». В начале Zuch буква z звучит близко к «ц»."
+      }
+    ],
+    "question": "Wéi fiert d’Persoun op d’Aarbecht?",
+    "gloss": "На чём человек ездит на работу? Пеший путь здесь не считается поездкой.",
+    "options": [
+      "mam Bus",
+      "mam Auto",
+      "mam Vëlo"
+    ],
+    "evidence": 1,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "Автобус или пешком",
+    "llo": [
+      "LB_LU_A1_GRAMMAR_ONREEGELMEISSEG_VERBEN_FUEREN",
+      "Onreegelméisseg Verben: fueren"
+    ],
+    "more": "Ещё три способа добраться",
+    "first": "На автобусе",
+    "second": "Пешком",
+    "listenFor": "Определите, на чём собеседник обычно ездит на работу.",
+    "inllTrack": 68
+  },
+  {
+    "id": "ads",
+    "pages": "43",
+    "title": "Aarbechtsannoncen",
+    "subtitle": "Поиск работы в кафе",
+    "chapter": 3,
+    "topic": "Кто кого ищет",
+    "rule": "С mir и ech используем форму sichen. У профессии женского рода ставим eng. Перед профессией мужского рода выбираем en или e по следующему звуку. Перед b форма en теряет n.",
+    "task": "От имени кафе скажите, кого ищете и какое умение важно.",
+    "focus": "sichen:147",
+    "items": [
+      {
+        "lb": "Wie sicht Dir?",
+        "ru": "Кого Вы ищете?",
+        "note": "Wien — «кто» или «кого». Перед s в sicht конечное n опускается."
+      },
+      {
+        "lb": "Mir sichen eng Serveuse.",
+        "ru": "Мы ищем официантку.",
+        "note": "Serveuse женского рода. В eng буквы ng передают носовой звук.",
+        "gap": "eng",
+        "prompt": "Mir sichen ___ Serveuse."
+      },
+      {
+        "lb": "Wat ass wichteg fir Iech?",
+        "ru": "Что для Вас важно?",
+        "note": "Fir Iech — «для Вас». В начале wichteg буква w близка к «в»."
+      },
+      {
+        "lb": "Si muss Franséisch schwätzen.",
+        "ru": "Она должна говорить по-французски.",
+        "note": "После muss второй глагол уходит в конец. Слушайте éi в Franséisch."
+      },
+      {
+        "lb": "Ech sichen e Bäcker.",
+        "ru": "Я ищу пекаря.",
+        "note": "Bäcker мужского рода. Перед b форма en сокращается до e.",
+        "gap": "e",
+        "prompt": "Ech sichen ___ Bäcker."
+      },
+      {
+        "lb": "Ech sichen eng Plaz.",
+        "ru": "Я ищу место работы.",
+        "note": "Plaz в объявлении означает вакансию. В конце z слышится «ц»."
+      },
+      {
+        "lb": "Ech schaffen och samschdes.",
+        "ru": "Я работаю и по субботам.",
+        "note": "Samschdes — регулярно по субботам. Не путайте с одним днём Samschdeg."
+      },
+      {
+        "lb": "Ech schaffe gär mat Leit.",
+        "ru": "Мне нравится работать с людьми.",
+        "note": "Gär относится к действию. В Leit сочетание ei звучит в одном слоге."
+      }
+    ],
+    "question": "Wie sicht de Café?",
+    "gloss": "Кого ищет кафе? Слушайте название профессии.",
+    "options": [
+      "eng Serveuse",
+      "e Bäcker",
+      "e Kach"
+    ],
+    "evidence": 1,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "Объявление кафе",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_IWWER_SENG_AARBECHT_SCHWATZEN_PARTIE_1",
+      "Iwwer seng Aarbecht schwätzen"
+    ],
+    "more": "Слова соискателя",
+    "first": "Кого ищут",
+    "second": "Какой язык нужен",
+    "listenFor": "Выпишите одно условие из разговора о вакансии.",
+    "inllTrack": 69
+  },
+  {
+    "id": "clock",
+    "pages": "44",
+    "title": "Wéi vill Auer ass et?",
+    "subtitle": "Часы и минуты",
+    "chapter": 3,
+    "topic": "Минуты до и после часа",
+    "rule": "Op отсчитывает минуты после названного часа, vir — до него. Hallwer dräi означает половину третьего, то есть 2:30. С Auer говорим eng и zwou.",
+    "task": "Скажите, что сейчас 2:15. В ответ на вопрос об автобусе назовите время отправления 2:45.",
+    "focus": "sinn:3",
+    "items": [
+      {
+        "lb": "Wéi vill Auer ass et?",
+        "ru": "Который час?",
+        "note": "Wéi vill — «сколько». В Auer начните с au и прочитайте слово слитно."
+      },
+      {
+        "lb": "Et ass Véierel op zwou.",
+        "ru": "Сейчас четверть третьего.",
+        "note": "Véierel — четверть часа. Op zwou значит, что два часа уже прошли.",
+        "gap": "op",
+        "prompt": "Et ass Véierel ___ zwou."
+      },
+      {
+        "lb": "Wéini fiert de Bus?",
+        "ru": "Когда отправляется автобус?",
+        "note": "Wéini — «когда». В fiert слышен долгий i."
+      },
+      {
+        "lb": "Um Véierel vir dräi.",
+        "ru": "Без четверти три.",
+        "note": "Um обозначает время события. До трёх осталось пятнадцать минут.",
+        "gap": "vir",
+        "prompt": "Um Véierel ___ dräi."
+      },
+      {
+        "lb": "Et ass eng Auer.",
+        "ru": "Сейчас час.",
+        "note": "С Auer используем eng, как и с другими словами женского рода."
+      },
+      {
+        "lb": "Et ass zwou Auer.",
+        "ru": "Сейчас два часа.",
+        "note": "В начале zwou буква z даёт «ц». Не заменяйте zwou на zwee."
+      },
+      {
+        "lb": "Et ass hallwer dräi.",
+        "ru": "Сейчас половина третьего.",
+        "note": "В dräi сочетание äi произносится в одном слоге."
+      },
+      {
+        "lb": "Et ass zéng op dräi.",
+        "ru": "Сейчас десять минут четвёртого.",
+        "note": "Zéng — десять. Десять минут после трёх дают 3:10."
+      }
+    ],
+    "question": "Wéini fiert de Bus?",
+    "gloss": "Во сколько отправляется автобус? Ищите время отправления, а не текущее время.",
+    "options": [
+      "Um Véierel vir dräi.",
+      "Um Véierel op zwou.",
+      "Um hallwer dräi."
+    ],
+    "evidence": 3,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "Сверяем часы",
+    "llo": [
+      "LB_LU_A1_GRAMMAR_TEMPORAL_PREPOSITIOUNEN_AN_INDIKATIOUNE_FIR_D_ZAIT",
+      "Temporal Prepositiounen an Indikatioune fir d'Zäit"
+    ],
+    "more": "Час, половина и минуты",
+    "roles": [
+      "А",
+      "Б",
+      "А",
+      "Б"
+    ],
+    "first": "Минуты после часа",
+    "second": "Минуты до часа",
+    "listenFor": "Запишите два времени цифрами. Сравните op и vir.",
+    "inllTrack": 73
+  },
+  {
+    "id": "hours",
+    "pages": "45",
+    "title": "Wéini schaffe si?",
+    "subtitle": "Начало и конец смены",
+    "chapter": 3,
+    "topic": "Отделяемые части глагола",
+    "rule": "В глаголах ufänken и ophalen одна часть перемещается в конец. Сравните fänken … un и halen … op. Если дальше идёт mat schaffen, un сокращается до u.",
+    "task": "Скажите, что начинаете в восемь и заканчиваете в четыре.",
+    "focus": "ufänken:17,ophalen:17",
+    "items": [
+      {
+        "lb": "Wéini fänkt Dir un?",
+        "ru": "Когда Вы начинаете?",
+        "note": "В Wéini первый слог содержит éi. Сравните его с ei в hei и äi в dräi."
+      },
+      {
+        "lb": "Ech fänken um aacht Auer un.",
+        "ru": "Я начинаю в восемь.",
+        "note": "В слове aacht две a передают один долгий гласный. Un завершает мысль.",
+        "gap": "un",
+        "prompt": "Ech fänken um aacht Auer ___."
+      },
+      {
+        "lb": "Wéini haalt Dir op?",
+        "ru": "Когда Вы заканчиваете?",
+        "note": "Haalt и op образуют один глагол. Удлинённый a обозначен двумя буквами."
+      },
+      {
+        "lb": "Ech halen um véier Auer op.",
+        "ru": "Я заканчиваю в четыре.",
+        "note": "В véier слышно éi. Не читайте это сочетание как äi в dräi.",
+        "gap": "op",
+        "prompt": "Ech halen um véier Auer ___."
+      },
+      {
+        "lb": "Ech schaffen vun aacht bis véier.",
+        "ru": "Я работаю с восьми до четырёх.",
+        "note": "Vun … bis задаёт промежуток. Перед гласной a остаётся n."
+      },
+      {
+        "lb": "Ech schaffen hei.",
+        "ru": "Я работаю здесь.",
+        "note": "Послушайте ei в hei и сравните с éi в véier."
+      },
+      {
+        "lb": "Ech hunn um dräi Auer Zäit.",
+        "ru": "У меня есть время в три.",
+        "note": "В dräi и Zäit пишется äi. Начальная Z в Zäit звучит как «ц»."
+      },
+      {
+        "lb": "Ech fänken um néng Auer u mat schaffen.",
+        "ru": "Я начинаю работать в девять.",
+        "note": "Слушайте короткое u перед mat. В самом конце было бы un."
+      }
+    ],
+    "question": "Wéini fänkt d’Persoun un?",
+    "gloss": "Во сколько человек начинает работу? Слушайте фразу с un.",
+    "options": [
+      "um aacht Auer",
+      "um véier Auer",
+      "um néng Auer"
+    ],
+    "evidence": 1,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "Границы смены",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_IWWER_SENG_AARBECHTSZAITE_SCHWATZEN_PARTIE_1",
+      "Iwwer seng Aarbechtszäite schwätzen"
+    ],
+    "more": "Три сочетания éi, ei и äi",
+    "roles": [
+      "А",
+      "Б",
+      "А",
+      "Б"
+    ],
+    "first": "Начало смены",
+    "second": "Конец смены",
+    "listenFor": "Сравните éi, ei и äi. Повторите по одному слову из каждой группы.",
+    "inllTrack": 81
+  },
+  {
+    "id": "vacancy",
+    "pages": "46",
+    "title": "Ass d’Plaz nach fräi?",
+    "subtitle": "Звонок по объявлению",
+    "chapter": 3,
+    "topic": "Вопрос без вопросительного слова",
+    "rule": "Если нужен ответ «да» или «нет», начинать можно сразу с ass или hutt. В утвердительном ответе после ech ставим hunn. Перед sch форма hunn сокращается до hu.",
+    "task": "Ответьте, что место ещё свободно, и спросите об опыте работы с детьми.",
+    "focus": "hunn:17",
+    "items": [
+      {
+        "lb": "Ass d’Plaz nach fräi?",
+        "ru": "Вакансия ещё свободна?",
+        "note": "Nach — «ещё». В fräi буквы äi вместе образуют один слог."
+      },
+      {
+        "lb": "Jo, d’Plaz ass nach fräi.",
+        "ru": "Да, вакансия ещё свободна.",
+        "note": "В ответе d’Plaz оказывается перед ass. Буква z звучит как «ц»."
+      },
+      {
+        "lb": "Hutt Dir Erfarung mat Kanner?",
+        "ru": "У Вас есть опыт работы с детьми?",
+        "note": "Mat Kanner — «с детьми». В конце Erfarung буквы ng читаются слитно.",
+        "gap": "Hutt",
+        "prompt": "___ Dir Erfarung mat Kanner?"
+      },
+      {
+        "lb": "Jo, ech hunn Erfarung.",
+        "ru": "Да, у меня есть опыт.",
+        "note": "Перед гласной E сохраняем конечное n. Hunn здесь означает «есть».",
+        "gap": "hunn",
+        "prompt": "Jo, ech ___ Erfarung."
+      },
+      {
+        "lb": "Ech ruffe wéinst der Annonce un.",
+        "ru": "Я звоню по поводу объявления.",
+        "note": "Ruffe … un — части глагола uruffen. Wéinst — «по поводу»."
+      },
+      {
+        "lb": "Ech hu schonn Erfarung.",
+        "ru": "У меня уже есть опыт.",
+        "note": "Schonn — «уже». Перед ним hu остаётся без n."
+      },
+      {
+        "lb": "Ech ka muer kommen.",
+        "ru": "Я могу прийти завтра.",
+        "note": "Kann перед m теряет n. Действие kommen стоит в конце."
+      },
+      {
+        "lb": "Wéini kann ech ufänken?",
+        "ru": "Когда я могу начать?",
+        "note": "В вопросе с kann инфинитив ufänken остаётся целым."
+      }
+    ],
+    "question": "Ass d’Plaz nach fräi?",
+    "gloss": "Какой ответ прозвучал на вопрос о вакансии?",
+    "options": [
+      "Jo, d’Plaz ass nach fräi.",
+      "Ech ka muer kommen.",
+      "Ech hu schonn Erfarung."
+    ],
+    "evidence": 1,
+    "reply": [
+      1,
+      2
+    ],
+    "scene": "Звонок работодателю",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_IWWER_SENG_AARBECHT_SCHWATZEN_PARTIE_1",
+      "Iwwer seng Aarbecht schwätzen"
+    ],
+    "more": "Опыт и дата выхода",
+    "roles": [
+      "А",
+      "Б",
+      "Б",
+      "А"
+    ],
+    "first": "Свободное место",
+    "second": "Опыт с детьми",
+    "listenFor": "Отметьте, как звонящая объясняет повод для звонка.",
+    "inllTrack": 83
+  },
+  {
+    "id": "overview3",
+    "pages": "47",
+    "title": "Op ee Bléck · Kapitel 3",
+    "subtitle": "Работа и дорога на «ты»",
+    "chapter": 3,
+    "topic": "Два вопроса с du",
+    "rule": "После Wat назовите профессию, после Wéi — способ передвижения. В вопросе к другу используем schaffs и fiers, в ответе про себя — schaffen и fueren с учётом следующего звука.",
+    "task": "Представьтесь продавцом и добавьте, что добираетесь поездом.",
+    "focus": "schaffen:12,fueren:12",
+    "items": [
+      {
+        "lb": "Wat schaffs du elo?",
+        "ru": "Кем ты сейчас работаешь?",
+        "note": "Elo значит «сейчас». В schaffs слышен один звук [f] перед s.",
+        "gap": "schaffs",
+        "prompt": "Wat ___ du elo?"
+      },
+      {
+        "lb": "Ech schaffen als Verkeefer.",
+        "ru": "Я работаю продавцом.",
+        "note": "После als идёт профессия. В слове Verkeefer двойное ee читается как один долгий гласный."
+      },
+      {
+        "lb": "Wéi fiers du schaffen?",
+        "ru": "Как ты ездишь на работу?",
+        "note": "Wéi — способ. В fiers гласный меняется по сравнению с fueren.",
+        "gap": "fiers",
+        "prompt": "Wéi ___ du schaffen?"
+      },
+      {
+        "lb": "Ech fuere mam Zuch.",
+        "ru": "Я езжу на поезде.",
+        "note": "Перед mam у fueren отпадает n. Zuch начинается со звука «ц»."
+      },
+      {
+        "lb": "Ech si Verkeeferin.",
+        "ru": "Я работаю продавщицей.",
+        "note": "Обратите внимание на -in и на форму si перед V."
+      },
+      {
+        "lb": "Ech ginn zu Fouss.",
+        "ru": "Я иду пешком.",
+        "note": "Перед z сохраняется n. Fouss произносится одним слогом."
+      },
+      {
+        "lb": "Ech schaffen op enger Bank.",
+        "ru": "Я работаю в банке.",
+        "note": "С Bank в этом значении запоминаем op enger."
+      },
+      {
+        "lb": "Ech fuere mam Auto.",
+        "ru": "Я еду на машине.",
+        "note": "В Auto начальное Au — два гласных в одном слоге."
+      }
+    ],
+    "question": "Wéi fiert de Frënd schaffen?",
+    "gloss": "Как друг добирается на работу? Вспомните его ответ.",
+    "options": [
+      "mam Zuch",
+      "mam Auto",
+      "mam Bus"
+    ],
+    "evidence": 3,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "Разговор с другом",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_IWWER_SENG_AARBECHT_SCHWATZEN_PARTIE_1",
+      "Iwwer seng Aarbecht schwätzen"
+    ],
+    "more": "Ещё четыре ответа о работе",
+    "first": "Новая работа",
+    "second": "Поездка на работу",
+    "listenFor": "Попробуйте узнать название профессии и место работы.",
+    "inllTrack": 67
+  },
+  {
+    "id": "transport",
+    "pages": "48–49",
+    "title": "Transportmëttelen zu Lëtzebuerg",
+    "subtitle": "Пересадка в городе",
+    "chapter": 3,
+    "topic": "huelen и fueren",
+    "rule": "С huelen называем сам транспорт с артиклем, например den Tram. С fueren способ поездки вводит mam. У de Bus нет n перед b, у den Tram оно остаётся перед t.",
+    "task": "Скажите, что сначала едете на поезде, а у вокзала сядете на трамвай.",
+    "focus": "fueren:17,huelen:17",
+    "items": [
+      {
+        "lb": "Wéi fuert Dir an d’Stad?",
+        "ru": "Как Вы добираетесь до столицы?",
+        "note": "An d’Stad указывает направление. В начале Stad слышно «шт»."
+      },
+      {
+        "lb": "Ech fuere mam Zuch an d’Stad.",
+        "ru": "Я еду в столицу поездом.",
+        "note": "Mam Zuch отвечает на вопрос Wéi. Слово Zuch начинается с «ц».",
+        "gap": "mam",
+        "prompt": "Ech fuere ___ Zuch an d’Stad."
+      },
+      {
+        "lb": "A wat huelt Dir op der Gare?",
+        "ru": "А на что Вы садитесь у вокзала?",
+        "note": "Op der Gare — «на вокзале». В huelt не разделяйте ue на два слога."
+      },
+      {
+        "lb": "Op der Gare huelen ech den Tram.",
+        "ru": "На вокзале я сажусь на трамвай.",
+        "note": "Место стоит первым, поэтому huelen перед ech. Перед t слышно n в den.",
+        "gap": "den",
+        "prompt": "Op der Gare huelen ech ___ Tram."
+      },
+      {
+        "lb": "Ech huelen de Bus.",
+        "ru": "Я сажусь на автобус.",
+        "note": "Перед b артикль den превращается в de."
+      },
+      {
+        "lb": "Ech fuere mam Tram.",
+        "ru": "Я еду на трамвае.",
+        "note": "Mam уже содержит артикль. Ещё одно den перед Tram не нужно."
+      },
+      {
+        "lb": "Ech fuere mam Vëlo op d’Gare.",
+        "ru": "Я еду на вокзал на велосипеде.",
+        "note": "Op d’Gare — направление, op der Gare — место."
+      },
+      {
+        "lb": "Ech waarden op de Bus.",
+        "ru": "Я жду автобус.",
+        "note": "Waarden op — «ждать кого-то или что-то». Двойное aa передаёт долгий звук."
+      }
+    ],
+    "question": "Wat hëlt d’Persoun op der Gare?",
+    "gloss": "На что пересаживается человек у вокзала? Hëlt — форма huelen для одного человека.",
+    "options": [
+      "den Tram",
+      "de Bus",
+      "den Zuch"
+    ],
+    "evidence": 3,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "От поезда к трамваю",
+    "llo": [
+      "LB_LU_A1_GRAMMAR_ONREEGELMEISSEG_VERBEN_FUEREN",
+      "Onreegelméisseg Verben: fueren"
+    ],
+    "more": "На вокзале и у остановки",
+    "first": "В столицу",
+    "second": "От вокзала",
+    "listenFor": "Назовите два вида транспорта, которые удалось узнать.",
+    "inllTrack": 84
+  },
+  {
+    "id": "day",
+    "pages": "50–51",
+    "title": "Aarbecht a Fräizäit",
+    "subtitle": "Работа и свободное время",
+    "chapter": 4,
+    "topic": "Инверсия после времени",
+    "rule": "Если начинаете со времени, глагол остаётся на втором месте. Сравните Ech schaffen moies и Moies schaffen ech. Указание времени может состоять из нескольких слов.",
+    "task": "Скажите, что утром вы работаете, а после обеда у вас есть время для дочери.",
+    "focus": "maachen:17,hunn:1",
+    "items": [
+      {
+        "lb": "Wat maacht Dir moies?",
+        "ru": "Что Вы делаете по утрам?",
+        "note": "Moies — утром. В maacht двойное aa передаёт один долгий гласный."
+      },
+      {
+        "lb": "Moies schaffen ech.",
+        "ru": "Утром я работаю.",
+        "note": "Сначала время, затем действие, затем ech. Перед ech произносим n.",
+        "gap": "schaffen",
+        "prompt": "Moies ___ ech."
+      },
+      {
+        "lb": "A wat maacht Dir nomëttes?",
+        "ru": "А что Вы делаете после обеда?",
+        "note": "Nomëttes — вторая половина дня. Две t дают один согласный."
+      },
+      {
+        "lb": "Nomëttes hunn ech Zäit fir mäi Meedchen.",
+        "ru": "После обеда у меня есть время для дочери.",
+        "note": "Zäit fir — «время для». В этом контексте mäi Meedchen — моя дочь.",
+        "gap": "hunn",
+        "prompt": "Nomëttes ___ ech Zäit fir mäi Meedchen."
+      },
+      {
+        "lb": "Ech schaffen hallef Deeg.",
+        "ru": "Я работаю неполный день.",
+        "note": "Hallef Deeg обозначает работу по полдня. У Deeg долгое ee."
+      },
+      {
+        "lb": "Owes si mir doheem.",
+        "ru": "Вечером мы дома.",
+        "note": "Si здесь форма sinn с mir. Перед m опускаем n."
+      },
+      {
+        "lb": "Ech maachen eng Paus.",
+        "ru": "Я делаю перерыв.",
+        "note": "Перед eng сохраняем n. В Paus сочетание au образует один слог."
+      },
+      {
+        "lb": "Mir ginn op d’Spillplaz.",
+        "ru": "Мы идём на детскую площадку.",
+        "note": "В начале Spillplaz слышно «шп». Op указывает направление."
+      }
+    ],
+    "question": "Wéini huet d’Persoun Zäit fir d’Meedchen?",
+    "gloss": "Когда у собеседника есть время для дочери? Huet — «есть» при подлежащем в третьем лице.",
+    "options": [
+      "nomëttes",
+      "moies",
+      "owes"
+    ],
+    "evidence": 3,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "Две половины дня",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_IWWER_SENG_AARBECHTSZAITE_SCHWATZEN_PARTIE_1",
+      "Iwwer seng Aarbechtszäite schwätzen"
+    ],
+    "more": "Перерыв и вечер с семьёй",
+    "first": "Утро",
+    "second": "После обеда",
+    "listenFor": "Выясните, работает ли героиня полный день.",
+    "inllTrack": 89
+  },
+  {
+    "id": "routine",
+    "pages": "52–53",
+    "title": "Vu moies bis owes",
+    "subtitle": "Один день Поля",
+    "chapter": 4,
+    "topic": "drénken и iessen",
+    "rule": "С hien выбирайте drénkt и ësst. Перед гласной в ësst и перед d в drénkt сохраняем n у hien. Если поставить время в начало, глагол окажется перед местоимением.",
+    "task": "Расскажите, что Поль пьёт утром и где обедает.",
+    "focus": "drénken:13,iessen:13",
+    "items": [
+      {
+        "lb": "Wat drénkt de Pol moies?",
+        "ru": "Что Поль пьёт утром?",
+        "note": "В drénkt буквы nk произносятся вместе с согласным k. Moies здесь стоит в конце."
+      },
+      {
+        "lb": "Hien drénkt Kaffi.",
+        "ru": "Он пьёт кофе.",
+        "note": "После hien слышно окончание -t. У Kaffi двойная f передаёт один звук.",
+        "gap": "drénkt",
+        "prompt": "Hien ___ Kaffi."
+      },
+      {
+        "lb": "Wou ësst hien zu Mëtteg?",
+        "ru": "Где он обедает?",
+        "note": "Zu Mëtteg iessen — обедать. Сравните с zu Nuecht iessen — ужинать."
+      },
+      {
+        "lb": "Hien ësst an der Kantin.",
+        "ru": "Он ест в столовой.",
+        "note": "Ësst — форма iessen для hien. An der Kantin отвечает на Wou.",
+        "gap": "ësst",
+        "prompt": "Hien ___ an der Kantin."
+      },
+      {
+        "lb": "Um siwen Auer erwächt hien.",
+        "ru": "В семь он просыпается.",
+        "note": "Всё сочетание um siwen Auer занимает первую позицию. За ним идёт erwächt."
+      },
+      {
+        "lb": "Hie geet an d’Dusch.",
+        "ru": "Он идёт в душ.",
+        "note": "Перед g конечное n в hien исчезает. В Dusch слышим [ʃ]."
+      },
+      {
+        "lb": "Owes ësst hien doheem.",
+        "ru": "Вечером он ест дома.",
+        "note": "После owes первым звучит ësst. Doheem указывает место."
+      },
+      {
+        "lb": "Hie geet um zéng Auer schlofen.",
+        "ru": "Он ложится спать в десять.",
+        "note": "Geet … schlofen — «идёт спать». В начале schlofen один звук [ʃ] перед l."
+      }
+    ],
+    "question": "Wou ësst de Pol zu Mëtteg?",
+    "gloss": "Где Поль обедает? Прислушайтесь к названию места.",
+    "options": [
+      "an der Kantin",
+      "doheem",
+      "an engem Restaurant"
+    ],
+    "evidence": 3,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "Завтрак и обед",
+    "llo": [
+      "LB_LU_A1_GRAMMAR_TEMPORAL_PREPOSITIOUNEN_AN_INDIKATIOUNE_FIR_D_ZAIT",
+      "Temporal Prepositiounen an Indikatioune fir d'Zäit"
+    ],
+    "more": "От пробуждения до сна",
+    "prep": "An engem Restaurant — в ресторане, an der Kantin — в столовой, doheem — дома. Послушайте, где обедает Поль.",
+    "first": "Утренний напиток",
+    "second": "Место обеда",
+    "listenFor": "Свяжите одно время на часах с действием героини.",
+    "inllTrack": 90
+  },
+  {
+    "id": "hobbies",
+    "pages": "54–55",
+    "title": "Wat maacht Dir an Ärer Fräizäit?",
+    "subtitle": "Любимые занятия",
+    "chapter": 4,
+    "topic": "gär и net gär",
+    "rule": "Gär после глагола передаёт «люблю делать». Для отрицания поставьте перед gär слово net. Перед g у lauschteren отпадает n, перед n в net у liesen оно сохраняется.",
+    "task": "Скажите, что любите слушать музыку, а читать не любите.",
+    "focus": "maachen:17,liesen:17",
+    "items": [
+      {
+        "lb": "Wat maacht Dir gär an Ärer Fräizäit?",
+        "ru": "Что Вы любите делать в свободное время?",
+        "note": "В Fräizäit дважды встречается äi. Ärer указывает, о чьём времени речь."
+      },
+      {
+        "lb": "Ech lauschtere gär Musek.",
+        "ru": "Я люблю слушать музыку.",
+        "note": "В lauschtere сочетание sch читается как один звук. Перед Musek предлог не нужен.",
+        "gap": "gär",
+        "prompt": "Ech lauschtere ___ Musek."
+      },
+      {
+        "lb": "Liest Dir och gär?",
+        "ru": "Вы и читать любите?",
+        "note": "Liest — форма для Dir. Och добавляет второе занятие."
+      },
+      {
+        "lb": "Nee, ech liesen net gär.",
+        "ru": "Нет, я не люблю читать.",
+        "note": "Net gär произносите одной смысловой группой. После liesen слышно n.",
+        "gap": "net gär",
+        "prompt": "Nee, ech liesen ___."
+      },
+      {
+        "lb": "Ech spille gär Tennis.",
+        "ru": "Я люблю играть в теннис.",
+        "note": "Sp в начале spille близко к «шп». Перед gär у spillen нет n."
+      },
+      {
+        "lb": "Ech kache gär.",
+        "ru": "Я люблю готовить.",
+        "note": "Kachen означает процесс, Kach — человека. Перед gär остаётся kache."
+      },
+      {
+        "lb": "Ech gi gär spadséieren.",
+        "ru": "Я люблю гулять.",
+        "note": "Перед gär форма ginn теряет n. Начало spadséieren звучит близко к «шп»."
+      },
+      {
+        "lb": "Ech molen net gär.",
+        "ru": "Я не люблю рисовать.",
+        "note": "В molen перед net остаётся n. Molen — рисовать красками."
+      }
+    ],
+    "question": "Wat mécht d’Persoun gär?",
+    "gloss": "Что человек любит делать? Mécht — форма «делает».",
+    "options": [
+      "Musek lauschteren",
+      "Tennis spillen",
+      "spadséiere goen"
+    ],
+    "evidence": 1,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "Музыка и книги",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_IWWER_SENG_FRAIZAITAKTIVITEITE_SCHWATZEN_PARTIE_1",
+      "Iwwer seng Fräizäitaktivitéite schwätzen"
+    ],
+    "more": "Музыка, спорт и творчество",
+    "prep": "Варианты называют занятия в начальной форме. Musek lauschteren — слушать музыку, Tennis spillen — играть в теннис, spadséiere goen — ходить гулять.",
+    "first": "Что нравится",
+    "second": "Что не нравится",
+    "listenFor": "Услышьте два увлечения и отметьте, что собеседники любят делать.",
+    "inllTrack": 94
+  },
+  {
+    "id": "often",
+    "pages": "56",
+    "title": "Wéini a wéi oft maacht Dir dat?",
+    "subtitle": "Дни недели и частота",
+    "chapter": 4,
+    "topic": "Когда и как часто",
+    "rule": "Wéini спрашивает о времени, wéi oft — о частоте. Для регулярных занятий выучите формы Dënschdeg → dënschdes и Freideg → freides. Дважды в неделю — zweemol d’Woch.",
+    "task": "Расскажите, что плаваете дважды в неделю, по вторникам и пятницам.",
+    "focus": "goen:17",
+    "items": [
+      {
+        "lb": "Wéi oft gitt Dir schwammen?",
+        "ru": "Как часто Вы ходите плавать?",
+        "note": "Wéi oft — «как часто». Schwammen начинается с сочетания schw."
+      },
+      {
+        "lb": "Ech ginn zweemol d’Woch schwammen.",
+        "ru": "Я хожу плавать дважды в неделю.",
+        "note": "Zwee и mol пишутся вместе. У Woch в конце звук, близкий к «х».",
+        "gap": "zweemol",
+        "prompt": "Ech ginn ___ d’Woch schwammen."
+      },
+      {
+        "lb": "A wéini gitt Dir schwammen?",
+        "ru": "А когда Вы ходите плавать?",
+        "note": "В wéini слушайте первый слог éi. Gitt связано с Dir."
+      },
+      {
+        "lb": "Dënschdes a freides.",
+        "ru": "По вторникам и пятницам.",
+        "note": "Dënschdes и freides обозначают привычный график. В середине фразы они пишутся со строчной буквы.",
+        "gap": "freides",
+        "prompt": "Dënschdes a ___."
+      },
+      {
+        "lb": "Ech lafen all Dag.",
+        "ru": "Я бегаю каждый день.",
+        "note": "All Dag значит «каждый день». Перед a сохраняется n в lafen."
+      },
+      {
+        "lb": "Ech spillen ni Tennis.",
+        "ru": "Я никогда не играю в теннис.",
+        "note": "Ni уже означает «никогда». Ещё одно net здесь не нужно."
+      },
+      {
+        "lb": "Ech ginn heiansdo an d’Schwämm.",
+        "ru": "Я иногда хожу в бассейн.",
+        "note": "Heiansdo — время от времени. В Schwämm двойная m обозначает один согласный."
+      },
+      {
+        "lb": "Ech ginn dacks lafen.",
+        "ru": "Я часто хожу бегать.",
+        "note": "Dacks и oft близки по значению. В dacks слышим [ks]."
+      }
+    ],
+    "question": "Wéi oft geet d’Persoun schwammen?",
+    "gloss": "Как часто собеседник плавает? Найдите число посещений за неделю.",
+    "options": [
+      "zweemol d’Woch",
+      "all Dag",
+      "ni"
+    ],
+    "evidence": 1,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "В бассейне",
+    "llo": [
+      "LB_LU_A1_GRAMMAR_W_FRO_WEINI",
+      "W-Fro: Wéini ...?"
+    ],
+    "more": "От «никогда» до «каждый день»",
+    "first": "Сколько раз в неделю",
+    "second": "В какие дни",
+    "listenFor": "Найдите один день недели и одно слово, указывающее частоту.",
+    "inllTrack": 95
+  },
+  {
+    "id": "weekend",
+    "pages": "57",
+    "title": "Wat maacht Dir de Weekend?",
+    "subtitle": "Приглашение на концерт",
+    "chapter": 4,
+    "topic": "Приглашение с mat",
+    "rule": "Gees du mat …? приглашает пойти вместе. Для направления используйте op e Concert, но an de Kino. Для конкретного вечера говорим e Samschdeg den Owend.",
+    "task": "Пригласите друга на концерт и скажите, когда он начнётся.",
+    "focus": "goen:12,ufänken:3",
+    "items": [
+      {
+        "lb": "Gees du mat op e Concert?",
+        "ru": "Пойдёшь со мной на концерт?",
+        "note": "В вопросе с mat вы предлагаете пойти вместе. В Gees долгое ee."
+      },
+      {
+        "lb": "Jo, gär.",
+        "ru": "Да, с удовольствием.",
+        "note": "Gär можно сказать самостоятельно в ответ на приглашение. В начале слова слышен согласный [g].",
+        "gap": "gär",
+        "prompt": "Jo, ___."
+      },
+      {
+        "lb": "Wéini fänkt de Concert un?",
+        "ru": "Когда начинается концерт?",
+        "note": "Fänkt … un обрамляет de Concert. Вопросительное слово стоит первым."
+      },
+      {
+        "lb": "E Samschdeg den Owend um aacht Auer.",
+        "ru": "В субботу вечером в восемь.",
+        "note": "E Samschdeg — конкретная суббота. Um вводит показание часов.",
+        "gap": "um",
+        "prompt": "E Samschdeg den Owend ___ aacht Auer."
+      },
+      {
+        "lb": "Gees du mat an de Kino?",
+        "ru": "Пойдёшь со мной в кино?",
+        "note": "An de Kino указывает направление. В слове Kino выделяется первый слог."
+      },
+      {
+        "lb": "Nee, ech hu keng Zäit.",
+        "ru": "Нет, у меня нет времени.",
+        "note": "Keng отрицает существительное женского рода Zäit. В нём слышно äi."
+      },
+      {
+        "lb": "Ech hu keng Loscht.",
+        "ru": "Мне не хочется.",
+        "note": "Loscht — желание. В конце sch читается слитно перед t."
+      },
+      {
+        "lb": "Mir ginn op de Floumaart.",
+        "ru": "Мы идём на блошиный рынок.",
+        "note": "В Floumaart слушайте ou в первой части и долгий aa во второй."
+      }
+    ],
+    "question": "Wéini fänkt de Concert un?",
+    "gloss": "Когда начинается концерт? Выберите точное время.",
+    "options": [
+      "um aacht Auer",
+      "um zéng Auer",
+      "um siwen Auer"
+    ],
+    "evidence": 3,
+    "reply": [
+      0,
+      3
+    ],
+    "scene": "Афиша на субботу",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_DE_WEEKEND_PARTIE_1",
+      "De Weekend"
+    ],
+    "more": "Другие планы и отказы",
+    "roles": [
+      "А",
+      "Б",
+      "Б",
+      "А"
+    ],
+    "first": "Как пригласить",
+    "second": "Как уточнить время",
+    "listenFor": "Отметьте, какое мероприятие обсуждают собеседники.",
+    "inllTrack": 96
+  },
+  {
+    "id": "holiday",
+    "pages": "58–59",
+    "title": "Wat maacht Dir an der Vakanz?",
+    "subtitle": "Открытка из отпуска",
+    "chapter": 4,
+    "topic": "Погода и планы",
+    "rule": "Безличное et сочетается с ass перед признаком или с глаголом погоды, например et reent. После haut и muer ставьте глагол, затем подлежащее.",
+    "task": "Опишите погоду и скажите, что сегодня идёте гулять.",
+    "focus": "goen:47,sinn:3",
+    "items": [
+      {
+        "lb": "Wéi ass d’Wieder bei Iech?",
+        "ru": "Какая у вас погода?",
+        "note": "D’Wieder — погода. Bei Iech значит «у Вас»."
+      },
+      {
+        "lb": "Et ass waarm.",
+        "ru": "Тепло.",
+        "note": "Et не требует отдельного перевода. Две a в waarm обозначают долгий гласный.",
+        "gap": "ass",
+        "prompt": "Et ___ waarm."
+      },
+      {
+        "lb": "Wat maacht Dir haut?",
+        "ru": "Что Вы делаете сегодня?",
+        "note": "Haut значит «сегодня». В au слышно движение между двумя гласными."
+      },
+      {
+        "lb": "Haut gi mir spadséieren.",
+        "ru": "Сегодня мы идём гулять.",
+        "note": "Ginn перед mir теряет n. После подлежащего идёт spadséieren.",
+        "gap": "gi",
+        "prompt": "Haut ___ mir spadséieren."
+      },
+      {
+        "lb": "Et reent.",
+        "ru": "Идёт дождь.",
+        "note": "Две e в reent передают один долгий гласный. Ass здесь не нужно."
+      },
+      {
+        "lb": "D’Sonn schéngt.",
+        "ru": "Светит солнце.",
+        "note": "У schéngt в начале один звук [ʃ], в конце ng перед t."
+      },
+      {
+        "lb": "Muer gi mir schwammen.",
+        "ru": "Завтра мы идём плавать.",
+        "note": "Muer само указывает на будущее. Форму глагола менять не нужно."
+      },
+      {
+        "lb": "Ech schécken dir e Bonjour vun der Musel.",
+        "ru": "Шлю тебе привет с Мозеля.",
+        "note": "Dir со строчной буквы значит «тебе». Vun der Musel — откуда отправлен привет."
+      }
+    ],
+    "question": "Wéi ass d’Wieder haut?",
+    "gloss": "Какая сегодня погода согласно разговору?",
+    "options": [
+      "Et ass waarm.",
+      "Et reent.",
+      "Et ass kal."
+    ],
+    "evidence": 1,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "Привет с Мозеля",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_IWWER_D_VAKANZ_SCHWATZEN_PARTIE_1",
+      "Iwwer d'Vakanz schwätzen"
+    ],
+    "more": "Дождь, солнце и привет с Мозеля",
+    "prep": "Et ass kal значит «холодно». Сравните с Et ass waarm и Et reent.",
+    "first": "Какая погода",
+    "second": "Планы на сегодня",
+    "listenFor": "Уловите на слух описание погоды в открытке.",
+    "inllTrack": 97
+  },
+  {
+    "id": "tomorrow",
+    "pages": "60",
+    "title": "Wat mécht hie muer?",
+    "subtitle": "Перенос встречи",
+    "chapter": 4,
+    "topic": "Как отказаться и предложить другой день",
+    "rule": "В начале вопроса ставим kënns или geet. Для объяснения причины используем hu keng Zäit. В сочетании et deet mir leed слово mir означает «мне».",
+    "task": "Извинитесь, скажите, что завтра заняты, и предложите пятницу вечером.",
+    "focus": "kommen:12,goen:3",
+    "items": [
+      {
+        "lb": "Kënns du muer de Mëtteg iessen?",
+        "ru": "Придёшь завтра на обед?",
+        "note": "Kënns du — «ты придёшь?». Действие iessen стоит в конце.",
+        "gap": "Kënns",
+        "prompt": "___ du muer de Mëtteg iessen?"
+      },
+      {
+        "lb": "Et deet mir leed, ech hu keng Zäit.",
+        "ru": "Извини, у меня нет времени.",
+        "note": "В deet и leed двойное ee. Эту формулу извинения произносим целиком."
+      },
+      {
+        "lb": "Geet et e Freideg?",
+        "ru": "В пятницу получится?",
+        "note": "Geet et здесь значит «получится?». E Freideg — в одну конкретную пятницу.",
+        "gap": "Geet",
+        "prompt": "___ et e Freideg?"
+      },
+      {
+        "lb": "Jo, e Freideg den Owend.",
+        "ru": "Да, в пятницу вечером.",
+        "note": "Den Owend уточняет часть дня. Перед гласной O сохраняем n в den."
+      },
+      {
+        "lb": "Ech schaffen de ganzen Dag.",
+        "ru": "Я работаю весь день.",
+        "note": "De ganzen Dag — весь день. Перед D в Dag произносим n."
+      },
+      {
+        "lb": "Nom Cours ginn ech akafen.",
+        "ru": "После занятия я иду за покупками.",
+        "note": "Nom — сокращение от no dem. После обстоятельства идёт ginn."
+      },
+      {
+        "lb": "Vläicht déi nächst Woch.",
+        "ru": "Может быть, на следующей неделе.",
+        "note": "В Vläicht слышим äi. Nächst относится к Woch."
+      },
+      {
+        "lb": "Dat geet leider net.",
+        "ru": "К сожалению, это не получится.",
+        "note": "Leider — «к сожалению». Сравните ei в leider и äi в vläicht."
+      }
+    ],
+    "question": "Wéini geet et?",
+    "gloss": "Когда получится встретиться? Найдите согласованный вечер.",
+    "options": [
+      "e Freideg den Owend",
+      "muer de Mëtteg",
+      "déi nächst Woch"
+    ],
+    "evidence": 3,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "Когда получится",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_E_RENDEZ_VOUS_AUSMAACHEN_AN_DE_KINO_INVITEIEREN_PARTIE_1",
+      "E Rendez-vous ausmaachen / An de Kino invitéieren"
+    ],
+    "more": "Как объяснить отказ",
+    "first": "Вежливый отказ",
+    "second": "Другой день",
+    "listenFor": "Назовите причину, по которой герой не может прийти.",
+    "inllTrack": 99
+  },
+  {
+    "id": "overview4",
+    "pages": "61",
+    "title": "Op ee Bléck · Kapitel 4",
+    "subtitle": "Что люблю и когда занимаюсь",
+    "chapter": 4,
+    "topic": "Действие и расписание",
+    "rule": "После ech ставьте spillen, перед gär оно сокращается до spille. Если начать с freides, полная форма spillen оказывается перед ech. У du форма spills.",
+    "task": "Скажите, что любите теннис и играете по пятницам вечером.",
+    "focus": "spillen:12",
+    "items": [
+      {
+        "lb": "Wat méchs du gär?",
+        "ru": "Что ты любишь делать?",
+        "note": "Méchs — форма maachen для du. В ней вместо aa слышно é."
+      },
+      {
+        "lb": "Ech spille gär Tennis.",
+        "ru": "Я люблю играть в теннис.",
+        "note": "Gär стоит перед названием игры. Перед g отпало n.",
+        "gap": "spille",
+        "prompt": "Ech ___ gär Tennis."
+      },
+      {
+        "lb": "Wéini spills du Tennis?",
+        "ru": "Когда ты играешь в теннис?",
+        "note": "В spills первый звук близок к «ш». Вопрос начинается с Wéini."
+      },
+      {
+        "lb": "Freides owes spillen ech Tennis.",
+        "ru": "По пятницам вечером я играю в теннис.",
+        "note": "Freides owes занимает первую позицию целиком. Перед ech звучит n.",
+        "gap": "spillen",
+        "prompt": "Freides owes ___ ech Tennis."
+      },
+      {
+        "lb": "Spills du och Fussball?",
+        "ru": "Ты ещё и в футбол играешь?",
+        "note": "После spills ставим du. В Fussball два s дают один звук."
+      },
+      {
+        "lb": "Nee, ech spille just Tennis.",
+        "ru": "Нет, я играю только в теннис.",
+        "note": "Just здесь означает «только». В начале just слышен звук, близкий к «ж»."
+      },
+      {
+        "lb": "Samschdes ginn ech lafen.",
+        "ru": "По субботам я бегаю.",
+        "note": "После дня недели глагол ginn стоит перед ech."
+      },
+      {
+        "lb": "Sonndes bleiwen ech doheem.",
+        "ru": "По воскресеньям я остаюсь дома.",
+        "note": "Bleiwen — оставаться. В первом слоге слышим ei."
+      }
+    ],
+    "question": "Wéini spillt d’Persoun Tennis?",
+    "gloss": "Когда человек играет в теннис? Вспомните день и время суток.",
+    "options": [
+      "freides owes",
+      "samschdes moies",
+      "sonndes owes"
+    ],
+    "evidence": 3,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "О теннисе",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_IWWER_SENG_FRAIZAITAKTIVITEITE_SCHWATZEN_PARTIE_1",
+      "Iwwer seng Fräizäitaktivitéite schwätzen"
+    ],
+    "more": "Чем заняты выходные",
+    "first": "Любимый спорт",
+    "second": "Расписание",
+    "listenFor": "Сравните два выражения с gär и net gär.",
+    "inllTrack": 94
+  },
+  {
+    "id": "leisure",
+    "pages": "62–63",
+    "title": "Fräizäit zu Lëtzebuerg",
+    "subtitle": "Выбираем выставку",
+    "chapter": 4,
+    "topic": "Место и направление",
+    "rule": "На вопрос Wou? отвечаем an der Stad или am Musée. Чтобы назвать цель движения, говорим an d’Stad или an de Musée. В am соединились an и dem.",
+    "task": "Предложите выставку и объясните, где она проходит.",
+    "focus": "goen:47,sinn:3",
+    "items": [
+      {
+        "lb": "Wou gi mir e Sonndeg hin?",
+        "ru": "Куда мы пойдём в воскресенье?",
+        "note": "Wou … hin спрашивает о направлении. Перед mir у ginn нет n."
+      },
+      {
+        "lb": "Mir ginn an eng Ausstellung.",
+        "ru": "Мы пойдём на выставку.",
+        "note": "Перед гласной в an произносим n. В Ausstellung слушайте начало слова Aus.",
+        "gap": "an",
+        "prompt": "Mir ginn ___ eng Ausstellung."
+      },
+      {
+        "lb": "Wou ass déi Ausstellung?",
+        "ru": "Где эта выставка?",
+        "note": "Déi указывает на конкретную выставку. В начале второй части Ausstellung слышим «шт», как в Stad."
+      },
+      {
+        "lb": "Si ass am Musée an der Stad.",
+        "ru": "Она проходит в музее в столице.",
+        "note": "Si заменяет Ausstellung. У Musée ударение на первом слоге, последний гласный долгий.",
+        "gap": "am",
+        "prompt": "Si ass ___ Musée an der Stad."
+      },
+      {
+        "lb": "Mir ginn an den Theater.",
+        "ru": "Мы пойдём в театр.",
+        "note": "В den перед t сохраняется n. An den отвечает на вопрос «куда?»."
+      },
+      {
+        "lb": "Mir ginn an d’Schwämm.",
+        "ru": "Мы идём в бассейн.",
+        "note": "В Schwämm гласный короткий. Сравните Schwämm и schwammen."
+      },
+      {
+        "lb": "Ech interesséiere mech fir Konscht.",
+        "ru": "Я интересуюсь искусством.",
+        "note": "Mech относится к ech. В конце Konscht сочетание sch стоит перед t."
+      },
+      {
+        "lb": "Ech maachen en Ausfluch.",
+        "ru": "Я отправляюсь на экскурсию.",
+        "note": "En Ausfluch — небольшая поездка. Перед гласной сохраняется n."
+      }
+    ],
+    "question": "Wou ass d’Ausstellung?",
+    "gloss": "Где проходит выставка? Выберите место.",
+    "options": [
+      "am Musée",
+      "an der Schwämm",
+      "am Theater"
+    ],
+    "evidence": 3,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "Встреча в музее",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_DE_WEEKEND_PARTIE_1",
+      "De Weekend"
+    ],
+    "more": "Театр, бассейн или экскурсия",
+    "prep": "An der Schwämm — в бассейне, am Theater — в театре. Слушайте, где именно проходит выставка.",
+    "first": "Куда пойдём",
+    "second": "Где проходит выставка",
+    "listenFor": "Узнайте одно занятие и скажите, интересно ли оно вам.",
+    "inllTrack": 101
+  },
+  {
+    "id": "review14",
+    "pages": "64–67",
+    "title": "Widderhuelung · Kapitel 1–4",
+    "subtitle": "Знакомство в клубе",
+    "chapter": 4,
+    "topic": "От знакомства к рассказу о себе",
+    "rule": "Различайте Wou для места и Wat для занятия. После вопросительного слова идёт глагол, затем Dir. Для ответа начните с ech и подберите форму для себя.",
+    "task": "Назовите имя, город, профессию и любимое занятие. Сначала используйте данные Анны, затем свои.",
+    "focus": "wunnen:17,maachen:17",
+    "items": [
+      {
+        "lb": "Wou wunnt Dir elo?",
+        "ru": "Где Вы сейчас живёте?",
+        "note": "В Wou звучит ou, в wunnt — короткий u. Это разные гласные.",
+        "gap": "wunnt",
+        "prompt": "Wou ___ Dir elo?"
+      },
+      {
+        "lb": "Ech wunnen zu Esch.",
+        "ru": "Я живу в Эше.",
+        "note": "Перед z в zu сохраняется n. У названия города в конце слышим [ʃ]."
+      },
+      {
+        "lb": "Wat maacht Dir an Ärer Fräizäit?",
+        "ru": "Чем Вы занимаетесь в свободное время?",
+        "note": "После Wat сразу идёт maacht. В Fräizäit оба слога содержат äi.",
+        "gap": "maacht",
+        "prompt": "Wat ___ Dir an Ärer Fräizäit?"
+      },
+      {
+        "lb": "Ech gi gär schwammen.",
+        "ru": "Я люблю плавать.",
+        "note": "Перед gär исчезает n в ginn. В schwammen две m передают один согласный."
+      },
+      {
+        "lb": "Ech heeschen Anna.",
+        "ru": "Меня зовут Анна.",
+        "note": "Перед именем на гласную n сохраняется. В heeschen долгое ee."
+      },
+      {
+        "lb": "Ech schaffen als Bäckesch.",
+        "ru": "Я работаю пекарем.",
+        "note": "Als вводит профессию. Женская форма Bäckesch заканчивается на sch."
+      },
+      {
+        "lb": "Ech hunn drësseg Joer.",
+        "ru": "Мне тридцать лет.",
+        "note": "Для возраста нужен hunn. В drësseg пишем ss, а Joer оставляем без окончания."
+      },
+      {
+        "lb": "Ech kommen aus Portugal.",
+        "ru": "Я из Португалии.",
+        "note": "Aus указывает страну происхождения. Перед гласной a остаётся n."
+      }
+    ],
+    "question": "Wou wunnt d’Persoun elo?",
+    "gloss": "В каком городе сейчас живёт собеседник? Не путайте место жительства и происхождение.",
+    "options": [
+      "zu Esch",
+      "zu Miersch",
+      "zu Lëtzebuerg"
+    ],
+    "evidence": 1,
+    "reply": [
+      4,
+      1,
+      5,
+      3
+    ],
+    "scene": "В новом клубе",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_ENG_PERSOUN_VIRSTELLEN_PARTIE_1",
+      "Eng Persoun virstellen"
+    ],
+    "more": "Имя, профессия и возраст",
+    "prep": "Miersch — Мерш. Zu Miersch значит «в Мерше». Слушайте, какой город назовёт собеседница.",
+    "first": "Место жительства",
+    "second": "Свободное время",
+    "listenFor": "Перескажите два факта о работе и досуге героини.",
+    "inllTrack": 89,
+    "reviewChapters": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": "market",
+    "pages": "68–69",
+    "title": "Am Supermarché",
+    "subtitle": "Отделы супермаркета",
+    "chapter": 5,
+    "topic": "Определённые артикли",
+    "rule": "У слов женского и среднего рода здесь один и тот же артикль d’ вплотную к слову. У мужского рода den теряет n перед k, например de Kéis. Учите существительное с артиклем.",
+    "task": "Подскажите, что молоко стоит рядом с маслом, а хлеб продаётся в пекарне.",
+    "focus": "sinn:3",
+    "items": [
+      {
+        "lb": "Wou ass d’Mëllech?",
+        "ru": "Где молоко?",
+        "note": "Mëllech женского рода. Артикль d’ присоединяем без паузы.",
+        "gap": "d’Mëllech",
+        "prompt": "Wou ass ___?"
+      },
+      {
+        "lb": "D’Mëllech ass beim Botter.",
+        "ru": "Молоко рядом со сливочным маслом.",
+        "note": "Beim — «у, рядом с». В Botter две t дают один согласный."
+      },
+      {
+        "lb": "A wou ass d’Brout?",
+        "ru": "А где хлеб?",
+        "note": "Brout среднего рода. У Brout и Mëllech одинаковый артикль d’. Внутри Brout сочетание ou образует один слог.",
+        "gap": "d’Brout",
+        "prompt": "A wou ass ___?"
+      },
+      {
+        "lb": "D’Brout ass an der Bäckerei.",
+        "ru": "Хлеб в пекарне.",
+        "note": "An der Bäckerei — в отделе выпечки. В конце слышно ei."
+      },
+      {
+        "lb": "De Kéis ass hei.",
+        "ru": "Сыр здесь.",
+        "note": "У Kéis пишем éi, у hei — ei. Сравните их в одной фразе."
+      },
+      {
+        "lb": "De Jus ass do.",
+        "ru": "Сок там.",
+        "note": "Показывая на товар в стороне, скажите do. Jus — французское заимствование со значением «сок»."
+      },
+      {
+        "lb": "Ech sichen d’Eeër.",
+        "ru": "Я ищу яйца.",
+        "note": "Ee — яйцо, Eeër — яйца. Артикль d’ употребляем и во множественном числе."
+      },
+      {
+        "lb": "Ech brauch nach Waasser.",
+        "ru": "Мне ещё нужна вода.",
+        "note": "Brauch — «нужно», nach — «ещё». В Waasser долгое aa и один звук [s]."
+      }
+    ],
+    "question": "Wou ass d’Mëllech?",
+    "gloss": "Где стоит молоко? Ищите название соседнего продукта.",
+    "options": [
+      "beim Botter",
+      "beim Brout",
+      "beim Jus"
+    ],
+    "evidence": 1,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "У полки с продуктами",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_AKAFE_GOEN_AN_DER_EPICERIE_PARTIE_1",
+      "Akafe goen: An der Epicerie"
+    ],
+    "more": "Напитки и продукты",
+    "first": "Где молоко",
+    "second": "Где хлеб",
+    "listenFor": "Назовите один напиток, который хотят купить.",
+    "inllTrack": 108
+  },
+  {
+    "id": "shopping",
+    "pages": "70–71",
+    "title": "Mir gi Kommissioune maachen",
+    "subtitle": "Покупки по списку",
+    "chapter": 5,
+    "topic": "Упаковка и отрицание",
+    "rule": "Перед Fläsch женского рода ставьте eng, в отрицании keng. Перед Pak мужского рода формы en и keen сокращаются до e и kee. Количество относится к упаковке.",
+    "task": "Назовите бутылку масла и уточните, что рис покупать не нужно.",
+    "focus": "huelen:14,kréien:36",
+    "items": [
+      {
+        "lb": "Wat brauche mir nach?",
+        "ru": "Что нам ещё нужно?",
+        "note": "Brauchen перед mir сокращается до brauche. В ch слышен звук, близкий к «х»."
+      },
+      {
+        "lb": "Mir brauchen eng Fläsch Ueleg.",
+        "ru": "Нам нужна бутылка масла.",
+        "note": "Fläsch — бутылка. В конце слышно sch. Ueleg — растительное масло.",
+        "gap": "eng",
+        "prompt": "Mir brauchen ___ Fläsch Ueleg."
+      },
+      {
+        "lb": "Brauche mir och Räis?",
+        "ru": "Нам нужен ещё и рис?",
+        "note": "Перенесите brauche на первое место для вопроса. В Räis сочетание äi даёт один слог."
+      },
+      {
+        "lb": "Nee, mir brauche kee Räis.",
+        "ru": "Нет, рис нам не нужен.",
+        "note": "Перед r в Räis форма keen теряет n. Сравните с keng Fläsch.",
+        "gap": "kee",
+        "prompt": "Nee, mir brauche ___ Räis."
+      },
+      {
+        "lb": "Ech huelen e Pak Nuddelen.",
+        "ru": "Я возьму пачку макарон.",
+        "note": "E Pak — одна упаковка. В Nuddelen двойное d обозначает один согласный."
+      },
+      {
+        "lb": "Mir brauche keng Fläsch Waasser.",
+        "ru": "Нам не нужна бутылка воды.",
+        "note": "Keng относится к Fläsch. Запомните сочетание Fläsch Waasser без предлога."
+      },
+      {
+        "lb": "D’Kanner kréien eng Glace.",
+        "ru": "Дети получат мороженое.",
+        "note": "Kréien — «получать». В начале Glace буква g перед l произносится отчётливо."
+      },
+      {
+        "lb": "D’Kand kritt keng Kamellen.",
+        "ru": "Ребёнок не получит конфет.",
+        "note": "Kritt относится к одному ребёнку. Keng отрицает множественное число Kamellen."
+      }
+    ],
+    "question": "Wat brauche mir nach?",
+    "gloss": "Что ещё нужно купить по списку?",
+    "options": [
+      "eng Fläsch Ueleg",
+      "e Pak Nuddelen",
+      "eng Fläsch Waasser"
+    ],
+    "evidence": 1,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "Что ещё купить",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_AKAFE_GOEN_AN_DER_EPICERIE_PARTIE_1",
+      "Akafe goen: An der Epicerie"
+    ],
+    "more": "Макароны, вода и сладости",
+    "first": "Что ещё нужно",
+    "second": "От чего отказаться",
+    "listenFor": "Запишите цену и найдите соответствующий товар на странице 70.",
+    "inllTrack": 111
+  },
+  {
+    "id": "fruit",
+    "pages": "72–73",
+    "title": "Um Maart",
+    "subtitle": "На рынке за яблоками",
+    "chapter": 5,
+    "topic": "Количество и цена",
+    "rule": "Один предмет требует kascht, несколько — kaschten. В ee Kilo Äppel главное слово Kilo, поэтому глагол в единственном числе. В паре Apel и Äppel меняется и гласный, и написание согласного.",
+    "task": "Попросите килограмм яблок и спросите, сколько он стоит.",
+    "focus": "kaschten:36",
+    "items": [
+      {
+        "lb": "Wat hätt Dir gär?",
+        "ru": "Что бы Вы хотели?",
+        "note": "Hätt … gär делает просьбу вежливой. В hätt две t дают один согласный."
+      },
+      {
+        "lb": "Ech hätt gär ee Kilo Äppel.",
+        "ru": "Я бы хотела килограмм яблок.",
+        "note": "Ee выделяет количество. В Äppel начальный гласный близок к «э»."
+      },
+      {
+        "lb": "Wéi vill kascht dat?",
+        "ru": "Сколько это стоит?",
+        "note": "Dat указывает на покупку целиком. В kascht после sch слышно t.",
+        "gap": "kascht",
+        "prompt": "Wéi vill ___ dat?"
+      },
+      {
+        "lb": "Dat kascht dräi Euro.",
+        "ru": "Это стоит три евро.",
+        "note": "После числа форма Euro остаётся прежней. В dräi произносим äi слитно."
+      },
+      {
+        "lb": "Wéi vill kaschten d’Bieren?",
+        "ru": "Сколько стоят груши?",
+        "note": "Множественное число от Bier — Bieren. Перед d’ сохраняем n в kaschten.",
+        "gap": "kaschten",
+        "prompt": "Wéi vill ___ d’Bieren?"
+      },
+      {
+        "lb": "Ech huelen en Apel.",
+        "ru": "Я возьму яблоко.",
+        "note": "Перед гласной в Apel остаётся полное en. Сравните с Äppel."
+      },
+      {
+        "lb": "Ech huelen zwou Banannen.",
+        "ru": "Я возьму два банана.",
+        "note": "Banann женского рода, поэтому zwou. Во множественном числе дописываем -en."
+      },
+      {
+        "lb": "Ech bezuele mat der Kaart.",
+        "ru": "Я плачу картой.",
+        "note": "Mat der Kaart — способ оплаты. В Kaart долгий aa."
+      }
+    ],
+    "question": "Wéi vill kascht ee Kilo Äppel?",
+    "gloss": "Сколько стоит килограмм яблок именно в этом диалоге?",
+    "options": [
+      "dräi Euro",
+      "zwee Euro",
+      "véier Euro"
+    ],
+    "evidence": 3,
+    "reply": [
+      1,
+      2
+    ],
+    "scene": "Килограмм яблок",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_AKAFE_GOEN_AN_DER_EPICERIE_PARTIE_1",
+      "Akafe goen: An der Epicerie"
+    ],
+    "more": "Груши, яблоки и бананы",
+    "roles": [
+      "А",
+      "Б",
+      "Б",
+      "А"
+    ],
+    "first": "Сколько взвесить",
+    "second": "Сколько заплатить",
+    "listenFor": "Выберите один фрукт и запишите, сколько его покупают.",
+    "inllTrack": 113
+  },
+  {
+    "id": "bakery",
+    "pages": "74",
+    "title": "Beim Bäcker",
+    "subtitle": "Заказ в пекарне",
+    "chapter": 5,
+    "topic": "ee, eng, zwee и zwou",
+    "rule": "У Bréitchen средний род, у Croissant мужской. С обоими используем zwee. У Schneck женский род, значит две штуки — zwou Schnecken. Запоминайте множественное число вместе с единственным.",
+    "task": "Закажите две булочки и ещё две улитки. На повторный вопрос продавца скажите, что это всё.",
+    "focus": "kréien:17",
+    "items": [
+      {
+        "lb": "Wat kritt Dir?",
+        "ru": "Что Вам дать?",
+        "note": "Kritt от kréien в магазине означает «Вам дать». В конце две t читаются как один звук."
+      },
+      {
+        "lb": "Ech kréien zwee Bréidercher, wannechgelift.",
+        "ru": "Мне две булочки, пожалуйста.",
+        "note": "Ee Bréitchen меняется на zwee Bréidercher. Слушайте éi в обеих формах.",
+        "gap": "zwee",
+        "prompt": "Ech kréien ___ Bréidercher, wannechgelift."
+      },
+      {
+        "lb": "Soss nach eppes?",
+        "ru": "Что-нибудь ещё?",
+        "note": "Soss — «кроме этого», eppes — «что-то». В обоих словах удвоенная буква обозначает один согласный."
+      },
+      {
+        "lb": "Jo, nach zwou Schnecken.",
+        "ru": "Да, ещё две улитки.",
+        "note": "Schneck здесь булочка в форме улитки. В начале sch даёт один звук.",
+        "gap": "zwou",
+        "prompt": "Jo, nach ___ Schnecken."
+      },
+      {
+        "lb": "Ee Croissant, wannechgelift.",
+        "ru": "Один круассан, пожалуйста.",
+        "note": "Ee выделяет количество. Croissant произносится как французское заимствование."
+      },
+      {
+        "lb": "Ech huelen eng Schneck.",
+        "ru": "Я возьму одну улитку.",
+        "note": "Eng перед существительным женского рода. У Schneck в конце ck обозначает [k]."
+      },
+      {
+        "lb": "Zwee Croissanten, wannechgelift.",
+        "ru": "Два круассана, пожалуйста.",
+        "note": "К Croissant добавляется -en. Сравните с парой Bréitchen и Bréidercher."
+      },
+      {
+        "lb": "Nee, dat ass alles.",
+        "ru": "Нет, это всё.",
+        "note": "Ответ на Soss nach eppes? В слове alles две l обозначают один звук."
+      }
+    ],
+    "question": "Wat hëlt d’Persoun nach?",
+    "gloss": "Что берут дополнительно, после первого заказа?",
+    "options": [
+      "zwou Schnecken",
+      "zwee Croissanten",
+      "eng Schneck"
+    ],
+    "evidence": 3,
+    "reply": [
+      1,
+      3,
+      7
+    ],
+    "scene": "Утренний заказ",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_AKAFE_GOEN_AN_DER_EPICERIE_PARTIE_1",
+      "Akafe goen: An der Epicerie"
+    ],
+    "more": "Количество и конец заказа",
+    "first": "Первый заказ",
+    "second": "Добавка к заказу",
+    "listenFor": "Уловите количество булочек и способ оплаты.",
+    "inllTrack": 121
+  },
+  {
+    "id": "food",
+    "pages": "75",
+    "title": "Wat iesst Dir gär?",
+    "subtitle": "Вкусы за завтраком",
+    "chapter": 5,
+    "topic": "iessen и drénken",
+    "rule": "С Dir употребляйте iesst и drénkt. С ech получаются iessen и drénken. Перед gär отпадает n, перед net оно остаётся. Moies может стоять в начале ответа.",
+    "task": "Расскажите, что любите на завтрак и что пьёте с едой.",
+    "focus": "iessen:127,drénken:17",
+    "items": [
+      {
+        "lb": "Wat iesst Dir gär moies?",
+        "ru": "Что Вы любите есть утром?",
+        "note": "Iesst относится к Dir. В слове слышен один s перед t.",
+        "gap": "iesst",
+        "prompt": "Wat ___ Dir gär moies?"
+      },
+      {
+        "lb": "Ech iesse gär Brout mat Kéis.",
+        "ru": "Я люблю хлеб с сыром.",
+        "note": "Mat связывает хлеб и сыр. Перед gär слышим iesse без n."
+      },
+      {
+        "lb": "A wat drénkt Dir dobäi?",
+        "ru": "А что Вы при этом пьёте?",
+        "note": "Dobäi значит «к этому». Второй слог заканчивается на äi.",
+        "gap": "drénkt",
+        "prompt": "A wat ___ Dir dobäi?"
+      },
+      {
+        "lb": "Ech drénke schwaarze Kaffi.",
+        "ru": "Я пью чёрный кофе.",
+        "note": "Schwaarze описывает Kaffi. В середине слова долгое aa. Буква z звучит близко к «ц»."
+      },
+      {
+        "lb": "Ech iessen net gär Fleesch.",
+        "ru": "Я не люблю есть мясо.",
+        "note": "В iessen сохраняется n перед net. В Fleesch две e обозначают долгий звук."
+      },
+      {
+        "lb": "Ech drénke gär Téi.",
+        "ru": "Я люблю пить чай.",
+        "note": "В Téi слушайте éi в конце слога. Gär относится к drénke."
+      },
+      {
+        "lb": "Wat ëss du gär?",
+        "ru": "Что ты любишь есть?",
+        "note": "У du особая форма ëss. Сравните с iesst для Dir."
+      },
+      {
+        "lb": "Moies iessen ech Jughurt.",
+        "ru": "Утром я ем йогурт.",
+        "note": "После moies глагол оказывается перед ech. Поэтому конечное n в iessen слышно."
+      }
+    ],
+    "question": "Wat drénkt d’Persoun moies?",
+    "gloss": "Что человек пьёт по утрам? Выберите напиток из разговора.",
+    "options": [
+      "schwaarze Kaffi",
+      "Téi",
+      "Waasser"
+    ],
+    "evidence": 3,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "К завтраку",
+    "llo": [
+      "LB_LU_A1_GRAMMAR_ONREEGELMEISSEG_VERBEN_IESSEN",
+      "Onreegelméisseg Verben: iessen"
+    ],
+    "more": "Что ещё едят и пьют",
+    "first": "Еда",
+    "second": "Напиток",
+    "listenFor": "Выберите продукты из записи, которые подходят вам на завтрак.",
+    "inllTrack": 110
+  },
+  {
+    "id": "menu",
+    "pages": "76–77",
+    "title": "E perfekt Iessen",
+    "subtitle": "Меню для друзей",
+    "chapter": 5,
+    "topic": "Меню и оценка блюда",
+    "rule": "В конструкции et gëtt дальше называем блюдо. В вопросе о вкусе schmaacht относится к одному блюду. Сравните с множественным числом в Wéi schmaachen d’Gromperen? Для оценки используйте gutt или ganz gutt.",
+    "task": "Назовите главное блюдо. Спросите гостей, понравился ли им десерт.",
+    "focus": "sinn:3",
+    "items": [
+      {
+        "lb": "Wat gëtt et als Haaptplat?",
+        "ru": "Что на основное блюдо?",
+        "note": "Als Haaptplat — «в качестве основного блюда». В начале Haapt долгое aa."
+      },
+      {
+        "lb": "Et gëtt Saumon mat Spinat.",
+        "ru": "Будет лосось со шпинатом.",
+        "note": "Et gëtt здесь сообщает меню. В начале Spinat звучит «шп».",
+        "gap": "gëtt",
+        "prompt": "Et ___ Saumon mat Spinat."
+      },
+      {
+        "lb": "Wéi schmaacht den Dessert?",
+        "ru": "Как на вкус десерт?",
+        "note": "В начале schmaacht один звук [ʃ] перед m. Вопрос просит оценку.",
+        "gap": "schmaacht",
+        "prompt": "Wéi ___ den Dessert?"
+      },
+      {
+        "lb": "Den Dessert schmaacht ganz gutt.",
+        "ru": "Десерт очень вкусный.",
+        "note": "Ganz усиливает gutt. В конце ganz слышно «ц»."
+      },
+      {
+        "lb": "Als Entrée gëtt et Zalot.",
+        "ru": "На закуску будет салат.",
+        "note": "В начале Zalot буква Z звучит близко к «ц». После Als Entrée идёт gëtt."
+      },
+      {
+        "lb": "Als Dessert gëtt et Glace.",
+        "ru": "На десерт будет мороженое.",
+        "note": "Glace значит «мороженое». Название блюда стоит после et."
+      },
+      {
+        "lb": "D’Zopp ass ze salzeg.",
+        "ru": "Суп слишком солёный.",
+        "note": "В Zopp и ze буква z звучит близко к «ц». В salzeg начальное s звучит близко к «з», а z внутри слова — к «ц»."
+      },
+      {
+        "lb": "Dat schmaacht mir gutt.",
+        "ru": "Мне это нравится на вкус.",
+        "note": "Mir здесь значит «мне». Сравните schmaacht mir и русское «мне вкусно»."
+      }
+    ],
+    "question": "Wat gëtt et als Haaptplat?",
+    "gloss": "Что подают как основное блюдо?",
+    "options": [
+      "Saumon mat Spinat",
+      "Zalot",
+      "Glace"
+    ],
+    "evidence": 1,
+    "reply": [
+      1,
+      2
+    ],
+    "scene": "Угощаем гостей",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_IWWER_IESSEN_A_GEDRENKS_SCHWATZEN_PARTIE_1",
+      "Iwwer Iessen a Gedrénks schwätzen"
+    ],
+    "more": "Закуска, десерт и оценка",
+    "first": "Основное блюдо",
+    "second": "Оценка десерта",
+    "listenFor": "Прислушайтесь к s и z. Сравните начало слов с Zalot и salzeg.",
+    "inllTrack": 129
+  },
+  {
+    "id": "restaurant",
+    "pages": "78",
+    "title": "Am Restaurant",
+    "subtitle": "Столик на двоих",
+    "chapter": 5,
+    "topic": "Бронь и заказ",
+    "rule": "Для уже сделанной брони используйте hunn … reservéiert. Между частями укажите столик и имя. Для нового заказа пригодится просьба ech hätt gär …",
+    "task": "Подтвердите бронь на фамилию Weber, назовите число гостей и попросите меню.",
+    "focus": "hunn:47",
+    "items": [
+      {
+        "lb": "Hutt Dir reservéiert?",
+        "ru": "Вы бронировали столик?",
+        "note": "Hutt начинает вопрос. Reservéiert в конце сообщает, о каком действии речь.",
+        "gap": "Hutt",
+        "prompt": "___ Dir reservéiert?"
+      },
+      {
+        "lb": "Jo, mir hunn en Dësch op den Numm Weber reservéiert.",
+        "ru": "Да, мы забронировали столик на фамилию Вебер.",
+        "note": "Op den Numm — «на имя». В конце Dësch слышим один звук [ʃ].",
+        "gap": "hunn",
+        "prompt": "Jo, mir ___ en Dësch op den Numm Weber reservéiert."
+      },
+      {
+        "lb": "Fir wéi vill Persounen?",
+        "ru": "На сколько человек?",
+        "note": "Fir — «для», wéi vill — «сколько». У Persounen слышно ou."
+      },
+      {
+        "lb": "Fir zwou Persounen.",
+        "ru": "На двоих.",
+        "note": "Persoun женского рода, поэтому zwou. У множественного числа добавляется -en."
+      },
+      {
+        "lb": "D’Menüskaart, wannechgelift.",
+        "ru": "Меню, пожалуйста.",
+        "note": "Menüskaart объединяет меню и карточку. В Kaart долгий aa."
+      },
+      {
+        "lb": "Ech hätt gär eng Zopp.",
+        "ru": "Мне суп, пожалуйста.",
+        "note": "Hätt gär — вежливая просьба. Начало Zopp звучит как «ц»."
+      },
+      {
+        "lb": "Eng Fläsch Waasser, wannechgelift.",
+        "ru": "Бутылку воды, пожалуйста.",
+        "note": "В Fläsch не отделяйте sch. В Waasser два s дают один звук."
+      },
+      {
+        "lb": "D’Rechnung, wannechgelift.",
+        "ru": "Счёт, пожалуйста.",
+        "note": "В конце Rechnung буквы ng дают один носовой звук. Это просьба принести счёт."
+      }
+    ],
+    "question": "Fir wéi vill Persounen ass den Dësch?",
+    "gloss": "На сколько человек забронирован столик?",
+    "options": [
+      "fir zwou Persounen",
+      "fir dräi Persounen",
+      "fir véier Persounen"
+    ],
+    "evidence": 3,
+    "reply": [
+      1,
+      3,
+      4
+    ],
+    "scene": "Бронь на фамилию Weber",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_AM_RESTAURANT_PARTIE_1",
+      "Am Restaurant"
+    ],
+    "more": "Заказ и просьба о счёте",
+    "first": "Бронь на фамилию",
+    "second": "Число гостей",
+    "listenFor": "Узнайте фамилию, на которую забронировали столик.",
+    "inllTrack": 131,
+    "roles": [
+      "А",
+      "Б",
+      "А",
+      "Б"
+    ]
+  },
+  {
+    "id": "overview5",
+    "pages": "79",
+    "title": "Op ee Bléck · Kapitel 5",
+    "subtitle": "Заказ и расчёт",
+    "chapter": 5,
+    "topic": "huelen и kréien",
+    "rule": "Продавец спрашивает Wat kritt Dir? Покупатель отвечает Ech huelen … или Ech kréien … Перед z сохраняйте n, перед e тоже. Для общей цены используйте dat kascht.",
+    "task": "Закажите два круассана. Спросите общую цену и уточните, можно ли заплатить картой.",
+    "focus": "huelen:127,kréien:17",
+    "items": [
+      {
+        "lb": "Wat kritt Dir dann?",
+        "ru": "Что же Вам дать?",
+        "note": "Dann здесь смягчает вопрос. В kritt две t передают один согласный.",
+        "gap": "kritt",
+        "prompt": "Wat ___ Dir dann?"
+      },
+      {
+        "lb": "Ech huelen zwee Croissanten.",
+        "ru": "Я возьму два круассана.",
+        "note": "Перед z у huelen остаётся n. В zwee слышно долгое ee.",
+        "gap": "huelen",
+        "prompt": "Ech ___ zwee Croissanten."
+      },
+      {
+        "lb": "Wéi vill kascht dat zesummen?",
+        "ru": "Сколько всё вместе стоит?",
+        "note": "Zesummen — «вместе». Начальная z звучит близко к «ц»."
+      },
+      {
+        "lb": "Dat kascht véier Euro.",
+        "ru": "Это стоит четыре евро.",
+        "note": "Dat относится ко всему заказу. В véier слышно сочетание éi."
+      },
+      {
+        "lb": "U wiem ass et?",
+        "ru": "Чья очередь?",
+        "note": "Запомните u wiem как часть вопроса об очереди. В конце wiem слышно m."
+      },
+      {
+        "lb": "U mir!",
+        "ru": "Моя очередь!",
+        "note": "Mir в этой короткой реплике указывает на говорящего."
+      },
+      {
+        "lb": "Ass dat alles?",
+        "ru": "Это всё?",
+        "note": "Глагол ass перед dat превращает фразу в вопрос."
+      },
+      {
+        "lb": "Kann ech mat der Kaart bezuelen?",
+        "ru": "Можно заплатить картой?",
+        "note": "После kann действие bezuelen уходит в конец. Слушайте ue в bezuelen."
+      }
+    ],
+    "question": "Wéi vill kascht dat zesummen?",
+    "gloss": "Какова общая сумма заказа?",
+    "options": [
+      "véier Euro",
+      "dräi Euro",
+      "zwee Euro"
+    ],
+    "evidence": 3,
+    "reply": [
+      1,
+      2,
+      7
+    ],
+    "scene": "У кассы",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_AKAFE_GOEN_AN_DER_EPICERIE_PARTIE_1",
+      "Akafe goen: An der Epicerie"
+    ],
+    "more": "Чья очередь и как платить",
+    "roles": [
+      "А",
+      "Б",
+      "Б",
+      "А"
+    ],
+    "first": "Что купить",
+    "second": "Общая сумма",
+    "listenFor": "Запишите количество и название одной покупки.",
+    "inllTrack": 122
+  },
+  {
+    "id": "specialities",
+    "pages": "80–81",
+    "title": "Lëtzebuerger Spezialitéiten",
+    "subtitle": "Суп и картофельные оладьи",
+    "chapter": 5,
+    "topic": "Рецепт с mir и Dir",
+    "rule": "С mir глагол brauchen перед gréng сокращается до brauche. С Dir форма braucht сохраняет t. Для инструкции начните с глагола, например Schielt. Единица измерения стоит перед продуктом.",
+    "task": "Скажите, что готовите фасолевый суп и вам нужны зелёные бобы и картофель.",
+    "focus": "brauchen:47",
+    "items": [
+      {
+        "lb": "Wat kache mir haut?",
+        "ru": "Что мы сегодня готовим?",
+        "note": "В kache перед mir опускаем n. В конце вопроса haut значит «сегодня»."
+      },
+      {
+        "lb": "Mir kachen eng Bouneschlupp.",
+        "ru": "Мы варим суп из стручковой фасоли.",
+        "note": "В Bouneschlupp слышны ou и sch. Двойное p в конце даёт один согласный."
+      },
+      {
+        "lb": "Wat brauche mir dofir?",
+        "ru": "Что нам для этого нужно?",
+        "note": "Dofir отсылает к рецепту и значит «для этого». В brauche перед mir конечное n опускается."
+      },
+      {
+        "lb": "Mir brauche gréng Bounen a Gromperen.",
+        "ru": "Нам нужны зелёная фасоль и картофель.",
+        "note": "Gréng — «зелёные», Bounen — «фасоль». В gréng буквы ng дают один носовой звук. Союз an перед Gromperen сокращается до a.",
+        "gap": "brauche",
+        "prompt": "Mir ___ gréng Bounen a Gromperen."
+      },
+      {
+        "lb": "Dir braucht ee Kilo Gromperen.",
+        "ru": "Вам нужен килограмм картофеля.",
+        "note": "У Dir форма braucht. В Kilo ударение на первом слоге.",
+        "gap": "braucht",
+        "prompt": "Dir ___ ee Kilo Gromperen."
+      },
+      {
+        "lb": "Schielt d’Gromperen!",
+        "ru": "Почистите картофель!",
+        "note": "Schielt начинает инструкцию. Начальное sch — один звук."
+      },
+      {
+        "lb": "Mir maachen Gromperekichelcher.",
+        "ru": "Мы готовим картофельные оладьи.",
+        "note": "В длинном слове найдите знакомую часть Gromper. Слушайте слово в составе фразы."
+      },
+      {
+        "lb": "Mir brauchen och véier Eeër.",
+        "ru": "Нам нужны ещё четыре яйца.",
+        "note": "Перед och остаётся n. Форма Eeër обозначает несколько яиц."
+      }
+    ],
+    "question": "Wat kache mir haut?",
+    "gloss": "Какое блюдо назвали в первой реплике с ответом?",
+    "options": [
+      "eng Bouneschlupp",
+      "eng Zopp mat Spinat",
+      "Saumon mat Spinat"
+    ],
+    "evidence": 1,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "Готовим вместе",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_IWWER_IESSEN_A_GEDRENKS_SCHWATZEN_PARTIE_1",
+      "Iwwer Iessen a Gedrénks schwätzen"
+    ],
+    "more": "Картофельные оладьи",
+    "first": "Название блюда",
+    "second": "Ингредиенты",
+    "listenFor": "Узнайте два ингредиента супа и одну меру количества.",
+    "inllTrack": 132
+  },
+  {
+    "id": "news",
+    "pages": "82–83",
+    "title": "Famill a Frënn",
+    "subtitle": "Семейные новости",
+    "chapter": 6,
+    "topic": "sech bestueden · пожениться",
+    "rule": "С mir используем eis, с вежливым Dir — Iech, с неформальным dir — iech. В вопросе местоимение подлежащего идёт сразу после глагола. В ответе mir ставим первым.",
+    "task": "Скажите, что свадьба в мае в Эхтернахе. Поблагодарите за поздравления.",
+    "focus": "bestueden:47",
+    "items": [
+      {
+        "lb": "Wéini bestuet Dir Iech?",
+        "ru": "Когда Вы женитесь?",
+        "note": "Bestuet — форма bestueden для Dir. При вежливом обращении вместе с ней услышите Dir Iech."
+      },
+      {
+        "lb": "Mir bestueden eis am Mee.",
+        "ru": "Мы женимся в мае.",
+        "note": "Eis относится к mir. В Mee две e обозначают долгий гласный.",
+        "gap": "eis",
+        "prompt": "Mir bestueden ___ am Mee."
+      },
+      {
+        "lb": "A wou bestuet Dir Iech?",
+        "ru": "А где Вы поженитесь?",
+        "note": "Wou спрашивает о месте. В Iech слушайте конец слова после гласного.",
+        "gap": "Iech",
+        "prompt": "A wou bestuet Dir ___?"
+      },
+      {
+        "lb": "Mir bestueden eis zu Iechternach.",
+        "ru": "Мы женимся в Эхтернахе.",
+        "note": "Zu вводит город. Сравните начальные звуки Iech и Iechternach."
+      },
+      {
+        "lb": "Häerzleche Gléckwonsch!",
+        "ru": "Искренние поздравления!",
+        "note": "В Gléckwonsch за ck слышно w, в конце sch произносится слитно."
+      },
+      {
+        "lb": "Vill Gléck fir Iech zwee!",
+        "ru": "Счастья вам двоим!",
+        "note": "Fir Iech zwee значит «для вас двоих». В Gléck звук [k] передаётся ck."
+      },
+      {
+        "lb": "Mir kréien e Puppelchen.",
+        "ru": "У нас будет малыш.",
+        "note": "Kréien в этом сообщении относится к ожиданию ребёнка. Puppelchen — малыш."
+      },
+      {
+        "lb": "Villmools Merci!",
+        "ru": "Большое спасибо!",
+        "note": "В Villmools две o обозначают долгий гласный. Merci можно сказать и отдельно."
+      }
+    ],
+    "question": "A wéi engem Mount ass d’Hochzäit?",
+    "gloss": "В каком месяце свадьба? Hochzäit означает «свадьба».",
+    "options": [
+      "am Mee",
+      "am Juni",
+      "am Juli"
+    ],
+    "evidence": 1,
+    "reply": [
+      1,
+      3,
+      7
+    ],
+    "scene": "Приглашение на свадьбу",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_IWWER_SENG_FAMILL_A_FRENN_SCHWATZEN_PARTIE_1",
+      "Iwwer seng Famill a Frënn schwätzen"
+    ],
+    "more": "Пожелания и новости",
+    "first": "Когда свадьба",
+    "second": "Где церемония",
+    "listenFor": "В разговоре о семье найдите названия двух родственников.",
+    "inllTrack": 135
+  },
+  {
+    "id": "party",
+    "pages": "84",
+    "title": "Eng Gebuertsdagsparty",
+    "subtitle": "Гости на дне рождения",
+    "chapter": 6,
+    "topic": "säi или seng",
+    "rule": "Говоря о Томе, выбираем säi перед Brudder и seng перед Schwëster и Elteren. Форма зависит от того, кого называем. У säin перед b исчезает n.",
+    "task": "Представьте гостям брата и сестру Тома, назовите их имена.",
+    "focus": "sinn:36",
+    "items": [
+      {
+        "lb": "Wien ass dat do?",
+        "ru": "Кто это там?",
+        "note": "Do уточняет «там». Сравните с коротким Wien ass dat? без указания места."
+      },
+      {
+        "lb": "Dat ass säi Brudder, de Max.",
+        "ru": "Это его брат Макс.",
+        "note": "Перед Brudder нужна форма säi. Имя Max вводит артикль de.",
+        "gap": "säi",
+        "prompt": "Dat ass ___ Brudder, de Max."
+      },
+      {
+        "lb": "A wien ass dat hei?",
+        "ru": "А кто это здесь?",
+        "note": "Hei — здесь, в отличие от do. Слушайте ei в конце hei."
+      },
+      {
+        "lb": "Dat ass seng Schwëster, d’Léa.",
+        "ru": "Это его сестра Леа.",
+        "note": "В seng буквы ng дают один носовой звук. Schwëster женского рода.",
+        "gap": "seng",
+        "prompt": "Dat ass ___ Schwëster, d’Léa."
+      },
+      {
+        "lb": "Dat si seng Elteren.",
+        "ru": "Это его родители.",
+        "note": "Перед seng форма sinn сокращается до si. Elteren — множественное число."
+      },
+      {
+        "lb": "Säi Monni ass och do.",
+        "ru": "Его дядя тоже здесь.",
+        "note": "Säi стоит перед Monni. В Monni две n обозначают один звук."
+      },
+      {
+        "lb": "Seng Tatta ass hei.",
+        "ru": "Его тётя здесь.",
+        "note": "Tatta женского рода. Перед ней нужна форма seng."
+      },
+      {
+        "lb": "Alles Guddes fir däi Gebuertsdag!",
+        "ru": "Поздравляю тебя с днём рождения!",
+        "note": "Alles Guddes — пожелание всего хорошего. Fir däi указывает, кого поздравляем."
+      }
+    ],
+    "question": "Wéi heescht dem Tom säi Brudder?",
+    "gloss": "Как зовут брата Тома? Dem Tom säi Brudder целиком означает «брат Тома».",
+    "options": [
+      "Max",
+      "Tom",
+      "Pol"
+    ],
+    "evidence": 1,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "Брат и сестра Тома",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_IWWER_SENG_FAMILL_A_FRENN_SCHWATZEN_PARTIE_1",
+      "Iwwer seng Famill a Frënn schwätzen"
+    ],
+    "more": "Другие гости и поздравление",
+    "first": "Брат Тома",
+    "second": "Сестра Тома",
+    "listenFor": "Услышьте имена двух гостей и попробуйте установить, кто кому родственник.",
+    "inllTrack": 134
+  },
+  {
+    "id": "tree",
+    "pages": "85",
+    "title": "Meng Famill",
+    "subtitle": "Семейное дерево",
+    "chapter": 6,
+    "topic": "mäi, mäin и meng",
+    "rule": "Мужской и средний род требуют mäin, но перед p и b остаётся mäi. Для женского рода и множественного числа берём meng. В обращении к другу аналогично работают däi, däin и deng.",
+    "task": "Назовите своих родителей. Сначала используйте имена Поль и Ева, затем подставьте другие имена.",
+    "focus": "heeschen:36",
+    "items": [
+      {
+        "lb": "Wéi heescht däi Papp?",
+        "ru": "Как зовут твоего отца?",
+        "note": "Däi — «твой». В Papp конечное pp звучит как один [p]."
+      },
+      {
+        "lb": "Mäi Papp heescht Pol.",
+        "ru": "Моего отца зовут Поль.",
+        "note": "Перед p исчезает n в mäin. В heescht не забывайте t после sch.",
+        "gap": "Mäi",
+        "prompt": "___ Papp heescht Pol."
+      },
+      {
+        "lb": "A wéi heescht deng Mamm?",
+        "ru": "А как зовут твою маму?",
+        "note": "Deng — «твоя». В Mamm две m в конце дают один звук."
+      },
+      {
+        "lb": "Meng Mamm heescht Eva.",
+        "ru": "Мою маму зовут Ева.",
+        "note": "Mamm женского рода. В meng не добавляйте отдельный [g] после носового звука.",
+        "gap": "Meng",
+        "prompt": "___ Mamm heescht Eva."
+      },
+      {
+        "lb": "Dat ass mäin Neveu.",
+        "ru": "Это мой племянник.",
+        "note": "Перед n в Neveu сохраняется n в mäin. Neveu — заимствование из французского."
+      },
+      {
+        "lb": "Dat ass meng Niess.",
+        "ru": "Это моя племянница.",
+        "note": "Niess женского рода. В конце слова двойное s передаёт один звук."
+      },
+      {
+        "lb": "Dat ass mäin Enkelkand.",
+        "ru": "Это мой внук или внучка.",
+        "note": "Enkelkand среднего рода, перед гласной E сохраняем n в mäin."
+      },
+      {
+        "lb": "Meng Geschwëster wunnen zu Esch.",
+        "ru": "Мои братья и сёстры живут в Эше.",
+        "note": "Geschwëster обозначает братьев и сестёр вместе, поэтому wunnen во множественном числе."
+      }
+    ],
+    "question": "Wéi heescht de Papp?",
+    "gloss": "Как зовут отца? Слушайте имя после heescht.",
+    "options": [
+      "Pol",
+      "Max",
+      "Tom"
+    ],
+    "evidence": 1,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "Родители",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_SENG_FAMILL_VIRSTELLEN_PARTIE_1",
+      "Seng Famill virstellen"
+    ],
+    "more": "Дети, племянники и внуки",
+    "first": "Отец",
+    "second": "Мать",
+    "listenFor": "Отметьте одно родственное отношение и восстановите его по памяти.",
+    "inllTrack": 136
+  },
+  {
+    "id": "roots",
+    "pages": "86–87",
+    "title": "International Familljen",
+    "subtitle": "Родные в разных странах",
+    "chapter": 6,
+    "topic": "Откуда родом и где родился",
+    "rule": "Gebuer с sinn обозначает место рождения, kommen aus — происхождение. В сочетании dem Léa säi Mann слово säi согласуется с Mann. С именем женщины в этой модели учебника встречается местоимение hatt.",
+    "task": "От лица Леа скажите, где вы родились и откуда родом муж.",
+    "focus": "kommen:37,sinn:17",
+    "items": [
+      {
+        "lb": "Wou sidd Dir gebuer?",
+        "ru": "Где Вы родились?",
+        "note": "Gebuer стоит в конце. Произнесите ue в одном слоге."
+      },
+      {
+        "lb": "Ech sinn zu Esch gebuer.",
+        "ru": "Я родилась в Эше.",
+        "note": "Zu вводит город. Перед z остаётся n в sinn.",
+        "gap": "zu",
+        "prompt": "Ech sinn ___ Esch gebuer."
+      },
+      {
+        "lb": "A vu wou kënnt Äre Mann?",
+        "ru": "А откуда Ваш муж?",
+        "note": "Vu wou спрашивает о происхождении. Перед m артикль Ären теряет n."
+      },
+      {
+        "lb": "Mäi Mann kënnt aus England.",
+        "ru": "Мой муж родом из Англии.",
+        "note": "Aus стоит перед страной. У kënnt слышно t в конце.",
+        "gap": "aus",
+        "prompt": "Mäi Mann kënnt ___ England."
+      },
+      {
+        "lb": "Dem Léa säi Mann kënnt aus England.",
+        "ru": "Муж Леа родом из Англии.",
+        "note": "Dem Léa указывает, о ком говорим. В säi слушайте äi."
+      },
+      {
+        "lb": "Hatt wunnt elo zu Esch.",
+        "ru": "Сейчас она живёт в Эше.",
+        "note": "Hatt здесь заменяет d’Léa. Две t дают один согласный."
+      },
+      {
+        "lb": "Seng Eltere wunnen zu London.",
+        "ru": "Его родители живут в Лондоне.",
+        "note": "У Elteren перед w выпадает n. В wunnen перед z оно остаётся."
+      },
+      {
+        "lb": "Mir schwätzen doheem zwou Sproochen.",
+        "ru": "Дома мы говорим на двух языках.",
+        "note": "Sprooch женского рода, поэтому zwou. В начале Sproochen слышно «шп»."
+      }
+    ],
+    "question": "Vu wou kënnt dem Léa säi Mann?",
+    "gloss": "Откуда родом муж Леа? Отличайте страну от города рождения Леа.",
+    "options": [
+      "aus England",
+      "aus Portugal",
+      "aus Frankräich"
+    ],
+    "evidence": 3,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "История Леа",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_SENG_FAMILL_VIRSTELLEN_PARTIE_1",
+      "Seng Famill virstellen"
+    ],
+    "more": "Как рассказать о семье Леа",
+    "first": "Место рождения",
+    "second": "Откуда родом муж",
+    "listenFor": "Попробуйте определить, кто из родственников говорит.",
+    "inllTrack": 137
+  },
+  {
+    "id": "looks",
+    "pages": "88–89",
+    "title": "Wéi gesi si aus?",
+    "subtitle": "Портрет и первое впечатление",
+    "chapter": 6,
+    "topic": "Внешность и мнение",
+    "rule": "Ausgesinn разделяется на gesäit … aus. У fannen гласная меняется в du fënns. В ответе hien перед s становится hie. Прилагательное после ass остаётся без окончания.",
+    "task": "Опишите волосы Макса и скажите, каким он вам кажется.",
+    "focus": "fannen:12,sichen:13",
+    "items": [
+      {
+        "lb": "Wéi gesäit de Max aus?",
+        "ru": "Как выглядит Макс?",
+        "note": "Gesäit и aus составляют один глагол. В gesäit слышно äi."
+      },
+      {
+        "lb": "Hien huet laang Hoer.",
+        "ru": "У него длинные волосы.",
+        "note": "В laang буквы ng дают носовой звук без отдельного [g]. Hoer здесь множественное число."
+      },
+      {
+        "lb": "Wéi fënns du hien?",
+        "ru": "Как он тебе?",
+        "note": "Fënns — форма для du. Hien здесь значит «его».",
+        "gap": "fënns",
+        "prompt": "Wéi ___ du hien?"
+      },
+      {
+        "lb": "Ech fannen hie sympathesch.",
+        "ru": "Он мне симпатичен.",
+        "note": "Перед s местоимение hien сокращается до hie. В конце sympathesch звучит sch.",
+        "gap": "fannen",
+        "prompt": "Ech ___ hie sympathesch."
+      },
+      {
+        "lb": "Hien huet e Brëll.",
+        "ru": "Он носит очки.",
+        "note": "Brëll в люксембургском стоит в единственном числе. Перед b форма en сокращается до e."
+      },
+      {
+        "lb": "Si huet gréng Aen.",
+        "ru": "У неё зелёные глаза.",
+        "note": "Aen — множественное число от A. В gréng звук ng носовой."
+      },
+      {
+        "lb": "Hie sicht eng Partnerin.",
+        "ru": "Он ищет партнёршу.",
+        "note": "Sicht — форма sichen для hien. Перед s говорим hie."
+      },
+      {
+        "lb": "Hien ass nach jonk.",
+        "ru": "Он ещё молод.",
+        "note": "В jonk после носового согласного слышен [k]. Сравните с laang, где k нет."
+      }
+    ],
+    "question": "Wat fir Hoer huet de Max?",
+    "gloss": "Какие у Макса волосы? Найдите признак из диалога.",
+    "options": [
+      "laang Hoer",
+      "kuerz Hoer",
+      "schwaarz Hoer"
+    ],
+    "evidence": 1,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "Макс на фотографии",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_ENG_PERSOUN_VIRSTELLEN_PARTIE_1",
+      "Eng Persoun virstellen"
+    ],
+    "more": "Как узнать человека на фото",
+    "prep": "Сравните laang Hoer («длинные волосы»), kuerz Hoer («короткие волосы») и schwaarz Hoer («чёрные волосы»). Назовите только признак из беседы.",
+    "roles": [
+      "А",
+      "Б",
+      "А",
+      "Б"
+    ],
+    "first": "Черты внешности",
+    "second": "Личное впечатление",
+    "listenFor": "Отделите один внешний признак от оценки характера.",
+    "inllTrack": 145
+  },
+  {
+    "id": "doctor",
+    "pages": "90",
+    "title": "Beim Dokter",
+    "subtitle": "Запись на приём",
+    "chapter": 6,
+    "topic": "Просьба и возможность",
+    "rule": "Для вежливой просьбы берём ech hätt gär. Когда уточняют возможность, после kënnt ставим Dir, а kommen уходит в конец. В ответе с ech выбираем kann.",
+    "task": "Попросите о приёме и согласитесь прийти сегодня в половине пятого.",
+    "focus": "kënnen:17",
+    "items": [
+      {
+        "lb": "Wat kann ech fir Iech maachen?",
+        "ru": "Что я могу для Вас сделать?",
+        "note": "Kann стоит после Wat. Второй глагол maachen завершает вопрос. Так в регистратуре предлагают помощь."
+      },
+      {
+        "lb": "Ech hätt gär e Rendez-vous beim Dokter.",
+        "ru": "Я бы хотела записаться к врачу.",
+        "note": "Rendez-vous — «запись на приём». В сочетании beim Dokter предлог и артикль слились в beim."
+      },
+      {
+        "lb": "Kënnt Dir haut um hallwer fënnef kommen?",
+        "ru": "Вы можете прийти сегодня в половине пятого?",
+        "note": "Hallwer fënnef — половина пути к пяти, то есть 4:30. Слышим ë в fënnef.",
+        "gap": "Kënnt",
+        "prompt": "___ Dir haut um hallwer fënnef kommen?"
+      },
+      {
+        "lb": "Jo, ech kann haut kommen.",
+        "ru": "Да, я могу прийти сегодня.",
+        "note": "Перед h остаётся n в kann. Между kann и kommen указываем время.",
+        "gap": "kann",
+        "prompt": "Jo, ech ___ haut kommen."
+      },
+      {
+        "lb": "Geet et och muer?",
+        "ru": "Можно и завтра?",
+        "note": "Geet et спрашивает, подходит ли вариант. В muer слушайте ue."
+      },
+      {
+        "lb": "Haut ass näischt méi fräi.",
+        "ru": "На сегодня свободных мест уже нет.",
+        "note": "Näischt méi — «больше ничего». В näischt после sch слышим t."
+      },
+      {
+        "lb": "Ech hunn de Bauch wéi.",
+        "ru": "У меня болит живот.",
+        "note": "De Bauch ставим между hunn и wéi. В Bauch сочетание au образует один слог."
+      },
+      {
+        "lb": "Et ass dréngend.",
+        "ru": "Это срочно.",
+        "note": "В dréngend важно не проглатывать начало dr. Слово описывает срочность."
+      }
+    ],
+    "question": "Wéini ass de Rendez-vous?",
+    "gloss": "Когда назначен приём? Найдите время из предложения врача.",
+    "options": [
+      "haut um hallwer fënnef",
+      "muer um hallwer fënnef",
+      "haut um fënnef Auer"
+    ],
+    "evidence": 2,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "Звонок в регистратуру",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_E_RENDEZ_VOUS_AUSMAACHEN_AN_DE_KINO_INVITEIEREN_PARTIE_1",
+      "E Rendez-vous ausmaachen / An de Kino invitéieren"
+    ],
+    "more": "Как перенести приём",
+    "first": "Просьба о приёме",
+    "second": "День и время",
+    "listenFor": "Запишите время, на которое удалось договориться о приёме.",
+    "inllTrack": 146
+  },
+  {
+    "id": "pain",
+    "pages": "91",
+    "title": "Ech si krank",
+    "subtitle": "Что болит и как отменить встречу",
+    "chapter": 6,
+    "topic": "hunn … wéi и net kënnen",
+    "rule": "Для боли ставим часть тела с артиклем между hunn и wéi. Чтобы сказать, что не можете прийти, поставьте net перед kommen. В конечной позиции второго глагола нет личного окончания.",
+    "task": "Извинитесь перед преподавателем и объясните, что не придёте из-за головной боли.",
+    "focus": "hunn:17,kënnen:17",
+    "items": [
+      {
+        "lb": "Kommt Dir haut an de Cours?",
+        "ru": "Вы придёте сегодня на занятие?",
+        "note": "В начале Kommt слышно k. An de Cours обозначает направление."
+      },
+      {
+        "lb": "Et deet mir leed, ech kann net kommen.",
+        "ru": "Извините, я не могу прийти.",
+        "note": "В deet и leed долгие гласные. Net стоит перед действием kommen.",
+        "gap": "kann",
+        "prompt": "Et deet mir leed, ech ___ net kommen."
+      },
+      {
+        "lb": "Wat hutt Dir wéi?",
+        "ru": "Что у Вас болит?",
+        "note": "Wat заменяет название части тела. В конце вопроса wéi означает боль."
+      },
+      {
+        "lb": "Ech hunn de Kapp wéi.",
+        "ru": "У меня болит голова.",
+        "note": "Kapp — голова. Перед k артикль den сокращается до de.",
+        "gap": "hunn",
+        "prompt": "Ech ___ de Kapp wéi."
+      },
+      {
+        "lb": "Ech hunn den Hals wéi.",
+        "ru": "У меня болит горло.",
+        "note": "Перед h остаётся полное den. Сравните с de Kapp."
+      },
+      {
+        "lb": "Ech hunn d’Hand wéi.",
+        "ru": "У меня болит кисть руки.",
+        "note": "D’Hand женского рода. В начале Hand не теряйте h."
+      },
+      {
+        "lb": "Ech hunn den Aarm wéi.",
+        "ru": "У меня болит рука.",
+        "note": "Aarm обозначает руку от плеча. В начале долгое aa."
+      },
+      {
+        "lb": "Ech hunn de Réck wéi.",
+        "ru": "У меня болит спина.",
+        "note": "В Réck сочетание ck передаёт один [k]. Перед r артикль сокращается до de."
+      }
+    ],
+    "question": "Wat huet d’Persoun wéi?",
+    "gloss": "Что болит у собеседника? Huet — форма hunn для одного человека.",
+    "options": [
+      "de Kapp",
+      "den Hals",
+      "de Réck"
+    ],
+    "evidence": 3,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "Пропуск занятия",
+    "llo": [
+      "LB_LU_A1_GRAMMAR_WEI_GEET_ET_PERSONALPRONOMEN_DATIV",
+      "Wéi geet et ...? Personalpronomen: Dativ"
+    ],
+    "more": "Горло, рука и спина",
+    "first": "Как извиниться",
+    "second": "Что именно болит",
+    "listenFor": "Повторите три названия частей тела вместе с артиклями.",
+    "inllTrack": 147
+  },
+  {
+    "id": "friends",
+    "pages": "92",
+    "title": "A wat méchs du dann elo?",
+    "subtitle": "Встреча старых друзей",
+    "chapter": 6,
+    "topic": "Цель поиска и работа сейчас",
+    "rule": "На вопрос Wat méchs du elo? можно ответить про работу или поиск. У du форма sichs, у ech — sichen. В выражении eng nei Plaz слово Plaz означает вакансию.",
+    "task": "Скажите подруге, что ищете работу и хотели бы работать в школе.",
+    "focus": "sichen:12,schaffen:12",
+    "items": [
+      {
+        "lb": "Wat méchs du dann elo?",
+        "ru": "Чем ты сейчас занимаешься?",
+        "note": "Dann делает вопрос разговорным. В méchs слышно é."
+      },
+      {
+        "lb": "Ech sichen eng nei Plaz.",
+        "ru": "Я ищу новую работу.",
+        "note": "Перед eng остаётся n. Nei — «новая», слушайте ei.",
+        "gap": "sichen",
+        "prompt": "Ech ___ eng nei Plaz."
+      },
+      {
+        "lb": "Wou wëlls du schaffen?",
+        "ru": "Где ты хочешь работать?",
+        "note": "После wëlls du действие schaffen ставим в конец."
+      },
+      {
+        "lb": "Ech wëll an enger Schoul schaffen.",
+        "ru": "Я хочу работать в школе.",
+        "note": "An enger Schoul отвечает на Wou. У wëll две l дают один согласный."
+      },
+      {
+        "lb": "Wat sichs du genee?",
+        "ru": "Что именно ты ищешь?",
+        "note": "Genee — «точно, именно». В конце слышно долгое ee.",
+        "gap": "sichs",
+        "prompt": "Wat ___ du genee?"
+      },
+      {
+        "lb": "Ech schaffen de Moment net.",
+        "ru": "Сейчас я не работаю.",
+        "note": "De Moment — «в настоящий момент». Перед d сохраняем n в schaffen. Отрицание net стоит в конце."
+      },
+      {
+        "lb": "Ech hu kleng Kanner.",
+        "ru": "У меня маленькие дети.",
+        "note": "Перед k форма hunn сокращается до hu. В kleng конечный ng без отдельного звука [k], а в jonk слышны и носовой, и [k]."
+      },
+      {
+        "lb": "Mir ginn allen zwee gär schwammen.",
+        "ru": "Мы оба любим плавать.",
+        "note": "Allen zwee означает «оба». В этом примере n перед z сохраняется."
+      }
+    ],
+    "question": "Wou wëll d’Frëndin schaffen?",
+    "gloss": "Где хочет работать подруга? Wëll значит «хочет».",
+    "options": [
+      "an enger Schoul",
+      "op enger Bank",
+      "an enger Klinick"
+    ],
+    "evidence": 3,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "Поиск нового места",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_IWWER_SENG_AARBECHT_SCHWATZEN_PARTIE_1",
+      "Iwwer seng Aarbecht schwätzen"
+    ],
+    "more": "Работа, дети и увлечения",
+    "first": "Поиск работы",
+    "second": "Желаемое место",
+    "listenFor": "Скажите, где сейчас работает один из собеседников.",
+    "inllTrack": 154
+  },
+  {
+    "id": "overview6",
+    "pages": "93",
+    "title": "Op ee Bléck · Kapitel 6",
+    "subtitle": "Разговор о семье на «Вы»",
+    "chapter": 6,
+    "topic": "Äre, Är и Äert",
+    "rule": "Перед Mann используйте Äre, перед Fra или Kanner — Är, перед Meedchen — Äert. При ответе о себе меняйте притяжательное слово на mäi или meng. Заглавная буква отмечает вежливое обращение.",
+    "task": "Представьте мужа и скажите, что дочери восемь лет.",
+    "focus": "sinn:3,hunn:3",
+    "items": [
+      {
+        "lb": "Ass dat Äre Mann?",
+        "ru": "Это Ваш муж?",
+        "note": "Перед m форма Ären теряет n. В Mann две n читаются как один согласный.",
+        "gap": "Äre",
+        "prompt": "Ass dat ___ Mann?"
+      },
+      {
+        "lb": "Jo, dat ass mäi Mann.",
+        "ru": "Да, это мой муж.",
+        "note": "В ответе Äre меняется на mäi. Гласные äi произносим в одном слоге."
+      },
+      {
+        "lb": "Wéi al ass Äert Meedchen?",
+        "ru": "Сколько лет Вашей дочери?",
+        "note": "Meedchen среднего рода. У Äert в конце слышим t.",
+        "gap": "Äert",
+        "prompt": "Wéi al ass ___ Meedchen?"
+      },
+      {
+        "lb": "Mäi Meedchen huet aacht Joer.",
+        "ru": "Моей дочери восемь лет.",
+        "note": "Huet относится к одному ребёнку. В aacht долгий aa."
+      },
+      {
+        "lb": "Wéi heescht Är Fra?",
+        "ru": "Как зовут Вашу жену?",
+        "note": "Fra женского рода, перед ней нужна Är. В начале Fra произносим fr вместе."
+      },
+      {
+        "lb": "Wou wunnen Är Kanner?",
+        "ru": "Где живут Ваши дети?",
+        "note": "Kanner — несколько детей. Перед гласной в Är остаётся n в wunnen."
+      },
+      {
+        "lb": "Meng Kanner wunnen zu Miersch.",
+        "ru": "Мои дети живут в Мерше.",
+        "note": "Перед Kanner берём meng. В конце Miersch слышим sch."
+      },
+      {
+        "lb": "Ass dat Ären Enkel?",
+        "ru": "Это Ваш внук?",
+        "note": "Перед E в Enkel форма Ären сохраняет n. У Enkel после носового слышно k."
+      }
+    ],
+    "question": "Wéi al ass d’Meedchen?",
+    "gloss": "Сколько лет девочке? Слушайте число перед Joer.",
+    "options": [
+      "aacht Joer",
+      "dräi Joer",
+      "néng Joer"
+    ],
+    "evidence": 3,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "Разговор о дочери",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_IWWER_SENG_FAMILL_A_FRENN_SCHWATZEN_PARTIE_1",
+      "Iwwer seng Famill a Frënn schwätzen"
+    ],
+    "more": "Жена, дети и внук",
+    "first": "Представляем мужа",
+    "second": "Возраст дочери",
+    "listenFor": "Сравните окончания ng и nk. При nk в конце слышен звук [k].",
+    "inllTrack": 141
+  },
+  {
+    "id": "people",
+    "pages": "94–95",
+    "title": "Bekannt Lëtzebuerger",
+    "subtitle": "Лица люксембургского кино",
+    "chapter": 6,
+    "topic": "Профессия в коротком портрете",
+    "rule": "Для одного человека берём ass и профессию без артикля. Для двух — sinn. В вопросе Wien ass …? назовите человека, а в ответе начните с имени или местоимения.",
+    "task": "Назовите Энди Бауша и Дезире Носбуш и расскажите, чем они занимаются.",
+    "focus": "sinn:36",
+    "items": [
+      {
+        "lb": "Wien ass den Andy Bausch?",
+        "ru": "Кто такой Энди Бауш?",
+        "note": "Перед Andy артикль den сохраняет n. В фамилии Bausch слышно au и затем sch."
+      },
+      {
+        "lb": "Hien ass Regisseur.",
+        "ru": "Он режиссёр.",
+        "note": "Regisseur — заимствованное слово. Перед ass сохраняется n в hien.",
+        "gap": "ass",
+        "prompt": "Hien ___ Regisseur."
+      },
+      {
+        "lb": "A wien ass d’Désirée Nosbusch?",
+        "ru": "А кто такая Дезире Носбуш?",
+        "note": "Перед именем слышим d’. В конце Nosbusch сочетание sch звучит как «ш»."
+      },
+      {
+        "lb": "D’Désirée Nosbusch ass Schauspillerin.",
+        "ru": "Дезире Носбуш — актриса.",
+        "note": "Суффикс -in указывает на актрису. Слушайте два сочетания в Schauspillerin. Сначала sch, затем sp в начале второй части слова звучит близко к «шп»."
+      },
+      {
+        "lb": "Si sinn allebéid bekannt.",
+        "ru": "Они оба известны.",
+        "note": "Allebéid означает «оба». Si с sinn обозначает нескольких людей.",
+        "gap": "sinn",
+        "prompt": "Si ___ allebéid bekannt."
+      },
+      {
+        "lb": "Den Andy Bausch ass Regisseur.",
+        "ru": "Энди Бауш — режиссёр.",
+        "note": "Перед именем на гласную остаётся den. После ass сразу назовите профессию."
+      },
+      {
+        "lb": "De Serge Tonnar mécht Musek.",
+        "ru": "Серж Тоннар занимается музыкой.",
+        "note": "Перед S артикль den сокращается до de. В Musek слышим s между гласными."
+      },
+      {
+        "lb": "Ech kucke gär Filmer.",
+        "ru": "Я люблю смотреть фильмы.",
+        "note": "Kucken перед gär теряет n. У kucke буквы ck дают один звук."
+      }
+    ],
+    "question": "Wat ass den Andy Bausch vu Beruff?",
+    "gloss": "Кто Энди Бауш по профессии? Выберите ответ из диалога.",
+    "options": [
+      "Regisseur",
+      "Bäcker",
+      "Dokter"
+    ],
+    "evidence": 1,
+    "reply": [
+      5,
+      3
+    ],
+    "scene": "Два имени из кино",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_ENG_PERSOUN_VIRSTELLEN_PARTIE_1",
+      "Eng Persoun virstellen"
+    ],
+    "more": "О людях и их занятиях",
+    "roles": [
+      "А",
+      "Б",
+      "А",
+      "Б"
+    ],
+    "first": "Режиссёр",
+    "second": "Актриса",
+    "listenFor": "Узнайте профессию и одно увлечение героя интервью.",
+    "inllTrack": 155
+  },
+  {
+    "id": "review56",
+    "pages": "96–99",
+    "title": "Widderhuelung · Kapitel 5–6",
+    "subtitle": "Семейный ужин и список покупок",
+    "chapter": 6,
+    "topic": "Собираем рассказ",
+    "rule": "С названием родственника подберите притяжательное слово. Для количества вспомните род продукта. После zwou возьмите множественное число. Сравните meng Mamm и mäi Papp, zwou Bieren и zwee Äppel.",
+    "task": "Скажите, что мама придёт на ужин и для десерта нужны груши и яблоки. Затем попробуйте заменить гостей и продукты.",
+    "focus": "kommen:36,brauchen:4",
+    "items": [
+      {
+        "lb": "Wie kënnt den Owend iessen?",
+        "ru": "Кто придёт вечером на ужин?",
+        "note": "Перед k слово wien сокращается до wie. Den Owend здесь значит «сегодня вечером»."
+      },
+      {
+        "lb": "Meng Mamm kënnt iessen.",
+        "ru": "Мама придёт на ужин.",
+        "note": "Mamm женского рода. В kënnt две n передают один согласный.",
+        "gap": "Meng",
+        "prompt": "___ Mamm kënnt iessen."
+      },
+      {
+        "lb": "Wat brauche mir fir den Dessert?",
+        "ru": "Что нужно на десерт?",
+        "note": "Fir den Dessert указывает назначение. Перед d в Dessert сохраняется n."
+      },
+      {
+        "lb": "Mir brauchen zwou Bieren an zwee Äppel.",
+        "ru": "Нам нужны две груши и два яблока.",
+        "note": "Bier женского рода, Apel мужского. Перед z в zwee пишем an с n.",
+        "gap": "zwou",
+        "prompt": "Mir brauchen ___ Bieren an zwee Äppel."
+      },
+      {
+        "lb": "Mäi Papp kënnt och.",
+        "ru": "Папа тоже придёт.",
+        "note": "Перед p у mäin отпадает n. В конце och звук близок к «х»."
+      },
+      {
+        "lb": "Mir maachen eng Uebstzalot.",
+        "ru": "Мы приготовим фруктовый салат.",
+        "note": "Uebst значит «фрукты». Во второй части слова Zalot начинается со звука «ц»."
+      },
+      {
+        "lb": "Ech kafen nach eng Banann.",
+        "ru": "Я куплю ещё один банан.",
+        "note": "Перед nach остаётся n. У Banann две n в конце читаются как один согласный."
+      },
+      {
+        "lb": "Ech bréngen d’Glace mat.",
+        "ru": "Я принесу мороженое.",
+        "note": "Bréngen и mat вместе значат «принести с собой». В bréngen есть носовой ng."
+      }
+    ],
+    "question": "Wie kënnt den Owend iessen?",
+    "gloss": "Кто, по словам собеседника, придёт на ужин?",
+    "options": [
+      "meng Mamm",
+      "mäi Papp",
+      "mäi Brudder"
+    ],
+    "evidence": 1,
+    "reply": [
+      1,
+      3
+    ],
+    "scene": "Кто придёт в гости",
+    "llo": [
+      "LB_LU_A1_VOCABULARY_IWWER_IESSEN_A_GEDRENKS_SCHWATZEN_PARTIE_1",
+      "Iwwer Iessen a Gedrénks schwätzen"
+    ],
+    "more": "Гости и угощение",
+    "first": "Кто придёт",
+    "second": "Что купить",
+    "listenFor": "Повторите заказ покупателя и измените количество по своему выбору.",
+    "inllTrack": 113,
+    "reviewChapters": [
+      5,
+      6
+    ]
+  }
+]

@@ -1,0 +1,1522 @@
+{
+  "ads": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.18,
+      "Wie sicht Dir?",
+      "Кого Вы ищете?",
+      "Who are you looking for?"
+    ],
+    [
+      10.434,
+      "Mir sichen eng Serveuse.",
+      "Мы ищем официантку.",
+      "We’re looking for a waitress."
+    ],
+    [
+      12.31,
+      "Wat ass wichteg fir Iech?",
+      "Что для Вас важно?",
+      "What is important to you?"
+    ],
+    [
+      18.991,
+      "Si muss Franséisch schwätzen.",
+      "Она должна говорить по-французски.",
+      "She has to speak French."
+    ],
+    [
+      21.211,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "bakery": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.36,
+      "Wat kritt Dir?",
+      "Что Вам дать?",
+      "What can I get you?"
+    ],
+    [
+      10.441,
+      "Ech kréien zwee Bréidercher, wannechgelift.",
+      "Мне две булочки, пожалуйста.",
+      "Two bread rolls, please."
+    ],
+    [
+      13.255,
+      "Soss nach eppes?",
+      "Что-нибудь ещё?",
+      "Anything else?"
+    ],
+    [
+      19.517,
+      "Jo, nach zwou Schnecken.",
+      "Да, ещё две улитки.",
+      "Yes, two more spiral pastries."
+    ],
+    [
+      21.616,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "clock": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.354,
+      "Wéi vill Auer ass et?",
+      "Который час?",
+      "What time is it?"
+    ],
+    [
+      10.729,
+      "Et ass Véierel op zwou.",
+      "Сейчас четверть третьего.",
+      "It’s a quarter past two."
+    ],
+    [
+      12.795,
+      "Wéini fiert de Bus?",
+      "Когда отправляется автобус?",
+      "When does the bus leave?"
+    ],
+    [
+      19.032,
+      "Um Véierel vir dräi.",
+      "Без четверти три.",
+      "At a quarter to three."
+    ],
+    [
+      20.96,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "commute": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.568,
+      "Wéi fiers du op d’Aarbecht?",
+      "Как ты добираешься до работы?",
+      "How do you get to work?"
+    ],
+    [
+      11.108,
+      "Ech fuere mam Bus.",
+      "Я еду на автобусе.",
+      "I take the bus."
+    ],
+    [
+      12.833,
+      "Gees du och heiansdo zu Fouss?",
+      "Ты иногда ходишь и пешком?",
+      "Do you sometimes walk too?"
+    ],
+    [
+      20.669,
+      "Jo, heiansdo ginn ech zu Fouss.",
+      "Да, иногда я иду пешком.",
+      "Yes, I sometimes walk."
+    ],
+    [
+      22.833,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "day": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.459,
+      "Wat maacht Dir moies?",
+      "Что Вы делаете по утрам?",
+      "What do you do in the morning?"
+    ],
+    [
+      11.095,
+      "Moies schaffen ech.",
+      "Утром я работаю.",
+      "I work in the morning."
+    ],
+    [
+      12.815,
+      "A wat maacht Dir nomëttes?",
+      "А что Вы делаете после обеда?",
+      "And what do you do in the afternoon?"
+    ],
+    [
+      19.365,
+      "Nomëttes hunn ech Zäit fir mäi Meedchen.",
+      "После обеда у меня есть время для дочери.",
+      "In the afternoon I have time for my daughter."
+    ],
+    [
+      22.371,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "doctor": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.133,
+      "Wat kann ech fir Iech maachen?",
+      "Чем я могу Вам помочь?",
+      "What can I do for you?"
+    ],
+    [
+      10.935,
+      "Ech hätt gär e Rendez-vous beim Dokter.",
+      "Я бы хотела записаться к врачу.",
+      "I’d like a doctor’s appointment."
+    ],
+    [
+      13.391,
+      "Kënnt Dir haut um hallwer fënnef kommen?",
+      "Вы можете прийти сегодня в половине пятого?",
+      "Can you come at half past four today?"
+    ],
+    [
+      20.416,
+      "Jo, ech kann haut kommen.",
+      "Да, я могу прийти сегодня.",
+      "Yes, I can come today."
+    ],
+    [
+      22.33,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "food": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.07,
+      "Wat iesst Dir gär moies?",
+      "Что Вы любите есть утром?",
+      "What do you like eating in the morning?"
+    ],
+    [
+      10.61,
+      "Ech iesse gär Brout mat Kéis.",
+      "Я люблю хлеб с сыром.",
+      "I like eating bread with cheese."
+    ],
+    [
+      12.998,
+      "A wat drénkt Dir dobäi?",
+      "А что Вы при этом пьёте?",
+      "And what do you drink with it?"
+    ],
+    [
+      19.41,
+      "Ech drénke schwaarze Kaffi.",
+      "Я пью чёрный кофе.",
+      "I drink black coffee."
+    ],
+    [
+      21.626,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "friends": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.218,
+      "Wat méchs du dann elo?",
+      "Чем ты сейчас занимаешься?",
+      "So what do you do now?"
+    ],
+    [
+      10.693,
+      "Ech sichen eng nei Plaz.",
+      "Я ищу новую работу.",
+      "I’m looking for a new job."
+    ],
+    [
+      12.874,
+      "Wou wëlls du schaffen?",
+      "Где ты хочешь работать?",
+      "Where do you want to work?"
+    ],
+    [
+      19.198,
+      "Ech wëll an enger Schoul schaffen.",
+      "Я хочу работать в школе.",
+      "I want to work in a school."
+    ],
+    [
+      21.489,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "fruit": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.226,
+      "Wat hätt Dir gär?",
+      "Что бы Вы хотели?",
+      "What would you like?"
+    ],
+    [
+      10.581,
+      "Ech hätt gär ee Kilo Äppel.",
+      "Я бы хотела килограмм яблок.",
+      "I’d like a kilo of apples."
+    ],
+    [
+      12.826,
+      "Wéi vill kascht dat?",
+      "Сколько это стоит?",
+      "How much does that cost?"
+    ],
+    [
+      19.311,
+      "Dat kascht dräi Euro.",
+      "Это стоит три евро.",
+      "That costs three euros."
+    ],
+    [
+      21.291,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "hobbies": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.255,
+      "Wat maacht Dir gär an Ärer Fräizäit?",
+      "Что Вы любите делать в свободное время?",
+      "What do you like doing in your free time?"
+    ],
+    [
+      11.685,
+      "Ech lauschtere gär Musek.",
+      "Я люблю слушать музыку.",
+      "I like listening to music."
+    ],
+    [
+      13.606,
+      "Liest Dir och gär?",
+      "Вы и читать любите?",
+      "Do you like reading too?"
+    ],
+    [
+      20.02,
+      "Nee, ech liesen net gär.",
+      "Нет, я не люблю читать.",
+      "No, I don’t like reading."
+    ],
+    [
+      22.366,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "holiday": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.425,
+      "Wéi ass d’Wieder bei Iech?",
+      "Какая у вас погода?",
+      "What’s the weather like where you are?"
+    ],
+    [
+      11.14,
+      "Et ass waarm.",
+      "Тепло.",
+      "It’s warm."
+    ],
+    [
+      12.572,
+      "Wat maacht Dir haut?",
+      "Что Вы делаете сегодня?",
+      "What are you doing today?"
+    ],
+    [
+      18.97,
+      "Haut gi mir spadséieren.",
+      "Сегодня мы идём гулять.",
+      "We’re going for a walk today."
+    ],
+    [
+      20.935,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "hours": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.586,
+      "Wéini fänkt Dir un?",
+      "Когда Вы начинаете?",
+      "When do you start?"
+    ],
+    [
+      11.168,
+      "Ech fänken um aacht Auer un.",
+      "Я начинаю в восемь.",
+      "I start at eight."
+    ],
+    [
+      13.266,
+      "Wéini haalt Dir op?",
+      "Когда Вы заканчиваете?",
+      "When do you finish?"
+    ],
+    [
+      19.449,
+      "Ech halen um véier Auer op.",
+      "Я заканчиваю в четыре.",
+      "I finish at four."
+    ],
+    [
+      21.225,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "jobs": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.41,
+      "Wat schafft den Tom?",
+      "Кем работает Том?",
+      "What does Tom do?"
+    ],
+    [
+      10.746,
+      "Hien ass Verkeefer.",
+      "Он продавец.",
+      "He is a salesman."
+    ],
+    [
+      12.725,
+      "A wat schafft d’Anna?",
+      "А кем работает Анна?",
+      "And what does Anna do?"
+    ],
+    [
+      19.031,
+      "Si ass Verkeeferin.",
+      "Она продавщица.",
+      "She is a saleswoman."
+    ],
+    [
+      20.892,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "leisure": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.515,
+      "Wou gi mir e Sonndeg hin?",
+      "Куда мы пойдём в воскресенье?",
+      "Where shall we go on Sunday?"
+    ],
+    [
+      11.127,
+      "Mir ginn an eng Ausstellung.",
+      "Мы пойдём на выставку.",
+      "We’re going to an exhibition."
+    ],
+    [
+      12.97,
+      "Wou ass déi Ausstellung?",
+      "Где эта выставка?",
+      "Where is that exhibition?"
+    ],
+    [
+      19.525,
+      "Si ass am Musée an der Stad.",
+      "Она проходит в музее в столице.",
+      "It’s at the museum in Luxembourg City."
+    ],
+    [
+      21.775,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "looks": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.195,
+      "Wéi gesäit de Max aus?",
+      "Как выглядит Макс?",
+      "What does Max look like?"
+    ],
+    [
+      10.894,
+      "Hien huet laang Hoer.",
+      "У него длинные волосы.",
+      "He has long hair."
+    ],
+    [
+      12.63,
+      "Wéi fënns du hien?",
+      "Как он тебе?",
+      "What do you think of him?"
+    ],
+    [
+      18.943,
+      "Ech fannen hie sympathesch.",
+      "Он мне симпатичен.",
+      "I find him likeable."
+    ],
+    [
+      20.951,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "market": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.115,
+      "Wou ass d’Mëllech?",
+      "Где молоко?",
+      "Where is the milk?"
+    ],
+    [
+      10.305,
+      "D’Mëllech ass beim Botter.",
+      "Молоко рядом со сливочным маслом.",
+      "The milk is next to the butter."
+    ],
+    [
+      12.159,
+      "A wou ass d’Brout?",
+      "А где хлеб?",
+      "And where is the bread?"
+    ],
+    [
+      18.381,
+      "D’Brout ass an der Bäckerei.",
+      "Хлеб в пекарне.",
+      "The bread is in the bakery."
+    ],
+    [
+      20.314,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "menu": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.459,
+      "Wat gëtt et als Haaptplat?",
+      "Что на основное блюдо?",
+      "What’s the main course?"
+    ],
+    [
+      11.155,
+      "Et gëtt Saumon mat Spinat.",
+      "Будет лосось со шпинатом.",
+      "We’re having salmon with spinach."
+    ],
+    [
+      13.26,
+      "Wéi schmaacht den Dessert?",
+      "Как на вкус десерт?",
+      "How does the dessert taste?"
+    ],
+    [
+      19.889,
+      "Den Dessert schmaacht ganz gutt.",
+      "Десерт очень вкусный.",
+      "The dessert tastes very good."
+    ],
+    [
+      22.289,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "news": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.43,
+      "Wéini bestuet Dir Iech?",
+      "Когда Вы женитесь?",
+      "When are you getting married?"
+    ],
+    [
+      11.014,
+      "Mir bestueden eis am Mee.",
+      "Мы женимся в мае.",
+      "We’re getting married in May."
+    ],
+    [
+      12.85,
+      "A wou bestuet Dir Iech?",
+      "А где Вы поженитесь?",
+      "And where are you getting married?"
+    ],
+    [
+      19.479,
+      "Mir bestueden eis zu Iechternach.",
+      "Мы женимся в Эхтернахе.",
+      "We’re getting married in Echternach."
+    ],
+    [
+      21.865,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "often": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.678,
+      "Wéi oft gitt Dir schwammen?",
+      "Как часто Вы ходите плавать?",
+      "How often do you go swimming?"
+    ],
+    [
+      11.391,
+      "Ech ginn zweemol d’Woch schwammen.",
+      "Я хожу плавать дважды в неделю.",
+      "I go swimming twice a week."
+    ],
+    [
+      13.537,
+      "A wéini gitt Dir schwammen?",
+      "А когда Вы ходите плавать?",
+      "And when do you go swimming?"
+    ],
+    [
+      19.968,
+      "Dënschdes a freides.",
+      "По вторникам и пятницам.",
+      "On Tuesdays and Fridays."
+    ],
+    [
+      21.927,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "overview3": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.582,
+      "Wat schaffs du elo?",
+      "Кем ты сейчас работаешь?",
+      "What do you do now?"
+    ],
+    [
+      11.32,
+      "Ech schaffen als Verkeefer.",
+      "Я работаю продавцом.",
+      "I work as a salesman."
+    ],
+    [
+      13.331,
+      "Wéi fiers du schaffen?",
+      "Как ты ездишь на работу?",
+      "How do you get to work?"
+    ],
+    [
+      19.806,
+      "Ech fuere mam Zuch.",
+      "Я езжу на поезде.",
+      "I take the train."
+    ],
+    [
+      21.657,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "overview4": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.383,
+      "Wat méchs du gär?",
+      "Что ты любишь делать?",
+      "What do you like doing?"
+    ],
+    [
+      10.701,
+      "Ech spille gär Tennis.",
+      "Я люблю играть в теннис.",
+      "I like playing tennis."
+    ],
+    [
+      12.568,
+      "Wéini spills du Tennis?",
+      "Когда ты играешь в теннис?",
+      "When do you play tennis?"
+    ],
+    [
+      19.785,
+      "Freides owes spillen ech Tennis.",
+      "По пятницам вечером я играю в теннис.",
+      "I play tennis on Friday evenings."
+    ],
+    [
+      22.205,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "overview5": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.66,
+      "Wat kritt Dir dann?",
+      "Что же Вам дать?",
+      "What can I get you, then?"
+    ],
+    [
+      10.816,
+      "Ech huelen zwee Croissanten.",
+      "Я возьму два круассана.",
+      "I’ll take two croissants."
+    ],
+    [
+      12.876,
+      "Wéi vill kascht dat zesummen?",
+      "Сколько всё вместе стоит?",
+      "How much is that altogether?"
+    ],
+    [
+      19.672,
+      "Dat kascht véier Euro.",
+      "Это стоит четыре евро.",
+      "That costs four euros."
+    ],
+    [
+      21.641,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "overview6": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.318,
+      "Ass dat Äre Mann?",
+      "Это Ваш муж?",
+      "Is that your husband?"
+    ],
+    [
+      10.623,
+      "Jo, dat ass mäi Mann.",
+      "Да, это мой муж.",
+      "Yes, that’s my husband."
+    ],
+    [
+      12.519,
+      "Wéi al ass Äert Meedchen?",
+      "Сколько лет Вашей дочери?",
+      "How old is your daughter?"
+    ],
+    [
+      19.193,
+      "Mäi Meedchen huet aacht Joer.",
+      "Моей дочери восемь лет.",
+      "My daughter is eight years old."
+    ],
+    [
+      21.397,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "pain": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.395,
+      "Kommt Dir haut an de Cours?",
+      "Вы придёте сегодня на занятие?",
+      "Are you coming to class today?"
+    ],
+    [
+      11.055,
+      "Et deet mir leed, ech kann net kommen.",
+      "Извините, я не могу прийти.",
+      "I’m sorry, I can’t come."
+    ],
+    [
+      13.778,
+      "Wat hutt Dir wéi?",
+      "Что у Вас болит?",
+      "What hurts?"
+    ],
+    [
+      19.95,
+      "Ech hunn de Kapp wéi.",
+      "У меня болит голова.",
+      "My head hurts."
+    ],
+    [
+      21.69,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "party": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.128,
+      "Wien ass dat do?",
+      "Кто это там?",
+      "Who’s that over there?"
+    ],
+    [
+      10.278,
+      "Dat ass säi Brudder, de Max.",
+      "Это его брат Макс.",
+      "That’s his brother Max."
+    ],
+    [
+      12.483,
+      "A wien ass dat hei?",
+      "А кто это здесь?",
+      "And who’s this here?"
+    ],
+    [
+      18.933,
+      "Dat ass seng Schwëster, d’Léa.",
+      "Это его сестра Леа.",
+      "That’s his sister Léa."
+    ],
+    [
+      21.139,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "people": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.614,
+      "Wien ass den Andy Bausch?",
+      "Кто такой Энди Бауш?",
+      "Who is Andy Bausch?"
+    ],
+    [
+      11.026,
+      "Hien ass Regisseur.",
+      "Он режиссёр.",
+      "He’s a director."
+    ],
+    [
+      12.75,
+      "A wien ass d’Désirée Nosbusch?",
+      "А кто такая Дезире Носбуш?",
+      "And who is Désirée Nosbusch?"
+    ],
+    [
+      19.531,
+      "D’Désirée Nosbusch ass Schauspillerin.",
+      "Дезире Носбуш — актриса.",
+      "Désirée Nosbusch is an actress."
+    ],
+    [
+      22.068,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "places": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.19,
+      "Wou schafft Dir dann?",
+      "А где же Вы работаете?",
+      "So where do you work?"
+    ],
+    [
+      10.62,
+      "Ech schaffen an enger Klinick.",
+      "Я работаю в клинике.",
+      "I work in a clinic."
+    ],
+    [
+      12.71,
+      "A wou schafft Äre Brudder?",
+      "А где работает Ваш брат?",
+      "And where does your brother work?"
+    ],
+    [
+      19.325,
+      "Hie schafft bei engem Dokter.",
+      "Он работает у врача.",
+      "He works for a doctor."
+    ],
+    [
+      21.175,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "restaurant": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.464,
+      "Hutt Dir reservéiert?",
+      "Вы бронировали столик?",
+      "Do you have a reservation?"
+    ],
+    [
+      10.885,
+      "Jo, mir hunn en Dësch op den Numm Weber reservéiert.",
+      "Да, мы забронировали столик на фамилию Вебер.",
+      "Yes, we booked a table under the name Weber."
+    ],
+    [
+      13.97,
+      "Fir wéi vill Persounen?",
+      "На сколько человек?",
+      "For how many people?"
+    ],
+    [
+      20.44,
+      "Fir zwou Persounen.",
+      "На двоих.",
+      "For two people."
+    ],
+    [
+      22.385,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "review14": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.52,
+      "Wou wunnt Dir elo?",
+      "Где Вы сейчас живёте?",
+      "Where do you live now?"
+    ],
+    [
+      10.625,
+      "Ech wunnen zu Esch.",
+      "Я живу в Эше.",
+      "I live in Esch."
+    ],
+    [
+      12.432,
+      "Wat maacht Dir an Ärer Fräizäit?",
+      "Чем Вы занимаетесь в свободное время?",
+      "What do you do in your free time?"
+    ],
+    [
+      19.431,
+      "Ech gi gär schwammen.",
+      "Я люблю плавать.",
+      "I like going swimming."
+    ],
+    [
+      21.342,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "review56": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.643,
+      "Wie kënnt den Owend iessen?",
+      "Кто придёт вечером на ужин?",
+      "Who’s coming to dinner tonight?"
+    ],
+    [
+      11.37,
+      "Meng Mamm kënnt iessen.",
+      "Мама придёт на ужин.",
+      "My mother is coming to dinner."
+    ],
+    [
+      13.586,
+      "Wat brauche mir fir den Dessert?",
+      "Что нужно на десерт?",
+      "What do we need for dessert?"
+    ],
+    [
+      20.453,
+      "Mir brauchen zwou Bieren an zwee Äppel.",
+      "Нам нужны две груши и два яблока.",
+      "We need two pears and two apples."
+    ],
+    [
+      23.021,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "roots": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.415,
+      "Wou sidd Dir gebuer?",
+      "Где Вы родились?",
+      "Where were you born?"
+    ],
+    [
+      11.081,
+      "Ech sinn zu Esch gebuer.",
+      "Я родилась в Эше.",
+      "I was born in Esch."
+    ],
+    [
+      13.126,
+      "A vu wou kënnt Äre Mann?",
+      "А откуда Ваш муж?",
+      "And where is your husband from?"
+    ],
+    [
+      19.73,
+      "Mäi Mann kënnt aus England.",
+      "Мой муж родом из Англии.",
+      "My husband is from England."
+    ],
+    [
+      22.239,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "routine": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.55,
+      "Wat drénkt de Pol moies?",
+      "Что Поль пьёт утром?",
+      "What does Pol drink in the morning?"
+    ],
+    [
+      11.322,
+      "Hien drénkt Kaffi.",
+      "Он пьёт кофе.",
+      "He drinks coffee."
+    ],
+    [
+      13.115,
+      "Wou ësst hien zu Mëtteg?",
+      "Где он обедает?",
+      "Where does he have lunch?"
+    ],
+    [
+      19.691,
+      "Hien ësst an der Kantin.",
+      "Он ест в столовой.",
+      "He eats in the canteen."
+    ],
+    [
+      21.552,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "shopping": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.465,
+      "Wat brauche mir nach?",
+      "Что нам ещё нужно?",
+      "What else do we need?"
+    ],
+    [
+      10.75,
+      "Mir brauchen eng Fläsch Ueleg.",
+      "Нам нужна бутылка масла.",
+      "We need a bottle of oil."
+    ],
+    [
+      13.005,
+      "Brauche mir och Räis?",
+      "Нам нужен ещё и рис?",
+      "Do we need rice too?"
+    ],
+    [
+      19.679,
+      "Nee, mir brauche kee Räis.",
+      "Нет, рис нам не нужен.",
+      "No, we don’t need rice."
+    ],
+    [
+      22.234,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "specialities": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.32,
+      "Wat kache mir haut?",
+      "Что мы сегодня готовим?",
+      "What are we cooking today?"
+    ],
+    [
+      10.845,
+      "Mir kachen eng Bouneschlupp.",
+      "Мы варим суп из стручковой фасоли.",
+      "We’re making green bean soup."
+    ],
+    [
+      12.88,
+      "Wat brauche mir dofir?",
+      "Что нам для этого нужно?",
+      "What do we need for that?"
+    ],
+    [
+      19.486,
+      "Mir brauche gréng Bounen a Gromperen.",
+      "Нам нужны зелёная фасоль и картофель.",
+      "We need green beans and potatoes."
+    ],
+    [
+      22.142,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "tomorrow": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.18,
+      "Kënns du muer de Mëtteg iessen?",
+      "Придёшь завтра на обед?",
+      "Are you coming for lunch tomorrow?"
+    ],
+    [
+      10.875,
+      "Et deet mir leed, ech hu keng Zäit.",
+      "Извини, у меня нет времени.",
+      "I’m sorry, I don’t have time."
+    ],
+    [
+      13.441,
+      "Geet et e Freideg?",
+      "В пятницу получится?",
+      "Would Friday work?"
+    ],
+    [
+      19.976,
+      "Jo, e Freideg den Owend.",
+      "Да, в пятницу вечером.",
+      "Yes, on Friday evening."
+    ],
+    [
+      22.266,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "transport": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.36,
+      "Wéi fuert Dir an d’Stad?",
+      "Как Вы добираетесь до столицы?",
+      "How do you get to Luxembourg City?"
+    ],
+    [
+      11.16,
+      "Ech fuere mam Zuch an d’Stad.",
+      "Я еду в столицу поездом.",
+      "I take the train into town."
+    ],
+    [
+      13.311,
+      "A wat huelt Dir op der Gare?",
+      "А на что Вы садитесь у вокзала?",
+      "And what do you take at the station?"
+    ],
+    [
+      20.146,
+      "Op der Gare huelen ech den Tram.",
+      "На вокзале я сажусь на трамвай.",
+      "At the station I take the tram."
+    ],
+    [
+      22.486,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "tree": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.7,
+      "Wéi heescht däi Papp?",
+      "Как зовут твоего отца?",
+      "What’s your father’s name?"
+    ],
+    [
+      10.939,
+      "Mäi Papp heescht Pol.",
+      "Моего отца зовут Поль.",
+      "My father’s name is Pol."
+    ],
+    [
+      12.746,
+      "A wéi heescht deng Mamm?",
+      "А как зовут твою маму?",
+      "And what’s your mother’s name?"
+    ],
+    [
+      19.146,
+      "Meng Mamm heescht Eva.",
+      "Мою маму зовут Ева.",
+      "My mother’s name is Eva."
+    ],
+    [
+      21.038,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "vacancy": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.542,
+      "Ass d’Plaz nach fräi?",
+      "Вакансия ещё свободна?",
+      "Is the job still available?"
+    ],
+    [
+      11.092,
+      "Jo, d’Plaz ass nach fräi.",
+      "Да, вакансия ещё свободна.",
+      "Yes, the job is still open."
+    ],
+    [
+      13.212,
+      "Hutt Dir Erfarung mat Kanner?",
+      "У Вас есть опыт работы с детьми?",
+      "Do you have experience with children?"
+    ],
+    [
+      19.992,
+      "Jo, ech hunn Erfarung.",
+      "Да, у меня есть опыт.",
+      "Yes, I have experience."
+    ],
+    [
+      21.948,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "weekend": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.706,
+      "Gees du mat op e Concert?",
+      "Пойдёшь со мной на концерт?",
+      "Will you come to a concert with me?"
+    ],
+    [
+      11.151,
+      "Jo, gär.",
+      "Да, с удовольствием.",
+      "Yes, I’d love to."
+    ],
+    [
+      12.44,
+      "Wéini fänkt de Concert un?",
+      "Когда начинается концерт?",
+      "When does the concert start?"
+    ],
+    [
+      19.196,
+      "E Samschdeg den Owend um aacht Auer.",
+      "В субботу вечером в восемь.",
+      "On Saturday evening at eight."
+    ],
+    [
+      21.944,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "work": [
+    [
+      0.0,
+      "Elo widderhuele mir eist Gespréich. Äntwert an der Paus.",
+      "Повторим наш разговор. Отвечайте в паузах.",
+      "Let’s review our conversation. Answer during the pauses."
+    ],
+    [
+      4.315,
+      "Wat schafft Dir?",
+      "Кем Вы работаете?",
+      "What do you do for a living?"
+    ],
+    [
+      10.555,
+      "Ech si Bäcker.",
+      "Я пекарь.",
+      "I’m a baker."
+    ],
+    [
+      12.165,
+      "Wou schafft Dir?",
+      "Где Вы работаете?",
+      "Where do you work?"
+    ],
+    [
+      18.129,
+      "Ech schaffen an enger Bäckerei.",
+      "Я работаю в пекарне.",
+      "I work in a bakery."
+    ],
+    [
+      20.1,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ]
+}
