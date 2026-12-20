@@ -23,7 +23,7 @@ import './mobile.css';
 import {SoundIndex} from './SoundIndex';
 type View=Mode|'trainer'|'lectures'|'lesson'|'curriculum'|'texts'|'speaking'|'dictionary'|'review'|'progress'|'sources';
 type Speech=ReturnType<typeof useSpeech>;
-const nav:[View,string][]=[['curriculum','Уроки'],['lectures','Вступления'],['texts','Микротексты'],['review','Карточки'],['trainer','Тренажёр'],['speaking','Вслух'],['dictionary','Словарь'],['progress','Личный кабинет']];
+const nav:[View,string][]=[['curriculum','Уроки'],['review','Карточки'],['trainer','Тренажёр'],['dictionary','Словарь'],['progress','Личный кабинет']];
 const locked=(key:View)=>['progress','trainer','review'].includes(key);
 const getPrefs=()=>{try{return JSON.parse(localStorage.getItem('lux-prefs')||'{}');}catch{return {};}};
 
@@ -49,7 +49,7 @@ function App(){
   window.addEventListener('storage',changed);return()=>window.removeEventListener('storage',changed);
  },[]);
  useEffect(()=>{const changed=()=>{speech.stop();go(location.hash)};window.addEventListener('hashchange',changed);return()=>window.removeEventListener('hashchange',changed)},[]);
- useEffect(()=>{showMenu(false);const path=route.slice(1).split('/')[0] as View;setView(nav.some(([k])=>k===path)||path==='lesson'||path==='sources'||['login','register','change'].includes(path)?path:'curriculum');window.scrollTo(0,0)},[route]);
+ useEffect(()=>{showMenu(false);const path=route.slice(1).split('/')[0] as View;setView(nav.some(([k])=>k===path)||['lesson','lectures','texts','speaking','sources','login','register','change'].includes(path)?path:'curriculum');window.scrollTo(0,0)},[route]);
  const speech=useSpeech(voice,speed);
  useEffect(()=>{Promise.all([api<Course>('course'),api<State>('state')]).then(([c,s])=>{bindSession(s.viewer.key);setCourse(c);setState(s);}).catch(e=>setError(e.message));},[]);
  useEffect(()=>{

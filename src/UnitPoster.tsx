@@ -61,9 +61,27 @@ export function UnitPoster({lesson:l}:{lesson:Lesson}){
  case 'doctor':return panel(white,box(8,99,284,94,red),box(103,4,94,284,red),word('16:30',391,102));
  case 'pain':return panel(blue,face(150,254,128,yellow),repeat(5,i=><g transform={`rotate(${i*34-68} 150 254)`}>{line('M150 2L134 55H165L150 111',white,11)}</g>),box(88,276,124,71,yellow),line('M103 327Q150 273 197 327',black,9));
  case 'friends':return panel(green,
-  <path fill={sky} d="M13 18H228V181H83L38 226V181H13Z"/>,
-  <path fill={pink} d="M287 388H72V225H217L262 180V225H287Z"/>,
-  word('?',158,164,black,120),word('!',366,164,black,180));
+  <g transform="rotate(13 99 133)">
+   <path fill={white} d="M37 119A67 71 0 0 1 171 119V170A60 60 0 0 1 111 230H61Z"/>,
+   <path fill={black} d="M24 176V101A75 76 0 0 1 99 25Q166 25 178 98H84V136H60V176Z"/>,
+   {dot(56,143,17,white)}
+   {line('M88 130q11 13 22 0M99 171q17 19 36 0',black,5)}
+  </g>,
+  <path fill={red} d="M0 406V264Q0 198 65 193L165 207L204 406Z"/>,
+  <g transform="rotate(-16 207 147)">
+   <path fill={white} d="M148 128A63 68 0 0 1 274 128V194H180V206H148Z"/>,
+   <path fill={black} d="M139 135V117A70 70 0 0 1 279 117V224H176V135Z"/>,
+   {dot(178,153,16,white)}
+  </g>,
+  <path fill={sky} d="M119 406V259Q119 205 180 192L241 183Q302 196 310 282V406Z"/>,
+  <path fill={sky} d="M74 297L211 313V389L64 364Z"/>,
+  <g transform="translate(78 303) rotate(9)">
+   <path fill={white} d="M0 0L-34 -8L-37 6H-50A7 7 0 0 0 -50 20H-58A7 7 0 0 0 -58 34H-51A7 7 0 0 0 -51 48H-41A7 7 0 0 0 -41 62H0Z"/>
+  </g>,
+  <path fill={red} d="M0 253L209 212L223 279L68 315Q0 330 0 253Z"/>,
+  <g transform="translate(207 213) rotate(-12)">
+   <path fill={white} d="M0 0L26 -15A7 7 0 0 1 34 -3L25 5H53A7 7 0 0 1 53 19H63A7 7 0 0 1 63 33H57A7 7 0 0 1 57 47H46A7 7 0 0 1 46 61H0Z"/>
+  </g>);
  case 'people':return panel(red,
   line('M42 412L121 264L200 412M121 264V412',black,17),
   box(85,264,72,31,black),box(22,144,191,128,black),
