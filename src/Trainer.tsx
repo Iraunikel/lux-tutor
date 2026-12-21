@@ -13,7 +13,8 @@ export function Trainer({course,state,speech,review,open}:Props){
  const [ids,start]=useState<string[]|null>(null),[answers,save]=useState<boolean[]>([]);
  const [level,filter]=useState<Level|'all'>('all'),[kind,select]=useState(''),[lesson,choose]=useState(''),[search,query]=useState('');
  const letters=useLetters(),track=useRef<HTMLAudioElement>(null);
- const pool=available(course,state);
+ // Keep progress inside the optional practice until both of its reviews are done.
+ const pool=available(course,state).filter(x=>x.lessonId!=='cours'||state.finished?.cours);
  const filtered=pool.filter(x=>(!kind||category(x)===kind)&&(!lesson||x.lessonId===lesson));
  const byLevel=(c:TrainingItem)=>memory(state.reviews[c.id]).level;
  const focus=filtered.filter(x=>level==='all'||byLevel(x)===level);
@@ -26,7 +27,7 @@ export function Trainer({course,state,speech,review,open}:Props){
  const lessons=course.lessons.filter(l=>pool.some(x=>x.lessonId===l.id));
  const topic=(x:TrainingItem)=>course.lessons.find(l=>l.id===x.lessonId)!.title;
  const stat=(x:TrainingItem)=>{const r=state.reviews[x.id],m=memory(r);return m.level==='new'?'Без попыток':stages[m.level]+' · по графику '+m.streak+'/3 · ошибок '+r.lapses+(Date.parse(r.due)>Date.now()?' · повтор '+new Date(r.due).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):' · пора повторить')};
- if(!pool.length)return <section className="wide-page narrow trainer"><h1>Тренажёр</h1><p>Здесь появятся слова, грамматика и задания из пройденных блоков. Закончите первую группу слов и нажмите «Дальше».</p><button className="button primary" onClick={()=>open(state.lessonId,state.step)}>К уроку →</button></section>;
+ if(!pool.length)return <section className="wide-page narrow trainer"><h1>Тренажёр</h1><p>Здесь появятся слова, грамматика и задания из пройденных блоков. Закончите первую группу слов и нажмите «Дальше».</p><button className="button primary" onClick={()=>state.lessonId==='cours'?open('moien',0):open(state.lessonId,state.step)}>К уроку →</button></section>;
  if(ids)return <section className="wide-page narrow trainer">
  <div className="trainer-row"><button className="link" onClick={()=>begin(null)}>← Тренажёр</button><span>{item?'Задание '+(answers.length+1)+' из '+ids.length:'Серия завершена'}</span></div>
  {item?<div key={item.id+':'+answers.length}>

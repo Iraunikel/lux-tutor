@@ -13,7 +13,7 @@ export function Poster({lesson:l}:{lesson:Lesson}){
  const pattern='url(#'+uid+')';
  const center=(text:string,x:number,y:number,size:number,color=ink)=>
   <text x={x} y={y} textAnchor="middle" fontFamily="Helvetica Neue,Arial,sans-serif" fontWeight="bold" letterSpacing={-size*.015} fontSize={size} fill={color}>{text}</text>;
- const face=(x:number,y:number,scale:number,color:string,hair:'bob'|'crop'|'curls'|'fringe')=>
+ const face=(x:number,y:number,scale:number,color:string,hair:'bob'|'crop'|'curls'|'fringe',glasses=false)=>
   <g transform={`translate(${x} ${y}) scale(${scale})`}>
    <path d="M-93 154V119A93 74 0 0 1 93 119V154Z" fill={color}/>
    {hair==='bob'&&<path d="M-65 27V-4A65 65 0 0 1 65 -4V39H-65Z" fill={ink}/>}
@@ -22,8 +22,11 @@ export function Poster({lesson:l}:{lesson:Lesson}){
    {hair==='bob'&&<path d="M-56 -14A58 58 0 0 1 56 -14Q32 -17 22 -41Q-1 -13 -56 -14Z" fill={ink}/>}
    {hair==='crop'&&<path d="M-55 -13A57 57 0 0 1 55 -13L31 -29H-55Z" fill={ink}/>}
    {hair==='fringe'&&<path d="M-55 -17A58 58 0 0 1 55 -17H8V-30L-4 -17Z" fill={ink}/>}
-   {dot(-19,-3,6)}{dot(19,-3,6)}
-   <path d="M-20 15Q0 41 20 15" fill="none" stroke={ink} strokeWidth="6"/>
+   {glasses&&<g fill="none" stroke={ink} strokeWidth="5">
+    <circle cx="-19" cy="-3" r="15"/><circle cx="19" cy="-3" r="15"/><path d="M-4 -4H4"/>
+   </g>}
+   {dot(-19,-3,glasses?4:6)}{dot(19,-3,glasses?4:6)}
+   <path d={glasses?"M-19 21Q0 44 19 21":"M-20 15Q0 41 20 15"} fill="none" stroke={ink} strokeWidth="6"/>
   </g>;
  const art=()=>{
  switch(l.id){
@@ -63,6 +66,18 @@ export function Poster({lesson:l}:{lesson:Lesson}){
  case 'birthday':return <>{rect('#a9c5ff')}{rect(paper,20,45,260,315)}{rect(red,20,45,260,54)}{center('Juni',150,91,38,paper)}{center('1',150,331,300)}{series(6,i=>rect(ink,42+40*i,24,11,40))}</>;
  case 'address':return <>{rect(paper)}{series(3,i=><g transform={'translate('+(12+i*95)+' 0)'}><path d={'M0 390V'+(145-i*36)+'l43 -55 43 55V390Z'} fill={[pink,red,blue][i]}/>{series(8,j=>rect(paper,12+j%2*37,172+Math.floor(j/2)*58,24,35))}</g>)}{label('Wou?',8,59,65)}</>;
  case 'email':return <>{rect('#fb6e3d')}{label('@',-10,281,307)}{label('at',10,390,87)}{label('. –',135,379,115)}</>;
+ case 'friends':return <>
+  {rect('#f4ebde')}
+  <path d="M12 12H288V103H116L80 129V103H12Z" fill="#007948"/>
+  {center('Moien!',150,86,79,paper)}
+  {face(73,213,1.14,pink,'bob')}{face(226,205,1.17,'#5da3f3','crop',true)}
+  {rect(red,0,331,300,75)}
+  {series(2,i=><g transform={'translate('+(i?220:80)+' 0) scale('+(i?1:-1)+' 1)'}>
+   <circle cx="32" cy="339" r="14" fill="none" stroke={paper} strokeWidth="8"/>
+   <path d="M-33 319H33V336A33 32 0 0 1 -33 336Z" fill={paper}/>
+   {rect(ink,-45,368,90,7)}
+  </g>)}
+ </>;
  case 'family':return <>
   {rect('#f4ebde')}
   {face(73,98,1.12,pink,'bob')}{face(229,102,1.14,'#5da3f3','crop')}
@@ -103,9 +118,9 @@ export function Poster({lesson:l}:{lesson:Lesson}){
   citizen:'Сотрудник за окном приёмной Bierger-Center приветствует посетителя',
   family:'Семейный портрет Анны, её мужа и двоих детей',
   looks:'Портрет в профиль с красной серьгой',
-  friends:'Старые друзья обнимаются после долгой разлуки',
+  friends:'Старые друзья встречаются за чашкой кофе и здороваются — Moien!',
   people:'Плёночная кинокамера на штативе',
   festivals:'23 июня — Национальный день Люксембурга'
  };
- return <svg className="poster" viewBox="0 0 300 406" role="img" aria-label={descriptions[l.id]??l.subtitle}><defs><pattern id={uid} width="4" height="4" patternUnits="userSpaceOnUse">{dot(2,2,.81,'#777')}</pattern></defs>{l.chapter>2?<UnitPoster lesson={l}/>:art()}</svg>
+ return <svg className="poster" viewBox="0 0 300 406" role="img" aria-label={descriptions[l.id]??l.subtitle}><defs><pattern id={uid} width="4" height="4" patternUnits="userSpaceOnUse">{dot(2,2,.81,'#777')}</pattern></defs>{l.chapter>2&&l.id!=='friends'?<UnitPoster lesson={l}/>:art()}</svg>
 }

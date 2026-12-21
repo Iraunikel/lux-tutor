@@ -1,3 +1,4 @@
+import {Instruction} from './Instruction';
 import {useEffect,useRef,useState} from 'react';
 import {Next} from './Next';
 import type {Lesson} from './types';
@@ -27,13 +28,14 @@ export function Textbook({row,speech,next,label,quiz}:Props){
  const select=(k:number)=>{player.current?.pause();set(k);fail(false)};
  const answer=names[n],letters=n===10||n===11;
  const prompt=answer?(answer.length===1?'Фамилия':n===14?'Имя и фамилия · сначала продиктуют фамилию':'Имя и фамилия'):row.first===38?'Номер телефона':'Ваши заметки';
+ const listenPrompt=row.prompt.replace(/^(?:По|Про)?слушайте/i,'');
  const correct=answer&&normalize(notes[n]||'')===normalize(answer.join(' '));
  return <div className="inll-body">
  <h2>{row.title}</h2>
  <div className="meta">INLL · запись {number(n)} · с. {row.page} · упр. {row.exercise}
  {row.last>row.first?' · часть '+(n-row.first+1)+' из '+(row.last-row.first+1):''}</div>
  {row.related&&<small>Дополнительная практика по теме · с. {row.page}</small>}
- <p>{row.prompt}</p>
+ <p><Instruction action="listen" speech={speech}/>{listenPrompt===row.prompt?' запись. '+row.prompt:listenPrompt}</p>
  {row.prompt!==row.instruction&&<details className="inll-print"><summary>Задание в учебнике · с. {row.page}</summary><p>{row.instruction}</p><a href={book+(row.page+1)} target="_blank" rel="noreferrer">Открыть упражнение {row.exercise} ↗</a></details>}
  {letters&&<div className="inll-alphabet" lang="lb">{['ABCDE','FGHIJ','KLMNOP','QRSTU','VWXYZ'].map(group=><span key={group}>{group.split('').join(' ')}</span>)}</div>}
  {row.first!==row.last&&<div className="inll-tracks" role="group" aria-label="Части упражнения">{Array.from({length:row.last-row.first+1},(_,i)=>i+row.first).map(k=>
@@ -43,9 +45,9 @@ export function Textbook({row,speech,next,label,quiz}:Props){
  onPlay={()=>speech.stop()} onPlaying={()=>{if(n===quiz?.track)quiz.heard()}} onError={()=>fail(true)}/>
  {failed&&<p role="status">Запись не загрузилась. Откройте её на странице INLL под номером {number(n)}.</p>}
  {!letters&&<div className="inll-writing">
- <label>{prompt}
- <textarea key={n} rows={answer?1:2} maxLength={800} autoComplete="off" autoCorrect="off" spellCheck={false} lang="lb"
- value={notes[n]||''} onChange={e=>{write({...notes,[n]:e.target.value});check({...checked,[n]:false})}}/></label>
+ <div>{answer||row.first===38?<><Instruction action="note" speech={speech}/> {prompt.toLowerCase()}</>:prompt}
+ <textarea aria-label={prompt} key={n} rows={answer?1:2} maxLength={800} autoComplete="off" autoCorrect="off" spellCheck={false} lang="lb"
+ value={notes[n]||''} onChange={e=>{write({...notes,[n]:e.target.value});check({...checked,[n]:false})}}/></div>
  {answer&&<><button className="link" disabled={!notes[n]?.trim()} onClick={()=>{check({...checked,[n]:true});if(n===quiz?.track)quiz.help()}}>Проверить написание</button>
  <div role="status">{checked[n]&&(correct?'Верно!':<>Сверьте с записью · <b lang="lb">{answer.join(' ')}</b></>)}</div></>}
  <small>При выходе из упражнения поле очистится.</small></div>}

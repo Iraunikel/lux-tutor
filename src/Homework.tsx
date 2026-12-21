@@ -1,3 +1,4 @@
+import {Instruction} from './Instruction';
 import {useEffect,useRef,useState} from 'react';
 import {memory} from '../content/training.mjs';
 import {checkWriting} from '../content/homework.mjs';
@@ -100,7 +101,7 @@ export function Homework({l,state,course,write,speech}:Props){
  <button className="button primary" onClick={()=>move(pending)}>{pending.length===all.length?'Начать · 5 заданий':'Продолжить · осталось '+pending.length}</button>
  <small>Работа по желанию. Сохраняется результат первой попытки, без вашего текста. Он учитывается в карточках по обычному графику.</small>
  </>}</>:<form onSubmit={e=>{e.preventDefault();if(!revealed)void submit()}}>
- <div className="meta">{step+1} / {deck.length} · {task.kind==='gap'?'Впишите только пропуск':task.kind==='reply'?'Реплика собеседника':task.kind==='story'?'Начало текста':'Напишите по-люксембургски'}</div>
+ <div className="meta">{step+1} / {deck.length} · {task.kind==='gap'?<><Instruction action="write" speech={speech}/> только пропущенную часть</>:task.kind==='reply'?'Реплика собеседника':task.kind==='story'?'Начало текста':<><Instruction action="write" speech={speech}/> по-люксембургски</>}</div>
  {task.line&&<p lang="lb" className="hw-line">{task.line}</p>}
  {task.lineRu&&<div className="hw-context">{task.lineRu}</div>}
  <label htmlFor="hw-entry">{task.lineRu?<><span className="meta">{task.kind==='story'?'Напишите продолжение':'Ответьте собеседнику'} по-люксембургски</span>«{task.cue}»</>:task.cue}</label>{task.note&&<small>{task.note}</small>}

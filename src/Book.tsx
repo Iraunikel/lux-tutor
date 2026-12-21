@@ -1,3 +1,4 @@
+import {Instruction} from './Instruction';
 import {Textbook,track,range,type Exercise} from './Textbook';
 import {Homework,CardProgress} from './Homework';
 import {secured} from '../content/training.mjs';
@@ -130,13 +131,13 @@ function Vocab({items,kind,p,note,lesson}:{lesson:string;items:StudyItem[];kind:
  const cue=sameMeaning?target.ru+' Подберите слово, которое начинается с '+target.lb[0]+'.':target.ru;
  const [listen,heard]=useState(false),[silent,skip]=useState(false);
  const ear=items[(n+2)%items.length];
- if(mode===3)return <><h3 lang="lb">Wat héiert Dir?</h3><p>Послушайте название буквы и выберите её на письме.</p>
+ if(mode===3)return <><h3 lang="lb">Wat héiert Dir?</h3><p><Instruction action="listen" speech={p.speech}/> название буквы и выберите её на письме.</p>
  <button className="button outline" onClick={()=>{audio.play(ear.symbol!);heard(true)}}><Volume2 size={18}/>{listen?'Ещё раз':'Послушать букву'}</button>
  {audio.err&&<p role="alert">{audio.err}</p>}
  {listen&&!audio.err&&!silent&&<Quiz values={items.map(x=>x.symbol!)} answer={ear.symbol!} feedback={ear.symbol+' — '+ear.lb} record={p.record} skill="listening" done={()=>change(2)}/>}
  <button className="link" onClick={()=>{skip(true);change(2)}}>К карточке без проверки слуха</button></>;
  if(mode===2)return <Recall cards={[p.course.cards.find(c=>c.id===recall.cardId)!]} p={letters?{...p,speech:{...p.speech,speak:async()=>{audio.play(recall.symbol!);return true}}}:p}/>;
- return <>{mode===0?<>{note&&<div className="facts"><p>{note}</p></div>}<p>{letters?'Wéi heescht dëse Buschtaf? — «Как называется эта буква?» Сверху буква, под ней её название. Нажмите на букву и повторите за диктором. Для диктовки имени нужны именно названия букв.':marked?'При диктовке сначала назовите букву, затем знак. Mat значит «с». Trema — две точки, Accent aigu — наклон вправо, Accent grave — наклон влево.':'Послушайте и прочитайте. Повторите вслух, пока перед глазами есть образец.'}</p>
+ return <>{mode===0?<>{note&&<div className="facts"><p>{note}</p></div>}<p>{letters?'Wéi heescht dëse Buschtaf? — «Как называется эта буква?» Сверху буква, под ней её название. Нажмите на букву и повторите за диктором. Для диктовки имени нужны именно названия букв.':marked?'При диктовке сначала назовите букву, затем знак. Mat значит «с». Trema — две точки, Accent aigu — наклон вправо, Accent grave — наклон влево.':'Послушайте и прочитайте фразы. Повторите их вслух.'}</p>
  {letters||marked?<><Breakdown lesson={lesson} text={items[0].symbol!} speech={p.speech}/><div className="letter-grid">{items.map(x=><button key={x.symbol} disabled={marked&&p.speech.originals} aria-label={'Послушать '+x.symbol} className={audio.active===x.symbol!+x.symbol!?'active':''} onClick={()=>letters?audio.play(x.symbol!):p.speech.speak(x.lb)}><b>{x.symbol}</b><span>{x.lb}</span><Volume2 size={17}/></button>)}</div>{letters?<div className="action-row"><button className="button outline" onClick={()=>audio.active?audio.stop():audio.play(items[0].symbol!,items.at(-1)!.symbol!)}>{audio.active?'Остановить':'Послушать всю группу'}</button><small>INLL · запись 10</small></div>:<small>{p.speech.originals?'Синтез отключён. Названия букв со знаками даны для чтения.':'Синтез речи · в названиях знаков есть французские слова.'}</small>}</>:items.map(x=><div key={x.lb}><Line {...x} speech={p.speech}/><Breakdown lesson={lesson} text={x.lb} speech={p.speech} note={x.note}/></div>)}
  {extra&&items.some(x=>x.lb===extra.anchor)&&<section className="recap-examples">
  <h3>Как ответить целой фразой</h3><p>{extra.note}</p>
@@ -239,7 +240,7 @@ export function Story({t,p}:{t:Microtext;p:Practice}){
  const playAll=!p.speech.originals&&<button className="button primary" disabled={p.speech.busy} onClick={async()=>{if(playingWhole)p.speech.stop();else if(await p.speech.speak(whole,false,t.lines[0]?.voice,t.dialogue&&t.dialogue+'-dialogue'))listen(true)}}><Volume2 size={18}/>{playingWhole?'Остановить':p.speech.busy?'Готовим запись…':t.dialogue?'Послушать диалог целиком':'Послушать целиком · синтез'}</button>;
  if(mode===2)return <Recall cards={t.lines.slice(0,2).map(x=>({...getCard(p.course,x.lb),voice:x.voice}))} p={p}/>;
  return <><div className="meta">Микротекст · {t.level}</div><h2>{t.title}</h2>
- {mode===0?<><p>Прочитайте и послушайте по одной фразе. Затем ответьте на вопрос по памяти.</p><div className="facts prep"><b lang="lb">{t.question}</b><p>{t.gloss}</p><p>{t.note}</p></div>{t.dialogue&&playAll}{t.lines.map((x,i)=><Line key={i} {...x} speech={p.speech}/>)}<Next next={()=>{p.speech.stop();go(1)}} label="Скрыть текст и перейти к вопросу"/></>:<>
+ {mode===0?<><p><Instruction action="read" speech={p.speech}/> текст и послушайте каждую фразу. Затем ответьте на вопрос по памяти.</p><div className="facts prep"><b lang="lb">{t.question}</b><p>{t.gloss}</p><p>{t.note}</p></div>{t.dialogue&&playAll}{t.lines.map((x,i)=><Line key={i} {...x} speech={p.speech}/>)}<Next next={()=>{p.speech.stop();go(1)}} label="Скрыть текст и перейти к вопросу"/></>:<>
  <h3 lang="lb">{t.question}</h3><details><summary>Перевод вопроса</summary>{t.gloss}</details>
  <div className="action-row">{playAll}<button className="link" onClick={()=>{show(true);hint(true);go(0);p.speech.stop()}}>Прочитать снова</button></div>
  {(heard||read)&&<Quiz key={t.id} values={t.options} answer={t.options[t.answer]} record={p.record} helped={hinted} skill={read?'reading':'listening'} feedback={proof.lb+' — '+proof.ru+(t.id==='monday'?' После вторника идёт среда.':'')} done={()=>{p.speech.stop();go(2)}}/>}
@@ -264,9 +265,9 @@ function Lab({l,p}:{l:Lesson;p:Practice}){
  if(phase==='read')return <><div className="meta">{s.clip?'Чтение · диалог из урока':'Чтение · учебный пример по мотивам записи'}</div>
  <h3 lang="lb">{s.question}</h3><p>{s.translation}</p><p className="example" lang="lb">{s.passage}</p>
  <Next label="Скрыть текст и ответить" next={()=>move('quiz')}/></>;
- return <><h2>{reading?'Ответьте по памяти':heard&&s.track?'Вопрос по записи '+two(s.track):'Послушайте запись'}</h2>
+ return <><h2>{reading?'Ответьте по памяти':heard&&s.track?'Вопрос по записи '+two(s.track):'Вопрос по записи'}</h2>
  <h3 lang="lb">{s.question}</h3><details><summary>Перевод вопроса</summary>{s.translation}</details>
- {!reading&&<><div className="meta">{s.clip?'Диалог · Max и Maxine · синтез речи':heard?'Послушать ещё раз · INLL '+two(s.track):'INLL · аудио '+two(s.track)+' · оригинальная запись'}</div><audio ref={player} controls preload="none" src={s.clip?'./lectures/'+s.clip+'.mp3':track(s.track)} onPlay={()=>p.speech.stop()} onPlaying={()=>listen(true)} onError={()=>fail(true)}/>{failed&&<p role="alert">Запись недоступна. Можно выполнить задание по тексту.</p>}
+ {!reading&&<><div className="meta"><Instruction action="listen" speech={p.speech}/> · {s.clip?'Диалог · Max и Maxine · синтез речи':heard?'Послушать ещё раз · INLL '+two(s.track):'INLL · аудио '+two(s.track)+' · оригинальная запись'}</div><audio ref={player} controls preload="none" src={s.clip?'./lectures/'+s.clip+'.mp3':track(s.track)} onPlay={()=>p.speech.stop()} onPlaying={()=>listen(true)} onError={()=>fail(true)}/>{failed&&<p role="alert">Запись недоступна. Можно выполнить задание по тексту.</p>}
  <button className="link" onClick={()=>{read(true);move('read')}}>Прочитать пример вместо аудио</button></>}
  {(heard||reading)&&<Quiz key={reading?'text':'sound'} values={s.options} answer={s.options[0]} record={p.record} skill={reading?'reading':'listening'} helped={helped} feedback={s.explanation} done={()=>move('card')}/>}
  {reading&&(s.track>0||s.clip)&&<button className="link" onClick={()=>{help(true);move('read')}}>Прочитать снова</button>}
@@ -276,7 +277,7 @@ function Talk({l,p}:{l:Lesson;p:Practice}){
  const [active,start]=useState(false),[check,set]=useState(false);
  return <><h2>{l.study.scene}</h2><p>{l.study.task}</p>
  {!active?<><div className="meta">Образец целиком</div><Line lb={l.plan.response} ru={l.plan.translation} speech={p.speech}/><p>Прослушайте образец целиком и повторите вслух. На следующем экране останется только задание.</p><details><summary>Слова для разговора</summary>{l.blocks.flatMap(b=>b.kind==='words'?b.items!:[]).map((x,i)=><Line key={i} {...x} speech={p.speech}/>)}</details><Next label="Попробовать без образца" next={()=>{p.speech.stop();start(true)}}/></>:<>
- <p>Скажите вслух. Чтобы сравнить свой голос с образцом, запишите ответ.</p><Recorder onSound={p.speech.stop} onAttempt={()=>p.record('reproduction','attempted')}/>
+ <p><Instruction action="speak" speech={p.speech}/>. Если хотите сравнить свой голос с образцом, запишите ответ.</p><Recorder onSound={p.speech.stop} onAttempt={()=>p.record('reproduction','attempted')}/>
  {!check?<><Next label="Я произнесла вслух" next={()=>{set(true);p.record('transfer','self-reported')}}/><button className="link" onClick={()=>start(false)}>Вернуться к образцу</button></>:<><h3>Один из вариантов ответа</h3><Line lb={l.plan.response} ru={l.plan.translation} speech={p.speech}/><p>Сверьте свою реплику с образцом. Вы могли выбрать другие имена и слова.</p><Next next={p.next} label="Дальше · повторение урока"/></>}
  {!check&&<button className="link" onClick={p.skip}>Пропустить речь и перейти к повторению</button>}</>}</>
 }
@@ -309,7 +310,7 @@ function LessonPlan({parts,lesson,open,doneAt}:{parts:Part[];lesson:Lesson;open:
  </details></li>)}</ol>
  </section>
 }
-function PhraseGuide({lesson,speech}:{lesson:Lesson;speech:Speech}){
+export function PhraseGuide({lesson,speech}:{lesson:Lesson;speech:Speech}){
  const sections=lesson.blocks.filter(b=>b.items?.length);
  const groups=[
   {title:'Спросить преподавателя',items:[
@@ -326,17 +327,6 @@ function PhraseGuide({lesson,speech}:{lesson:Lesson;speech:Speech}){
   <summary>{title}</summary>
   {items.map(x=><div className="guide-row" key={x.lb}><Hear text={x.lb} speech={speech}/><div><b lang="lb">{x.lb}</b><span>{x.ru}</span></div></div>)}
  </details>)}{speech.error&&<p role="alert">{speech.error}</p>}</div>
-}
-function GuideLink({lesson,speech}:{lesson:Lesson;speech:Speech}){
- const dialog=useRef<HTMLDialogElement>(null);
- const [visible,setVisible]=useState(false);
- return <><button className="intro-link" aria-haspopup="dialog" onClick={()=>{
-  document.querySelectorAll('audio').forEach(el=>el.pause());speech.stop();setVisible(true);dialog.current?.showModal();
- }}>Фразы для занятий</button>
- <dialog className="guide-dialog" aria-label="Фразы для занятий" ref={dialog} onClose={()=>{speech.stop();setVisible(false)}}>
-  <form method="dialog"><span>Памятка · с. 5</span><button className="link">Вернуться к уроку ×</button></form>
-  {visible&&<PhraseGuide lesson={lesson} speech={speech}/>}
- </dialog></>
 }
 export function Book({l,step,state,open,home,p,audio}:{audio?:Exercise;l:Lesson;step:number;state:State;open:Open;home:()=>void;p:Practice}){
  const b=l.blocks[step],g=grammar(p.course,l),saved=state.bookmarks?.[l.id]||0;
@@ -370,18 +360,19 @@ export function Book({l,step,state,open,home,p,audio}:{audio?:Exercise;l:Lesson;
  {steps([total+1])}</nav>;
  return <article className="book"><div className="crumb"><button onClick={home}>← Все уроки</button>
  <b>{l.chapter?'Глава '+l.chapter:'Памятка'} / с. {l.pages} / {step===0&&!optional?'Урок '+two(index+1)+' из '+regular.length:l.title}
- {!optional?<GuideLink lesson={guide} speech={p.speech}/>:step>0&&<button className="intro-link" onClick={()=>open(regular[0].id)}>К главе 1 →</button>}</b>
+ {optional&&step>0&&<button className="intro-link" onClick={()=>open(regular[0].id)}>К главе 1 →</button>}</b>
  {step===0&&optional?<button onClick={()=>open(regular[0].id)}>К главе 1 →</button>:step===0?<button onClick={()=>{const plan=document.getElementById('lesson-plan');plan?.focus({preventScroll:true});plan?.scrollIntoView({block:'start'})}}>К плану ↓</button>:<button className="toggle-steps" onClick={()=>toggle(!expand)} aria-expanded={expand}>Шаги урока {expand?'−':'+'}</button>}</div>
  {step>0&&expand&&<div className="mobile-map">{map}</div>}
  <div className={'spread '+(step===0?'cover':'')}><aside className="margin">{step===0?<Poster lesson={l}/>:<><h4>{l.title}</h4>{map}</>}</aside>
  <Dock.Provider value={step?dock:null}><section className="leaf" key={l.id+step}>
  {step===0?<><h1 lang="lb">{l.title}</h1>
- {optional?<><p className="lead">Это памятка на весь курс. Запоминать всё сразу не нужно. В любом уроке нажмите «Фразы для занятий», чтобы найти нужную просьбу или понять задание.</p>
+ {optional?<><p className="lead">Запоминать всё сразу не нужно. Команды встретятся в заданиях с переводом. Эта памятка всегда доступна в словаре и оглавлении.</p>
  <div className="action-row"><Next label={'Начать главу 1 · '+regular[0].title} next={()=>open(regular[0].id)}/></div>
  <PhraseGuide lesson={guide} speech={p.speech}/>
  <button className="optional-practice" aria-expanded={practice} onClick={()=>showPractice(!practice)}>{practice?'−':'+'} {status.finished?'Тренировка и итоги':saved?'Продолжить тренировку':'Дополнительная тренировка'} · по желанию</button>
  </>:<p className="lead">{l.goal}</p>}
  {(!optional||practice)&&<>
+ {optional&&<p>После завершения тренировки эти фразы появятся в тренажёре. Чтобы просто послушать их, достаточно памятки.</p>}
  <Introduction lesson={l} speech={p.speech}/>
  <LessonPlan parts={parts} lesson={l} doneAt={doneAt} open={open}/>
  <GrammarReference lesson={l} g={g} speech={p.speech}/>{p.speech.error&&<p role="alert" className="error">{p.speech.error}</p>}
