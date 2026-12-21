@@ -3,7 +3,8 @@ import {LockKeyhole} from 'lucide-react';
 import {memory} from '../content/training.mjs';
 import React,{useEffect,useState} from 'react';
 import {createRoot} from 'react-dom/client';
-import {BookOpen,Mic,Volume2,RotateCcw,ChartNoAxesColumn,Check,Headphones,MessageCircle,Settings2,ExternalLink,Bookmark,Play,Square,Menu,X,LoaderCircle,ChevronLeft,ChevronRight,Download,ShieldCheck,FlaskConical,Info} from 'lucide-react';
+import {createPortal} from 'react-dom';
+import {Mic,Volume2,RotateCcw,ChartNoAxesColumn,Check,Headphones,MessageCircle,Settings2,ExternalLink,Bookmark,Play,Square,Menu,X,LoaderCircle,ChevronLeft,ChevronRight,Download,ShieldCheck,FlaskConical,Info} from 'lucide-react';
 import {api,send,bindSession} from './api';
 import {useSpeech} from './useSpeech';
 import {Recorder} from './Recorder';
@@ -24,11 +25,48 @@ import {SoundIndex} from './SoundIndex';
 type View=Mode|'trainer'|'lectures'|'lesson'|'curriculum'|'texts'|'speaking'|'dictionary'|'review'|'progress'|'sources';
 type Speech=ReturnType<typeof useSpeech>;
 const nav:[View,string][]=[['curriculum','Уроки'],['review','Карточки'],['trainer','Тренажёр'],['dictionary','Словарь'],['progress','Личный кабинет']];
-const locked=(key:View)=>['progress','trainer','review'].includes(key);
+const benefits={
+ review:'повторять слова и фразы по карточкам',
+ trainer:'чаще тренировать то, что пока трудно вспомнить',
+ progress:'сохранять прогресс и продолжать уроки на любом устройстве'
+};
+type LockedPage=keyof typeof benefits;
+const locked=(key:View):key is LockedPage=>Object.hasOwn(benefits,key);
+function LockedLink({page,label,active,show}:{page:LockedPage;label:string;active:boolean;show:(page:LockedPage|null)=>void}){
+ const ref=React.useRef<HTMLSpanElement>(null);
+ const id='access-'+page;
+ useEffect(()=>{
+  if(!active)return;
+  const outside=(e:PointerEvent)=>{if(!ref.current?.contains(e.target as Node))show(null)};
+  const escape=(e:KeyboardEvent)=>{
+   if(e.key!=='Escape')return;
+   if(ref.current?.contains(document.activeElement))ref.current.querySelector('button')?.focus();
+   show(null);
+  };
+  document.addEventListener('pointerdown',outside);
+  document.addEventListener('keydown',escape);
+  return ()=>{document.removeEventListener('pointerdown',outside);document.removeEventListener('keydown',escape)};
+ },[active,show]);
+ return <span className="locked-link" ref={ref}
+  onPointerEnter={e=>{if(e.pointerType==='mouse')show(page)}}
+  onPointerLeave={e=>{if(e.pointerType==='mouse'&&active&&!e.currentTarget.querySelector('a:focus'))show(null)}}
+  onBlur={e=>{if(active&&!e.currentTarget.contains(e.relatedTarget))show(null)}}>
+  <button type="button" aria-expanded={active} aria-controls={id} aria-describedby={active?id:undefined}
+   onFocus={e=>{if(e.currentTarget.matches(':focus-visible'))show(page)}}
+   onClick={e=>show(active&&(e.nativeEvent as PointerEvent).pointerType==='touch'?null:page)}>
+   <LockKeyhole size={12} aria-label="После входа"/> {label}
+  </button>
+  <span id={id} className="access-hint" hidden={!active}>
+   <span><a href="#register" onClick={()=>show(null)}>Создайте личный кабинет</a>, чтобы {benefits[page]}. Это бесплатно.</span>
+  </span>
+ </span>
+}
+
 const getPrefs=()=>{try{return JSON.parse(localStorage.getItem('lux-prefs')||'{}');}catch{return {};}};
 
 function App(){
  const [course,setCourse]=useState<Course|null>(null),[state,setState]=useState<State|null>(null),[view,setView]=useState<View>('curriculum'),[error,setError]=useState(''),[settings,setSettings]=useState(false),[voice,setVoice]=useState<string>(getPrefs().voice||'maxine'),[speed,setSpeed]=useState<number>(getPrefs().speed||1);
+ const [hint,showHint]=useState<LockedPage|null>(null);
  const [menu,showMenu]=useState(false); const originals=false;
  const [code,setCode]=useState('');
  const [route,go]=useState(location.hash);
@@ -50,7 +88,7 @@ function App(){
   window.addEventListener('storage',changed);return()=>window.removeEventListener('storage',changed);
  },[]);
  useEffect(()=>{const changed=()=>{speech.stop();go(location.hash)};window.addEventListener('hashchange',changed);return()=>window.removeEventListener('hashchange',changed)},[]);
- useEffect(()=>{showMenu(false);const path=route.slice(1).split('/')[0] as View;setView(nav.some(([k])=>k===path)||['lesson','lectures','texts','speaking','sources','login','register','change','recover','backup'].includes(path)?path:'curriculum');window.scrollTo(0,0)},[route]);
+ useEffect(()=>{showMenu(false);showHint(null);const path=route.slice(1).split('/')[0] as View;setView(nav.some(([k])=>k===path)||['lesson','lectures','texts','speaking','sources','login','register','change','recover','backup'].includes(path)?path:'curriculum');window.scrollTo(0,0)},[route]);
  const speech=useSpeech(voice,speed);
  useEffect(()=>{Promise.all([api<Course>('course'),api<State>('state')]).then(([c,s])=>{bindSession(s.viewer.key);setCourse(c);setState(s);}).catch(e=>setError(e.message));},[]);
  useEffect(()=>{
@@ -63,7 +101,10 @@ function App(){
  },[view,code]);
  useEffect(()=>{localStorage.setItem('lux-prefs',JSON.stringify({voice,speed,originals}));},[voice,speed,originals]);
  const update=async(promise:Promise<State>)=>{try{const next=await promise;setState(previous=>!previous||(next.revision||0)>=(previous.revision||0)?next:previous);}catch(e){setError((e as Error).message);throw e;}};
- if(!course||!state)return <div className="startup"><BookOpen size={36}/><h1>Schwätz mat mir</h1><p>{error||'Открываем ваш курс…'}</p>{error&&<button className="button primary" onClick={()=>location.reload()}>Попробовать ещё раз</button>}</div>;
+ if(!course||!state)return error?createPortal(<>
+  <div role="alert">Не удалось открыть курс. Проверьте соединение и попробуйте ещё раз.</div>
+  <button onClick={()=>location.reload()}>Попробовать ещё раз</button>
+ </>,document.getElementById('startup-error')!):null;
 
  if(code)return <SaveCode code={code}/>;
  const login=state.viewer.login;
@@ -98,12 +139,14 @@ function App(){
  };
  const practice={course,speech,record,review,
   write:(id:string,answer:string,reveal:boolean)=>update(send('homework',{lessonId:lesson.id,id,answer,reveal})),next:()=>advance(),skip:()=>advance(true),nextName:upcoming?upcoming.title:lesson.blocks[nextIndex]?.title,round};
- return <div className="edition"><header className="mast"><button className="logotype" onClick={()=>navigate('curriculum')}>Schwätz mat mir</button><button className="mobile-toggle" aria-expanded={menu} aria-controls="course-nav" onClick={()=>showMenu(!menu)}>{menu?<X size={19}/>:<Menu size={19}/>}Меню</button><nav id="course-nav" className={menu?'open':''}>{nav.map(([key,label],i)=><React.Fragment key={key}>{i?<span className="nav-comma">, </span>:null}<button disabled={!login&&locked(key)} title={!login&&locked(key)?'Доступно после входа':undefined} aria-current={key===view||(key==='curriculum'&&view==='lesson')?'page':undefined} onClick={()=>navigate(key)}>{!login&&locked(key)&&<><LockKeyhole size={12} aria-label="После входа"/> </>}{label}</button></React.Fragment>)}
+ return <div className="edition"><header className="mast"><button className="logotype" onClick={()=>navigate('curriculum')}>Schwätz mat mir</button><button className="mobile-toggle" aria-expanded={menu} aria-controls="course-nav" onClick={()=>{showHint(null);showMenu(!menu)}}>{menu?<X size={19}/>:<Menu size={19}/>}Меню</button><nav id="course-nav" className={menu?'open':''}>{nav.map(([key,label],i)=><React.Fragment key={key}>{i?<span className="nav-comma">, </span>:null}
+ {!login&&locked(key)?<LockedLink page={key} label={label} active={hint===key} show={showHint}/>:
+ <button aria-current={key===view||(key==='curriculum'&&view==='lesson')?'page':undefined} onClick={()=>navigate(key)}>{label}</button>}
+ </React.Fragment>)}
  {!login&&<><span className="nav-comma">, </span><button className="access-nav" onClick={()=>navigate('login')}>Войти</button></>}</nav><button className="preferences" onClick={()=>{showMenu(false);setSettings(true)}}>{originals?'Звук · LOD':'Звук ↗'}</button></header>
  {error&&<div role="alert" className="global-error">{error} <button className="link" onClick={()=>location.reload()}>Загрузить сохранённое место</button><button onClick={()=>setError('')} aria-label="Закрыть ошибку"><X size={16}/></button></div>}
  {notice&&<div className="notice" role="status">{notice}<button onClick={()=>announce('')} aria-label="Закрыть сообщение">×</button></div>}
  <main>
- {!login&&view==='curriculum'&&<div className="guest"><span>Уроки открыты всем. Гостевой прогресс временный.</span><a href="#login">Войти</a><a href="#register">Создать кабинет</a></div>}
  {(protectedPage||view==='login'||view==='register'||view==='change'||view==='backup'||view==='recover')&&(login&&view!=='change'&&view!=='backup'?<div className="guest">{login}<a href="#progress">Личный кабинет →</a><SignOut/></div>:<Access key={view} login={login} onCode={setCode} mode={login?(view==='backup'?'backup':'change'):view==='register'||view==='recover'?view:'login'}/>)}
  {login&&view==='progress'&&<div className="session-actions"><strong>{login}</strong><a href="#backup">Код восстановления</a><a href="#change">Сменить пароль</a><SignOut/></div>}
  {view==='curriculum'&&<Archive course={course} state={state} open={openLesson}/>}

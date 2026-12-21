@@ -179,7 +179,7 @@ const server=http.createServer(async(req,res)=>{
     const dist=resolve(root,'dist');let path=resolve(dist,'.'+decodeURIComponent(url.pathname));
     if(path!==dist&&!path.startsWith(dist+sep))return json(res,403,{error:'Нет доступа.'});
     let info;try{info=await stat(path);}catch{}if(!info?.isFile())path=resolve(dist,'index.html');
-    const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.json':'application/json'}[extname(path)]||'application/octet-stream';
+    const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.json':'application/json'}[extname(path)]||'application/octet-stream';
     res.writeHead(200,{'Content-Type':mime,'Cache-Control':'no-cache'});res.end(await readFile(path));
   }catch(error){if(!res.writableEnded&&!res.destroyed)json(res,error.status||502,{error:error.status?error.message:'Не удалось выполнить действие.'});}
 });

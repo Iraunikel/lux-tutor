@@ -1,2 +1,68 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#ffffff"/><meta name="description" content="Личный курс люксембургского: слушать, говорить, понимать."/><title>Schwätz mat mir · Luxembourgish Tutor</title></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#ffffff"/>
+  <meta name="description" content="Люксембургский с нуля. Слушайте диалоги, говорите вслух и повторяйте слова по карточкам. Начать можно без регистрации."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content="Schwätz mat mir · Люксембургский A1"/>
+  <meta property="og:description" content="Люксембургский с нуля. Слушайте диалоги, говорите вслух и повторяйте слова по карточкам. Начать можно без регистрации."/>
+  <meta property="og:url" content="https://ira.lu/projects/lux-tutor/"/>
+  <meta property="og:image" content="https://ira.lu/projects/lux-tutor/schwaetz-mat-mir-v1.png"/>
+  <meta property="og:image:type" content="image/png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Schwätz mat mir — два собеседника и жёлтое облачко с тремя точками"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:image" content="https://ira.lu/projects/lux-tutor/schwaetz-mat-mir-v1.png"/>
+  <title>Schwätz mat mir · Luxembourgish Tutor</title>
+  <style>
+    body{margin:0}
+    #root:not(:empty) + #startup{display:none}
+    #startup{
+      box-sizing:border-box;min-height:100vh;min-height:100svh;padding:24px 16px;
+      display:flex;flex-direction:column;justify-content:center;align-items:center;
+      text-align:center;color:#131313;background:white;
+      font:16px/1.35 var(--mono,'Courier New',monospace)
+    }
+    #startup svg{display:block;width:min(61vw,38vh,320px);height:auto}
+    #startup h1{
+      font:700 min(11vw,10vh,76px)/1 var(--sans,'Helvetica Neue',Arial,sans-serif);
+      letter-spacing:-.065em;margin:clamp(18px,3.8vh,38px) 0 clamp(12px,2.4vh,24px)
+    }
+    #startup-error:not(:empty) + [role=status]{display:none}
+    #startup-error{max-width:38ch;overflow-wrap:anywhere}
+    #startup button{margin-top:20px;padding:13px 20px;background:#193cdb;color:white;border:0;border-radius:0;font:500 17px var(--sans,Arial,sans-serif)}
+    @media(prefers-reduced-motion:no-preference){
+      #startup .beat{animation:say 1.25s ease-in-out infinite}
+      #startup .beat:nth-child(2){animation-delay:.14s}
+      #startup .beat:nth-child(3){animation-delay:.28s}
+      @keyframes say{0%,44%,100%{transform:translateY(0)}22%{transform:translateY(-8px)}}
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <!-- Visible from the first paint until React has both the course and the session. -->
+  <main id="startup">
+    <svg viewBox="0 0 360 236" fill="#131313" aria-hidden="true">
+      <path fill="#193cdb" d="M0 236V139a73 73 0 0 1 146 0l22 30h-22v34a33 33 0 0 1-33 33Z"/>
+      <path fill="#ff4228" d="M360 236V139a73 73 0 0 0-146 0l-22 30h22v34a33 33 0 0 0 33 33Z"/>
+      <circle cx="109" cy="135" r="20" fill="white"/><circle cx="116" cy="135" r="10"/>
+      <circle cx="251" cy="135" r="20" fill="white"/><circle cx="244" cy="135" r="10"/>
+      <path d="M146 183h-34a34 34 0 0 0 34 23ZM214 183h34a34 34 0 0 1-34 23Z"/>
+      <path fill="#ffda13" d="M115 0h130v66h-44l-21 25V66h-65Z"/>
+      <g>
+        <circle class="beat" cx="148" cy="34" r="9"/>
+        <circle class="beat" cx="180" cy="34" r="9"/>
+        <circle class="beat" cx="212" cy="34" r="9"/>
+      </g>
+    </svg>
+    <h1 lang="lb">Schwätz mat mir</h1>
+    <div id="startup-error"></div>
+    <div role="status">Открываем курс…</div>
+  </main>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

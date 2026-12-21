@@ -4,6 +4,7 @@ COPY package*.json ./
 RUN npm ci --no-audit --no-fund
 COPY index.html tsconfig.json ./
 COPY src ./src
+COPY public ./public
 COPY content/*.mjs content/*.mts ./content/
 RUN npm run build
 
