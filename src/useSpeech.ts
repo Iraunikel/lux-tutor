@@ -1,3 +1,4 @@
+import {t as tr} from './i18n';
 import {useEffect,useRef,useState} from 'react';
 import {recording} from './pronunciation';
 
@@ -20,7 +21,7 @@ export function useSpeech(voice:string,speed:number,originals=false){
   const source=native||originals?recording(text):undefined;
   try{
    let url=source?.ogg&&new Audio().canPlayType('audio/ogg; codecs="vorbis"')?source.ogg:source?.url;
-   if(!url&&(originals||native)){stop();setError('Для этого текста нет записи LOD.');return false}
+   if(!url&&(originals||native)){stop();setError(tr('Для этого текста нет записи LOD.'));return false}
    if(clip&&!originals&&!native)url='./lectures/'+clip+'.mp3';
    setActive(text);
    if(!url){
@@ -31,10 +32,10 @@ export function useSpeech(voice:string,speed:number,originals=false){
    }
    const audio=new Audio(url);player.current=audio;audio.playbackRate=speed;
    audio.onended=()=>{if(player.current===audio)stop()};
-   audio.onerror=()=>{if(player.current===audio){stop();setError(source?'Не удалось воспроизвести запись LOD. Проверьте соединение или откройте статью словаря.':'Браузер не смог воспроизвести запись.')}};
+   audio.onerror=()=>{if(player.current===audio){stop();setError(source?tr('Не удалось воспроизвести запись LOD. Проверьте соединение или откройте статью словаря.'):tr('Браузер не смог воспроизвести запись.'))}};
    await audio.play();if(current.signal.aborted)return false;
    setPlaying(true);setBusy(false);return true;
-  }catch(e){if(!current.signal.aborted){stop();setError(source?'Запись LOD сейчас недоступна. Попробуйте ещё раз или откройте словарь.':e instanceof Error?e.message:'Не удалось получить аудио.')}return false}
+  }catch(e){if(!current.signal.aborted){stop();setError(source?tr('Запись LOD сейчас недоступна. Попробуйте ещё раз или откройте словарь.'):e instanceof Error?e.message:tr('Не удалось получить аудио.'))}return false}
  };
  return {voice,speed,originals,active,speak,stop,busy,playing,error};
 }

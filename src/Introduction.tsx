@@ -1,14 +1,10 @@
+import {t as tr,language as lang} from './i18n';
 import {Fragment,useEffect,useRef,useState} from 'react';
 import {Pause,Play,RotateCcw,SkipForward,SkipBack} from 'lucide-react';
 import type {Lesson} from './types';
 import type {useSpeech} from './useSpeech';
 
 const clock=(s:number)=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-type Lang='en'|'ru'|'off';
-function preference(fallback:Lang):Lang{
- try{const x=localStorage.getItem('lux-captions');if(x==='en'||x==='ru'||x==='off')return x}catch{}
- return fallback;
-}
 export function Introduction({lesson,speech}:{lesson:Lesson;speech:ReturnType<typeof useSpeech>}){
  return <TeacherPlayer speech={speech} src={'./lectures/'+lesson.id+'.mp3'} cues={lesson.introduction} timings={lesson.timeline} duration={120}/>;
 }
@@ -17,10 +13,9 @@ type PlayerProps={
  cues:Lesson['introduction'];timings:Lesson['timeline'];
 };
 export function TeacherPlayer({speech,src,cues,timings,closing=false,welcome=false,duration}:PlayerProps){
- const title=welcome?'Приветствие преподавателя':closing?'Итоги с преподавателем':'Вступление преподавателя';
+ const title=welcome?tr('Приветствие преподавателя'):closing?tr('Итоги с преподавателем'):tr('Вступление преподавателя');
  const ref=useRef<HTMLAudioElement>(null);
  const [now,tick]=useState(0),[playing,setPlaying]=useState(false),[ended,finish]=useState(false),[error,warn]=useState(false);
- const [lang,change]=useState<Lang>(()=>preference(closing||welcome?'ru':'en'));
  const index=Math.max(0,timings.filter(t=>t.start<=now).length-1),active=timings[index];
  const current=active.words.filter(t=>t<=now).length-1;
  const word=!ended&&current>=0&&now<active.stops[current]?current:-1;
@@ -48,28 +43,27 @@ export function TeacherPlayer({speech,src,cues,timings,closing=false,welcome=fal
   a.playbackRate=speech.speed;
   try{await a.play()}catch(e){if((e as Error).name!=='AbortError'&&ref.current===a)warn(true)}
  };
- const locale=(next:Lang)=>{change(next);try{localStorage.setItem('lux-captions',next)}catch{}};
  return <section className={closing?'lecture closing':'lecture'} aria-label={title}>
- <audio ref={ref} src={src} preload="metadata" aria-label={welcome?'Слушать приветствие':closing?'Слушать итоги урока':'Слушать вступление'}
+ <audio ref={ref} src={src} preload="metadata" aria-label={welcome?tr('Слушать приветствие'):closing?tr('Слушать итоги урока'):tr('Слушать вступление')}
   onPlaying={()=>{setPlaying(true);finish(false)}} onPause={e=>{tick(e.currentTarget.currentTime);setPlaying(false)}}
   onSeeked={e=>{tick(e.currentTarget.currentTime);finish(e.currentTarget.ended)}}
   onTimeUpdate={e=>tick(e.currentTarget.currentTime)} onEnded={()=>{tick(duration);finish(true);setPlaying(false)}}
   onError={()=>{warn(true);setPlaying(false)}}/>
- <div className="lecture-head"><strong>{title}<small>Maxine · синтез речи</small></strong>
- <label>Перевод <select aria-label={welcome?'Перевод приветствия':closing?'Перевод итогов':'Язык перевода'} value={lang} onChange={e=>locale(e.target.value as Lang)}><option value="en">English</option><option value="ru">Русский</option><option value="off">Выкл.</option></select></label></div>
- <div className="caption"><div lang="lb">{lb.split(/\s+/).map((w,i)=><Fragment key={i}>{i>0&&' '}<span className={i===word?'spoken':''}>{w}</span></Fragment>)}</div>
- {lang!=='off'&&<div lang={lang}>{lang==='en'?en:ru}</div>}</div>
- {!welcome&&<div className="response-space">{yourTurn&&<span>{active.prompt}</span>}</div>}
- <div className="scrub"><span>{clock(ended?duration:Math.min(duration,now))}</span><input aria-label="Позиция в записи" type="range" min={0} step={0.01} max={duration} value={Math.min(duration,now)} onChange={e=>seek(+e.target.value)}/><span>{clock(duration)}</span></div>
- <div className="lecture-tools">
- <button className="button primary" onClick={()=>playing?ref.current?.pause():void start()}>{playing?<Pause size={18}/>:<Play size={18}/>}{playing?'Пауза':ended?'Слушать заново':now>0?'Продолжить запись':closing?'Слушать итоги':welcome?'Слушать приветствие':'Слушать вступление'}</button>
- <div className="transport"><button aria-label="Предыдущая фраза" title="Предыдущая фраза" disabled={!index} onClick={()=>void start(index-1)}><SkipBack/></button>
- <button aria-label="Повторить фразу" title="Повторить фразу" onClick={()=>void start(index)}><RotateCcw/></button>
- <span>{index+1} / {cues.length}</span><button aria-label="Следующая фраза" title="Следующая фраза" disabled={index===cues.length-1} onClick={()=>void start(index+1)}><SkipForward/></button></div>
+ <div className="lecture-head"><strong>{title}<small>{tr("Maxine · синтез речи")}</small></strong>
  </div>
- {error&&<p role="alert">Запись не открылась. Повторите попытку или прочитайте текст ниже.</p>}
- <details><summary>{closing?'Текст итогов':welcome?'Текст приветствия':'Весь текст по фразам'}</summary>
- <small>Нажмите на фразу, чтобы слушать с неё. Голос Maxine · Sproochmaschinn.</small>
- {cues.map(([text,r,e],i)=><button key={i} className="cue" aria-current={index===i?'step':undefined} onClick={()=>void start(i)}><span className="cue-index">{clock(timings[i].start)}</span><span><span lang="lb">{text}</span>{lang!=='off'&&<small lang={lang}>{lang==='en'?e:r}</small>}</span></button>)}</details>
+ <div className="caption"><div lang="lb">{lb.split(/\s+/).map((w,i)=><Fragment key={i}>{i>0&&' '}<span className={i===word?'spoken':''}>{w}</span></Fragment>)}</div>
+ <div lang={lang}>{lang==='en'?en:ru}</div></div>
+ {!welcome&&<div className="response-space">{yourTurn&&<span>{active.prompt}</span>}</div>}
+ <div className="scrub"><span>{clock(ended?duration:Math.min(duration,now))}</span><input aria-label={tr("Позиция в записи")} type="range" min={0} step={0.01} max={duration} value={Math.min(duration,now)} onChange={e=>seek(+e.target.value)}/><span>{clock(duration)}</span></div>
+ <div className="lecture-tools">
+ <button className="button primary" onClick={()=>playing?ref.current?.pause():void start()}>{playing?<Pause size={18}/>:<Play size={18}/>}{playing?tr('Пауза'):ended?tr('Слушать заново'):now>0?tr('Продолжить запись'):closing?tr('Слушать итоги'):welcome?tr('Слушать приветствие'):tr('Слушать вступление')}</button>
+ <div className="transport"><button aria-label={tr("Предыдущая фраза")} title={tr("Предыдущая фраза")} disabled={!index} onClick={()=>void start(index-1)}><SkipBack/></button>
+ <button aria-label={tr("Повторить фразу")} title={tr("Повторить фразу")} onClick={()=>void start(index)}><RotateCcw/></button>
+ <span>{index+1} / {cues.length}</span><button aria-label={tr("Следующая фраза")} title={tr("Следующая фраза")} disabled={index===cues.length-1} onClick={()=>void start(index+1)}><SkipForward/></button></div>
+ </div>
+ {error&&<p role="alert">{tr("Запись не открылась. Повторите попытку или прочитайте текст ниже.")}</p>}
+ <details><summary>{closing?tr('Текст итогов'):welcome?tr('Текст приветствия'):tr('Весь текст по фразам')}</summary>
+ <small>{tr("Нажмите на фразу, чтобы слушать с неё. Голос Maxine · Sproochmaschinn.")}</small>
+ {cues.map(([text,r,e],i)=><button key={i} className="cue" aria-current={index===i?'step':undefined} onClick={()=>void start(i)}><span className="cue-index">{clock(timings[i].start)}</span><span><span lang="lb">{text}</span><small lang={lang}>{lang==='en'?e:r}</small></span></button>)}</details>
  </section>
 }

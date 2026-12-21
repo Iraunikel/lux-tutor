@@ -1,3 +1,4 @@
+import {t as tr} from './i18n';
 import {UnitPoster} from './UnitPoster';
 import {useId} from 'react';
 import type {Lesson} from './types';
@@ -114,13 +115,13 @@ export function Poster({lesson:l}:{lesson:Lesson}){
  }
  };
  const descriptions:Record<string,string>={
-  overview1:'Повторение первой главы',overview2:'Повторение второй главы',
-  citizen:'Сотрудник за окном приёмной Bierger-Center приветствует посетителя',
-  family:'Семейный портрет Анны, её мужа и двоих детей',
-  looks:'Портрет в профиль с красной серьгой',
-  friends:'Старые друзья за чашкой кофе. Один спрашивает, как дела — Wéi geet et?',
-  people:'Плёночная кинокамера на штативе',
-  festivals:'23 июня — Национальный день Люксембурга'
+  overview1:tr('Повторение первой главы'),overview2:tr('Повторение второй главы'),
+  citizen:tr('Сотрудник за окном приёмной Bierger-Center приветствует посетителя'),
+  family:tr('Семейный портрет Анны, её мужа и двоих детей'),
+  looks:tr('Портрет в профиль с красной серьгой'),
+  friends:tr('Старые друзья за чашкой кофе. Один спрашивает, как дела — Wéi geet et?'),
+  people:tr('Плёночная кинокамера на штативе'),
+  festivals:tr('23 июня — Национальный день Люксембурга')
  };
  return <svg className="poster" viewBox="0 0 300 406" role="img" aria-label={descriptions[l.id]??l.subtitle}><defs><pattern id={uid} width="4" height="4" patternUnits="userSpaceOnUse">{dot(2,2,.81,'#777')}</pattern></defs>{l.chapter>2&&l.id!=='friends'?<UnitPoster lesson={l}/>:art()}</svg>
 }
