@@ -72,6 +72,9 @@ export function Homework({l,state,course,write,speech}:Props){
  };
  const submit=async(skip=false)=>{
   if(busy||(!skip&&!answer.trim()))return;
+  if(!skip&&/\p{Script=Cyrillic}/u.test(answer)){
+   show('Напишите ответ по-люксембургски. Эта попытка не засчитана.');return;
+  }
   const result=checkWriting(card.lb,answer);
   wait(true);fail('');
   try{
@@ -97,16 +100,17 @@ export function Homework({l,state,course,write,speech}:Props){
  <button className="button primary" onClick={()=>move(pending)}>{pending.length===all.length?'Начать · 5 заданий':'Продолжить · осталось '+pending.length}</button>
  <small>Работа по желанию. Сохраняется результат первой попытки, без вашего текста. Он учитывается в карточках по обычному графику.</small>
  </>}</>:<form onSubmit={e=>{e.preventDefault();if(!revealed)void submit()}}>
- <div className="meta">{step+1} / {deck.length} · {task.kind==='gap'?'Впишите только пропуск':task.kind==='reply'?'Ответьте собеседнику':task.kind==='story'?'Продолжите текст':'Напишите по-люксембургски'}</div>
+ <div className="meta">{step+1} / {deck.length} · {task.kind==='gap'?'Впишите только пропуск':task.kind==='reply'?'Реплика собеседника':task.kind==='story'?'Начало текста':'Напишите по-люксембургски'}</div>
  {task.line&&<p lang="lb" className="hw-line">{task.line}</p>}
- <label htmlFor="hw-entry">{task.cue}</label>{task.note&&<small>{task.note}</small>}
- <input ref={input} lang="lb" id="hw-entry" autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} maxLength={300} placeholder={task.kind==='gap'?'Пропущенная часть':'Ваш ответ'} value={answer} readOnly={busy||revealed} onChange={e=>{type(e.target.value);show('')}}/>
+ {task.lineRu&&<div className="hw-context">{task.lineRu}</div>}
+ <label htmlFor="hw-entry">{task.lineRu?<><span className="meta">{task.kind==='story'?'Напишите продолжение':'Ответьте собеседнику'} по-люксембургски</span>«{task.cue}»</>:task.cue}</label>{task.note&&<small>{task.note}</small>}
+ <input ref={input} lang="lb" id="hw-entry" autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} maxLength={300} placeholder={task.kind==='gap'?'Пропущенная часть':'Ответ на люксембургском'} value={answer} readOnly={busy||revealed} onChange={e=>{type(e.target.value);show('')}}/>
  {!revealed&&<div className="hw-letters">{['ä','ë','é','è','ê','î','ô','ü','’'].map(x=><button type="button" key={x} disabled={busy} onClick={()=>insert(x)}>{x}</button>)}</div>}
  <div aria-live="polite">{hint&&<p className="hw-feedback">{hint}</p>}{error&&<p role="alert">{error}</p>}</div>
  {!revealed?<><div className="action-row"><button type="submit" className="button primary" disabled={busy||!answer.trim()}>{busy?'Сохраняем…':tried?'Проверить ещё раз':'Проверить'}</button>
  <button type="button" className="link" disabled={busy} onClick={()=>submit(true)}>{tried?'Сверить с образцом':'Не помню · показать ответ'}</button></div>
  <small>Сверяем с образцом урока. Заглавные буквы и знаки в конце фразы можно опустить. Другой вариант может быть верным по смыслу.</small></>:<>
- <div className="hw-sample"><span className="meta">Образец</span><strong lang="lb">{task.kind==='gap'?task.line!.replace('___',card.lb):card.lb}</strong>
+ <div className="hw-sample"><span className="meta">{task.kind==='story'?'Образец продолжения':task.kind==='reply'?'Образец ответа':'Образец'}</span><strong lang="lb">{task.kind==='gap'?task.line!.replace('___',card.lb):card.lb}</strong>
  {task.explanation&&<p>{task.explanation}</p>}
  {task.kind!=='gap'&&!card.id.startsWith('letter:')&&<button className="link" type="button" disabled={speech.busy} onClick={()=>speech.playing?speech.stop():speech.speak(card.lb,false,card.voice)}>{speech.playing?'Остановить':'Послушать образец'}</button>}
  {!card.id.startsWith('letter:')&&<Lookup key={card.id} sample={card.lb}/>}</div>

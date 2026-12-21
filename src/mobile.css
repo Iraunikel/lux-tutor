@@ -132,7 +132,5 @@
 .book .read-help p{font:inherit;margin:6px 0}
 .book .read-help button{display:inline-flex;align-items:center;gap:6px;font:inherit;min-height:42px;padding:5px 8px;margin:3px;border:1px solid #999;background:white;color:#111}
 .book .read-help button:active{background:#eee}
-.book .closing audio{display:block;width:100%;margin:12px 0}
-.book .closing small{display:block;line-height:1.45}
 .recorder .heard{border-left:3px solid #193cdb;padding:8px 12px;margin:12px 0;overflow-wrap:anywhere}
 .recorder .heard b{display:block;margin:8px 0}

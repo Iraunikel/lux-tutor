@@ -13,6 +13,8 @@ export function createAccounts(db,empty){
    login TEXT PRIMARY KEY, password TEXT NOT NULL, progress TEXT NOT NULL);
    CREATE TABLE IF NOT EXISTS sessions(
    token TEXT PRIMARY KEY, login TEXT NOT NULL REFERENCES profiles(login),expires INTEGER NOT NULL);
+   CREATE TABLE IF NOT EXISTS recovery(
+   login TEXT PRIMARY KEY REFERENCES profiles(login),digest TEXT NOT NULL,expires INTEGER);
    CREATE INDEX IF NOT EXISTS session_expiry ON sessions(expires);`);
  const guests=new Map(),attempts=new Map();
  const secure=process.env.PUBLIC_ORIGIN?.startsWith('https://');
@@ -25,6 +27,18 @@ export function createAccounts(db,empty){
  const read=db.prepare('SELECT progress FROM profiles WHERE login=?');
  const save=db.prepare('UPDATE profiles SET progress=? WHERE login=?');
  const insert=db.prepare('INSERT OR IGNORE INTO profiles(login,password,progress) VALUES(?,?,?)');
+ const recoveryHash=(user,code)=>digest('recovery:'+user+':'+code.replace(/[-\s]/g,'').toUpperCase());
+ function newCode(user,expires=null){
+  const recoveryCode=randomBytes(16).toString('hex').toUpperCase().match(/.{4}/g).join('-');
+  db.prepare('INSERT OR REPLACE INTO recovery VALUES(?,?,?)').run(user,recoveryHash(user,recoveryCode),expires);
+  return {recoveryCode};
+ }
+ function temporaryCode(login){
+  const user=login.trim().normalize('NFC').toLowerCase();
+  if(!profile.get(user))throw Error('Unknown account');
+  return newCode(user,Date.now()+15*60000).recoveryCode;
+ }
+ const validCode=db.prepare('SELECT 1 FROM recovery WHERE login=? AND digest=? AND (expires IS NULL OR expires>?)');
  let lastSweep=0,working=0;
  function identify(req,res,allowNew=false){
   const token=/\blux_session=([a-f0-9]{64})(?:;|$)/.exec(req.headers.cookie||'')?.[1];
@@ -69,11 +83,12 @@ export function createAccounts(db,empty){
   };
   async function auth(action,input){
    if(action==='logout'){end();cookie(res,'',0);return}
-   if(action==='change'?!login:!!login)fail(403,invalid);
-   const user=action==='change'?login:String(input.login||'').trim().normalize('NFC').toLowerCase();
+   const signed=action==='change'||action==='backup';
+   if(signed?!login:!!login)fail(403,invalid);
+   const user=signed?login:String(input.login||'').trim().normalize('NFC').toLowerCase();
    if(!/^[\p{L}\p{N}][\p{L}\p{N}_.-]{2,31}$/u.test(user))fail(400,'Логин — от 3 до 32 букв или цифр. Можно использовать точку, дефис и подчёркивание.');
-   const pw=input.password;
-   if(typeof pw!=='string'||!pw.trim()||Buffer.byteLength(pw)>72||(action!=='login'&&pw.length<10))
+   const pw=action==='backup'?input.current:input.password;
+   if(typeof pw!=='string'||!pw.trim()||Buffer.byteLength(pw)>72||(action!=='login'&&action!=='backup'&&pw.length<10))
     fail(400,'Пароль должен содержать не менее 10 символов и занимать до 72 байт.');
    // Only the production reverse proxy supplies the actual client address.
    const ip=secure?req.headers['x-forwarded-for']?.split(',').at(-1).trim()||req.socket.remoteAddress:req.socket.remoteAddress;
@@ -83,25 +98,40 @@ export function createAccounts(db,empty){
    if(++counter.n>30||working>=4)fail(429,'Слишком много попыток. Попробуйте позже.');
    working++;
    try{
-    if(action==='register'){
-     const encoded=await hash(pw,12);
-     assertCurrent();
-     if(user==='ira'||!insert.run(user,encoded,JSON.stringify(get())).changes)fail(409,'Этот логин уже занят. Выберите другой.');
-    }else{
+    const register=action==='register',recover=action==='recover';
+    const badCode='Проверьте логин и код восстановления. Возможно, код уже использован или истёк.';
+    const key=recover&&recoveryHash(user,typeof input.code==='string'?input.code:'');
+    if(recover){
+     if(!validCode.get(user,key,Date.now()))fail(401,badCode);
+    }else if(!register){
      const entry=profile.get(user);
-     const current=action==='change'?input.current:pw;
+     const current=signed?input.current:pw;
      if(typeof current!=='string'||Buffer.byteLength(current)>72)fail(400,credentials);
      const ok=await compare(current,entry?.password||'$2b$12$'+'0'.repeat(53));
      if(!ok||!entry)fail(401,credentials);
-     const replacement=action==='change'?await hash(pw,12):null;
      assertCurrent();
      if(profile.get(user)?.password!==entry.password)fail(401,invalid);
-     if(replacement){
-      db.prepare('UPDATE profiles SET password=? WHERE login=?').run(replacement,user);
+     if(action==='backup')return newCode(user);
+     if(action==='login'){end();issue(user);return}
+    }
+    const encoded=await hash(pw,12);
+    db.exec('BEGIN IMMEDIATE');
+    try{
+     assertCurrent();
+     if(register){
+      if(user==='ira'||!insert.run(user,encoded,JSON.stringify(get())).changes)fail(409,'Этот логин уже занят. Выберите другой.');
+     }else{
+      // Recheck after bcrypt: a concurrent request may have consumed the code.
+      if(recover&&!validCode.get(user,key,Date.now()))fail(401,badCode);
+      db.prepare('UPDATE profiles SET password=? WHERE login=?').run(encoded,user);
       db.prepare('DELETE FROM sessions WHERE login=?').run(user);
      }
-    }
-    end();issue(user);
+     const result=newCode(user);
+     issue(user);
+     db.exec('COMMIT');
+     guests.delete(id);
+     return result;
+    }catch(error){db.exec('ROLLBACK');throw error}
    }finally{working--}
   }
   return {viewer,scoped,auth};
@@ -117,5 +147,5 @@ export function createAccounts(db,empty){
    db.exec('COMMIT');
   }catch(e){db.exec('ROLLBACK');throw e}
  }
- return {identify,migrateOwner};
+ return {identify,migrateOwner,temporaryCode};
 }

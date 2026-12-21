@@ -65,3 +65,24 @@ test('Each spoken recap response is modelled before the closing exercise',()=>{
   for(const answer of answers)assert.ok(taught.has(answer.toLowerCase()),lesson.id+' / '+answer);
  }
 });
+
+import timings from '../src/recap-timings.json' with {type:'json'};
+test('Karaoke follows every recap word and leaves both answer pauses silent',()=>{
+ assert.deepEqual(Object.keys(timings).sort(),course.lessons.map(l=>l.id).sort());
+ for(const {id} of course.lessons){
+  const {duration,lines}=timings[id],pauses=[];
+  assert.equal(lines.length,cues[id].length,id);
+  for(const [i,{words,stops}] of lines.entries()){
+   const [start,lb]=cues[id][i],end=cues[id][i+1]?.[0]??duration;
+   assert.equal(words.length,lb.split(/\s+/).length,id);
+   assert.equal(stops.length,words.length,id);
+   for(const [j,t] of words.entries()){
+    assert.ok(t>=(stops[j-1]??start)&&t<stops[j]&&stops[j]<=end,[id,i,j,t,stops[j],end].join(' '));
+   }
+   if(end-stops.at(-1)>3)pauses.push(i);
+  }
+  assert.deepEqual(pauses,id==='cours'?[2,4]:[1,3],id);
+ }
+ const {words,stops}=timings.cours.lines[1];
+ assert.equal(cues.cours[1][1].split(' ')[words.findIndex((t,j)=>t<=8&&stops[j]>8)],'heescht');
+});

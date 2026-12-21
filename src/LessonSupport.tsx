@@ -1,4 +1,6 @@
-import {useEffect,useRef,useState} from 'react';
+import {TeacherPlayer} from './Introduction';
+import type {Lesson} from './types';
+import alignment from './recap-timings.json';
 import {Volume2} from 'lucide-react';
 import type {useSpeech} from './useSpeech';
 import originals from './recaps.json';
@@ -33,18 +35,21 @@ export function Breakdown({text,speech,lesson,note}:{note?:string;text:string;sp
  <p lang="lb">{recording(ref)?.spoken}</p>{ref===text?'«Напишите своё имя на экзаменационном листе». Слушайте первое слово.':'Слышны начальная форма и причастие. Отдельной записи команды здесь нет.'}</div>}
  </div>
 }
+type RecapLine=[number,string,string,string];
+type Alignment={duration:number;lines:{words:number[];stops:number[]}[]};
+const recaps:Record<string,{cues:Lesson['introduction'];timings:Lesson['timeline'];duration:number}>={};
+for(const [id,rows] of Object.entries(endings) as [string,RecapLine[]][]){
+ const {duration,lines}=(alignment as Record<string,Alignment>)[id];
+ recaps[id]={
+  duration,cues:rows.map(([,lb,ru,en])=>[lb,ru,en]),
+  timings:lines.map(({words,stops},i)=>{
+   const end=stops[stops.length-1];
+   const respond=i+1<rows.length&&rows[i+1][0]-end>3;
+   return {start:rows[i][0],words,stops,end,respond,prompt:respond?'Теперь вы · ответьте вслух':undefined};
+  })
+ };
+}
+
 export function Farewell({speech,lesson}:{speech:Speech;lesson:string}){
- const cues=(endings as Record<string,(string|number)[][]>)[lesson];
- const ref=useRef<HTMLAudioElement>(null),[time,set]=useState(0),[lang,choose]=useState(()=>localStorage.getItem('lux-captions')||'ru');
- const [error,fail]=useState(false);
- const cue=cues?.filter(c=>Number(c[0])<=time).at(-1)??cues?.[0];
- useEffect(()=>{if(speech.busy||speech.playing)ref.current?.pause()},[speech.busy,speech.playing]);
- useEffect(()=>{if(ref.current)ref.current.playbackRate=speech.speed},[speech.speed]);
- if(!cue)return null;
- return <section className="lecture closing"><div className="lecture-head"><strong>Итоги с преподавателем<small>Maxine · синтез речи</small></strong><select value={lang} aria-label="Перевод итогов" onChange={e=>{choose(e.target.value);localStorage.setItem('lux-captions',e.target.value)}}><option value="ru">Русский</option><option value="en">English</option><option value="off">Выкл.</option></select></div>
- <div className="caption"><div lang="lb">{cue[1]}</div>{lang!=='off'&&<div lang={lang}>{cue[lang==='ru'?2:3]}</div>}</div>
- <audio ref={ref} controls preload="metadata" src={'./lectures/'+lesson+'-recap.mp3'} onPlay={speech.stop} onError={()=>fail(true)} onTimeUpdate={e=>set(e.currentTarget.currentTime)} aria-label="Слушать итоги урока"/>
- <small>В паузах ответьте вслух. Затем сравните свой вариант с ответом преподавателя.</small>
- {error&&<p role="alert">Запись недоступна. Ниже можно прочитать все реплики.</p>}
- <details><summary>Текст итогов</summary>{cues.map(([at,lb,ru,en])=><button className="cue" key={at} onClick={()=>{const a=ref.current!;a.currentTime=+at;void a.play().catch(()=>fail(true))}}><span className="cue-index">{Math.floor(+at/60)}:{String(Math.floor(+at%60)).padStart(2,'0')}</span><span lang="lb">{lb}{lang!=='off'&&<small lang={lang}>{lang==='ru'?ru:en}</small>}</span></button>)}</details></section>
+ return <TeacherPlayer closing speech={speech} src={'./lectures/'+lesson+'-recap.mp3'} {...recaps[lesson]}/>;
 }

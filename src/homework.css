@@ -21,3 +21,5 @@
 .edition .homework .hw-feedback{color:var(--accent)}
 @media(max-width:600px){.edition .hw-letters button{min-width:30px;flex:1}.hw-letters{gap:2px}.progress-item{font-size:15px;gap:8px}.edition .homework .action-row{gap:12px}}
 .edition .profile-lesson .progress-cards>summary{display:block;text-align:left}
+.homework .hw-context{color:#555;padding-bottom:18px;border-bottom:var(--line);margin:0 0 18px}
+.homework label .meta{display:block;margin-bottom:8px}

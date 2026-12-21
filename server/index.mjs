@@ -61,12 +61,13 @@ const server=http.createServer(async(req,res)=>{
     }
     if(url.pathname==='/api/course'&&req.method==='GET')return json(res,200,course);
     if(url.pathname==='/api/status'&&req.method==='GET')return json(res,200,{stage:course.stage,speech:{provider:'Sproochmaschinn',mode:'live',lastSuccess:speech.lastCheck,phoneticAssessment:false},teacher:{mode:'prepared-lessons',dynamic:false},storage:'local SQLite',audioRetention:'Recordings are not stored; verified lesson TTS cache expires after 30 days.'});
-    const personal=/^\/api\/(state|events|studied|round|homework|review|export|auth\/(?:login|register|logout|change))$/.test(url.pathname);
+    const personal=/^\/api\/(state|events|studied|round|homework|review|export|auth\/(?:login|register|logout|change|backup|recover))$/.test(url.pathname);
     const session=personal?shared.accounts.identify(req,res,url.pathname==='/api/state'&&req.method==='GET'):null;
     const store=session?.scoped;
     const reply=s=>json(res,200,{...s,viewer:session.viewer});
     if(session&&url.pathname.startsWith('/api/auth/')&&req.method==='POST'){
-      await session.auth(url.pathname.split('/').pop(),await data(req,2048));return json(res,200,{ok:true});
+      const result=await session.auth(url.pathname.split('/').pop(),await data(req,2048));
+      return json(res,200,{ok:true,...result});
     }
     if(session&&!session.viewer.login&&(url.pathname==='/api/export'||req.method==='DELETE'))return json(res,401,{error:'Сначала войдите в личный кабинет.'});
     if(url.pathname==='/api/state'&&req.method==='GET')return reply(store.get());
@@ -122,6 +123,8 @@ const server=http.createServer(async(req,res)=>{
       const task=l?.homework.find(t=>t.id===input.id);
       if(!task||!s.finished?.[l.id]||!(input.reveal===true||text(input.answer,300)))
         return json(res,400,{error:'Сначала пройдите урок и выберите задание из него.'});
+      if(input.reveal!==true&&/\p{Script=Cyrillic}/u.test(input.answer))
+        return json(res,400,{error:'Напишите ответ по-люксембургски.'});
       const card=course.cards.find(c=>c.id===task.id);
       s.writing??={};
       const first=s.writing[l.id]??={};

@@ -1,4 +1,4 @@
-import {Access,SignOut,type Mode} from './Access';
+import {Access,SaveCode,SignOut,type Mode} from './Access';
 import {LockKeyhole} from 'lucide-react';
 import {memory} from '../content/training.mjs';
 import React,{useEffect,useState} from 'react';
@@ -30,6 +30,7 @@ const getPrefs=()=>{try{return JSON.parse(localStorage.getItem('lux-prefs')||'{}
 function App(){
  const [course,setCourse]=useState<Course|null>(null),[state,setState]=useState<State|null>(null),[view,setView]=useState<View>('curriculum'),[error,setError]=useState(''),[settings,setSettings]=useState(false),[voice,setVoice]=useState<string>(getPrefs().voice||'maxine'),[speed,setSpeed]=useState<number>(getPrefs().speed||1);
  const [menu,showMenu]=useState(false); const originals=false;
+ const [code,setCode]=useState('');
  const [route,go]=useState(location.hash);
  const [resetting,resetBusy]=useState(false),[notice,announce]=useState('');
  const resetProgress=async()=>{
@@ -49,20 +50,22 @@ function App(){
   window.addEventListener('storage',changed);return()=>window.removeEventListener('storage',changed);
  },[]);
  useEffect(()=>{const changed=()=>{speech.stop();go(location.hash)};window.addEventListener('hashchange',changed);return()=>window.removeEventListener('hashchange',changed)},[]);
- useEffect(()=>{showMenu(false);const path=route.slice(1).split('/')[0] as View;setView(nav.some(([k])=>k===path)||['lesson','lectures','texts','speaking','sources','login','register','change'].includes(path)?path:'curriculum');window.scrollTo(0,0)},[route]);
+ useEffect(()=>{showMenu(false);const path=route.slice(1).split('/')[0] as View;setView(nav.some(([k])=>k===path)||['lesson','lectures','texts','speaking','sources','login','register','change','recover','backup'].includes(path)?path:'curriculum');window.scrollTo(0,0)},[route]);
  const speech=useSpeech(voice,speed);
  useEffect(()=>{Promise.all([api<Course>('course'),api<State>('state')]).then(([c,s])=>{bindSession(s.viewer.key);setCourse(c);setState(s);}).catch(e=>setError(e.message));},[]);
  useEffect(()=>{
+  if(code)return;
   let live=true;
   const refresh=()=>{void api<State>('state').then(fresh=>{if(live)bindSession(fresh.viewer.key);if(live)setState(old=>!old||(fresh.revision??0)>=(old.revision??0)?fresh:old)}).catch(()=>{})};
   window.addEventListener('focus',refresh);
   if(state&&(view==='progress'||view==='trainer'))refresh();
   return ()=>{live=false;window.removeEventListener('focus',refresh)};
- },[view]);
+ },[view,code]);
  useEffect(()=>{localStorage.setItem('lux-prefs',JSON.stringify({voice,speed,originals}));},[voice,speed,originals]);
  const update=async(promise:Promise<State>)=>{try{const next=await promise;setState(previous=>!previous||(next.revision||0)>=(previous.revision||0)?next:previous);}catch(e){setError((e as Error).message);throw e;}};
  if(!course||!state)return <div className="startup"><BookOpen size={36}/><h1>Schwätz mat mir</h1><p>{error||'Открываем ваш курс…'}</p>{error&&<button className="button primary" onClick={()=>location.reload()}>Попробовать ещё раз</button>}</div>;
 
+ if(code)return <SaveCode code={code}/>;
  const login=state.viewer.login;
  const protectedPage=!login&&locked(view);
  const [,lessonId,number,segment,trackId]=route.slice(1).split('/');
@@ -73,7 +76,7 @@ function App(){
  const audio=segment==='inll'?stops.find(t=>t.first===Number(trackId)):undefined;
  const upcoming=stops[audio?stops.indexOf(audio)+1:0];
  const navigate=(v:View|'review/hard'|'review/all')=>{showMenu(false);speech.stop();location.hash=v;setView(v.split('/')[0] as View);window.scrollTo(0,0)};
- const openLesson=(id:string,n=0,writing=false,audio?:number)=>{announce('');speech.stop();location.hash='lesson/'+id+'/'+n+(writing?'/homework':audio?'/inll/'+audio:'');window.scrollTo(0,0);void update(send('state',{lessonId:id,step:n,audio},'PUT')).catch(()=>{});};
+ const openLesson=(id:string,n=0,writing=false,audio?:number)=>{announce('');speech.stop();location.hash='lesson/'+id+'/'+n+(writing?'/homework':audio?'/inll/'+audio:'');window.scrollTo(0,0);if(id==='cours'&&n===0)return;void update(send('state',{lessonId:id,step:n,audio},'PUT')).catch(()=>{});};
  const record=(key:string,result:string,item?:string,cardId?:string)=>{const [skill,topic]=key.split('@');void update(send('events',{lessonId:topic||lesson.id,step:topic?course.lessons.find(l=>l.id===topic)?.blocks.findIndex(b=>b.kind==='story'):step,skill,result,cardId,item:topic?undefined:item})).catch(()=>{})};
  const review=(id:string,remembered:boolean)=>update(send('review',{id,remembered}));
  
@@ -101,8 +104,8 @@ function App(){
  {notice&&<div className="notice" role="status">{notice}<button onClick={()=>announce('')} aria-label="Закрыть сообщение">×</button></div>}
  <main>
  {!login&&view==='curriculum'&&<div className="guest"><span>Уроки открыты всем. Гостевой прогресс временный.</span><a href="#login">Войти</a><a href="#register">Создать кабинет</a></div>}
- {(protectedPage||view==='login'||view==='register'||view==='change')&&(login&&view!=='change'?<div className="guest">{login}<a href="#progress">Личный кабинет →</a><SignOut/></div>:<Access key={view} login={login} mode={login?'change':view==='register'?'register':'login'}/>)}
- {login&&view==='progress'&&<div className="session-actions"><strong>{login}</strong><a href="#change">Сменить пароль</a><SignOut/></div>}
+ {(protectedPage||view==='login'||view==='register'||view==='change'||view==='backup'||view==='recover')&&(login&&view!=='change'&&view!=='backup'?<div className="guest">{login}<a href="#progress">Личный кабинет →</a><SignOut/></div>:<Access key={view} login={login} onCode={setCode} mode={login?(view==='backup'?'backup':'change'):view==='register'||view==='recover'?view:'login'}/>)}
+ {login&&view==='progress'&&<div className="session-actions"><strong>{login}</strong><a href="#backup">Код восстановления</a><a href="#change">Сменить пароль</a><SignOut/></div>}
  {view==='curriculum'&&<Archive course={course} state={state} open={openLesson}/>}
  {view==='lesson'&&<Book key={lesson.id+':'+step+':'+audio?.first} audio={audio} l={lesson} step={step} state={state} open={openLesson} home={()=>navigate('curriculum')} p={practice}/>}
  {view==='lectures'&&<div className="wide-page"><PageHeader eyebrow="Lëtzebuergesch · A1" title="Вступления к урокам" subtitle="Голос Maxine · синтез речи. Сначала послушайте вступление. Следите за словами и ответьте вслух во время паузы. Перевод можно переключить или скрыть."/>
@@ -114,7 +117,7 @@ function App(){
    {login&&view==='trainer'&&<Trainer course={course} state={state} review={review} speech={speech} open={openLesson}/>}
    {login&&view==='review'&&<div className="wide-page narrow"><PageHeader eyebrow="Интервальное повторение" title="Карточки" subtitle="Здесь только материал из пройденных блоков. Повторения через 1, 3, 7, 14 и 30 дней."/><ReviewCards key={route} initial={route.split('/')[1]} course={course} state={state} speech={speech} onReview={(id,remembered)=>update(send('review',{id,remembered}))}/></div>}
    {login&&view==='progress'&&<Account course={course} state={state} open={openLesson} review={(difficult,today)=>navigate(today?'review':difficult?'review/hard':'review/all')} settings={()=>setSettings(true)}/>}
-   {view==='sources'&&<div className="wide-page"><PageHeader eyebrow="Источники курса · A1" title="Откуда берётся каждый урок." subtitle="Отдельно отмечаем проверенные подключения, ограничения и работу, которая ещё впереди."/><div className="source-banner"><ShieldCheck/><div><strong>Речь настоящая. Оценки произношения нет.</strong><p>TTS и ASR подключены к ZLS. Совпадение расшифровки с образцом не оценивает звуки, ударение или интонацию.</p></div></div><div className="source-grid">{course.sources.map(s=><article className="source-card" key={s.id}><span className="eyebrow">{s.state}</span><h2>{s.name}</h2><p>{s.scope}</p><small>{s.license}</small><a href={s.url} target="_blank" rel="noreferrer">Открыть источник<ExternalLink size={14}/></a></article>)}</div><div className="remaining"><h2>Что проверим на практике</h2><p>Текущая версия охватывает темы первых двух глав: микротексты, карточки и практику вслух. Все упражнения исходного учебника пока не перенесены. Следующие проверки — удобство на вашем смартфоне, качество озвучки и полезность повторения. Фонетические баллы и сложный AI-диалог исключены из MVP по вашему выбору. Главы 3–6 добавим после проверки этой версии.</p></div></div>}
+   {view==='sources'&&<div className="wide-page"><PageHeader eyebrow="Источники курса · A1" title="Откуда берётся каждый урок." subtitle="Отдельно отмечаем проверенные подключения, ограничения и работу, которая ещё впереди."/><div className="source-banner"><ShieldCheck/><div><strong>Речь настоящая. Оценки произношения нет.</strong><p>TTS и ASR подключены к ZLS. Совпадение расшифровки с образцом не оценивает звуки, ударение или интонацию.</p></div></div><div className="source-grid">{course.sources.map(s=><article className="source-card" key={s.id}><span className="eyebrow">{s.state}</span><h2>{s.name}</h2><p>{s.scope}</p><small>{s.license}</small><a href={s.url} target="_blank" rel="noreferrer">Открыть источник<ExternalLink size={14}/></a></article>)}</div><div className="remaining"><h2>Как устроен курс</h2><p>На странице 5 собраны фразы для занятий. Памятку можно открыть из любого урока. Основная программа начинается со страницы 8 и охватывает шесть глав A1. Задания для самостоятельной практики составлены по темам учебника.</p></div></div>}
 
  </main><footer className="colophon"><button onClick={()=>navigate('curriculum')}>Schwätz mat mir ↑</button><button onClick={()=>navigate('sources')}>Источники и доступ</button><button onClick={()=>setSettings(true)}>Настройки</button></footer>
   {settings&&<div className="modal-backdrop" onClick={()=>setSettings(false)}><section className="settings-modal" role="dialog" aria-modal="true" aria-label="Настройки" onClick={e=>e.stopPropagation()}><button autoFocus className="modal-close icon-button" aria-label="Закрыть настройки" onClick={()=>setSettings(false)}><X/></button><h2>Звук и данные</h2><p className="microcopy">Фразы уроков озвучивает Sproochmaschinn. Ссылки LOD помогают сверить отдельные слова и формы.</p><label>Голос в упражнениях<select disabled={originals} value={voice} onChange={e=>{speech.stop();setVoice(e.target.value);}}><option value="maxine">Maxine · женский</option><option value="max">Max · мужской</option><option value="claude">Claude · мужской</option></select></label><label>Скорость воспроизведения<select value={speed} onChange={e=>{speech.stop();setSpeed(Number(e.target.value));}}><option value={1}>Обычная · 1×</option><option value={0.8}>Медленнее · 0,8×</option><option value={0.65}>Очень медленно · 0,65×</option></select></label><p className="microcopy">Голос можно выбрать для обычных упражнений. В диалогах каждый говорит своим голосом. Вступления и итоги читает Maxine.</p><hr/><h3>Ваши данные</h3><p>{login?'Прогресс сохраняется в вашем кабинете.':'Гостевые занятия временные. Зарегистрируйтесь, чтобы сохранить их.'} Записи вашего голоса остаются в текущей вкладке до удаления или перехода к другому шагу.</p>{login?<div className="settings-actions"><a className="button outline" href="./api/export" download>Скачать прогресс</a><details className="delete-confirm"><summary>Удалить весь прогресс</summary><p>Удалятся результаты заданий, отметки карточек и сохранённое место во всех уроках. Записи вступлений и сам курс останутся. Действие нельзя отменить.</p><button className="button danger" disabled={resetting} onClick={resetProgress}>{resetting?'Сбрасываем…':'Удалить мои данные'}</button></details><SignOut/></div>:<div className="action-row"><button className="link" onClick={()=>{setSettings(false);navigate('register')}}>Создать кабинет</button><button className="link" onClick={()=>{setSettings(false);navigate('login')}}>Войти</button></div>}</section></div>}

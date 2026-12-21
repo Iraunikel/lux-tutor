@@ -17,7 +17,7 @@ test('All 310 prompts point to different taught cards within their lesson',()=>{
    assert.ok(!card.lb.includes('…')&&checkWriting(card.lb,card.lb).ok,l.id);
    assert.ok(!checkWriting(card.lb,'').ok);
    if(t.kind==='gap')assert.ok(t.line.includes('___')&&t.explanation&&t.line===card.ru,l.id);
-   if(['story','reply'].includes(t.kind))assert.ok(course.microtexts.some(m=>m.lessonId===l.id&&m.lines.some((x,i)=>m.lines[i-1]?.lb===t.line&&x.lb.toLowerCase()===card.lb.toLowerCase())),l.id);
+   if(['story','reply'].includes(t.kind))assert.ok(course.microtexts.some(m=>m.lessonId===l.id&&m.lines.some((x,i)=>m.lines[i-1]?.lb===t.line&&t.lineRu&&m.lines[i-1].ru===t.lineRu&&x.ru===t.cue&&x.lb.toLowerCase()===card.lb.toLowerCase())),l.id);
   }
  }
 });

@@ -20,16 +20,18 @@ export function statusOf(l:Lesson,s:State){
  return {finished,active,count,total,audio,step:active?step:0,round,position,done,grammarStep,rule:done[grammarStep]};
 }
 export function resumePoint(c:Course,s:State){
- const last=c.lessons.findIndex(l=>l.id===s.lessonId);
- let l=c.lessons[Math.max(0,last)];
- if(s.finished?.[l.id])l=c.lessons.slice(last+1).find(item=>!s.finished?.[item.id])||c.lessons.find(item=>!s.finished?.[item.id])||l;
+ const lessons=c.lessons.filter(l=>l.chapter);
+ const last=lessons.findIndex(l=>l.id===s.lessonId);
+ let l=lessons[Math.max(0,last)];
+ if(s.finished?.[l.id])l=lessons.slice(last+1).find(item=>!s.finished?.[item.id])||lessons.find(item=>!s.finished?.[item.id])||l;
  return {l,...statusOf(l,s)};
 }
 export function Account({course,state,open,review,settings}:{course:Course;state:State;open:Open;review:(difficult:boolean,today?:boolean)=>void;settings:()=>void}){
  const [filter,choose]=useState('Все'),[name,rename]=useState(()=>localStorage.getItem('lux-display:'+state.viewer.login)||''),[edit,setEdit]=useState(false);
  const rows=course.lessons.map(l=>({l,...statusOf(l,state)}));
- const next=resumePoint(course,state),allDone=rows.every(r=>r.finished);
- const completed=rows.filter(x=>x.finished).length;
+ const required=rows.filter(x=>x.l.chapter);
+ const next=resumePoint(course,state),allDone=required.every(r=>r.finished);
+ const completed=required.filter(x=>x.finished).length;
  const tests=Object.values(state.checks||{}).flatMap(x=>Object.values(x));
  const cards=course.cards.filter(x=>state.introduced?.includes(x.id)||state.reviews[x.id]);
  const learned=secured(cards.map(c=>c.id),state.reviews);
@@ -49,7 +51,7 @@ export function Account({course,state,open,review,settings}:{course:Course;state
  <button className="button primary" onClick={()=>allDone?review(false):open(next.l.id,next.step,false,next.audio?.first)}>{allDone?'Повторить карточки':next.round?'Продолжить повторение':next.active?'Продолжить урок':'Начать со вступления'}<ArrowRight size={18}/></button>
  {next.active&&!allDone&&<button className="link" onClick={()=>open(next.l.id,0)}>Послушать вступление</button>}</div>
  <aside className="study-totals">
- <div><b>{completed} / {rows.length}</b><span>Уроков пройдено</span></div>
+ <div><b>{completed} / {required.length}</b><span>Уроков пройдено</span></div>
  <div><b>{cards.length?learned+' / '+cards.length:'—'}</b><span>Карточек закреплено</span></div>
  <div><b>{rows.filter(x=>x.rule).length}</b><span>Тем грамматики пройдено</span></div>
  <div><b>{tests.length?tests.filter(Boolean).length+' / '+tests.length:'—'}</b><span>Верно с первой попытки</span></div>
@@ -62,16 +64,16 @@ export function Account({course,state,open,review,settings}:{course:Course;state
  {course.roadmap.filter(ch=>ch.topics.length).map(ch=>{
   const group=rows.filter(x=>x.l.chapter===ch.chapter),shown=visible.filter(x=>x.l.chapter===ch.chapter);
   if(!shown.length)return null;
-  return <section className="profile-chapter" key={ch.chapter}><div className="chapter-label"><span>{ch.chapter?'Глава '+ch.chapter+' · ':''}{ch.title}</span><span>{group.filter(x=>x.finished).length} / {group.length}</span></div>
+  return <section className="profile-chapter" key={ch.chapter}><div className="chapter-label"><span>{ch.chapter?'Глава '+ch.chapter+' · '+ch.title:'Памятка · фразы для занятий'}</span><span>{ch.chapter?group.filter(x=>x.finished).length+' / '+group.length:'По желанию'}</span></div>
   {shown.map(({l,finished,active,count,total,step,position,done,grammarStep,rule,audio})=>{
    const checks=Object.entries(state.checks?.[l.id]||{}),misses=[...new Set(checks.filter(([,ok])=>!ok).map(([k])=>Number(k.split('.')[0])))];
    const rs=state.rounds?.[l.id];
    return <details key={l.id} className="profile-lesson"><summary><span className="meta">с. {l.pages}</span><b>{filter==='Грамматика'?l.structure.title:l.title}</b><span>{filter==='Грамматика'?l.title:l.subtitle}</span>
    <span className="meta">{finished?'Пройдено':active?count+' из '+total+' шагов':'Впереди'} <span className="expand-symbol" aria-hidden="true"/></span></summary>
    <div className="profile-body"><div><p>{l.goal}</p><p><b>{rule?'✓ Правило пройдено':'Грамматика'}</b> · {l.structure.title}</p>
-   <p>{finished?'Пройдено '+shortDate(state.finished![l.id]):active?'Дальше — '+(audio?.title||l.blocks[step].title)+position:'Сначала прослушайте вступление к уроку.'}</p>
-   <div className="action-row"><button className="button primary" onClick={()=>open(l.id,filter==='Грамматика'?grammarStep:step,false,filter==='Грамматика'?undefined:audio?.first)}>{filter==='Грамматика'?'Повторить правило':finished?'Итоги урока':active?'Продолжить':'Начать урок'} →</button>
-   <button className="link" onClick={()=>open(l.id,0)}>Вступление · 2 мин</button></div></div>
+   <p>{finished?'Пройдено '+shortDate(state.finished![l.id]):active?'Дальше — '+(audio?.title||l.blocks[step].title)+position:l.chapter?'Сначала прослушайте вступление к уроку.':'Можно заглядывать сюда в любой момент.'}</p>
+   <div className="action-row"><button className="button primary" onClick={()=>open(l.id,filter==='Грамматика'?grammarStep:step,false,filter==='Грамматика'?undefined:audio?.first)}>{filter==='Грамматика'?'Повторить правило':finished?'Итоги урока':active?'Продолжить':l.chapter?'Начать урок':'Открыть памятку'} →</button>
+   <button className="link" onClick={()=>open(l.id,0)}>{l.chapter?'Вступление · 2 мин':'Памятка'}</button></div></div>
    <div>{active&&<p>Закреплено карточек — {secured(l.cardIds,state.reviews)} из {l.cardIds.length}.</p>}{(active||l.cardIds.some(id=>state.reviews[id]||state.recognized?.[id]))&&<CardProgress l={l} state={state} course={course}/>}
    {finished&&<button className="link" onClick={()=>open(l.id,l.blocks.length-1,true)}><WritingStatus l={l} state={state}/> →</button>}
    {checks.length>0&&<p>Мини-тесты с первой попытки — {checks.filter(([,ok])=>ok).length} из {checks.length}.</p>}

@@ -53,7 +53,7 @@ export function writingTasks(course,l){
  if(turn<1)throw Error('Missing written exchange in '+l.id);
  const line=story.lines[turn];
  const c=cards.find(c=>c.lb.toLowerCase()===line.lb.toLowerCase());
- tasks.push({id:c.id,kind:story.dialogue?'reply':'story',line:story.lines[turn-1].lb,cue:line.ru,note:c.task});
+ tasks.push({id:c.id,kind:story.dialogue?'reply':'story',line:story.lines[turn-1].lb,lineRu:story.lines[turn-1].ru,cue:line.ru,note:c.task});
  if(new Set(tasks.map(t=>t.id)).size!==5||tasks.some(t=>!l.cardIds.includes(t.id)))throw Error('Invalid homework in '+l.id);
  return tasks;
 }

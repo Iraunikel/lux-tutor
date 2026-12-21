@@ -33,3 +33,8 @@
 .edition .leaf .inll-print{margin:8px 0 16px;padding:0;border:0;font:15px/1.35 var(--mono)}
 .edition .leaf .inll-print summary{font:inherit;text-decoration:underline;text-underline-offset:3px}
 .edition .inll-writing textarea{min-height:0}
+.access .forgot{display:inline-block;margin-top:12px}
+.access details{margin-top:24px;padding-top:16px;border-top:var(--line)}
+.access summary{font:16px var(--mono);cursor:pointer}
+.access .backup-code{display:block;user-select:all;overflow-wrap:anywhere;font:600 clamp(17px,3vw,21px)/1.5 var(--mono);padding:16px 0;border-block:var(--line);margin-top:20px}
+.edition .access h1{overflow-wrap:anywhere}

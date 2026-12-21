@@ -31,7 +31,10 @@ test('Local API validates writes, persists retrieval separately from grammar, an
   assert.equal((await post('studied',{lessonId:'moien',step:1},{'X-Course-Session':'stale'})).status,403);
   const credentials={login:'Alice.1',password:'only a local test fixture'};
   assert.equal((await post('auth/register',{...credentials,login:'ira'})).status,409);
-  assert.equal((await post('auth/register',credentials)).status,200);
+  const registered=await post('auth/register',credentials);
+  assert.equal(registered.status,200);
+  const originalCode=(await registered.json()).recoveryCode;
+  assert.match(originalCode,/^[A-F0-9]{4}(-[A-F0-9]{4}){7}$/);
   assert.equal((await who()).viewer.login,'alice.1');
   const response=await fetch(base+'/api/course');assert.equal(response.status,200);const c=await response.json();assert.equal(c.cards.length,768);
   for(const t of c.microtexts.filter(t=>t.dialogue)){
@@ -115,6 +118,8 @@ test('Local API validates writes, persists retrieval separately from grammar, an
   }
   assert.equal((await post('homework',{...hw,id:'feeling:0'})).status,400);
   assert.equal((await post('homework',{...hw,answer:'   '})).status,400);
+  assert.equal((await post('homework',{...hw,answer:'Добрый день!'})).status,400);
+  assert.equal((await who()).writing?.moien?.[hw.id],undefined);
   const first=await(await post('homework',hw)).json();
   assert.equal(first.writing.moien[hw.id],true);
   assert.equal(first.reviews[hw.id].streak,1);
@@ -157,6 +162,28 @@ test('Local API validates writes, persists retrieval separately from grammar, an
   await who();await post('auth/logout',{});await who();
   assert.equal((await post('auth/login',credentials)).status,401);
   assert.equal((await post('auth/login',{...credentials,password:'a second test password'})).status,200);
+  assert.deepEqual((await who()).completed,{moien:[1]});
+  assert.equal((await post('auth/backup',{current:'wrong password'})).status,401);
+  const code=(await(await post('auth/backup',{current:'a second test password'})).json()).recoveryCode;
+  assert.ok(code&&code!==originalCode);
+  assert.ok(!(await(await fetch(base+'/api/export')).text()).includes(code));
+  const otherDevice=cookie;cookie='';await who();
+  assert.equal((await post('auth/backup',{current:'a second test password'})).status,403);
+  const resetInput={login:credentials.login,code,password:'recovered password'};
+  for(const input of [{code:originalCode},{login:'bob'},{code:''}]){
+   assert.equal((await post('auth/recover',{...resetInput,...input})).status,401);
+  }
+  const recovered=await post('auth/recover',{...resetInput,code:code.toLowerCase().replaceAll('-',' ')});
+  assert.equal(recovered.status,200);
+  assert.equal(recovered.headers.get('cache-control'),'no-store');
+  const nextCode=(await recovered.json()).recoveryCode;
+  assert.ok(nextCode&&nextCode!==code);
+  assert.deepEqual((await who()).completed,{moien:[1]});
+  assert.equal((await globalThis.fetch(base+'/api/export',{headers:{cookie:otherDevice}})).status,401);
+  await post('auth/logout',{});await who();
+  assert.equal((await post('auth/recover',resetInput)).status,401);
+  assert.equal((await post('auth/login',{...credentials,password:'a second test password'})).status,401);
+  assert.equal((await post('auth/login',resetInput)).status,200);
   assert.deepEqual((await who()).completed,{moien:[1]});
  }finally{child.kill('SIGTERM');await once(child,'exit');rmSync(dir,{recursive:true,force:true});}
 });
