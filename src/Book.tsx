@@ -28,12 +28,12 @@ const getCard=(course:Course,lb:string)=>course.cards.find(c=>c.lb.toLowerCase()
 const shuffle=<T,>(arr:T[])=>{const x=[...arr];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;};
 export function Archive({course,state,open}:{course:Course;state:State;open:Open}){
  const [rows,setRows]=useState(false),[search,setSearch]=useState(''),[chapter,filter]=useState(-1),[filters,toggle]=useState(false);
- const matches=course.lessons.filter(l=>(chapter===-1||l.chapter===chapter)&&[l.title,l.subtitle,l.pages,l.structure.title,grammar(course,l).title,l.chapter?'':'Памятка Фразы для занятий',...l.phrases.flatMap(p=>[p.lb,p.ru])].join(' ').toLowerCase().includes(search.trim().toLowerCase()));
+ const matches=course.lessons.filter(l=>(chapter===-1||l.chapter===chapter)&&[l.title,l.subtitle,l.pages,l.structure.title,grammar(course,l).title,l.chapter?'':'Введение Вводный урок Памятка Вводные фразы Фразы для занятий',...l.phrases.flatMap(p=>[p.lb,p.ru])].join(' ').toLowerCase().includes(search.trim().toLowerCase()));
  const {l:recent,step:place,audio:resumeAudio}=resumePoint(course,state);
- return <div className="archive"><div className="index-title"><b>{matches.length===1&&!matches[0].chapter?'Памятка':'Уроки ('+matches.filter(l=>l.chapter).length+')'}</b><button className="resume" onClick={()=>open(recent.id,place,false,resumeAudio?.first)}>{place?'Продолжить':'Начать'} → {recent.title}</button></div>
- <div className="tools"><button onClick={()=>toggle(!filters)} aria-expanded={filters}>{chapter===-1?'Все главы':chapter?'Глава '+chapter:'Памятка'} {filters?'−':'+'}</button><input type="search" aria-label="Поиск по урокам" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Поиск по теме, слову или странице…"/><div><button aria-pressed={!rows} onClick={()=>setRows(false)}>Афиши</button> / <button aria-pressed={rows} onClick={()=>setRows(true)}>Список</button></div></div>
- {filters&&<div className="chapters">{['Все',...course.roadmap.map(ch=>ch.chapter?'Глава '+ch.chapter:'Памятка')].map((name,i)=><button key={name} aria-pressed={chapter===i-1} onClick={()=>{filter(i-1);toggle(false)}}>{name}</button>)}</div>}
- <div className={rows?'prints list':'prints'}>{matches.map(l=><button className="print" key={l.id} onClick={()=>open(l.id)}><span className="folio"><span>{l.chapter?'Гл. '+l.chapter:'Памятка'}</span><span>с. {l.pages}</span></span>{!rows&&<Poster lesson={l}/>}<b lang="lb">{l.title}</b><span>{l.chapter?l.subtitle:"Фразы для занятий · по желанию"}</span>{rows&&<span>{grammar(course,l).title}</span>}{state.finished?.[l.id]?<small>Пройдено · закреплено {secured(l.cardIds,state.reviews)} из {l.cardIds.length} карточек</small>:!!state.bookmarks?.[l.id]&&<small>↳ {statusOf(l,state).audio?.title||l.blocks[state.bookmarks[l.id]].title}</small>}</button>)}</div>
+ return <div className="archive"><div className="index-title"><b>{matches.length===1&&!matches[0].chapter?'Введение':'Уроки ('+matches.filter(l=>l.chapter).length+')'}</b><button className="resume" onClick={()=>open(recent.id,place,false,resumeAudio?.first)}>{place?'Продолжить':'Начать'} → {recent.title}</button></div>
+ <div className="tools"><button onClick={()=>toggle(!filters)} aria-expanded={filters}>{chapter===-1?'Все главы':chapter?'Глава '+chapter:'Введение'} {filters?'−':'+'}</button><input type="search" aria-label="Поиск по урокам" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Поиск по теме, слову или странице…"/><div><button aria-pressed={!rows} onClick={()=>setRows(false)}>Афиши</button> / <button aria-pressed={rows} onClick={()=>setRows(true)}>Список</button></div></div>
+ {filters&&<div className="chapters">{['Все',...course.roadmap.map(ch=>ch.chapter?'Глава '+ch.chapter:'Введение')].map((name,i)=><button key={name} aria-pressed={chapter===i-1} onClick={()=>{filter(i-1);toggle(false)}}>{name}</button>)}</div>}
+ <div className={rows?'prints list':'prints'}>{matches.map(l=><button className="print" key={l.id} onClick={()=>open(l.id)}><span className="folio"><span>{l.chapter?'Гл. '+l.chapter:'Введение'}</span><span>с. {l.pages}</span></span>{!rows&&<Poster lesson={l}/>}<b lang="lb">{l.title}</b><span>{l.chapter?l.subtitle:"Вводный урок"}</span>{rows&&<span>{grammar(course,l).title}</span>}{state.finished?.[l.id]?<small>Пройдено · закреплено {secured(l.cardIds,state.reviews)} из {l.cardIds.length} карточек</small>:!!state.bookmarks?.[l.id]&&<small>Остановились на шаге «{statusOf(l,state).audio?.title||l.blocks[state.bookmarks[l.id]].title}»</small>}</button>)}</div>
  {!matches.length&&<p>Ничего не найдено. <button onClick={()=>{setSearch('');filter(-1)}}>Сбросить фильтры</button></p>}</div>;
 }
 
@@ -311,6 +311,26 @@ function LessonPlan({parts,lesson,open,doneAt}:{parts:Part[];lesson:Lesson;open:
  </details></li>)}</ol>
  </section>
 }
+const lessonUnit=(n:number)=>({one:'урок',few:'урока'} as Record<string,string>)[new Intl.PluralRules('ru').select(n)]||'уроков';
+const chapterGoals=[
+ 'Поздороваться, представиться и назвать своё имя по буквам.',
+ 'Назвать дату рождения, адрес и номер телефона.',
+ 'Рассказать о работе, спросить, который час, и понять расписание.',
+ 'Описать свой день и поделиться планами на выходные.',
+ 'Купить продукты на рынке и заказать обед в ресторане.',
+ 'Рассказать о близких, записаться к врачу и объяснить, что болит.'
+];
+function CourseOutline({lessons}:{lessons:Lesson[]}){
+ return <details className="course-outline">
+  <summary>Чему вы научитесь в каждой главе</summary>
+  <ol>{chapterGoals.map((goal,i)=>{
+   const group=lessons.filter(l=>l.chapter===i+1);
+   if(!group.length)return null;
+   return <li key={i}><b>Глава {i+1} · Уроки {lessons.indexOf(group[0])+1}–{lessons.indexOf(group[group.length-1])+1}</b>{goal}</li>;
+  })}</ol>
+  <p>В каждом уроке вы услышите речь, разберёте новые фразы и грамматику, а затем проверите себя в коротких заданиях. Для повторения есть карточки и письменная практика.</p>
+ </details>
+}
 export function PhraseGuide({lesson,speech}:{lesson:Lesson;speech:Speech}){
  const sections=lesson.blocks.filter(b=>b.items?.length);
  const groups=[
@@ -356,23 +376,26 @@ export function Book({l,step,state,open,home,p,audio}:{audio?:Exercise;l:Lesson;
  const progressLabel=summary?'Пройдено шагов':'Шаг';
  const steps=(ids:number[])=><ol key={ids[0]} className="contents">{ids.map(i=><Fragment key={i}><li><button aria-current={!audio&&step===i?'step':undefined} onClick={()=>open(l.id,i)}><span>{i===0?'·':i===total+1?'→':two(i)}</span><span>{name(i)}</span>{!audio&&step===i?'←':doneAt(i)?'✓':''}</button></li><AudioLinks l={l} i={i} open={open} current={audio}/></Fragment>)}</ol>;
  const map=<nav className="lesson-map" aria-label="Шаги занятия">
- <button className="intro-return" onClick={()=>open(l.id,0)}>{optional?'К памятке':'Вступление и план'}</button>
+ <button className="intro-return" onClick={()=>open(l.id,0)}>{optional?'К вводному уроку':'Вступление и план'}</button>
  {parts.map(group=>group.steps.length===1?steps(group.steps):<details key={group.label} open={group===part}>
  <summary>{group.label}<small>{group.steps.filter(i=>doneAt(i)).length} / {group.steps.length}</small></summary>{steps(group.steps)}</details>)}
  {steps([total+1])}</nav>;
  return <article className="book"><div className="crumb"><button onClick={home}>← Все уроки</button>
- <b>{l.chapter?'Глава '+l.chapter:'Памятка'} / с. {l.pages} / {step===0&&!optional?'Урок '+two(index+1)+' из '+regular.length:l.title}
+ <b>{l.chapter?'Глава '+l.chapter:'Введение'} / с. {l.pages} / {step===0&&!optional?'Урок '+two(index+1)+' из '+regular.length:l.title}
  {optional&&step>0&&<button className="intro-link" onClick={()=>open(regular[0].id)}>К главе 1 →</button>}</b>
  {step===0&&optional?<button onClick={()=>open(regular[0].id)}>К главе 1 →</button>:step===0?<button onClick={()=>{const plan=document.getElementById('lesson-plan');plan?.focus({preventScroll:true});plan?.scrollIntoView({block:'start'})}}>К плану ↓</button>:<button className="toggle-steps" onClick={()=>toggle(!expand)} aria-expanded={expand}>Шаги урока {expand?'−':'+'}</button>}</div>
  {step>0&&expand&&<div className="mobile-map">{map}</div>}
  <div className={'spread '+(step===0?'cover':'')}><aside className="margin">{step===0?<Poster lesson={l}/>:<><h4>{l.title}</h4>{map}</>}</aside>
  <Dock.Provider value={step?dock:null}><section className="leaf" key={l.id+step}>
  {step===0?<><h1 lang="lb">{l.title}</h1>
- {optional?<><p className="lead">На занятиях нам пригодятся эти фразы. Я произнесу несколько из них медленно, а вы пока просто послушайте. Со временем вы их запомните.</p>
- <p>К памятке можно вернуться в начале списка уроков или через «Словарь» → «Фразы для занятий».</p>
- <TeacherPlayer welcome speech={p.speech} src="./lectures/cours-welcome.mp3" cues={welcome.cues as Lesson['introduction']} timings={welcome.timings} duration={welcome.duration}/>
- <div className="action-row"><Next label={'Начать главу 1 · '+regular[0].title} next={()=>open(regular[0].id)}/></div>
+ {optional?<><p className="lead">Добро пожаловать! Впереди {regular.length} {lessonUnit(regular.length)} в шести главах. Начнём с простого приветствия и постепенно научимся вести короткие разговоры на люксембургском.</p>
+ <CourseOutline lessons={regular}/>
+ <TeacherPlayer welcome speech={p.speech} src="./lectures/cours-welcome.mp3?v=2" cues={welcome.cues as Lesson['introduction']} timings={welcome.timings} duration={welcome.duration}/>
+ <h2 className="guide-heading">Вводные фразы</h2>
+ <p>Как спросить, что означает слово, или попросить повторить? Пока просто послушайте. Эти фразы ещё не раз встретятся на занятиях, и со временем вы их запомните.</p>
+ <p>Памятку можно открыть здесь или в разделе «Словарь» → «Вводные фразы».</p>
  <PhraseGuide lesson={guide} speech={p.speech}/>
+ <div className="action-row"><Next label={'Начать главу 1 · '+regular[0].title} next={()=>open(regular[0].id)}/></div>
  <button className="optional-practice" aria-expanded={practice} onClick={()=>showPractice(!practice)}>{practice?'−':'+'} {status.finished?'Тренировка и итоги':saved?'Продолжить тренировку':'Дополнительная тренировка'} · по желанию</button>
  </>:<p className="lead">{l.goal}</p>}
  {(!optional||practice)&&<>

@@ -198,3 +198,9 @@
 .edition button.instruction{display:inline-flex;align-items:center;gap:5px;color:inherit;font:inherit;font-weight:600;white-space:nowrap;vertical-align:baseline;padding:5px 0;margin:-5px 0}
 .edition button.instruction:hover,.edition button.instruction:focus-visible{color:var(--accent)}
 @media(max-width:600px){.edition .crumb b .intro-link{display:block;margin-left:0}}
+
+.edition .course-outline summary{cursor:pointer;font:16px/1.35 var(--mono);text-decoration:underline;text-underline-offset:3px;padding:8px 0}
+.edition .course-outline ol{list-style:none;padding:0;margin:12px 0}
+.edition .course-outline li{border-top:var(--line);padding:12px 0;font:18px/1.35 var(--sans)}
+.edition .course-outline li b{display:block;font:600 14px/1.4 var(--mono);margin-bottom:5px}
+.edition .leaf .guide-heading{margin:38px 0 12px;font:600 clamp(28px,3vw,44px)/1.08 var(--sans);letter-spacing:-.04em}

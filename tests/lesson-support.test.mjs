@@ -91,7 +91,9 @@ test('Karaoke follows every recap word and leaves both answer pauses silent',()=
 test('The phrase guide introduces its first examples in order with timed bilingual captions',()=>{
  const first=course.lessons.find(l=>l.id==='cours').blocks.find(b=>b.items?.length).items;
  assert.deepEqual([first[0].lb,first[0].ru],['Wat heescht dat?','Что это означает?']);
- assert.deepEqual(welcome.cues.slice(3,6).map(c=>c[0]),first.map(x=>x.lb));
+ const start=welcome.cues.findIndex(c=>c[0]===first[0].lb);
+ assert.ok(welcome.cues.slice(0,start).some(c=>c[0].includes('sechs Kapitelen')));
+ assert.deepEqual(welcome.cues.slice(start,start+3).map(c=>c[0]),first.map(x=>x.lb));
  assert.equal(welcome.cues.length,welcome.timings.length);
  let last=0;
  for(const [i,[lb,ru,en]] of welcome.cues.entries()){

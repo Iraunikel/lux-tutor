@@ -64,7 +64,7 @@ export function Account({course,state,open,review,settings}:{course:Course;state
  {course.roadmap.filter(ch=>ch.topics.length).map(ch=>{
   const group=rows.filter(x=>x.l.chapter===ch.chapter),shown=visible.filter(x=>x.l.chapter===ch.chapter);
   if(!shown.length)return null;
-  return <section className="profile-chapter" key={ch.chapter}><div className="chapter-label"><span>{ch.chapter?'Глава '+ch.chapter+' · '+ch.title:'Памятка · фразы для занятий'}</span><span>{ch.chapter?group.filter(x=>x.finished).length+' / '+group.length:'По желанию'}</span></div>
+  return <section className="profile-chapter" key={ch.chapter}><div className="chapter-label"><span>{ch.chapter?'Глава '+ch.chapter+' · '+ch.title:'Вводный урок'}</span><span>{ch.chapter?group.filter(x=>x.finished).length+' / '+group.length:'По желанию'}</span></div>
   {shown.map(({l,finished,active,count,total,step,position,done,grammarStep,rule,audio})=>{
    const checks=Object.entries(state.checks?.[l.id]||{}),misses=[...new Set(checks.filter(([,ok])=>!ok).map(([k])=>Number(k.split('.')[0])))];
    const rs=state.rounds?.[l.id];
@@ -73,7 +73,7 @@ export function Account({course,state,open,review,settings}:{course:Course;state
    <div className="profile-body"><div><p>{l.goal}</p><p><b>{rule?'✓ Правило пройдено':'Грамматика'}</b> · {l.structure.title}</p>
    <p>{finished?'Пройдено '+shortDate(state.finished![l.id]):active?'Дальше — '+(audio?.title||l.blocks[step].title)+position:l.chapter?'Сначала прослушайте вступление к уроку.':'Можно заглядывать сюда в любой момент.'}</p>
    <div className="action-row"><button className="button primary" onClick={()=>open(l.id,filter==='Грамматика'?grammarStep:step,false,filter==='Грамматика'?undefined:audio?.first)}>{filter==='Грамматика'?'Повторить правило':finished?'Итоги урока':active?'Продолжить':l.chapter?'Начать урок':'Открыть памятку'} →</button>
-   <button className="link" onClick={()=>open(l.id,0)}>{l.chapter?'Вступление · 2 мин':'Памятка'}</button></div></div>
+   <button className="link" onClick={()=>open(l.id,0)}>{l.chapter?'Вступление · 2 мин':'Вводный урок'}</button></div></div>
    <div>{active&&<p>Закреплено карточек — {secured(l.cardIds,state.reviews)} из {l.cardIds.length}.</p>}{(active||l.cardIds.some(id=>state.reviews[id]||state.recognized?.[id]))&&<CardProgress l={l} state={state} course={course}/>}
    {finished&&<button className="link" onClick={()=>open(l.id,l.blocks.length-1,true)}><WritingStatus l={l} state={state}/> →</button>}
    {checks.length>0&&<p>Мини-тесты с первой попытки — {checks.filter(([,ok])=>ok).length} из {checks.length}.</p>}
