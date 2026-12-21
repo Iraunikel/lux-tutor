@@ -1,6 +1,6 @@
 import {Instruction} from './Instruction';
 import {Textbook,track,range,type Exercise} from './Textbook';
-import {Homework,CardProgress} from './Homework';
+import {Homework,CardProgress,CardCounts} from './Homework';
 import {secured} from '../content/training.mjs';
 import {useLetters} from './useLetters';
 export {useLetters} from './useLetters';
@@ -33,7 +33,7 @@ export function Archive({course,state,open}:{course:Course;state:State;open:Open
  return <div className="archive"><div className="index-title"><b>{matches.length===1&&!matches[0].chapter?'Введение':'Уроки ('+matches.filter(l=>l.chapter).length+')'}</b><button className="resume" onClick={()=>open(recent.id,place,false,resumeAudio?.first)}>{place?'Продолжить':'Начать'} → {recent.title}</button></div>
  <div className="tools"><button onClick={()=>toggle(!filters)} aria-expanded={filters}>{chapter===-1?'Все главы':chapter?'Глава '+chapter:'Введение'} {filters?'−':'+'}</button><input type="search" aria-label="Поиск по урокам" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Поиск по теме, слову или странице…"/><div><button aria-pressed={!rows} onClick={()=>setRows(false)}>Афиши</button> / <button aria-pressed={rows} onClick={()=>setRows(true)}>Список</button></div></div>
  {filters&&<div className="chapters">{['Все',...course.roadmap.map(ch=>ch.chapter?'Глава '+ch.chapter:'Введение')].map((name,i)=><button key={name} aria-pressed={chapter===i-1} onClick={()=>{filter(i-1);toggle(false)}}>{name}</button>)}</div>}
- <div className={rows?'prints list':'prints'}>{matches.map(l=><button className="print" key={l.id} onClick={()=>open(l.id)}><span className="folio"><span>{l.chapter?'Гл. '+l.chapter:'Введение'}</span><span>с. {l.pages}</span></span>{!rows&&<Poster lesson={l}/>}<b lang="lb">{l.title}</b><span>{l.chapter?l.subtitle:"Вводный урок"}</span>{rows&&<span>{grammar(course,l).title}</span>}{state.finished?.[l.id]?<small>Пройдено · закреплено {secured(l.cardIds,state.reviews)} из {l.cardIds.length} карточек</small>:!!state.bookmarks?.[l.id]&&<small>Остановились на шаге «{statusOf(l,state).audio?.title||l.blocks[state.bookmarks[l.id]].title}»</small>}</button>)}</div>
+ <div className={rows?'prints list':'prints'}>{matches.map(l=><button className="print" key={l.id} onClick={()=>open(l.id)}><span className="folio"><span>{l.chapter?'Гл. '+l.chapter:'Введение'}</span><span>с. {l.pages}</span></span>{!rows&&<Poster lesson={l}/>}<b lang="lb">{l.title}</b><span>{l.chapter?l.subtitle:"Вводный урок"}</span>{rows&&<span>{grammar(course,l).title}</span>}{state.finished?.[l.id]?<small>Пройдено ✓<CardCounts l={l} state={state}/></small>:!!state.bookmarks?.[l.id]&&<small>Остановились на шаге «{statusOf(l,state).audio?.title||l.blocks[state.bookmarks[l.id]].title}»</small>}</button>)}</div>
  {!matches.length&&<p>Ничего не найдено. <button onClick={()=>{setSearch('');filter(-1)}}>Сбросить фильтры</button></p>}</div>;
 }
 
@@ -82,7 +82,7 @@ function Finish({l,state,p,open,home}:{l:Lesson;state:State;p:Practice;open:Open
  const learned=secured(ids,state.reviews);
  const due=ids.map(id=>state.reviews[id]?.due).filter(Boolean).sort()[0];
  return <><div className="meta">{l.chapter?"Урок пройден":"Дополнительная тренировка пройдена"}</div><h2>{l.title}</h2>
- <p><b>Закреплено карточек — {learned} из {ids.length}.</b> {learned<ids.length?'Вспомните каждую карточку без подсказки трижды по графику. Повторить для практики можно в любое время.':'Все карточки урока удалось вспомнить трижды по графику.'}</p>
+ <p><CardCounts l={l} state={state}/> {learned<ids.length?'Вспомните каждую карточку без подсказки трижды по графику. Повторить для практики можно в любое время.':'Все карточки урока удалось вспомнить трижды по графику.'}</p>
  <CardProgress l={l} state={state} course={p.course}/>
  <Farewell lesson={l.id} speech={p.speech}/>
  <Homework l={l} course={p.course} state={state} write={p.write} speech={p.speech}/>

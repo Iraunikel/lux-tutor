@@ -1,4 +1,4 @@
-import {CardProgress,WritingStatus} from './Homework';
+import {CardProgress,CardCounts,WritingStatus} from './Homework';
 import {secured} from '../content/training.mjs';
 import {useState} from 'react';
 import {ArrowRight} from 'lucide-react';
@@ -74,7 +74,7 @@ export function Account({course,state,open,review,settings}:{course:Course;state
    <p>{finished?'Пройдено '+shortDate(state.finished![l.id]):active?'Дальше — '+(audio?.title||l.blocks[step].title)+position:l.chapter?'Сначала прослушайте вступление к уроку.':'Можно заглядывать сюда в любой момент.'}</p>
    <div className="action-row"><button className="button primary" onClick={()=>open(l.id,filter==='Грамматика'?grammarStep:step,false,filter==='Грамматика'?undefined:audio?.first)}>{filter==='Грамматика'?'Повторить правило':finished?'Итоги урока':active?'Продолжить':l.chapter?'Начать урок':'Открыть памятку'} →</button>
    <button className="link" onClick={()=>open(l.id,0)}>{l.chapter?'Вступление · 2 мин':'Вводный урок'}</button></div></div>
-   <div>{active&&<p>Закреплено карточек — {secured(l.cardIds,state.reviews)} из {l.cardIds.length}.</p>}{(active||l.cardIds.some(id=>state.reviews[id]||state.recognized?.[id]))&&<CardProgress l={l} state={state} course={course}/>}
+   <div>{active&&<p><CardCounts l={l} state={state}/></p>}{(active||l.cardIds.some(id=>state.reviews[id]||state.recognized?.[id]))&&<CardProgress l={l} state={state} course={course}/>}
    {finished&&<button className="link" onClick={()=>open(l.id,l.blocks.length-1,true)}><WritingStatus l={l} state={state}/> →</button>}
    {checks.length>0&&<p>Мини-тесты с первой попытки — {checks.filter(([,ok])=>ok).length} из {checks.length}.</p>}
    {misses.length>0&&<div>Стоит повторить {misses.map(i=><button className="link" key={i} onClick={()=>open(l.id,i)}>{l.blocks[i].title} ↗</button>)}</div>}

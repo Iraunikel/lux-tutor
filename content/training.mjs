@@ -67,6 +67,17 @@ export function blockCards(course,l,b) {
  return [];
 }
 
+export function cardCounts(ids,reviews){
+ const unique=new Set(ids);
+ let learning=0,learned=0;
+ for(const id of unique){
+  const {streak,level}=memory(reviews[id]);
+  if(level==='learned')learned++;
+  else if(streak>0)learning++;
+ }
+ return {learning,learned,total:unique.size};
+}
+
 export function secured(ids,reviews){
- return [...new Set(ids)].reduce((n,id)=>n+Number(memory(reviews[id]).level==='learned'),0);
+ return cardCounts(ids,reviews).learned;
 }

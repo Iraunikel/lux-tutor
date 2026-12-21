@@ -1,6 +1,6 @@
 import {Instruction} from './Instruction';
 import {useEffect,useRef,useState} from 'react';
-import {memory} from '../content/training.mjs';
+import {memory,cardCounts} from '../content/training.mjs';
 import {checkWriting} from '../content/homework.mjs';
 import {api} from './api';
 import {infinitive,recording} from './pronunciation';
@@ -9,13 +9,20 @@ import type {useSpeech} from './useSpeech';
 import './homework.css';
 
 type Progress={course:Course;l:Lesson;state:State};
+export function CardCounts({l,state}:Pick<Progress,'l'|'state'>){
+ const {learning,learned,total}=cardCounts(l.cardIds,state.reviews);
+ return <span className="card-counts">
+  <span>В процессе запоминания — <span>{learning} из {total}</span></span>
+  <span>Закреплено — <span>{learned} из {total}</span></span>
+ </span>;
+}
 export function CardProgress({course,l,state}:Progress){
  const [expanded,toggle]=useState(false);
  const ids=l.cardIds.filter(id=>state.finished?.[l.id]||state.introduced?.includes(id)||state.recognized?.[id]||state.reviews[id]);
  if(!ids.length)return null;
  return <details className="progress-cards" onToggle={e=>toggle(e.currentTarget.open)}>
  <summary>Прогресс по карточкам · {ids.length}</summary>
- {expanded&&<><p>Выбор в тесте отмечаем отдельно. Для закрепления нужно вспомнить ответ без подсказки три раза по графику.</p>
+ {expanded&&<><p>В процессе запоминания — карточки, которые вы вспомнили без подсказки один или два раза подряд по графику. После третьего раза они переходят в «Закреплено». Выбор в тесте отмечаем отдельно.</p>
  {ids.map(id=>{
   const c=course.cards.find(c=>c.id===id)!,r=state.reviews[id],m=memory(r);
   const known=state.recognized?.[id],writing=state.writing?.[l.id]?.[id];

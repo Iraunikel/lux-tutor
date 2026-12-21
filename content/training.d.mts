@@ -6,3 +6,4 @@ export function available(course:Course,s:State):TrainingItem[];
 export function chooseSession(items:TrainingItem[],reviews:State['reviews']):string[];
 
 export function secured(ids:string[],reviews:State['reviews']):number;
+export function cardCounts(ids:string[],reviews:State['reviews']):{learning:number;learned:number;total:number};

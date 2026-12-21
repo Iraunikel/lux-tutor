@@ -23,3 +23,7 @@
 .edition .profile-lesson .progress-cards>summary{display:block;text-align:left}
 .homework .hw-context{color:#555;padding-bottom:18px;border-bottom:var(--line);margin:0 0 18px}
 .homework label .meta{display:block;margin-bottom:8px}
+
+.card-counts{display:grid;gap:3px;margin:5px 0 8px;font-variant-numeric:tabular-nums}
+.card-counts>span>span{white-space:nowrap}
+.print .card-counts{margin-bottom:0;line-height:1.32}

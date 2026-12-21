@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {course} from '../content/course.mjs';
 import {markBlock,requiredSteps,roundAction} from '../server/sequence.mjs';
-import {memory,secured,chooseSession,available,exercises} from '../content/training.mjs';
+import {memory,cardCounts,secured,chooseSession,available,exercises} from '../content/training.mjs';
 import {nextReview} from '../server/language.mjs';
 const answers=(...a)=>a.reduce((r,ok)=>nextReview(r,!!ok,r?Date.parse(r.due):Date.UTC(2026,0,1)),null);
 test('Mastery requires three independent recalls. A miss breaks the streak and three misses since mastery mark a weak item',()=>{
@@ -84,4 +84,16 @@ test('Dialogue speakers keep their voice across consecutive turns and listening 
   const l=course.lessons.find(l=>l.id===t.lessonId);
   if(l.study.clip)assert.equal(l.study.passage,t.lines.slice(2).map(x=>x.lb).join(' '),t.id);
  }
+});
+
+test('Lesson counts separate scheduled streaks from mastery without counting duplicates or early practice',()=>{
+ const ids=['a','b','a','c','d','e'];
+ const reviews={a:answers(1),b:answers(1,1),c:answers(0),d:answers(1,1,1)};
+ assert.deepEqual(cardCounts(ids,reviews),{learning:2,learned:1,total:5});
+ reviews.b=nextReview(reviews.b,true,Date.parse(reviews.b.due)-1000);
+ assert.deepEqual(cardCounts(ids,reviews),{learning:2,learned:1,total:5});
+ reviews.b=nextReview(reviews.b,true,Date.parse(reviews.b.due));
+ assert.deepEqual(cardCounts(ids,reviews),{learning:1,learned:2,total:5});
+ reviews.a=answers(1,0);
+ assert.deepEqual(cardCounts(ids,reviews),{learning:0,learned:2,total:5});
 });
