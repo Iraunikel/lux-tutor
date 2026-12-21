@@ -12,7 +12,8 @@ import {useSpeech} from './useSpeech';
 import {Poster,Swatch} from './Posters';
 import {Dock,RetrievalCard} from './RetrievalCard';
 import {resumePoint,statusOf} from './Account';
-import {Introduction} from './Introduction';
+import {Introduction,TeacherPlayer} from './Introduction';
+import welcome from './guide-welcome.json';
 import {AudioSource} from './AudioSource';
 import {recording} from './pronunciation';
 import examples from './recap-examples.json';
@@ -314,16 +315,17 @@ export function PhraseGuide({lesson,speech}:{lesson:Lesson;speech:Speech}){
  const sections=lesson.blocks.filter(b=>b.items?.length);
  const groups=[
   {title:'Спросить преподавателя',items:[
+   ...sections[0].items!,
    {lb:'Entschëllegt, ech hunn eng Fro.',ru:'Извините, у меня вопрос.'},
    {lb:'Wéi seet een «bonjour» op Lëtzebuergesch?',ru:'Как по-люксембургски сказать «bonjour»? Вместо bonjour подставьте своё слово.'},
-   ...sections[0].items!,{lb:'Ech hunn dat net verstanen.',ru:'Я этого не понял / не поняла.'}
+   {lb:'Ech hunn dat net verstanen.',ru:'Я этого не понял / не поняла.'}
   ]},
   {title:'Обратиться к соседу',items:sections[1].items!},
   {title:'Понять устное задание',items:sections[2].items!},
   {title:'Выполнить задание на бумаге',items:[...sections[3].items!,{lb:'Notéiert!',ru:'Запишите!'}]},
   {title:'Попросить лист, ручку или копию',items:[...sections[4].items!,{lb:'Kanns du mir e Bic léinen, wannechgelift?',ru:'Можешь одолжить мне ручку, пожалуйста?'}]}
  ];
- return <div className="phrase-guide">{groups.map(({title,items},i)=><details key={title} open={i===0}>
+ return <div className="phrase-guide">{groups.map(({title,items})=><details key={title}>
   <summary>{title}</summary>
   {items.map(x=><div className="guide-row" key={x.lb}><Hear text={x.lb} speech={speech}/><div><b lang="lb">{x.lb}</b><span>{x.ru}</span></div></div>)}
  </details>)}{speech.error&&<p role="alert">{speech.error}</p>}</div>
@@ -366,7 +368,9 @@ export function Book({l,step,state,open,home,p,audio}:{audio?:Exercise;l:Lesson;
  <div className={'spread '+(step===0?'cover':'')}><aside className="margin">{step===0?<Poster lesson={l}/>:<><h4>{l.title}</h4>{map}</>}</aside>
  <Dock.Provider value={step?dock:null}><section className="leaf" key={l.id+step}>
  {step===0?<><h1 lang="lb">{l.title}</h1>
- {optional?<><p className="lead">Запоминать всё сразу не нужно. Команды встретятся в заданиях с переводом. Эта памятка всегда доступна в словаре и оглавлении.</p>
+ {optional?<><p className="lead">На занятиях нам пригодятся эти фразы. Я произнесу несколько из них медленно, а вы пока просто послушайте. Со временем вы их запомните.</p>
+ <p>К памятке можно вернуться в начале списка уроков или через «Словарь» → «Фразы для занятий».</p>
+ <TeacherPlayer welcome speech={p.speech} src="./lectures/cours-welcome.mp3" cues={welcome.cues as Lesson['introduction']} timings={welcome.timings} duration={welcome.duration}/>
  <div className="action-row"><Next label={'Начать главу 1 · '+regular[0].title} next={()=>open(regular[0].id)}/></div>
  <PhraseGuide lesson={guide} speech={p.speech}/>
  <button className="optional-practice" aria-expanded={practice} onClick={()=>showPractice(!practice)}>{practice?'−':'+'} {status.finished?'Тренировка и итоги':saved?'Продолжить тренировку':'Дополнительная тренировка'} · по желанию</button>

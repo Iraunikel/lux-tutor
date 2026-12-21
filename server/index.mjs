@@ -20,6 +20,7 @@ const json=(res,status,value)=>{res.writeHead(status,{'Content-Type':'applicatio
 async function body(req,limit=24000){const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>limit)throw Object.assign(new Error('Файл слишком большой.'),{status:413});chunks.push(chunk);}return Buffer.concat(chunks);}
 async function data(req,max){try{const input=JSON.parse((await body(req,max)).toString());if(!input||typeof input!=='object'||Array.isArray(input))throw Error();return input;}catch(e){if(e.status)throw e;throw Object.assign(new Error('Некорректные данные запроса.'),{status:400});}}
 const media=new Set([
+ 'cours-welcome',
  ...lessons.flatMap(l=>[l.id,l.id+'-recap',...(l.study.clip?[l.study.clip]:[])]),
  ...course.microtexts.filter(t=>t.dialogue).map(t=>t.dialogue+'-dialogue')
 ]);

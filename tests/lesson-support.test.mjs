@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {course} from '../content/course.mjs';
+import welcome from '../src/guide-welcome.json' with {type:'json'};
 import examples from '../src/recap-examples.json' with {type:'json'};
 import notes from '../src/reading-notes.json' with {type:'json'};
 import old from '../src/recaps.json' with {type:'json'};
@@ -85,4 +86,21 @@ test('Karaoke follows every recap word and leaves both answer pauses silent',()=
  }
  const {words,stops}=timings.cours.lines[1];
  assert.equal(cues.cours[1][1].split(' ')[words.findIndex((t,j)=>t<=8&&stops[j]>8)],'heescht');
+});
+
+test('The phrase guide introduces its first examples in order with timed bilingual captions',()=>{
+ const first=course.lessons.find(l=>l.id==='cours').blocks.find(b=>b.items?.length).items;
+ assert.deepEqual([first[0].lb,first[0].ru],['Wat heescht dat?','Что это означает?']);
+ assert.deepEqual(welcome.cues.slice(3,6).map(c=>c[0]),first.map(x=>x.lb));
+ assert.equal(welcome.cues.length,welcome.timings.length);
+ let last=0;
+ for(const [i,[lb,ru,en]] of welcome.cues.entries()){
+  const {start,end,words,stops}=welcome.timings[i];
+  assert.ok(lb&&ru&&en);
+  assert.ok(last<=start&&start<end&&end<=welcome.duration);
+  assert.equal(words.length,lb.split(/\s+/).length);
+  assert.equal(stops.length,words.length);
+  words.forEach((t,j)=>assert.ok(t>=(stops[j-1]??start)&&t<stops[j]&&stops[j]<=end,lb));
+  last=end;
+ }
 });

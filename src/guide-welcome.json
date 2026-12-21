@@ -1,0 +1,329 @@
+{
+  "cues": [
+    [
+      "Moien a wëllkomm!",
+      "Здравствуйте! Добро пожаловать!",
+      "Hello and welcome!"
+    ],
+    [
+      "Hei fannt Dir e puer Sätz fir eise Cours.",
+      "Вот несколько фраз для наших занятий.",
+      "Here are a few phrases for our course."
+    ],
+    [
+      "Lauschtert fir d’éischt einfach no. Ech schwätze lues.",
+      "Сначала просто послушайте. Я буду говорить медленно.",
+      "Just listen for now. I’ll speak slowly."
+    ],
+    [
+      "Wat heescht dat?",
+      "Что это означает?",
+      "What does that mean?"
+    ],
+    [
+      "Ech verstinn dat net.",
+      "Я этого не понимаю.",
+      "I don’t understand that."
+    ],
+    [
+      "Kënnt Dir dat widderhuelen, wannechgelift?",
+      "Можете повторить, пожалуйста?",
+      "Could you repeat that, please?"
+    ],
+    [
+      "Dir musst net alles direkt auswenneg léieren.",
+      "Вам не нужно сразу учить всё наизусть.",
+      "You don’t have to learn everything by heart right away."
+    ],
+    [
+      "Mir benotze se nach ganz dacks.",
+      "Мы ещё много раз будем их использовать.",
+      "We’ll use them many more times."
+    ],
+    [
+      "Mat der Zäit kennt Dir se auswenneg.",
+      "Со временем вы будете знать их наизусть.",
+      "In time, you’ll know them by heart."
+    ],
+    [
+      "Dir fannt dës Säit ëmmer am Inhaltsverzeechnes an am Dictionnaire.",
+      "Вы всегда найдёте эту памятку в оглавлении и в словаре.",
+      "You can always find this page in the contents and in the dictionary."
+    ],
+    [
+      "A lo geet et lass!",
+      "А теперь начнём!",
+      "Now let’s get started!"
+    ],
+    [
+      "Mir fänke mat der éischter Lektioun un. Moien an Äddi!",
+      "Начнём с первого урока «Moien an Äddi» — «Привет и пока»!",
+      "Let’s start with the first lesson, “Moien an Äddi” — “Hello and goodbye”!"
+    ]
+  ],
+  "timings": [
+    {
+      "start": 0,
+      "end": 1.295,
+      "words": [
+        0.115,
+        0.572,
+        0.712
+      ],
+      "stops": [
+        0.522,
+        0.642,
+        1.295
+      ],
+      "respond": false
+    },
+    {
+      "start": 2.288,
+      "end": 4.425,
+      "words": [
+        2.385,
+        2.615,
+        2.835,
+        2.975,
+        3.075,
+        3.316,
+        3.596,
+        3.776,
+        4.077
+      ],
+      "stops": [
+        2.565,
+        2.835,
+        2.975,
+        3.045,
+        3.286,
+        3.566,
+        3.746,
+        4.047,
+        4.425
+      ],
+      "respond": false
+    },
+    {
+      "start": 5.608,
+      "end": 9.275,
+      "words": [
+        5.765,
+        6.28,
+        6.4,
+        6.761,
+        7.281,
+        8.263,
+        8.403,
+        8.823
+      ],
+      "stops": [
+        6.25,
+        6.4,
+        6.71,
+        7.231,
+        8.263,
+        8.403,
+        8.793,
+        9.275
+      ],
+      "respond": false
+    },
+    {
+      "start": 10.933,
+      "end": 12.275,
+      "words": [
+        11.025,
+        11.267,
+        11.788
+      ],
+      "stops": [
+        11.257,
+        11.778,
+        12.275
+      ],
+      "respond": false
+    },
+    {
+      "start": 14.041,
+      "end": 15.835,
+      "words": [
+        14.155,
+        14.411,
+        14.972,
+        15.453
+      ],
+      "stops": [
+        14.401,
+        14.942,
+        15.343,
+        15.835
+      ],
+      "respond": false
+    },
+    {
+      "start": 17.542,
+      "end": 20.425,
+      "words": [
+        17.685,
+        17.956,
+        18.137,
+        18.417,
+        19.499
+      ],
+      "stops": [
+        17.956,
+        18.127,
+        18.387,
+        19.208,
+        20.425
+      ],
+      "respond": false
+    },
+    {
+      "start": 22.115,
+      "end": 24.565,
+      "words": [
+        22.185,
+        22.463,
+        22.723,
+        22.944,
+        23.204,
+        23.584,
+        24.125
+      ],
+      "stops": [
+        22.463,
+        22.713,
+        22.893,
+        23.194,
+        23.554,
+        24.095,
+        24.565
+      ],
+      "respond": false
+    },
+    {
+      "start": 25.614,
+      "end": 27.455,
+      "words": [
+        25.655,
+        25.908,
+        26.268,
+        26.408,
+        26.649,
+        26.989
+      ],
+      "stops": [
+        25.908,
+        26.258,
+        26.378,
+        26.599,
+        26.939,
+        27.455
+      ],
+      "respond": false
+    },
+    {
+      "start": 28.463,
+      "end": 30.895,
+      "words": [
+        28.645,
+        28.834,
+        29.035,
+        29.536,
+        29.837,
+        29.997,
+        30.218
+      ],
+      "stops": [
+        28.834,
+        28.965,
+        29.446,
+        29.827,
+        29.997,
+        30.108,
+        30.895
+      ],
+      "respond": false
+    },
+    {
+      "start": 31.962,
+      "end": 35.935,
+      "words": [
+        32.085,
+        32.323,
+        32.604,
+        32.844,
+        33.145,
+        33.346,
+        33.506,
+        34.789,
+        34.95,
+        35.09
+      ],
+      "stops": [
+        32.293,
+        32.594,
+        32.814,
+        33.135,
+        33.346,
+        33.476,
+        34.699,
+        34.919,
+        35.08,
+        35.935
+      ],
+      "respond": false
+    },
+    {
+      "start": 37.145,
+      "end": 38.385,
+      "words": [
+        37.275,
+        37.536,
+        37.717,
+        37.917,
+        38.057
+      ],
+      "stops": [
+        37.426,
+        37.646,
+        37.917,
+        38.047,
+        38.385
+      ],
+      "respond": false
+    },
+    {
+      "start": 39.444,
+      "end": 43.045,
+      "words": [
+        39.485,
+        39.722,
+        40.022,
+        40.163,
+        40.443,
+        40.824,
+        41.366,
+        42.368,
+        42.649,
+        42.769
+      ],
+      "stops": [
+        39.711,
+        39.992,
+        40.163,
+        40.293,
+        40.774,
+        41.315,
+        41.516,
+        42.639,
+        42.769,
+        43.045
+      ],
+      "respond": false
+    }
+  ],
+  "duration": 44.091
+}

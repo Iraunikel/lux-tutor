@@ -42,6 +42,10 @@ test('Local API validates writes, persists retrieval separately from grammar, an
    assert.equal(response.status,206,t.id);
    assert.equal(Buffer.from(await response.arrayBuffer()).subarray(0,3).toString(),'ID3');
   }
+  const greeting=await fetch(base+'/lectures/cours-welcome.mp3',{headers:{Range:'bytes=0-31'}});
+  assert.equal(greeting.status,206);
+  assert.equal(greeting.headers.get('content-type'),'audio/mpeg');
+  assert.equal((await greeting.arrayBuffer()).byteLength,32);
   assert.equal((await fetch(base+'/lectures/unknown-dialogue.mp3')).status,404);
   for(const l of c.lessons){
    const media=await fetch(base+'/lectures/'+l.id+'.mp3',{headers:{Range:'bytes=0-31'}});
