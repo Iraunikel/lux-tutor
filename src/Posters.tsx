@@ -1,7 +1,7 @@
 import {UnitPoster} from './UnitPoster';
 import {useId} from 'react';
 import type {Lesson} from './types';
-const ink='#141413',paper='#f2efe5',red='#ff4228',blue='#193cdb',pink='#ff93c4',yellow='#ffda13';
+const ink='#141413',paper='#f2efe5',red='#ff4228',blue='#193cdb',pink='#ff93c4',yellow='#ffda13',lilac='#aa93fa',mint='#48ce99';
 const swatches:Record<string,string>={rout:'#ed2537',wäiss:'#fff',hellblo:'#45b9e8',giel:'#ffd300',gréng:'#159854',schwaarz:'#151515',brong:'#885035',gro:'#999',mof:'#9039c8',orange:'#ff7615',rosa:'#ff97bd',donkelblo:'#1736a2'};
 export function Swatch({word}:{word:string}){return swatches[word]?<i className="swatch" style={{background:swatches[word]}}/>:null;}
 export function Poster({lesson:l}:{lesson:Lesson}){
@@ -70,7 +70,7 @@ export function Poster({lesson:l}:{lesson:Lesson}){
   {rect('#f4ebde')}
   <path d="M12 12H288V103H116L80 129V103H12Z" fill="#007948"/>
   {center('Moien!',150,86,79,paper)}
-  {face(73,213,1.14,pink,'bob')}{face(226,205,1.17,'#5da3f3','crop',true)}
+  {face(73,213,1.14,yellow,'bob')}{face(226,205,1.17,lilac,'crop',true)}
   {rect(red,0,331,300,75)}
   {series(2,i=><g transform={'translate('+(i?220:80)+' 0) scale('+(i?1:-1)+' 1)'}>
    <circle cx="32" cy="339" r="14" fill="none" stroke={paper} strokeWidth="8"/>
@@ -80,8 +80,8 @@ export function Poster({lesson:l}:{lesson:Lesson}){
  </>;
  case 'family':return <>
   {rect('#f4ebde')}
-  {face(73,98,1.12,pink,'bob')}{face(229,102,1.14,'#5da3f3','crop')}
-  {rect(pink,0,235,150,171)}{rect('#5da3f3',150,235,150,171)}
+  {face(73,98,1.12,lilac,'bob')}{face(229,102,1.14,mint,'crop')}
+  {rect(lilac,0,235,150,171)}{rect(mint,150,235,150,171)}
   {face(78,267,.90,red,'fringe')}{face(219,274,.86,yellow,'curls')}
  </>;
  case 'citizen':return <>
