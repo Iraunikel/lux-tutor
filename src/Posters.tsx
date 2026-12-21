@@ -69,7 +69,7 @@ export function Poster({lesson:l}:{lesson:Lesson}){
  case 'friends':return <>
   {rect('#f4ebde')}
   <path d="M12 12H288V103H116L80 129V103H12Z" fill="#007948"/>
-  {center('Moien!',150,86,79,paper)}
+  {center('Wéi geet et?',150,72,44,paper)}
   {face(73,213,1.14,yellow,'bob')}{face(226,205,1.17,lilac,'crop',true)}
   {rect(red,0,331,300,75)}
   {series(2,i=><g transform={'translate('+(i?220:80)+' 0) scale('+(i?1:-1)+' 1)'}>
@@ -118,7 +118,7 @@ export function Poster({lesson:l}:{lesson:Lesson}){
   citizen:'Сотрудник за окном приёмной Bierger-Center приветствует посетителя',
   family:'Семейный портрет Анны, её мужа и двоих детей',
   looks:'Портрет в профиль с красной серьгой',
-  friends:'Старые друзья встречаются за чашкой кофе и здороваются — Moien!',
+  friends:'Старые друзья за чашкой кофе. Один спрашивает, как дела — Wéi geet et?',
   people:'Плёночная кинокамера на штативе',
   festivals:'23 июня — Национальный день Люксембурга'
  };
