@@ -39,7 +39,9 @@ test('Every original INLL recording is placed once at its printed page, with opt
    assert.ok(t.page>=a&&t.page<=b,l.id);
    for(let i=t.first;i<=t.last;i++)all.push(i);
   }
-  if(l.id!=='cours'){
+  if(l.level&&l.reviewChapters&&!l.study.inllTrack){
+   assert.deepEqual(l.textbook,[],l.id);
+  }else if(l.id!=='cours'){
    assert.ok(l.textbook.length,l.id);
    const main=l.study.track||l.study.inllTrack;
    assert.ok(l.textbook.some(t=>t.first<=main&&main<=t.last),l.id);
@@ -55,11 +57,11 @@ test('INLL tasks follow taught material and reuse each matching quiz exactly onc
   const rows=lesson.textbook;
   assert.equal(rows.filter(t=>t.integrated).length,main?1:0,lesson.id);
   for(const t of rows){
-   assert.ok(Number.isInteger(t.after)&&t.after>0&&t.after<=lab,lesson.id);
+   assert.ok(Number.isInteger(t.after)&&t.after>0&&(t.after<=lab||lesson.level==='B1'&&lesson.blocks[t.after]?.kind==='talk'&&!!lesson.reviewChapters),lesson.id);
    assert.ok(t.title&&t.prompt.length>20,lesson.id);
    assert.equal(t.integrated,!!main&&main>=t.first&&main<=t.last,lesson.id);
    if(t.integrated)assert.equal(t.after,lab);
-   if(t.audioUrl)assert.match(t.audioUrl,/Audio\d+\.mp3$/);
+   if(t.audioUrl)assert.match(t.audioUrl,/^(?:https:\/\/sdl\.inll\.lu\/wp-content\/uploads\/[^ ]+\/)(?:B1_AUDIO_|Audio)\d+\.mp3$/);
    else if(t.related)assert.notEqual(t.prompt,t.instruction);
   }
  }

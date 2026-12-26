@@ -40,15 +40,6 @@ export function Poster({lesson:l}:{lesson:Lesson}){
  case 'origin':return <>{rect('#eeeae0')}{series(3,i=><g transform={'rotate(-18 150 203)'}>{rect([swatches.rout,'white',swatches.hellblo][i],-90,44+i*105,480,105)}{label(['rout','wäiss','hellblo'][i],40,122+i*105,74)}</g>)}</>;
  case 'languages':return <>{rect('#252423')}{series(7,i=>label(['Moien','Bonjour','Hallo','Hello','Ciao','Olá','Salut'][i],8,49+i*57,54,[yellow,paper,pink][i%3]))}</>;
  case 'school':return <>{rect('#f56232')}{label('Dir',6,149,177)}{label('du',35,387,207)}<path d="M5 219H276m-44-44 44 44-44 44" fill="none" stroke={paper} strokeWidth="18"/></>;
- case 'overview1':case 'overview2':return <>
-  {rect(l.id==='overview1'?blue:'#007948')}
-  <g transform="translate(150 203)" stroke={paper} fill="none">
-   {series(8,i=><path d="M0 -94V-193" strokeWidth="10" transform={`rotate(${i*45})`}/>)}
-   <rect x="-66" y="-46" width="54" height="92" rx="27" strokeWidth="18"/>
-   {l.id==='overview1'
-    ?<path d="M11 -25L43 -46H46V46M15 46H75" strokeWidth="18"/>
-    :<path d="M12 -19C12 -57 65 -55 65 -22C65 2 17 20 13 46H76" strokeWidth="18"/>}
-  </g></>;
  case 'country':return <>
   {rect('#add3ed')}{rect(pattern)}{rect(ink,144,0,13,406)}
   {[['Dikrech','Diekirch'],['Iechternach','Echternach'],['Esch-Uelzecht','Esch-sur-Alzette']].map(([lb,fr],i)=>
@@ -123,5 +114,5 @@ export function Poster({lesson:l}:{lesson:Lesson}){
   people:tr('Плёночная кинокамера на штативе'),
   festivals:tr('23 июня — Национальный день Люксембурга')
  };
- return <svg className="poster" viewBox="0 0 300 406" role="img" aria-label={descriptions[l.id]??l.subtitle}><defs><pattern id={uid} width="4" height="4" patternUnits="userSpaceOnUse">{dot(2,2,.81,'#777')}</pattern></defs>{l.level==='A2'||l.chapter>2&&l.id!=='friends'?<UnitPoster lesson={l}/>:art()}</svg>
+ return <svg className="poster" viewBox="0 0 300 406" role="img" aria-label={descriptions[l.id]??l.subtitle}><defs><pattern id={uid} width="4" height="4" patternUnits="userSpaceOnUse">{dot(2,2,.81,'#777')}</pattern></defs>{l.id.startsWith('overview')||l.level&&l.level!=='A1'||l.chapter>2&&l.id!=='friends'?<UnitPoster lesson={l}/>:art()}</svg>
 }

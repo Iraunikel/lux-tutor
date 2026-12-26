@@ -1,0 +1,724 @@
+{
+  "a2-overview1": [
+    [
+      0.0,
+      "Elo widderhuele mir déi zwee Beispiller. Äntwert an der Paus.",
+      "Повторим два примера. Отвечайте в паузах.",
+      "Let’s review the two examples. Answer during the pauses."
+    ],
+    [
+      4.77,
+      "Entschëllegt, wou ass d’Bäckerei?",
+      "Извините, где пекарня?",
+      "Excuse me, where is the bakery?"
+    ],
+    [
+      11.811,
+      "Si ass nieft der Apdikt.",
+      "Она рядом с аптекой.",
+      "It’s next to the pharmacy."
+    ],
+    [
+      13.894,
+      "Wéini fiert den Zuch op Esch?",
+      "Когда отправляется поезд в Эш?",
+      "When does the train to Esch leave?"
+    ],
+    [
+      20.737,
+      "En ass schonn fort.",
+      "Он уже ушёл.",
+      "It’s already gone."
+    ],
+    [
+      22.406,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "a2-overview2": [
+    [
+      0.0,
+      "Elo widderhuele mir déi zwee Beispiller. Äntwert an der Paus.",
+      "Повторим два примера. Отвечайте в паузах.",
+      "Let’s review the two examples. Answer during the pauses."
+    ],
+    [
+      4.445,
+      "Ass d’Wunneng nach fräi?",
+      "Квартира ещё свободна?",
+      "Is the flat still available?"
+    ],
+    [
+      10.832,
+      "Jo, si ass vum éischte Mee u fräi.",
+      "Да, она свободна с первого мая.",
+      "Yes, it’s available from the first of May."
+    ],
+    [
+      13.267,
+      "Wéi vill Zëmmeren huet d’Haus?",
+      "Сколько комнат в доме?",
+      "How many rooms does the house have?"
+    ],
+    [
+      19.962,
+      "Et huet dräi Schlofzëmmeren.",
+      "В нём три спальни.",
+      "It has three bedrooms."
+    ],
+    [
+      22.187,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "a2-overview3": [
+    [
+      0.0,
+      "Elo widderhuele mir déi zwee Beispiller. Äntwert an der Paus.",
+      "Повторим два примера. Отвечайте в паузах.",
+      "Let’s review the two examples. Answer during the pauses."
+    ],
+    [
+      4.37,
+      "Wéini stees du moies op?",
+      "Когда ты встаёшь по утрам?",
+      "When do you get up in the morning?"
+    ],
+    [
+      10.81,
+      "Ech stinn um hallwer siwen op.",
+      "Я встаю в половине седьмого.",
+      "I get up at half past six."
+    ],
+    [
+      12.685,
+      "Wie bréngt d’Léa an d’Crèche?",
+      "Кто отводит Леа в ясли?",
+      "Who takes Léa to nursery?"
+    ],
+    [
+      19.53,
+      "Ech bréngen hatt moies dohinner.",
+      "Утром я отвожу её туда.",
+      "I take her there in the morning."
+    ],
+    [
+      21.5,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "a2-overview4": [
+    [
+      0.0,
+      "Elo widderhuele mir déi zwee Beispiller. Äntwert an der Paus.",
+      "Повторим два примера. Отвечайте в паузах.",
+      "Let’s review the two examples. Answer during the pauses."
+    ],
+    [
+      4.421,
+      "Wat dees du fir d’Hochzäit un?",
+      "Что ты наденешь на свадьбу?",
+      "What are you wearing to the wedding?"
+    ],
+    [
+      11.105,
+      "Ech doen e bloe Kostüm un.",
+      "Я надену синий костюм.",
+      "I’m wearing a blue suit."
+    ],
+    [
+      13.379,
+      "Kann ech dës Jackett undoen?",
+      "Можно примерить эту куртку?",
+      "Can I try on this jacket?"
+    ],
+    [
+      20.123,
+      "Jo, d’Kabinn ass do hannen.",
+      "Да, примерочная там, в глубине зала.",
+      "Yes, the fitting room is at the back."
+    ],
+    [
+      22.426,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "a2-overview5": [
+    [
+      0.0,
+      "Elo widderhuele mir déi zwee Beispiller. Äntwert an der Paus.",
+      "Повторим два примера. Отвечайте в паузах.",
+      "Let’s review the two examples. Answer during the pauses."
+    ],
+    [
+      4.53,
+      "Wou waart Dir an der Vakanz?",
+      "Где вы были в отпуске?",
+      "Where were you on holiday?"
+    ],
+    [
+      11.238,
+      "Ech war a Portugal.",
+      "Я была в Португалии.",
+      "I was in Portugal."
+    ],
+    [
+      13.055,
+      "Wat hues du e Samschdeg gemaach?",
+      "Что ты делала в субботу?",
+      "What did you do on Saturday?"
+    ],
+    [
+      20.207,
+      "Ech hunn e Kuch gebak.",
+      "Я испекла пирог.",
+      "I baked a cake."
+    ],
+    [
+      22.04,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "a2-overview6": [
+    [
+      0.0,
+      "Elo widderhuele mir déi zwee Beispiller. Äntwert an der Paus.",
+      "Повторим два примера. Отвечайте в паузах.",
+      "Let’s review the two examples. Answer during the pauses."
+    ],
+    [
+      4.595,
+      "Wat gefält dir an dengem Quartier?",
+      "Что тебе нравится в твоём районе?",
+      "What do you like about your neighbourhood?"
+    ],
+    [
+      11.69,
+      "Mir gefält de klenge Park.",
+      "Мне нравится маленький парк.",
+      "I like the small park."
+    ],
+    [
+      13.996,
+      "Däerf ech mäi Vëlo hei stoe loossen?",
+      "Можно оставить здесь велосипед?",
+      "May I leave my bike here?"
+    ],
+    [
+      21.191,
+      "Nee, hei däerf kee Vëlo stoen.",
+      "Нет, здесь нельзя оставлять велосипеды.",
+      "No, bikes aren’t allowed here."
+    ],
+    [
+      23.625,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "a2-overview7": [
+    [
+      0.0,
+      "Elo widderhuele mir déi zwee Beispiller. Äntwert an der Paus.",
+      "Повторим два примера. Отвечайте в паузах.",
+      "Let’s review the two examples. Answer during the pauses."
+    ],
+    [
+      4.696,
+      "Zënter wéini hutt Dir de Kapp wéi?",
+      "С каких пор у вас болит голова?",
+      "How long have you had a headache?"
+    ],
+    [
+      11.606,
+      "Zënter gëschter den Owend.",
+      "Со вчерашнего вечера.",
+      "Since yesterday evening."
+    ],
+    [
+      13.766,
+      "Kann ech mäi Rezept haut nach ofginn?",
+      "Могу я ещё сегодня принести рецепт?",
+      "Can I still drop off my prescription today?"
+    ],
+    [
+      20.937,
+      "Jo, mir hu bis sechs Auer op.",
+      "Да, мы открыты до шести.",
+      "Yes, we’re open until six."
+    ],
+    [
+      22.997,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "a2-overview8": [
+    [
+      0.0,
+      "Elo widderhuele mir déi zwee Beispiller. Äntwert an der Paus.",
+      "Повторим два примера. Отвечайте в паузах.",
+      "Let’s review the two examples. Answer during the pauses."
+    ],
+    [
+      4.66,
+      "Wou treffe mir eis den Owend?",
+      "Где мы встречаемся сегодня вечером?",
+      "Where are we meeting this evening?"
+    ],
+    [
+      11.505,
+      "Virum Restaurant op der Plaz.",
+      "Перед рестораном на площади.",
+      "Outside the restaurant on the square."
+    ],
+    [
+      13.715,
+      "Wat steet an der Annonce?",
+      "Что написано в объявлении?",
+      "What does the advert say?"
+    ],
+    [
+      20.339,
+      "D’Wunneng huet e Balkon.",
+      "В квартире есть балкон.",
+      "The flat has a balcony."
+    ],
+    [
+      22.57,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "a2-review14": [
+    [
+      0.0,
+      "Elo widderhuele mir déi zwee Beispiller. Äntwert an der Paus.",
+      "Повторим два примера. Отвечайте в паузах.",
+      "Let’s review the two examples. Answer during the pauses."
+    ],
+    [
+      4.564,
+      "Hutt Dir nach en Dësch fir zwee?",
+      "У вас ещё есть столик на двоих?",
+      "Do you still have a table for two?"
+    ],
+    [
+      11.245,
+      "Jo, fir wéi vill Auer?",
+      "Да, на какое время?",
+      "Yes, for what time?"
+    ],
+    [
+      13.15,
+      "Hues du e Mëttwoch Zäit?",
+      "У тебя есть время в среду?",
+      "Are you free on Wednesday?"
+    ],
+    [
+      19.751,
+      "Nee, do muss ech schaffen.",
+      "Нет, в этот день мне надо работать.",
+      "No, I have to work that day."
+    ],
+    [
+      21.761,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "a2-review57": [
+    [
+      0.0,
+      "Elo widderhuele mir déi zwee Beispiller. Äntwert an der Paus.",
+      "Повторим два примера. Отвечайте в паузах.",
+      "Let’s review the two examples. Answer during the pauses."
+    ],
+    [
+      4.395,
+      "Wat hues du d’nächst Joer wëlles?",
+      "Что ты планируешь на будущий год?",
+      "What are you planning for next year?"
+    ],
+    [
+      11.185,
+      "Ech wëll eng nei Sprooch léieren.",
+      "Я хочу выучить новый язык.",
+      "I want to learn a new language."
+    ],
+    [
+      13.591,
+      "Wéi kommen ech op d’Gare?",
+      "Как мне добраться до вокзала?",
+      "How do I get to the station?"
+    ],
+    [
+      20.185,
+      "Gitt bis bei d’Luucht!",
+      "Идите до светофора!",
+      "Walk to the traffic lights!"
+    ],
+    [
+      21.627,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "b1-overview1": [
+    [
+      0.0,
+      "Elo widderhuele mir déi zwee Beispiller. Äntwert an der Paus.",
+      "Повторим два примера. Отвечайте в паузах.",
+      "Let’s review the two examples. Answer during the pauses."
+    ],
+    [
+      4.73,
+      "Wou bass du opgewuess?",
+      "Где ты выросла?",
+      "Where did you grow up?"
+    ],
+    [
+      11.436,
+      "Ech sinn an engem klengen Duerf bei Dikrech opgewuess.",
+      "Я выросла в маленькой деревне возле Дикирха.",
+      "I grew up in a small village near Diekirch."
+    ],
+    [
+      14.596,
+      "Wat war schwéier, wéi s du op Lëtzebuerg komm bass?",
+      "Что было трудно, когда ты приехала в Люксембург?",
+      "What was difficult when you came to Luxembourg?"
+    ],
+    [
+      22.311,
+      "Ech hu bal kee kannt, an ech hunn d'Sprooch nach net verstanen.",
+      "Я почти никого не знала и ещё не понимала языка.",
+      "I hardly knew anyone and didn’t understand the language yet."
+    ],
+    [
+      26.276,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "b1-overview2": [
+    [
+      0.0,
+      "Elo widderhuele mir déi zwee Beispiller. Äntwert an der Paus.",
+      "Повторим два примера. Отвечайте в паузах.",
+      "Let’s review the two examples. Answer during the pauses."
+    ],
+    [
+      4.668,
+      "Wat leeft de Weekend an der Stad?",
+      "Что будет на выходных в городе?",
+      "What’s on in town this weekend?"
+    ],
+    [
+      11.614,
+      "Et gëtt e Concert am Park an eng Ausstellung am Musée.",
+      "В парке будет концерт, а в музее выставка.",
+      "There’s a concert in the park and an exhibition at the museum."
+    ],
+    [
+      14.956,
+      "Kënns du e Sonndeg bei eis iessen?",
+      "Придёшь к нам в воскресенье на обед?",
+      "Are you coming over for lunch on Sunday?"
+    ],
+    [
+      22.002,
+      "Jo, villmools Merci fir d’Invitatioun! Soll ech eppes matbréngen?",
+      "Да, большое спасибо за приглашение! Мне что-нибудь принести?",
+      "Yes, thank you very much for inviting me! Shall I bring anything?"
+    ],
+    [
+      25.769,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "b1-overview3": [
+    [
+      0.0,
+      "Elo widderhuele mir déi zwee Beispiller. Äntwert an der Paus.",
+      "Повторим два примера. Отвечайте в паузах.",
+      "Let’s review the two examples. Answer during the pauses."
+    ],
+    [
+      4.746,
+      "U wie riicht sech dës Campagne?",
+      "Кому адресована эта кампания?",
+      "Who is this campaign aimed at?"
+    ],
+    [
+      11.5,
+      "Si riicht sech u Leit, déi vill Zäit virum Ecran verbréngen.",
+      "Она адресована тем, кто проводит много времени перед экраном.",
+      "It’s aimed at people who spend a lot of time in front of a screen."
+    ],
+    [
+      15.422,
+      "Kënnt Dir mir soen, wou den Accident geschitt ass?",
+      "Можете сказать, где произошёл несчастный случай?",
+      "Can you tell me where the accident happened?"
+    ],
+    [
+      23.199,
+      "Ech si virun der Gare mam Vëlo gefall.",
+      "Я упала с велосипеда перед вокзалом.",
+      "I fell off my bike outside the station."
+    ],
+    [
+      25.691,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "b1-overview4": [
+    [
+      0.0,
+      "Elo widderhuele mir déi zwee Beispiller. Äntwert an der Paus.",
+      "Повторим два примера. Отвечайте в паузах.",
+      "Let’s review the two examples. Answer during the pauses."
+    ],
+    [
+      4.762,
+      "Schaffs du léiwer moies oder owes?",
+      "Ты предпочитаешь работать утром или вечером?",
+      "Do you prefer working mornings or evenings?"
+    ],
+    [
+      11.838,
+      "Ech fänke léiwer fréi un, fir nomëttes Zäit fir meng Kanner ze hunn.",
+      "Я предпочитаю начинать рано, чтобы после обеда оставалось время на детей.",
+      "I prefer to start early so I have time for my children in the afternoon."
+    ],
+    [
+      15.934,
+      "Firwat hutt Dir Iech fir dës Plaz gemellt?",
+      "Почему Вы откликнулись на эту вакансию?",
+      "Why did you apply for this position?"
+    ],
+    [
+      23.379,
+      "Ech schaffen am léifste mat Leit a schwätze véier Sproochen.",
+      "Больше всего я люблю работать с людьми и говорю на четырёх языках.",
+      "I enjoy working with people most and I speak four languages."
+    ],
+    [
+      26.883,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "b1-overview5": [
+    [
+      0.0,
+      "Elo widderhuele mir déi zwee Beispiller. Äntwert an der Paus.",
+      "Повторим два примера. Отвечайте в паузах.",
+      "Let’s review the two examples. Answer during the pauses."
+    ],
+    [
+      4.768,
+      "Zënter wéini leeft Waasser duerch de Plafong?",
+      "С каких пор с потолка течёт вода?",
+      "How long has water been coming through the ceiling?"
+    ],
+    [
+      12.553,
+      "Zënter gëschter, an elo ass och d’Mauer naass.",
+      "Со вчерашнего дня, а теперь и стена мокрая.",
+      "Since yesterday, and now the wall is wet too."
+    ],
+    [
+      15.729,
+      "Wat gouf schonn an der Kiche gemaach?",
+      "Что на кухне уже сделали?",
+      "What’s already been done in the kitchen?"
+    ],
+    [
+      22.879,
+      "D’Mauere goufe gestrach, mee de Buedem muss nach ersat ginn.",
+      "Стены покрасили, но пол ещё нужно заменить.",
+      "The walls were painted, but the floor still needs replacing."
+    ],
+    [
+      26.434,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "b1-overview6": [
+    [
+      0.0,
+      "Elo widderhuele mir déi zwee Beispiller. Äntwert an der Paus.",
+      "Повторим два примера. Отвечайте в паузах.",
+      "Let’s review the two examples. Answer during the pauses."
+    ],
+    [
+      4.33,
+      "Wéi informéiers du dech virun de Walen?",
+      "Как ты собираешь информацию перед выборами?",
+      "How do you get information before an election?"
+    ],
+    [
+      11.619,
+      "Ech liesen d’Programmer a vergläichen d’Propose vun de Parteien.",
+      "Я читаю программы и сравниваю предложения партий.",
+      "I read the manifestos and compare the parties’ proposals."
+    ],
+    [
+      15.616,
+      "Bass du dofir, datt manner Autoen an den Zentrum fueren?",
+      "Ты за то, чтобы в центр въезжало меньше машин?",
+      "Are you in favour of fewer cars driving into the centre?"
+    ],
+    [
+      23.885,
+      "Am Prinzip jo, mee net jidderee kann op den Auto verzichten.",
+      "В принципе да, но не все могут обходиться без машины.",
+      "In principle yes, but not everyone can manage without a car."
+    ],
+    [
+      27.723,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "b1-review12": [
+    [
+      0.0,
+      "Elo widderhuele mir déi zwee Beispiller. Äntwert an der Paus.",
+      "Повторим два примера. Отвечайте в паузах.",
+      "Let’s review the two examples. Answer during the pauses."
+    ],
+    [
+      4.719,
+      "Wéi al waars du, wéi s du fir d’éischt eleng gewunnt hues?",
+      "Сколько тебе было лет, когда ты впервые жила одна?",
+      "How old were you when you first lived on your own?"
+    ],
+    [
+      12.64,
+      "Ech war zwanzeg Joer al an hat grad meng éischt Aarbecht fonnt.",
+      "Мне было двадцать лет, и я как раз нашла свою первую работу.",
+      "I was twenty and had just found my first job."
+    ],
+    [
+      16.251,
+      "Hues du Loscht, e Freideg mat an den Theater ze goen?",
+      "Хочешь в пятницу пойти с нами в театр?",
+      "Would you like to come to the theatre with us on Friday?"
+    ],
+    [
+      24.316,
+      "Ech géif gär matkommen, mee ech muss bis aacht Auer schaffen.",
+      "Я бы с удовольствием пошла, но мне нужно работать до восьми.",
+      "I’d love to come, but I have to work until eight."
+    ],
+    [
+      27.721,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "b1-review34": [
+    [
+      0.0,
+      "Elo widderhuele mir déi zwee Beispiller. Äntwert an der Paus.",
+      "Повторим два примера. Отвечайте в паузах.",
+      "Let’s review the two examples. Answer during the pauses."
+    ],
+    [
+      4.48,
+      "Firwat goufen d’Fënsteren am Büro ersat?",
+      "Почему в офисе заменили окна?",
+      "Why were the office windows replaced?"
+    ],
+    [
+      12.055,
+      "Et war esou haart, datt mir eis kaum konzentréiere konnten.",
+      "Было так шумно, что мы едва могли сосредоточиться.",
+      "It was so noisy that we could barely concentrate."
+    ],
+    [
+      16.049,
+      "Wat gefält dir un denger neier Aarbecht?",
+      "Что тебе нравится в новой работе?",
+      "What do you like about your new job?"
+    ],
+    [
+      23.34,
+      "Ech schaffen an enger klenger Ekipp, an d’Stëmmung ass gutt.",
+      "Я работаю в небольшой команде, и атмосфера хорошая.",
+      "I work in a small team and the atmosphere is good."
+    ],
+    [
+      26.718,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ],
+  "b1-review56": [
+    [
+      0.0,
+      "Elo widderhuele mir déi zwee Beispiller. Äntwert an der Paus.",
+      "Повторим два примера. Отвечайте в паузах.",
+      "Let’s review the two examples. Answer during the pauses."
+    ],
+    [
+      4.742,
+      "Wou géifs du wunnen, wann s du d’Wiel häss?",
+      "Где бы ты жила, если бы у тебя был выбор?",
+      "Where would you live if you had a choice?"
+    ],
+    [
+      12.135,
+      "Ech géif gär an der Géigend vun enger Gare wunnen.",
+      "Я бы хотела жить недалеко от вокзала.",
+      "I’d like to live near a station."
+    ],
+    [
+      15.276,
+      "Wat géifs du änneren, wann s du an der Gemeng eppes ze soen häss?",
+      "Что бы ты изменила, если бы могла влиять на решения в коммуне?",
+      "What would you change if you had a say in local affairs?"
+    ],
+    [
+      24.001,
+      "Ech géif méi Plaz fir d’Kanner schafen, well et hei kaum Spillplaze gëtt.",
+      "Я бы выделила больше места для детей, потому что здесь почти нет детских площадок.",
+      "I’d create more space for children because there are hardly any playgrounds here."
+    ],
+    [
+      28.556,
+      "Merci fir haut a bis déi nächst Kéier!",
+      "Спасибо за занятие и до следующей встречи!",
+      "Thank you for today and see you next time!"
+    ]
+  ]
+}

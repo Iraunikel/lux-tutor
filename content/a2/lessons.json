@@ -474,7 +474,7 @@
   "chapter": 2,
   "title": "Plënneren",
   "subtitle": "Куда поставить мебель",
-  "pages": "30–36",
+  "pages": "30–34",
   "scene": "Plënneren",
   "topic": "Wuer + stellen · wou + stoen",
   "rule": "Wuer и stellen обозначают направление действия, а wou и stoen описывают положение. Сравните an d’Kichen и an der Kichen.",
@@ -1125,14 +1125,7 @@
     "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/Audio84.mp3",
     "source": "https://sdl.inll.lu/book-a2-2017/kapitel-4/"
    }
-  ],
-  "reviewChapters": [
-   1,
-   2,
-   3,
-   4
-  ],
-  "reviewPages": "72–73"
+  ]
  },
  {
   "id": "a2-13",
@@ -1978,13 +1971,7 @@
     "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/Audio164.mp3",
     "source": "https://sdl.inll.lu/book-a2-2017/kapitel-7/"
    }
-  ],
-  "reviewChapters": [
-   5,
-   6,
-   7
-  ],
-  "reviewPages": "126–127"
+  ]
  },
  {
   "id": "a2-22",

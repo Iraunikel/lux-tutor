@@ -28,14 +28,16 @@ const two=(n:number)=>String(n).padStart(2,'0');
 const getCard=(course:Course,lb:string)=>course.cards.find(c=>c.lb.toLowerCase()===lb.toLowerCase())!;
 const shuffle=<T,>(arr:T[])=>{const x=[...arr];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;};
 export function Archive({course,state,open}:{course:Course;state:State;open:Open}){
- const a1Done=course.lessons.filter(l=>(l.level??'A1')==='A1'&&l.chapter).every(l=>state.finished?.[l.id]);
- return <div className="levels">{(['A1','A2'] as const).map(level=>{
+ const levels=['A1','A2','B1'] as const;
+ const finished=(level:string)=>course.lessons.filter(l=>(l.level??'A1')===level&&l.chapter).every(l=>state.finished?.[l.id]);
+ const current=levels.find(level=>!finished(level))??levels.at(-1);
+ return <div className="levels">{levels.map(level=>{
   const lessons=course.lessons.filter(l=>(l.level||'A1')===level);
   const roadmap=course.roadmap.filter(ch=>(ch.level||'A1')===level);
   const required=lessons.filter(l=>l.chapter);
-  const expanded=level==='A1'?!a1Done:a1Done||lessons.some(l=>l.id===state.lessonId);
+  const expanded=level===current||(!finished(level)&&lessons.some(l=>l.id===state.lessonId));
   return <details className="course-level" key={level} open={expanded}>
-   <summary><b>{level}</b><span>{level==='A1'?tr('Начальный уровень'):tr('Продолжение курса')}</span>
+   <summary><b>{level}</b><span>{level==='A1'?tr('Начальный уровень'):level==='A2'?tr('Продолжение курса'):tr('Средний уровень')}</span>
     <small>{required.filter(l=>state.finished?.[l.id]).length} / {required.length}</small></summary>
    <LevelArchive course={{...course,lessons,roadmap}} state={state} open={open}/>
   </details>;
@@ -72,10 +74,10 @@ function Consolidate({l,state,p,kind,open}:{l:Lesson;state:State;p:Practice;kind
  const letters=useLetters();
  if(missing>0)return <><h2>{tr("Сначала закончим урок")}</h2><p>{tr("Остался шаг «")}{l.blocks[missing].title}{tr("». С него продолжим занятие по порядку. Сохранённые ответы останутся на месте.")}</p><Next next={()=>open(l.id,missing)} label={tr('Дальше · ')+l.blocks[missing].title}/></>;
  if(mixed&&!state.rounds?.[l.id]?.recap?.finished)return <><h2>{tr("Сначала повторим этот урок")}</h2><Next label={tr("Дальше · повторение урока")} next={()=>open(l.id,l.blocks.findIndex(x=>x.kind==='recap'))}/></>;
- if(!r)return <><h2>{mixed&&l.reviewPages?'Eng kleng Widderhuelung · '+tr('с.')+' '+l.reviewPages:mixed?tr('Общее повторение'):tr('Повторение урока')}</h2><p>{mixed?(earlier.length&&l.reviewChapters?tr('Повторяем главы ')+l.reviewChapters.join(', ')+tr('. Из каждой изученной главы возьмём и фразы, и грамматику. Всего до 12 карточек.'):earlier.length?tr('Смешаем материал этого урока с пройденными темами. До шести карточек. Чаще будут встречаться слова и правила, которые было трудно вспомнить.'):tr('Пока пройдена одна тема. Ещё раз вспомним слова и грамматику на других примерах этого урока.')):tr('Вспомните по одному примеру из каждой группы слов, грамматическое правило и реплики из микротекстов.')}</p>
+ if(!r)return <><h2>{mixed&&l.reviewChapters?l.title:mixed?tr('Общее повторение'):tr('Повторение урока')}</h2><p>{mixed?(earlier.length&&l.reviewChapters?(l.reviewChapters.length===1?tr('Повторяем главу '):tr('Повторяем главы '))+l.reviewChapters.join(', ')+tr('. Из каждой изученной главы возьмём и фразы, и грамматику. Всего до 12 карточек.'):earlier.length?tr('Смешаем материал этого урока с пройденными темами. До шести карточек. Чаще будут встречаться слова и правила, которые было трудно вспомнить.'):tr('Пока пройдена одна тема. Ещё раз вспомним слова и грамматику на других примерах этого урока.')):tr('Вспомните по одному примеру из каждой группы слов, грамматическое правило и реплики из микротекстов.')}</p>
  {mixed&&earlier.length>0&&<details><summary>{tr("Из каких уроков будут карточки")}</summary><p>{earlier.map(x=>x.title).join(' · ')}</p></details>}
  <p>{tr("Вспомните ответ до того, как откроете карточку. Затем сверьтесь с образцом.")}</p><Next label={mixed?tr('Начать общее повторение'):tr('Повторить этот урок')} next={()=>p.round!(kind,'start')}/></>;
- if(r.finished)return <><h2>{mixed&&l.reviewPages?'Eng kleng Widderhuelung · '+tr('с.')+' '+l.reviewPages:mixed?tr('Общее повторение завершено'):tr('Урок повторён')}</h2><Result r={r} title={tr("По вашим отметкам")} course={p.course}/><Next label={mixed?tr('Дальше · итоги'):tr('Дальше · общее повторение')} next={p.next}/></>;
+ if(r.finished)return <><h2>{mixed&&l.reviewChapters?l.title:mixed?tr('Общее повторение завершено'):tr('Урок повторён')}</h2><Result r={r} title={tr("По вашим отметкам")} course={p.course}/><Next label={mixed?tr('Дальше · итоги'):tr('Дальше · общее повторение')} next={p.next}/></>;
  const i=r.answers.length,c=p.course.cards.find(c=>c.id===r.ids[i])!;
  return <><div className="meta">{mixed?tr('Общее повторение'):tr('Повторение урока')}</div>
  <p className="round-hint" role="status">{i+1===r.ids.length?tr('Последняя карточка'):tr('Карточка ')+(i+1)+tr(' из ')+r.ids.length}</p>
@@ -101,6 +103,17 @@ function Finish({l,state,p,open,home}:{l:Lesson;state:State;p:Practice;open:Open
  <p><CardCounts l={l} state={state}/> {learned<ids.length?tr('Вспомните каждую карточку без подсказки трижды по графику. Повторить для практики можно в любое время.'):tr('Все карточки урока удалось вспомнить трижды по графику.')}</p>
  <CardProgress l={l} state={state} course={p.course}/>
  <Farewell lesson={l.id} speech={p.speech}/>
+ {l.level==='B1'&&<section className="a2-letter">
+ <h3>{tr('Своя версия · B1')}</h3>
+ <p>{l.goal}</p>
+ <p>{tr('Напишите 4–6 предложений. Добавьте собственную деталь и используйте конструкцию из урока.')}</p>
+ <textarea lang="lb" aria-label={tr('Ваш текст')} rows={6} maxLength={1800}/>
+ <small>{tr('Сравните сами. Черновик исчезнет при выходе из урока.')}</small>
+ <details><summary>{tr('Сверить с примерами')}</summary>
+ <p>{l.plan.grammar}</p>
+ <Line lb={l.plan.response} ru={l.plan.translation} speech={p.speech}/>
+ <p>{tr('Проверьте, все ли части задания раскрыты. Найдите спрягаемый глагол в каждом предложении и сравните порядок слов с образцами.')}</p>
+ </details></section>}
  {l.id==='a2-24'&&<section className="a2-letter"><h3>{tr('Письмо · с. 134')}</h3>
  <p>{tr('Напишите другу, что сегодня вы остаётесь дома, объясните причину и предложите встретиться в другой раз.')}</p>
  <textarea lang="lb" aria-label={tr('Ваше сообщение')} rows={5} maxLength={1200}/>
@@ -414,7 +427,7 @@ export function Book({l,step,state,open,home,p,audio}:{audio?:Exercise;l:Lesson;
  {optional?<><p className="lead">{tr("Добро пожаловать! Впереди")} {regular.length} {lessonUnit(regular.length)} {tr("в шести главах. Начнём с простого приветствия и постепенно научимся вести короткие разговоры на люксембургском.")}</p>
  <p className="course-language-note">{tr("Объяснения и субтитры доступны на русском и английском. Выберите RU или EN в правом верхнем углу. Озвучка останется на люксембургском.")}</p>
  <CourseOutline lessons={regular}/>
- <p>{tr('После A1 можно продолжить курс на уровне A2. Все восемь глав доступны внизу оглавления.')}</p>
+ <p>{tr('После A1 вас ждут восемь глав A2 и шесть глав B1. В оглавлении можно открыть любой уровень.')}</p>
  <TeacherPlayer welcome speech={p.speech} src="./lectures/cours-welcome.mp3?v=2" cues={welcome.cues as Lesson['introduction']} timings={welcome.timings} duration={welcome.duration}/>
  <h2 className="guide-heading">{tr("Вводные фразы")}</h2>
  <p>{tr("Как спросить, что означает слово, или попросить повторить? Пока просто послушайте. Эти фразы ещё не раз встретятся на занятиях, и со временем вы их запомните.")}</p>
@@ -422,7 +435,7 @@ export function Book({l,step,state,open,home,p,audio}:{audio?:Exercise;l:Lesson;
  <PhraseGuide lesson={guide} speech={p.speech}/>
  <div className="action-row"><Next label={tr('Начать главу 1 · ')+regular[0].title} next={()=>open(regular[0].id)}/></div>
  <button className="optional-practice" aria-expanded={practice} onClick={()=>showPractice(!practice)}>{practice?'−':'+'} {status.finished?tr('Тренировка и итоги'):saved?tr('Продолжить тренировку'):tr('Дополнительная тренировка')} {tr("· по желанию")}</button>
- </>:<p className="lead">{l.goal}</p>}
+ </>:<>{l.reviewChapters?.length===1&&(l.level==='B1'||l.level==='A2'&&l.chapter===8)&&<p>{tr('Авторское повторение по материалам главы. Указаны страницы для сверки.')}</p>}<p className="lead">{l.goal}</p></>}
  {(!optional||practice)&&<>
  {optional&&<p>{tr("После завершения тренировки эти фразы появятся в тренажёре. Чтобы просто послушать их, достаточно памятки.")}</p>}
  <Introduction lesson={l} speech={p.speech}/>

@@ -20,7 +20,39 @@ const route=(bg:string,c:string)=><>{box(0,0,300,406,bg)}{line('M49 -1V107L247 2
 const face=(x:number,y:number,r:number,c:string)=><g>{dot(x,y,r,c)}{dot(x-r*.33,y-r*.2,r*.08,black)}{dot(x+r*.33,y-r*.2,r*.08,black)}{line(`M${x-r*.36} ${y+r*.22}q${r*.36} ${r*.5} ${r*.72} 0`,black,r*.08)}</g>;
 const fork=<>{line('M31 36V133Q31 198 88 198T145 133V36M88 36V380M234 36V380',black,19)}<path d="M234 27Q155 82 202 220H234Z" fill={black}/></>;
 export function UnitPoster({lesson:l}:{lesson:Lesson}){
+ if(/^(?:a2-|b1-)?overview[1-8]$/.test(l.id)){
+  const background=[blue,green,red,blue,green,black,blue,red][l.chapter-1];
+  return panel(background,repeat(8,i=><g transform={`rotate(${i*45} 150 203)`}>{line('M150 10V108',white,10)}</g>),word('0'+l.chapter,245,123,white));
+ }
+ if(l.id.includes('-review')&&l.reviewChapters){
+  const first=l.reviewChapters[0],last=l.reviewChapters.at(-1);
+  return panel(first===1?black:first===3?green:blue,flower(first===1?pink:first===3?sky:yellow,white),word(first+'–'+last,230,62));
+ }
  switch(l.id){
+ case 'b1-1':return panel(sky,dot(0,414,237,green),dot(290,412,191,yellow),box(154,180,118,109,white),<path d="M135 180L213 104L291 180Z" fill={red}/>,box(197,225,32,64,blue),box(79,106,14,195,black),dot(86,102,77,green),dot(51,99,13,red),dot(112,60,13,red),dot(107,138,13,red));
+ case 'b1-2':return panel(pink,word('20',191,202),box(0,215,300,191,black),word('Joer',350,137,pink));
+ case 'b1-3':return panel(blue,line('M105 102V55H195V102',white,16),box(10,95,280,254,yellow,18),repeat(2,i=>box(55+i*167,95,22,254,black)),dot(67,360,16,black),dot(233,360,16,black),<g transform="rotate(-16 150 207)">{box(87,165,126,87,white)}{word('LU',236,77,red)}</g>);
+ case 'b1-4':return panel(white,word('Fréier',128,100),line('M0 204H276M207 138L277 204L207 270',blue,19),word('Haut',382,125,red));
+ case 'b1-5':return panel(black,dot(150,264,139,yellow),<path fill={red} d="M0 0H142Q130 150 29 228Q72 300 92 406H0ZM300 0H158Q170 150 271 228Q228 300 208 406H300Z"/>,line('M0 225H37M263 225H300',white,14));
+ case 'b1-6':return panel(yellow,line('M87 280V107L247 57V231',black,20),line('M85 120L250 67',black,51),dot(49,286,48,black),dot(207,239,49,black),word('Live',391,80,red));
+ case 'b1-7':return panel(green,box(13,52,237,139,white,30),<path d="M57 179V222L104 179" fill={white}/>,repeat(3,i=>dot(65+67*i,122,16,black)),box(103,229,182,132,pink,29),<path d="M253 356V391L210 354" fill={pink}/>,word('?',337,117,black,197));
+ case 'b1-8':return panel(white,dot(150,203,145,red),dot(150,203,122,yellow),repeat(8,i=><g transform={`rotate(${i*45} 150 203)`}>{line('M150 203V67',red,6)}</g>),<path d="M150 203L253 100L300 53V203Z" fill={white}/>,box(80,169,140,68,white),word('Merci',222,55));
+ case 'b1-9':return panel(blue,box(18,23,264,225,black,12),box(31,36,238,172,sky),box(126,242,48,42,black),box(76,279,148,13,black),box(103,71,32,101,blue),box(165,71,32,101,blue),word('Paus',389,102,white));
+ case 'b1-10':return panel(yellow,<path d="M150 14L298 292H2Z" fill={red}/>,<path d="M150 69L255 265H45Z" fill={white}/>,box(138,138,24,76,black),dot(150,238,13,black),word('Wou?',388,100));
+ case 'b1-11':return panel(red,repeat(6,i=>dot(0,203,309-i*54,i%2?red:black)),line('M-16 0L317 406',white,27));
+ case 'b1-12':return panel(white,box(0,0,300,86,black),word('Neies',70,79,white),box(14,101,165,155,sky),dot(93,177,61,blue),repeat(7,i=>box(191,101+24*i,95,10,black)),repeat(5,i=>box(14,275+26*i,i===4?155:272,12,black)));
+ case 'b1-13':return panel(yellow,hands(71,112,123,6,30,white),hands(229,289,123,14,0,pink));
+ case 'b1-14':return panel(green,box(0,203,300,203,pink),line('M68 100H232M150 18V182',white,41),line('M68 306H232',black,41));
+ case 'b1-15':return panel(pink,repeat(5,i=>box(i*60,340-i*64,60,339,blue)),line('M23 219L204 38M95 38H204V146',black,17));
+ case 'b1-16':return panel(black,box(21,19,258,368,white),word('CV',166,172,blue),repeat(6,i=>box(40,196+30*i,i===5?128:220,10,black)),dot(228,340,36,red));
+ case 'b1-17':return panel(sky,box(0,0,300,197,red),repeat(3,i=>box(10+i*100,30,80,86,white,12)),dot(63,195,37,black),dot(237,195,37,black),line('M0 232H300',black,11),word('Gare',368,116));
+ case 'b1-18':return panel(white,repeat(3,i=><g transform={`translate(0 ${i*136})`}>{box(0,0,300,131,[blue,green,red][i])}{box(27,17,89,97,white)}{box(139,17,130,97,yellow)}{line('M204 17V114',black,7)}</g>));
+ case 'b1-19':return panel(sky,box(0,0,300,44,black),line('M117 0L172 67L138 91L155 117',black,13),<path d="M155 139Q132 189 88 251A84 84 0 1 0 222 251Z" fill={blue}/>,line('M105 286Q95 331 143 344',white,11));
+ case 'b1-20':return panel(yellow,box(16,0,181,119,red),line('M191 71H272V172H136V269',black,14),box(9,65,215,92,blue,22),box(111,235,50,172,black,20));
+ case 'b1-21':return panel(blue,<path fill={white} d="M150 20L298 127H2Z"/>,repeat(4,i=>box(25+i*72,143,34,168,white)),box(10,326,280,25,white),box(0,366,300,40,white),dot(150,87,20,red));
+ case 'b1-22':return panel(pink,<g transform="rotate(-19 150 130)">{box(55,31,190,224,white)}{line('M96 68L199 173M199 68L96 173',blue,24)}</g>,box(0,240,300,166,black),box(35,230,230,16,black),word('Wal',378,131,yellow));
+ case 'b1-23':return panel(blue,word('Fir',158,173,white),box(0,203,300,203,yellow),word('Géint',346,107));
+ case 'b1-24':return panel(white,dot(61,205,158,blue),dot(239,205,158,red),<path fill={yellow} d="M150 74A158 158 0 0 1 150 336A158 158 0 0 1 150 74Z"/>,line('M109 188H191M109 222H191',black,16));
  case 'a2-1':return panel(white,box(18,100,264,306,blue),box(38,192,132,142,sky),box(190,192,71,214,yellow),repeat(6,i=>box(50*i,-36,50,194,i%2?pink:red,24)),word('OP',283,62,black,104));
  case 'a2-2':return panel(green,line('M72 297L1 406M228 297L299 406',white,16),box(25,41,250,284,yellow,42),box(45,109,210,111,black,14),word('Esch',89,41),dot(82,271,24,red),dot(218,271,24,red));
  case 'a2-3':return panel(red,dot(150,202,140,white),dot(150,202,115,red),dot(150,202,108,white),word('2',275,200));
@@ -95,8 +127,6 @@ export function UnitPoster({lesson:l}:{lesson:Lesson}){
    {repeat(5,j=><g transform={`rotate(${j*72+18*i})`}>{dot(0,-36,15,red)}</g>)}
   </g>));
  case 'review14':case 'review56':return panel(l.id==='review14'?black:blue,flower(l.id==='review14'?pink:yellow,white),word(l.id==='review14'?'1–4':'5–6',230,62));
- case 'overview3':case 'overview4':case 'overview5':case 'overview6':
- return panel([red,blue,green,black][l.chapter-3],repeat(8,i=><g transform={`rotate(${i*45} 150 203)`}>{line('M150 10V108',white,10)}</g>),word('0'+l.chapter,245,123,white));
  default:return null;
  }
 }

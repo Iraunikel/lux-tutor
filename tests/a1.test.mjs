@@ -35,7 +35,7 @@ test('Every new dialogue, speaking task, grammar gap and listening answer builds
   assert.ok(l.study.inllTrack&&l.study.listenFor&&l.sources.some(s=>s.title.startsWith('LLO')));
  }
 });
-test('The two longer reviews cover studied chapters, including both grammar and phrases',()=>{
+test('Chapter and cumulative reviews cover studied chapters, including both grammar and phrases',()=>{
  for(const l of units.filter(x=>x.reviewChapters)){
   const s={reviews:{},completed:{},introduced:[]};
   for(const t of course.lessons)for(const step of requiredSteps(t))markBlock(course,s,t,step);

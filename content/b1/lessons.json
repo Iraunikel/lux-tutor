@@ -1,0 +1,2258 @@
+[
+ {
+  "id": "b1-1",
+  "chapter": 1,
+  "title": "Liewensetappen",
+  "subtitle": "Где прошло детство",
+  "pages": "8–9",
+  "scene": "Liewensetappen",
+  "topic": "Perfekt · sinn / hunn",
+  "rule": "В Perfekt спрягается вспомогательный глагол, а причастие уходит в конец. С opgewuess и geplënnert здесь нужен sinn, с gespillt и gewunnt — hunn.",
+  "task": "Напишите, где вы выросли и чем занимались в детстве. Уточните, с кем и где.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Wou bass du opgewuess?",
+    "ru": "Где ты выросла?",
+    "note": "В контексте «opgewuess» означает «выросла»."
+   },
+   {
+    "lb": "Ech sinn an engem klengen Duerf bei Dikrech opgewuess.",
+    "ru": "Я выросла в маленькой деревне возле Дикирха.",
+    "note": "В контексте «bei Dikrech» означает «возле Дикирха»."
+   },
+   {
+    "lb": "Wat hues du als Kand am léifste gemaach?",
+    "ru": "Что ты больше всего любила делать в детстве?",
+    "note": "В контексте «als Kand» означает «в детстве»."
+   },
+   {
+    "lb": "Ech hu mat mengem Brudder am Bësch gespillt.",
+    "ru": "Я играла с братом в лесу.",
+    "note": "В контексте «am Bësch» означает «в лесу»."
+   },
+   {
+    "lb": "Ech sinn zu Esch opgewuess.",
+    "ru": "Я выросла в Эше.",
+    "note": "Здесь используется «sinn». Сравните с «hunn» в соседнем примере.",
+    "gap": "sinn",
+    "prompt": "Ech ___ zu Esch opgewuess."
+   },
+   {
+    "lb": "Mir hunn an engem ale Quartier gewunnt.",
+    "ru": "Мы жили в старом квартале.",
+    "note": "Здесь используется «hunn». Сравните с «ass» в соседнем примере.",
+    "gap": "hunn",
+    "prompt": "Mir ___ an engem ale Quartier gewunnt."
+   },
+   {
+    "lb": "Mäi Brudder ass spéider an d’Stad geplënnert.",
+    "ru": "Мой брат позже переехал в город.",
+    "note": "Здесь используется «ass». Сравните с «sinn» в соседнем примере.",
+    "gap": "ass",
+    "prompt": "Mäi Brudder ___ spéider an d’Stad geplënnert."
+   },
+   {
+    "lb": "No der Schoul hu mir dacks dobausse gespillt.",
+    "ru": "После школы мы часто играли на улице.",
+    "note": "В Perfekt спрягается вспомогательный глагол, а причастие уходит в конец. С opgewuess и geplënnert здесь нужен sinn, с gespillt и gewunnt — hunn."
+   }
+  ],
+  "focus": "sinn:12,hunn:12",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Wat hues du als Kand am léifste gemaach?",
+  "gloss": "Что ты больше всего любила делать в детстве?",
+  "options": [
+   "Ech hu mat mengem Brudder am Bësch gespillt.",
+   "Ech sinn an engem klengen Duerf bei Dikrech opgewuess.",
+   "No der Schoul hu mir dacks dobausse gespillt."
+  ],
+  "evidence": 3,
+  "inllTrack": 1,
+  "listenFor": "Какие этапы жизни вы узнали? Для каждого запишите слово, по которому его определили.",
+  "textbook": [
+   {
+    "title": "Liewensetappen",
+    "prompt": "Какие этапы жизни вы узнали? Для каждого запишите слово, по которому его определили.",
+    "instruction": "Какие этапы жизни вы узнали? Для каждого запишите слово, по которому его определили.",
+    "page": 9,
+    "exercise": 1,
+    "first": 1,
+    "last": 1,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2026/04/leisungen-manuel-lux_vol-b1_k1_1.0-v.02.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/B1_AUDIO_01.mp3",
+    "source": "https://sdl.inll.lu/book-b1-2020-2021/kapitel-1/"
+   }
+  ]
+ },
+ {
+  "id": "b1-2",
+  "chapter": 1,
+  "title": "Meng éischt Aarbecht",
+  "subtitle": "Поворотный момент",
+  "pages": "10–12",
+  "scene": "Meng éischt Aarbecht",
+  "topic": "Imparfait · wéi",
+  "rule": "В рассказе war и hat описывают состояние в прошлом. Wéi вводит событие, которое произошло однажды. В придаточном спрягаемый глагол стоит в конце.",
+  "task": "Расскажите о первом самостоятельном решении. Сколько вам было лет? Что вы чувствовали сначала и потом?",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Wéi al waars du, wéi s du fir d’éischt eleng gewunnt hues?",
+    "ru": "Сколько тебе было лет, когда ты впервые жила одна?",
+    "note": "В контексте «wéi s du» означает «когда ты»."
+   },
+   {
+    "lb": "Ech war zwanzeg Joer al an hat grad meng éischt Aarbecht fonnt.",
+    "ru": "Мне было двадцать лет, и я как раз нашла свою первую работу.",
+    "note": "В контексте «hat grad … fonnt» означает «как раз нашла»."
+   },
+   {
+    "lb": "A wéi hues du dech deemools gefillt?",
+    "ru": "И как ты себя тогда чувствовала?",
+    "note": "В контексте «deemools» означает «тогда»."
+   },
+   {
+    "lb": "Am Ufank hat ech Angscht, mee duerno war ech ganz houfreg.",
+    "ru": "Вначале я боялась, а потом очень гордилась собой.",
+    "note": "В контексте «houfreg» означает «гордая»."
+   },
+   {
+    "lb": "Ech war nach ganz jonk.",
+    "ru": "Я была ещё совсем молодой.",
+    "note": "Здесь используется «war». Сравните с «hat» в соседнем примере.",
+    "gap": "war",
+    "prompt": "Ech ___ nach ganz jonk."
+   },
+   {
+    "lb": "Am Ufank hat ech vill Froen.",
+    "ru": "Вначале у меня было много вопросов.",
+    "note": "Здесь используется «hat». Сравните с «Wéi» в соседнем примере.",
+    "gap": "hat",
+    "prompt": "Am Ufank ___ ech vill Froen."
+   },
+   {
+    "lb": "Wéi ech ugefaangen hunn, war ech nervös.",
+    "ru": "Когда я начала, я нервничала.",
+    "note": "Здесь используется «Wéi». Сравните с «war» в соседнем примере.",
+    "gap": "Wéi",
+    "prompt": "___ ech ugefaangen hunn, war ech nervös."
+   },
+   {
+    "lb": "Duerno hunn ech mech méi sécher gefillt.",
+    "ru": "Потом я почувствовала себя увереннее.",
+    "note": "В рассказе war и hat описывают состояние в прошлом. Wéi вводит событие, которое произошло однажды. В придаточном спрягаемый глагол стоит в конце."
+   }
+  ],
+  "focus": "sinn:12,hunn:1",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "A wéi hues du dech deemools gefillt?",
+  "gloss": "И как ты себя тогда чувствовала?",
+  "options": [
+   "Am Ufank hat ech Angscht, mee duerno war ech ganz houfreg.",
+   "Ech war zwanzeg Joer al an hat grad meng éischt Aarbecht fonnt.",
+   "Duerno hunn ech mech méi sécher gefillt."
+  ],
+  "evidence": 3,
+  "inllTrack": 2,
+  "listenFor": "Отметьте два события из жизни Эмили и укажите, в каком порядке они произошли.",
+  "textbook": [
+   {
+    "title": "Meng éischt Aarbecht",
+    "prompt": "Отметьте два события из жизни Эмили и укажите, в каком порядке они произошли.",
+    "instruction": "Отметьте два события из жизни Эмили и укажите, в каком порядке они произошли.",
+    "page": 10,
+    "exercise": 1,
+    "first": 2,
+    "last": 2,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2026/04/leisungen-manuel-lux_vol-b1_k1_1.0-v.02.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/B1_AUDIO_02.mp3",
+    "source": "https://sdl.inll.lu/book-b1-2020-2021/kapitel-1/"
+   }
+  ]
+ },
+ {
+  "id": "b1-3",
+  "chapter": 1,
+  "title": "Ukommen zu Lëtzebuerg",
+  "subtitle": "Первые дни в новой стране",
+  "pages": "13–15",
+  "scene": "Ukommen zu Lëtzebuerg",
+  "topic": "Wéi …, + Verb",
+  "rule": "Если предложение начинается с придаточного с wéi, за запятой сразу идёт спрягаемый глагол главной части. Сравните wéi ech … sinn и …, hunn ech … .",
+  "task": "Опишите трудность после переезда. Назовите действие, которое помогло вам освоиться, и его результат.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Wat war schwéier, wéi s du op Lëtzebuerg komm bass?",
+    "ru": "Что было трудно, когда ты приехала в Люксембург?",
+    "note": "В контексте «komm bass» означает «ты приехала»."
+   },
+   {
+    "lb": "Ech hu bal kee kannt, an ech hunn d'Sprooch nach net verstanen.",
+    "ru": "Я почти никого не знала и ещё не понимала языка.",
+    "note": "В контексте «bal kee» означает «почти никого»."
+   },
+   {
+    "lb": "Wéi hues du dann d’Leit kennegeléiert?",
+    "ru": "Как же ты познакомилась с людьми?",
+    "note": "В контексте «kennegeléiert» означает «познакомилась»."
+   },
+   {
+    "lb": "Ech sinn an e Veräin gaangen an hunn do Frënn fonnt.",
+    "ru": "Я вступила в клуб и там нашла друзей.",
+    "note": "В контексте «e Veräin» означает «клуб или объединение»."
+   },
+   {
+    "lb": "Wéi ech ukomm sinn, hunn ech keen hei kannt.",
+    "ru": "Когда я приехала, я никого здесь не знала.",
+    "note": "Здесь используется «sinn». Сравните с «hunn» в соседнем примере.",
+    "gap": "sinn",
+    "prompt": "Wéi ech ukomm ___, hunn ech keen hei kannt."
+   },
+   {
+    "lb": "Wéi ech nei war, hunn ech e Cours gemaach.",
+    "ru": "Когда я здесь только осваивалась, я прошла курс.",
+    "note": "Здесь используется «hunn». Сравните с «si» в соседнем примере.",
+    "gap": "hunn",
+    "prompt": "Wéi ech nei war, ___ ech e Cours gemaach."
+   },
+   {
+    "lb": "Wéi de Cours eriwwer war, si mir e Kaffi drénke gaangen.",
+    "ru": "Когда курс закончился, мы пошли пить кофе.",
+    "note": "Здесь используется «si». Сравните с «sinn» в соседнем примере.",
+    "gap": "si",
+    "prompt": "Wéi de Cours eriwwer war, ___ mir e Kaffi drénke gaangen."
+   },
+   {
+    "lb": "Esou hunn ech meng Nopesch kennegeléiert.",
+    "ru": "Так я познакомилась с соседкой.",
+    "note": "Если предложение начинается с придаточного с wéi, за запятой сразу идёт спрягаемый глагол главной части. Сравните wéi ech … sinn и …, hunn ech … ."
+   }
+  ],
+  "focus": "kommen:12,goen:1",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Wéi hues du dann d’Leit kennegeléiert?",
+  "gloss": "Как же ты познакомилась с людьми?",
+  "options": [
+   "Ech sinn an e Veräin gaangen an hunn do Frënn fonnt.",
+   "Ech hu bal kee kannt, an ech hunn d'Sprooch nach net verstanen.",
+   "Esou hunn ech meng Nopesch kennegeléiert."
+  ],
+  "evidence": 3,
+  "inllTrack": 3,
+  "listenFor": "Какое первое впечатление описывает собеседник? Запишите два слова в подтверждение.",
+  "textbook": [
+   {
+    "title": "Ukommen zu Lëtzebuerg",
+    "prompt": "Какое первое впечатление описывает собеседник? Запишите два слова в подтверждение.",
+    "instruction": "Какое первое впечатление описывает собеседник? Запишите два слова в подтверждение.",
+    "page": 13,
+    "exercise": 1,
+    "first": 3,
+    "last": 3,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2026/04/leisungen-manuel-lux_vol-b1_k1_1.0-v.02.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/B1_AUDIO_03.mp3",
+    "source": "https://sdl.inll.lu/book-b1-2020-2021/kapitel-1/"
+   }
+  ]
+ },
+ {
+  "id": "b1-4",
+  "chapter": 1,
+  "title": "Fréier an haut",
+  "subtitle": "Что изменилось со временем",
+  "pages": "16–21",
+  "scene": "Fréier an haut",
+  "topic": "Komparativ · méi / manner … wéi",
+  "rule": "Для сравнения используйте méi или manner перед признаком и wéi перед вторым объектом. У gutt особая сравнительная форма besser.",
+  "task": "Сравните свой район раньше и сейчас. Назовите одно улучшение и одну вещь, которой вам не хватает.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "War et fréier méi roueg hei wéi haut?",
+    "ru": "Здесь раньше было тише, чем сейчас?",
+    "note": "В контексте «méi roueg» означает «тише»."
+   },
+   {
+    "lb": "Jo, deemools waren et vill manner Autoen op der Strooss.",
+    "ru": "Да, тогда на улице было гораздо меньше машин.",
+    "note": "В контексте «vill manner» означает «гораздо меньше»."
+   },
+   {
+    "lb": "A wat ass haut besser wéi fréier?",
+    "ru": "А что сейчас лучше, чем раньше?",
+    "note": "В контексте «besser wéi» означает «лучше, чем»."
+   },
+   {
+    "lb": "De Bus fiert méi dacks, an ech si méi séier op der Aarbecht.",
+    "ru": "Автобус ходит чаще, и я быстрее добираюсь до работы.",
+    "note": "В контексте «méi dacks» означает «чаще»."
+   },
+   {
+    "lb": "Haut sinn et méi Butteker wéi fréier.",
+    "ru": "Сейчас магазинов больше, чем раньше.",
+    "note": "Здесь используется «méi». Сравните с «wéi» в соседнем примере.",
+    "gap": "méi",
+    "prompt": "Haut sinn et ___ Butteker wéi fréier."
+   },
+   {
+    "lb": "Fréier war et méi roueg wéi haut.",
+    "ru": "Раньше было тише, чем сейчас.",
+    "note": "Здесь используется «wéi». Сравните с «besser» в соседнем примере.",
+    "gap": "wéi",
+    "prompt": "Fréier war et méi roueg ___ haut."
+   },
+   {
+    "lb": "D’Verbindung ass haut besser.",
+    "ru": "Транспортное сообщение теперь лучше.",
+    "note": "Здесь используется «besser». Сравните с «méi» в соседнем примере.",
+    "gap": "besser",
+    "prompt": "D’Verbindung ass haut ___."
+   },
+   {
+    "lb": "Ech vermëssen awer déi al Bäckerei.",
+    "ru": "Но я скучаю по старой пекарне.",
+    "note": "Для сравнения используйте méi или manner перед признаком и wéi перед вторым объектом. У gutt особая сравнительная форма besser."
+   }
+  ],
+  "focus": "sinn:3,fueren:3",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "A wat ass haut besser wéi fréier?",
+  "gloss": "А что сейчас лучше, чем раньше?",
+  "options": [
+   "De Bus fiert méi dacks, an ech si méi séier op der Aarbecht.",
+   "Jo, deemools waren et vill manner Autoen op der Strooss.",
+   "Ech vermëssen awer déi al Bäckerei."
+  ],
+  "evidence": 3,
+  "inllTrack": 16,
+  "listenFor": "Запишите два сравнения. Какие качества в них сопоставляют?",
+  "textbook": [
+   {
+    "title": "Fréier an haut",
+    "prompt": "Запишите два сравнения. Какие качества в них сопоставляют?",
+    "instruction": "Запишите два сравнения. Какие качества в них сопоставляют?",
+    "page": 19,
+    "exercise": 2,
+    "first": 16,
+    "last": 16,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2026/04/leisungen-manuel-lux_vol-b1_k1_1.0-v.02.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/B1_AUDIO_16.mp3",
+    "source": "https://sdl.inll.lu/book-b1-2020-2021/kapitel-1/"
+   }
+  ]
+ },
+ {
+  "id": "b1-5",
+  "chapter": 2,
+  "title": "Erausgoen",
+  "subtitle": "Как договориться о встрече",
+  "pages": "22–23",
+  "scene": "Erausgoen",
+  "topic": "Conditionnel · géif / wier",
+  "rule": "Géif с инфинитивом смягчает предложение. Wier — условная форма sinn. В вопросе Wéi wier et mat …? ею предлагают альтернативу.",
+  "task": "Отклоните предложение на пятницу, объясните причину и предложите другой день.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Hues du Loscht, e Freideg mat an den Theater ze goen?",
+    "ru": "Хочешь в пятницу пойти с нами в театр?",
+    "note": "В контексте «Hues du Loscht» означает «хочешь ли ты»."
+   },
+   {
+    "lb": "Ech géif gär matkommen, mee ech muss bis aacht Auer schaffen.",
+    "ru": "Я бы с удовольствием пошла, но мне нужно работать до восьми.",
+    "note": "В контексте «géif gär» означает «с удовольствием бы»."
+   },
+   {
+    "lb": "A wéi wier et da mam Samschdeg?",
+    "ru": "А как насчёт субботы?",
+    "note": "В контексте «Wéi wier et» означает «как насчёт»."
+   },
+   {
+    "lb": "Dat passt mir besser, well ech deen Dag fräi hunn.",
+    "ru": "Мне так удобнее, потому что в этот день у меня выходной.",
+    "note": "В контексте «fräi hunn» означает «быть свободной»."
+   },
+   {
+    "lb": "Ech géif gär matgoen.",
+    "ru": "Я бы с удовольствием пошла с вами.",
+    "note": "Здесь используется «géif». Сравните с «wier» в соседнем примере.",
+    "gap": "géif",
+    "prompt": "Ech ___ gär matgoen."
+   },
+   {
+    "lb": "Wéi wier et mam Sonndeg?",
+    "ru": "Как насчёт воскресенья?",
+    "note": "Здесь используется «wier». Сравните с «géifen» в соседнем примере.",
+    "gap": "wier",
+    "prompt": "Wéi ___ et mam Sonndeg?"
+   },
+   {
+    "lb": "Mir géifen eis virum Theater treffen.",
+    "ru": "Мы бы встретились у театра.",
+    "note": "Здесь используется «géifen». Сравните с «géif» в соседнем примере.",
+    "gap": "géifen",
+    "prompt": "Mir ___ eis virum Theater treffen."
+   },
+   {
+    "lb": "Leider hunn ech e Freideg keng Zäit.",
+    "ru": "К сожалению, в пятницу у меня нет времени.",
+    "note": "Géif с инфинитивом смягчает предложение. Wier — условная форма sinn. В вопросе Wéi wier et mat …? ею предлагают альтернативу."
+   }
+  ],
+  "focus": "goen:1,hunn:12",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "A wéi wier et da mam Samschdeg?",
+  "gloss": "А как насчёт субботы?",
+  "options": [
+   "Dat passt mir besser, well ech deen Dag fräi hunn.",
+   "Ech géif gär matkommen, mee ech muss bis aacht Auer schaffen.",
+   "Leider hunn ech e Freideg keng Zäit."
+  ],
+  "evidence": 3,
+  "inllTrack": 18,
+  "listenFor": "Что человеку нравится делать, а что нет? Найдите причину.",
+  "textbook": [
+   {
+    "title": "Erausgoen",
+    "prompt": "Что человеку нравится делать, а что нет? Найдите причину.",
+    "instruction": "Что человеку нравится делать, а что нет? Найдите причину.",
+    "page": 23,
+    "exercise": 1,
+    "first": 18,
+    "last": 18,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-manuel-lux_vol-b1_k2_1.0.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/B1_AUDIO_18.mp3",
+    "source": "https://sdl.inll.lu/book-b1-2020-2021/kapitel-2/"
+   }
+  ]
+ },
+ {
+  "id": "b1-6",
+  "chapter": 2,
+  "title": "Wat leeft de Weekend?",
+  "subtitle": "Выбираем событие",
+  "pages": "24–27",
+  "scene": "Wat leeft de Weekend?",
+  "topic": "Wann · well · datt",
+  "rule": "Wann вводит условие, well объясняет причину, а datt передаёт содержание мысли или высказывания. Во всех трёх придаточных спрягаемый глагол уходит в конец.",
+  "task": "Предложите два мероприятия. Объясните, куда пойдёте в хорошую погоду и как измените план в случае дождя.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Wat leeft de Weekend an der Stad?",
+    "ru": "Что будет на выходных в городе?",
+    "note": "В контексте «Wat leeft» означает «что происходит»."
+   },
+   {
+    "lb": "Et gëtt e Concert am Park an eng Ausstellung am Musée.",
+    "ru": "В парке будет концерт, а в музее выставка.",
+    "note": "В контексте «eng Ausstellung» означает «выставка»."
+   },
+   {
+    "lb": "Fir wat géifs du dech entscheeden?",
+    "ru": "Что бы ты выбрала?",
+    "note": "В контексте «dech entscheeden» означает «сделать выбор»."
+   },
+   {
+    "lb": "Wann et net reent, géif ech léiwer op de Concert goen.",
+    "ru": "Если не будет дождя, я бы лучше пошла на концерт.",
+    "note": "В контексте «léiwer» означает «предпочтительно»."
+   },
+   {
+    "lb": "Wann et reent, gi mir an de Musée.",
+    "ru": "Если пойдёт дождь, мы пойдём в музей.",
+    "note": "Здесь используется «Wann». Сравните с «well» в соседнем примере.",
+    "gap": "Wann",
+    "prompt": "___ et reent, gi mir an de Musée."
+   },
+   {
+    "lb": "Ech bleiwen hei, well et reent.",
+    "ru": "Я остаюсь здесь, потому что идёт дождь.",
+    "note": "Здесь используется «well». Сравните с «datt» в соседнем примере.",
+    "gap": "well",
+    "prompt": "Ech bleiwen hei, ___ et reent."
+   },
+   {
+    "lb": "Ech mengen, datt de Concert gratis ass.",
+    "ru": "Я думаю, что концерт бесплатный.",
+    "note": "Здесь используется «datt». Сравните с «Wann» в соседнем примере.",
+    "gap": "datt",
+    "prompt": "Ech mengen, ___ de Concert gratis ass."
+   },
+   {
+    "lb": "Bei guddem Wieder gi mir eraus.",
+    "ru": "В хорошую погоду мы пойдём на улицу.",
+    "note": "Wann вводит условие, well объясняет причину, а datt передаёт содержание мысли или высказывания. Во всех трёх придаточных спрягаемый глагол уходит в конец."
+   }
+  ],
+  "focus": "goen:1,sinn:3",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Fir wat géifs du dech entscheeden?",
+  "gloss": "Что бы ты выбрала?",
+  "options": [
+   "Wann et net reent, géif ech léiwer op de Concert goen.",
+   "Et gëtt e Concert am Park an eng Ausstellung am Musée.",
+   "Bei guddem Wieder gi mir eraus."
+  ],
+  "evidence": 3,
+  "inllTrack": 26,
+  "listenFor": "Составьте на слух короткую афишу. Укажите событие и место.",
+  "textbook": [
+   {
+    "title": "Wat leeft de Weekend?",
+    "prompt": "Составьте на слух короткую афишу. Укажите событие и место.",
+    "instruction": "Составьте на слух короткую афишу. Укажите событие и место.",
+    "page": 24,
+    "exercise": 1,
+    "first": 26,
+    "last": 26,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-manuel-lux_vol-b1_k2_1.0.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/B1_AUDIO_26.mp3",
+    "source": "https://sdl.inll.lu/book-b1-2020-2021/kapitel-2/"
+   }
+  ]
+ },
+ {
+  "id": "b1-7",
+  "chapter": 2,
+  "title": "E Message",
+  "subtitle": "Как прояснить недоразумение",
+  "pages": "28–31",
+  "scene": "E Message",
+  "topic": "Pronomen · mir / mech",
+  "rule": "Äntweren требует дательного падежа, поэтому «ответить мне» — mir äntweren. У irritéieren прямое дополнение, поэтому «это озадачило меня» — dat huet mech irritéiert.",
+  "task": "Расскажите, как вы поняли короткое сообщение. Объясните свою реакцию и уточните, что имел в виду автор.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Firwat hues du mir gëschter net geäntwert?",
+    "ru": "Почему ты мне вчера не ответила?",
+    "note": "В контексте «mir geäntwert» означает «ответил мне»."
+   },
+   {
+    "lb": "Ech hu geduecht, datt s du rosen op mech wiers.",
+    "ru": "Я подумала, что ты на меня злишься.",
+    "note": "В контексте «rosen op mech» означает «зол на меня»."
+   },
+   {
+    "lb": "Wéi bass du dann dorop komm?",
+    "ru": "С чего ты это взяла?",
+    "note": "В контексте «dorop komm» означает «пришла к этой мысли»."
+   },
+   {
+    "lb": "Du hues just ee Wuert geschriwwen, an dat huet mech irritéiert.",
+    "ru": "Ты написал всего одно слово, и это меня озадачило.",
+    "note": "В контексте «just ee Wuert» означает «всего одно слово»."
+   },
+   {
+    "lb": "Du hues mir direkt geäntwert.",
+    "ru": "Ты сразу мне ответил.",
+    "note": "Здесь используется «mir». Сравните с «mech» в соседнем примере.",
+    "gap": "mir",
+    "prompt": "Du hues ___ direkt geäntwert."
+   },
+   {
+    "lb": "Dat huet mech iwwerrascht.",
+    "ru": "Это меня удивило.",
+    "note": "Здесь используется «mech». Сравните с «dir» в соседнем примере.",
+    "gap": "mech",
+    "prompt": "Dat huet ___ iwwerrascht."
+   },
+   {
+    "lb": "Ech wollt dir eng Fro stellen.",
+    "ru": "Я хотела задать тебе вопрос.",
+    "note": "Здесь используется «dir». Сравните с «mir» в соседнем примере.",
+    "gap": "dir",
+    "prompt": "Ech wollt ___ eng Fro stellen."
+   },
+   {
+    "lb": "Wéi hues du dat gemengt?",
+    "ru": "Что ты имел в виду?",
+    "note": "Äntweren требует дательного падежа, поэтому «ответить мне» — mir äntweren. У irritéieren прямое дополнение, поэтому «это озадачило меня» — dat huet mech irritéiert."
+   }
+  ],
+  "focus": "hunn:12,sinn:2",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Wéi bass du dann dorop komm?",
+  "gloss": "С чего ты это взяла?",
+  "options": [
+   "Du hues just ee Wuert geschriwwen, an dat huet mech irritéiert.",
+   "Ech hu geduecht, datt s du rosen op mech wiers.",
+   "Wéi hues du dat gemengt?"
+  ],
+  "evidence": 3,
+  "inllTrack": 40,
+  "listenFor": "Какую эмоцию передаёт сообщение? Что помогло её распознать?",
+  "textbook": [
+   {
+    "title": "E Message",
+    "prompt": "Какую эмоцию передаёт сообщение? Что помогло её распознать?",
+    "instruction": "Какую эмоцию передаёт сообщение? Что помогло её распознать?",
+    "page": 31,
+    "exercise": 3,
+    "first": 40,
+    "last": 40,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-manuel-lux_vol-b1_k2_1.0.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/B1_AUDIO_40.mp3",
+    "source": "https://sdl.inll.lu/book-b1-2020-2021/kapitel-2/"
+   }
+  ]
+ },
+ {
+  "id": "b1-8",
+  "chapter": 2,
+  "title": "Eng Invitatioun",
+  "subtitle": "Приглашение в гости",
+  "pages": "32–37",
+  "scene": "Eng Invitatioun",
+  "topic": "Kéints du …? · en / e",
+  "rule": "Kéints du …? вводит вежливую просьбу. Местоимение en заменяет Apelkuch. Перед frësch конечное n в en опускается, а перед de сохраняется.",
+  "task": "Поблагодарите за приглашение и предложите принести угощение. Объясните, когда вы его приготовите.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Kënns du e Sonndeg bei eis iessen?",
+    "ru": "Придёшь к нам в воскресенье на обед?",
+    "note": "В контексте «bei eis iessen» означает «поесть у нас»."
+   },
+   {
+    "lb": "Jo, villmools Merci fir d’Invitatioun! Soll ech eppes matbréngen?",
+    "ru": "Да, большое спасибо за приглашение! Мне что-нибудь принести?",
+    "note": "В контексте «eppes matbréngen» означает «что-нибудь принести»."
+   },
+   {
+    "lb": "Kéints du eis däin Apelkuch maachen?",
+    "ru": "Могла бы ты приготовить для нас свой яблочный пирог?",
+    "note": "В контексте «Kéints du» означает «могла бы ты»."
+   },
+   {
+    "lb": "Gär, ech baken en de Moien, da bleift e frësch.",
+    "ru": "Конечно, испеку его утром, тогда он останется свежим.",
+    "note": "В контексте «frësch» означает «свежий»."
+   },
+   {
+    "lb": "Kéints du e Kuch matbréngen?",
+    "ru": "Ты могла бы принести пирог?",
+    "note": "Здесь используется «Kéints». Сравните с «en» в соседнем примере.",
+    "gap": "Kéints",
+    "prompt": "___ du e Kuch matbréngen?"
+   },
+   {
+    "lb": "Ech baken en den Owend.",
+    "ru": "Я испеку его вечером.",
+    "note": "Здесь используется «en». Сравните с «e» в соседнем примере.",
+    "gap": "en",
+    "prompt": "Ech baken ___ den Owend."
+   },
+   {
+    "lb": "Da bleift e frësch.",
+    "ru": "Тогда он останется свежим.",
+    "note": "Здесь используется «e». Сравните с «Kéints» в соседнем примере.",
+    "gap": "e",
+    "prompt": "Da bleift ___ frësch."
+   },
+   {
+    "lb": "Mir freeën eis op äre Besuch.",
+    "ru": "Мы с нетерпением ждём вашего визита.",
+    "note": "Kéints du …? вводит вежливую просьбу. Местоимение en заменяет Apelkuch. Перед frësch конечное n в en опускается, а перед de сохраняется."
+   }
+  ],
+  "focus": "kommen:2,maachen:2",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Kéints du eis däin Apelkuch maachen?",
+  "gloss": "Могла бы ты приготовить для нас свой яблочный пирог?",
+  "options": [
+   "Gär, ech baken en de Moien, da bleift e frësch.",
+   "Jo, villmools Merci fir d’Invitatioun! Soll ech eppes matbréngen?",
+   "Mir freeën eis op äre Besuch."
+  ],
+  "evidence": 3,
+  "inllTrack": 49,
+  "listenFor": "Какие подарки предлагают собеседники? Почему они отвергают некоторые идеи?",
+  "textbook": [
+   {
+    "title": "Eng Invitatioun",
+    "prompt": "Какие подарки предлагают собеседники? Почему они отвергают некоторые идеи?",
+    "instruction": "Какие подарки предлагают собеседники? Почему они отвергают некоторые идеи?",
+    "page": 34,
+    "exercise": 6,
+    "first": 49,
+    "last": 49,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-manuel-lux_vol-b1_k2_1.0.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/B1_AUDIO_49.mp3",
+    "source": "https://sdl.inll.lu/book-b1-2020-2021/kapitel-2/"
+   }
+  ]
+ },
+ {
+  "id": "b1-9",
+  "chapter": 3,
+  "title": "Preventioun",
+  "subtitle": "Как объяснить цель кампании",
+  "pages": "48–49",
+  "scene": "Preventioun",
+  "topic": "Passiv · et gëtt … geroden",
+  "rule": "В безличной конструкции Et gëtt … geroden важен сам совет. Получатель стоит в дательном падеже, а содержание совета можно выразить инфинитивом с ze.",
+  "task": "Представьте кампанию о перерывах в работе. Назовите аудиторию, цель и одну рекомендацию.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "U wie riicht sech dës Campagne?",
+    "ru": "Кому адресована эта кампания?",
+    "note": "В контексте «riicht sech» означает «обращена к»."
+   },
+   {
+    "lb": "Si riicht sech u Leit, déi vill Zäit virum Ecran verbréngen.",
+    "ru": "Она адресована тем, кто проводит много времени перед экраном.",
+    "note": "В контексте «virum Ecran» означает «перед экраном»."
+   },
+   {
+    "lb": "Wat gëtt de Leit geroden?",
+    "ru": "Что советуют этим людям?",
+    "note": "В контексте «gëtt … geroden» означает «советуют»."
+   },
+   {
+    "lb": "Et gëtt hinne geroden, reegelméisseg eng Paus ze maachen.",
+    "ru": "Им советуют регулярно делать перерывы.",
+    "note": "В контексте «hinne» означает «им»."
+   },
+   {
+    "lb": "Et gëtt de Leit geroden, eng Paus ze maachen.",
+    "ru": "Людям советуют сделать перерыв.",
+    "note": "Здесь используется «gëtt». Сравните с «mir» в соседнем примере.",
+    "gap": "gëtt",
+    "prompt": "Et ___ de Leit geroden, eng Paus ze maachen."
+   },
+   {
+    "lb": "Et gëtt mir geroden, méi dacks erauszegoen.",
+    "ru": "Мне советуют чаще выходить на улицу.",
+    "note": "Здесь используется «mir». Сравните с «ze» в соседнем примере.",
+    "gap": "mir",
+    "prompt": "Et gëtt ___ geroden, méi dacks erauszegoen."
+   },
+   {
+    "lb": "Et gëtt eis geroden, eng Paus ze maachen.",
+    "ru": "Нам советуют сделать перерыв.",
+    "note": "Здесь используется «ze». Сравните с «gëtt» в соседнем примере.",
+    "gap": "ze",
+    "prompt": "Et gëtt eis geroden, eng Paus ___ maachen."
+   },
+   {
+    "lb": "D’Campagne riicht sech un déi Jonk.",
+    "ru": "Кампания адресована молодёжи.",
+    "note": "В безличной конструкции Et gëtt … geroden важен сам совет. Получатель стоит в дательном падеже, а содержание совета можно выразить инфинитивом с ze."
+   }
+  ],
+  "focus": "maachen:3,sinn:3",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Wat gëtt de Leit geroden?",
+  "gloss": "Что советуют этим людям?",
+  "options": [
+   "Et gëtt hinne geroden, reegelméisseg eng Paus ze maachen.",
+   "Si riicht sech u Leit, déi vill Zäit virum Ecran verbréngen.",
+   "D’Campagne riicht sech un déi Jonk."
+  ],
+  "evidence": 3,
+  "inllTrack": 62,
+  "listenFor": "Уловите причину одного происшествия. Какой риск в нём можно было заметить заранее?",
+  "textbook": [
+   {
+    "title": "Preventioun",
+    "prompt": "Уловите причину одного происшествия. Какой риск в нём можно было заметить заранее?",
+    "instruction": "Уловите причину одного происшествия. Какой риск в нём можно было заметить заранее?",
+    "page": 53,
+    "exercise": 7,
+    "first": 62,
+    "last": 62,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-manuel-lux_vol-b1_2021_k3.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/B1_AUDIO_62.mp3",
+    "source": "https://sdl.inll.lu/book-b1-2020-2021/kapitel-3/"
+   }
+  ]
+ },
+ {
+  "id": "b1-10",
+  "chapter": 3,
+  "title": "E klengen Accident",
+  "subtitle": "Как уточнить обстоятельства",
+  "pages": "50–55",
+  "scene": "E klengen Accident",
+  "topic": "Indirekt Froen · wou / ob",
+  "rule": "Если в прямом вопросе есть wou или wéini, оно сохраняется. Вопрос без вопросительного слова вводится через ob. Спрягаемый глагол ставим в конец придаточного.",
+  "task": "В роли очевидца назовите место происшествия и опишите, кто помог. Затем задайте один косвенный вопрос.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Kënnt Dir mir soen, wou den Accident geschitt ass?",
+    "ru": "Можете сказать, где произошёл несчастный случай?",
+    "note": "В контексте «geschitt ass» означает «произошёл»."
+   },
+   {
+    "lb": "Ech si virun der Gare mam Vëlo gefall.",
+    "ru": "Я упала с велосипеда перед вокзалом.",
+    "note": "В контексте «mam Vëlo gefall» означает «упала с велосипеда»."
+   },
+   {
+    "lb": "Wësst Dir, ob een den Accident gesinn huet?",
+    "ru": "Вы знаете, видел ли кто-нибудь происшествие?",
+    "note": "В контексте «ob» означает «ли»."
+   },
+   {
+    "lb": "Jo, eng Fra, déi op de Bus gewaart huet, huet mir gehollef.",
+    "ru": "Да, мне помогла женщина, которая ждала автобус.",
+    "note": "В контексте «gehollef» означает «помогла»."
+   },
+   {
+    "lb": "Wësst Dir, wou de Mann gefall ass?",
+    "ru": "Вы знаете, где упал мужчина?",
+    "note": "Здесь используется «wou». Сравните с «ob» в соседнем примере.",
+    "gap": "wou",
+    "prompt": "Wësst Dir, ___ de Mann gefall ass?"
+   },
+   {
+    "lb": "Kënnt Dir mir soen, ob hien eleng war?",
+    "ru": "Можете сказать, был ли он один?",
+    "note": "Здесь используется «ob». Сравните с «wéini» в соседнем примере.",
+    "gap": "ob",
+    "prompt": "Kënnt Dir mir soen, ___ hien eleng war?"
+   },
+   {
+    "lb": "Ech weess net, wéini dat geschitt ass.",
+    "ru": "Я не знаю, когда это произошло.",
+    "note": "Здесь используется «wéini». Сравните с «wou» в соседнем примере.",
+    "gap": "wéini",
+    "prompt": "Ech weess net, ___ dat geschitt ass."
+   },
+   {
+    "lb": "Ech hunn op der anerer Säit gewaart.",
+    "ru": "Я ждала на другой стороне.",
+    "note": "Если в прямом вопросе есть wou или wéini, оно сохраняется. Вопрос без вопросительного слова вводится через ob. Спрягаемый глагол ставим в конец придаточного."
+   }
+  ],
+  "focus": "kënnen:7,hunn:3",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Wësst Dir, ob een den Accident gesinn huet?",
+  "gloss": "Вы знаете, видел ли кто-нибудь происшествие?",
+  "options": [
+   "Jo, eng Fra, déi op de Bus gewaart huet, huet mir gehollef.",
+   "Ech si virun der Gare mam Vëlo gefall.",
+   "Ech hunn op der anerer Säit gewaart."
+  ],
+  "evidence": 3,
+  "inllTrack": 66,
+  "listenFor": "Запишите два косвенных вопроса. Восстановите прямой вопрос для каждого.",
+  "textbook": [
+   {
+    "title": "E klengen Accident",
+    "prompt": "Запишите два косвенных вопроса. Восстановите прямой вопрос для каждого.",
+    "instruction": "Запишите два косвенных вопроса. Восстановите прямой вопрос для каждого.",
+    "page": 55,
+    "exercise": 15,
+    "first": 66,
+    "last": 66,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-manuel-lux_vol-b1_2021_k3.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/B1_AUDIO_66.mp3",
+    "source": "https://sdl.inll.lu/book-b1-2020-2021/kapitel-3/"
+   }
+  ]
+ },
+ {
+  "id": "b1-11",
+  "chapter": 3,
+  "title": "Beruff a Gesondheet",
+  "subtitle": "Рабочая среда и здоровье",
+  "pages": "56–59",
+  "scene": "Beruff a Gesondheet",
+  "topic": "Passiv · gëtt / gouf / goufen",
+  "rule": "В пассиве форма ginn передаёт время и число. В настоящем это gëtt или ginn, в прошлом — gouf или goufen. Причастие называет действие.",
+  "task": "Опишите проблему на работе, что изменили и как это повлияло на вас.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Firwat goufen d’Fënsteren am Büro ersat?",
+    "ru": "Почему в офисе заменили окна?",
+    "note": "В контексте «ersat» означает «заменены»."
+   },
+   {
+    "lb": "Et war esou haart, datt mir eis kaum konzentréiere konnten.",
+    "ru": "Было так шумно, что мы едва могли сосредоточиться.",
+    "note": "В контексте «kaum» означает «едва»."
+   },
+   {
+    "lb": "Huet sech zënterhier eppes geännert?",
+    "ru": "С тех пор что-нибудь изменилось?",
+    "note": "В контексте «zënterhier» означает «с тех пор»."
+   },
+   {
+    "lb": "Jo, mir ginn elo vill manner vum Kaméidi gestéiert.",
+    "ru": "Да, теперь шум мешает нам гораздо меньше.",
+    "note": "В контексте «Kaméidi» означает «шум»."
+   },
+   {
+    "lb": "D’Fënster gëtt haut ersat.",
+    "ru": "Окно заменяют сегодня.",
+    "note": "Здесь используется «gëtt». Сравните с «gouf» в соседнем примере.",
+    "gap": "gëtt",
+    "prompt": "D’Fënster ___ haut ersat."
+   },
+   {
+    "lb": "D’Fënster gouf gëschter ersat.",
+    "ru": "Окно заменили вчера.",
+    "note": "Здесь используется «gouf». Сравните с «goufen» в соседнем примере.",
+    "gap": "gouf",
+    "prompt": "D’Fënster ___ gëschter ersat."
+   },
+   {
+    "lb": "D’Fënstere goufen am Mee ersat.",
+    "ru": "Окна заменили в мае.",
+    "note": "Здесь используется «goufen». Сравните с «gëtt» в соседнем примере.",
+    "gap": "goufen",
+    "prompt": "D’Fënstere ___ am Mee ersat."
+   },
+   {
+    "lb": "Elo kënne mir eis besser konzentréieren.",
+    "ru": "Теперь мы можем лучше сосредоточиться.",
+    "note": "В пассиве форма ginn передаёт время и число. В настоящем это gëtt или ginn, в прошлом — gouf или goufen. Причастие называет действие."
+   }
+  ],
+  "focus": "sinn:3,hunn:3",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Huet sech zënterhier eppes geännert?",
+  "gloss": "С тех пор что-нибудь изменилось?",
+  "options": [
+   "Jo, mir ginn elo vill manner vum Kaméidi gestéiert.",
+   "Et war esou haart, datt mir eis kaum konzentréiere konnten.",
+   "Elo kënne mir eis besser konzentréieren."
+  ],
+  "evidence": 3,
+  "inllTrack": 67,
+  "listenFor": "Где женщина работала до больницы? Что ей больше нравится сейчас?",
+  "textbook": [
+   {
+    "title": "Beruff a Gesondheet",
+    "prompt": "Где женщина работала до больницы? Что ей больше нравится сейчас?",
+    "instruction": "Где женщина работала до больницы? Что ей больше нравится сейчас?",
+    "page": 56,
+    "exercise": 1,
+    "first": 67,
+    "last": 67,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-manuel-lux_vol-b1_2021_k3.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/B1_AUDIO_67.mp3",
+    "source": "https://sdl.inll.lu/book-b1-2020-2021/kapitel-3/"
+   }
+  ]
+ },
+ {
+  "id": "b1-12",
+  "chapter": 3,
+  "title": "Kuerz Noriichten",
+  "subtitle": "Краткий пересказ новости",
+  "pages": "60–63",
+  "scene": "Kuerz Noriichten",
+  "topic": "Wéinst · mee · dowéinst",
+  "rule": "Wéinst перед существительным называет причину. Dowéinst начинает сообщение о следствии, за ним сразу идёт спрягаемый глагол. Mee вводит противопоставление.",
+  "task": "Передайте новость о сбое на транспорте. Укажите причину, принятые меры и последствия.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Wat ass de Moien op der Gare geschitt?",
+    "ru": "Что произошло утром на вокзале?",
+    "note": "В контексте «de Moien» означает «сегодня утром»."
+   },
+   {
+    "lb": "Wéinst engem technesche Problem sinn e puer Zich ausgefall.",
+    "ru": "Из-за технической неполадки отменили несколько поездов.",
+    "note": "В контексте «ausgefall» означает «отменены»."
+   },
+   {
+    "lb": "Wéi sinn d’Leit dann op d’Aarbecht komm?",
+    "ru": "Как же люди добрались до работы?",
+    "note": "В контексте «op d’Aarbecht» означает «на работу»."
+   },
+   {
+    "lb": "Et goufe Busser agesat, mee vill Leit sinn ze spéit ukomm.",
+    "ru": "Пустили автобусы, но многие опоздали.",
+    "note": "В контексте «agesat» означает «задействованы»."
+   },
+   {
+    "lb": "Wéinst dem Reen ass de Match ausgefall.",
+    "ru": "Из-за дождя матч отменили.",
+    "note": "Здесь используется «Wéinst». Сравните с «Dowéinst» в соседнем примере.",
+    "gap": "Wéinst",
+    "prompt": "___ dem Reen ass de Match ausgefall."
+   },
+   {
+    "lb": "Et huet gereent. Dowéinst ass de Match ausgefall.",
+    "ru": "Шёл дождь. Поэтому матч отменили.",
+    "note": "Здесь используется «Dowéinst». Сравните с «mee» в соседнем примере.",
+    "gap": "Dowéinst",
+    "prompt": "Et huet gereent. ___ ass de Match ausgefall."
+   },
+   {
+    "lb": "Et gouf e Bus, mee e war voll.",
+    "ru": "Был автобус, но он был полон.",
+    "note": "Здесь используется «mee». Сравните с «Wéinst» в соседнем примере.",
+    "gap": "mee",
+    "prompt": "Et gouf e Bus, ___ e war voll."
+   },
+   {
+    "lb": "Vill Leit hu misse waarden.",
+    "ru": "Многим пришлось ждать.",
+    "note": "Wéinst перед существительным называет причину. Dowéinst начинает сообщение о следствии, за ним сразу идёт спрягаемый глагол. Mee вводит противопоставление."
+   }
+  ],
+  "focus": "sinn:36,kommen:6",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Wéi sinn d’Leit dann op d’Aarbecht komm?",
+  "gloss": "Как же люди добрались до работы?",
+  "options": [
+   "Et goufe Busser agesat, mee vill Leit sinn ze spéit ukomm.",
+   "Wéinst engem technesche Problem sinn e puer Zich ausgefall.",
+   "Vill Leit hu misse waarden."
+  ],
+  "evidence": 3,
+  "inllTrack": 76,
+  "listenFor": "Запишите место, событие и последствие первой новости. Перескажите её двумя фразами.",
+  "textbook": [
+   {
+    "title": "Kuerz Noriichten",
+    "prompt": "Запишите место, событие и последствие первой новости. Перескажите её двумя фразами.",
+    "instruction": "Запишите место, событие и последствие первой новости. Перескажите её двумя фразами.",
+    "page": 60,
+    "exercise": 3,
+    "first": 76,
+    "last": 76,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-manuel-lux_vol-b1_2021_k3.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/B1_AUDIO_76.mp3",
+    "source": "https://sdl.inll.lu/book-b1-2020-2021/kapitel-3/"
+   }
+  ]
+ },
+ {
+  "id": "b1-13",
+  "chapter": 4,
+  "title": "Meng Aarbechtszäiten",
+  "subtitle": "Работа и распорядок дня",
+  "pages": "64–65",
+  "scene": "Meng Aarbechtszäiten",
+  "topic": "Fir … ze · anzedeelen",
+  "rule": "Fir … ze выражает цель при одном и том же действующем лице. У отделяемого глагола andeelen частица ze встаёт между приставкой an и основой deelen.",
+  "task": "Объясните, когда вы предпочитаете работать и зачем вам гибкий график. Приведите пример.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Schaffs du léiwer moies oder owes?",
+    "ru": "Ты предпочитаешь работать утром или вечером?",
+    "note": "В контексте «léiwer» означает «предпочтительно»."
+   },
+   {
+    "lb": "Ech fänke léiwer fréi un, fir nomëttes Zäit fir meng Kanner ze hunn.",
+    "ru": "Я предпочитаю начинать рано, чтобы после обеда оставалось время на детей.",
+    "note": "В контексте «fir … ze hunn» означает «чтобы иметь»."
+   },
+   {
+    "lb": "Ass et einfach, dat mat denger Aarbecht ze verbannen?",
+    "ru": "Легко ли это совмещать с работой?",
+    "note": "В контексте «ze verbannen» означает «совмещать»."
+   },
+   {
+    "lb": "Jo, ech hunn d’Méiglechkeet, meng Zäit selwer anzedeelen.",
+    "ru": "Да, у меня есть возможность самой распределять своё время.",
+    "note": "В контексте «anzedeelen» означает «распределять»."
+   },
+   {
+    "lb": "Ech schaffen doheem, fir Zäit ze spueren.",
+    "ru": "Я работаю дома, чтобы экономить время.",
+    "note": "Здесь используется «fir». Сравните с «ze» в соседнем примере.",
+    "gap": "fir",
+    "prompt": "Ech schaffen doheem, ___ Zäit ze spueren."
+   },
+   {
+    "lb": "Ech probéieren, méi fréi ze kommen.",
+    "ru": "Я стараюсь приходить раньше.",
+    "note": "Здесь используется «ze». Сравните с «anzedeelen» в соседнем примере.",
+    "gap": "ze",
+    "prompt": "Ech probéieren, méi fréi ___ kommen."
+   },
+   {
+    "lb": "Ech léieren, meng Zäit besser anzedeelen.",
+    "ru": "Я учусь лучше распределять время.",
+    "note": "Здесь используется «anzedeelen». Сравните с «fir» в соседнем примере.",
+    "gap": "anzedeelen",
+    "prompt": "Ech léieren, meng Zäit besser ___."
+   },
+   {
+    "lb": "Esou hunn ech owes Zäit fir mech.",
+    "ru": "Так вечером у меня есть время для себя.",
+    "note": "Fir … ze выражает цель при одном и том же действующем лице. У отделяемого глагола andeelen частица ze встаёт между приставкой an и основой deelen."
+   }
+  ],
+  "focus": "schaffen:12,hunn:1",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Ass et einfach, dat mat denger Aarbecht ze verbannen?",
+  "gloss": "Легко ли это совмещать с работой?",
+  "options": [
+   "Jo, ech hunn d’Méiglechkeet, meng Zäit selwer anzedeelen.",
+   "Ech fänke léiwer fréi un, fir nomëttes Zäit fir meng Kanner ze hunn.",
+   "Esou hunn ech owes Zäit fir mech."
+  ],
+  "evidence": 3,
+  "inllTrack": 80,
+  "listenFor": "В каком порядке вы услышали описания разных сфер работы? Запишите ключевые слова.",
+  "textbook": [
+   {
+    "title": "Meng Aarbechtszäiten",
+    "prompt": "В каком порядке вы услышали описания разных сфер работы? Запишите ключевые слова.",
+    "instruction": "В каком порядке вы услышали описания разных сфер работы? Запишите ключевые слова.",
+    "page": 65,
+    "exercise": 2,
+    "first": 80,
+    "last": 80,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-manuel-lux_vol-b1_k4_1.0.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/B1_AUDIO_80.mp3",
+    "source": "https://sdl.inll.lu/book-b1-2020-2021/kapitel-4/"
+   }
+  ]
+ },
+ {
+  "id": "b1-14",
+  "chapter": 4,
+  "title": "Op der Aarbecht",
+  "subtitle": "Преимущества и недостатки работы",
+  "pages": "66–67",
+  "scene": "Op der Aarbecht",
+  "topic": "Adjektiver · kleng / klenger",
+  "rule": "Перед существительным окончание прилагательного зависит от рода, числа и падежа. Сравните женский род в eng kleng Ekipp и в дательном падеже an enger klenger Ekipp.",
+  "task": "Расскажите о своей команде. Сопоставьте атмосферу на работе и время, которое занимает дорога.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Wat gefält dir un denger neier Aarbecht?",
+    "ru": "Что тебе нравится в новой работе?",
+    "note": "В контексте «un denger neier Aarbecht» означает «в твоей новой работе»."
+   },
+   {
+    "lb": "Ech schaffen an enger klenger Ekipp, an d’Stëmmung ass gutt.",
+    "ru": "Я работаю в небольшой команде, и атмосфера хорошая.",
+    "note": "В контексте «d’Stëmmung» означает «атмосфера»."
+   },
+   {
+    "lb": "Gëtt et och eppes, wat dir net esou gutt gefält?",
+    "ru": "Есть и что-то, что тебе не очень нравится?",
+    "note": "В контексте «net esou gutt» означает «не так сильно»."
+   },
+   {
+    "lb": "Jo, de laange Wee op d’Aarbecht kascht mech vill Zäit.",
+    "ru": "Да, долгая дорога на работу отнимает у меня много времени.",
+    "note": "В контексте «de laange Wee» означает «долгая дорога»."
+   },
+   {
+    "lb": "Mir sinn eng kleng Ekipp.",
+    "ru": "Мы небольшая команда.",
+    "note": "Здесь используется «kleng». Сравните с «klenger» в соседнем примере.",
+    "gap": "kleng",
+    "prompt": "Mir sinn eng ___ Ekipp."
+   },
+   {
+    "lb": "Ech schaffen an enger klenger Ekipp.",
+    "ru": "Я работаю в небольшой команде.",
+    "note": "Здесь используется «klenger». Сравните с «klenge» в соседнем примере.",
+    "gap": "klenger",
+    "prompt": "Ech schaffen an enger ___ Ekipp."
+   },
+   {
+    "lb": "Ech schaffen an engem klenge Büro.",
+    "ru": "Я работаю в небольшом офисе.",
+    "note": "Здесь используется «klenge». Сравните с «kleng» в соседнем примере.",
+    "gap": "klenge",
+    "prompt": "Ech schaffen an engem ___ Büro."
+   },
+   {
+    "lb": "Fir mech ass d’Stëmmung am wichtegsten.",
+    "ru": "Для меня важнее всего атмосфера.",
+    "note": "Перед существительным окончание прилагательного зависит от рода, числа и падежа. Сравните женский род в eng kleng Ekipp и в дательном падеже an enger klenger Ekipp."
+   }
+  ],
+  "focus": "schaffen:1,sinn:3",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Gëtt et och eppes, wat dir net esou gutt gefält?",
+  "gloss": "Есть и что-то, что тебе не очень нравится?",
+  "options": [
+   "Jo, de laange Wee op d’Aarbecht kascht mech vill Zäit.",
+   "Ech schaffen an enger klenger Ekipp, an d’Stëmmung ass gutt.",
+   "Fir mech ass d’Stëmmung am wichtegsten."
+  ],
+  "evidence": 3,
+  "inllTrack": 87,
+  "listenFor": "Сравните условия работы двух людей. Запишите хотя бы два различия.",
+  "textbook": [
+   {
+    "title": "Op der Aarbecht",
+    "prompt": "Сравните условия работы двух людей. Запишите хотя бы два различия.",
+    "instruction": "Сравните условия работы двух людей. Запишите хотя бы два различия.",
+    "page": 66,
+    "exercise": 3,
+    "first": 87,
+    "last": 87,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-manuel-lux_vol-b1_k4_1.0.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/B1_AUDIO_87.mp3",
+    "source": "https://sdl.inll.lu/book-b1-2020-2021/kapitel-4/"
+   }
+  ]
+ },
+ {
+  "id": "b1-15",
+  "chapter": 4,
+  "title": "Pläng a Projeten",
+  "subtitle": "Обучение и профессиональные планы",
+  "pages": "68–70",
+  "scene": "Pläng a Projeten",
+  "topic": "Relativsätz · deen / déi / an deem",
+  "rule": "Относительное местоимение связывает существительное с его описанием. Для e Cours в роли подлежащего используем deen, для eng Formatioun — déi. После an со значением места здесь нужно deem.",
+  "task": "Расскажите о курсе, который хотите пройти. Объясните, какой навык он даст и где вы его примените.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Wat hues du fir dat nächst Joer geplangt?",
+    "ru": "Что ты запланировала на следующий год?",
+    "note": "В контексте «geplangt» означает «запланировала»."
+   },
+   {
+    "lb": "Ech wëll eng Formatioun maachen, déi mir bei der Aarbecht hëlleft.",
+    "ru": "Я хочу пройти обучение, которое поможет мне в работе.",
+    "note": "В контексте «eng Formatioun» означает «обучение»."
+   },
+   {
+    "lb": "Hues du schonn e Cours fonnt, deen dech interesséiert?",
+    "ru": "Ты уже нашла курс, который тебя интересует?",
+    "note": "В контексте «deen dech interesséiert» означает «который тебя интересует»."
+   },
+   {
+    "lb": "Jo, et ass e Cours, an deem mir léieren, e Projet ze leeden.",
+    "ru": "Да, это курс, на котором мы учимся руководить проектом.",
+    "note": "В контексте «e Projet ze leeden» означает «руководить проектом»."
+   },
+   {
+    "lb": "Ech sichen e Cours, deen owes ufänkt.",
+    "ru": "Я ищу курс, который начинается вечером.",
+    "note": "Здесь используется «deen». Сравните с «déi» в соседнем примере.",
+    "gap": "deen",
+    "prompt": "Ech sichen e Cours, ___ owes ufänkt."
+   },
+   {
+    "lb": "Dat ass eng Formatioun, déi mir hëlleft.",
+    "ru": "Это обучение, которое мне помогает.",
+    "note": "Здесь используется «déi». Сравните с «deem» в соседнем примере.",
+    "gap": "déi",
+    "prompt": "Dat ass eng Formatioun, ___ mir hëlleft."
+   },
+   {
+    "lb": "Dat ass de Cours, an deem mir üben.",
+    "ru": "Это курс, на котором мы практикуемся.",
+    "note": "Здесь используется «deem». Сравните с «deen» в соседнем примере.",
+    "gap": "deem",
+    "prompt": "Dat ass de Cours, an ___ mir üben."
+   },
+   {
+    "lb": "Duerno wëll ech eng Ekipp leeden.",
+    "ru": "Затем я хочу руководить командой.",
+    "note": "Относительное местоимение связывает существительное с его описанием. Для e Cours в роли подлежащего используем deen, для eng Formatioun — déi. После an со значением места здесь нужно deem."
+   }
+  ],
+  "focus": "ufänken:3",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Hues du schonn e Cours fonnt, deen dech interesséiert?",
+  "gloss": "Ты уже нашла курс, который тебя интересует?",
+  "options": [
+   "Jo, et ass e Cours, an deem mir léieren, e Projet ze leeden.",
+   "Ech wëll eng Formatioun maachen, déi mir bei der Aarbecht hëlleft.",
+   "Duerno wëll ech eng Ekipp leeden."
+  ],
+  "evidence": 3,
+  "inllTrack": 92,
+  "listenFor": "Что необычного в карьере господина Крелля? Отметьте два этапа.",
+  "textbook": [
+   {
+    "title": "Pläng a Projeten",
+    "prompt": "Что необычного в карьере господина Крелля? Отметьте два этапа.",
+    "instruction": "Что необычного в карьере господина Крелля? Отметьте два этапа.",
+    "page": 70,
+    "exercise": 6,
+    "first": 92,
+    "last": 92,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-manuel-lux_vol-b1_k4_1.0.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/B1_AUDIO_92.mp3",
+    "source": "https://sdl.inll.lu/book-b1-2020-2021/kapitel-4/"
+   }
+  ]
+ },
+ {
+  "id": "b1-16",
+  "chapter": 4,
+  "title": "E Virstellungsgespréich",
+  "subtitle": "Собеседование и сильные стороны",
+  "pages": "71–79",
+  "scene": "E Virstellungsgespréich",
+  "topic": "Superlativ · am léifsten / am meeschten",
+  "rule": "Am léifsten выражает предпочтение, am meeschten — наибольшую степень или количество, am beschten — наилучший результат. Перед m или g конечное n в этих формах опускается.",
+  "task": "Назовите сильную сторону и подтвердите её конкретным примером из опыта. Объясните, чем это поможет в новой работе.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Firwat hutt Dir Iech fir dës Plaz gemellt?",
+    "ru": "Почему Вы откликнулись на эту вакансию?",
+    "note": "В контексте «Iech … gemellt» означает «откликнулись»."
+   },
+   {
+    "lb": "Ech schaffen am léifste mat Leit a schwätze véier Sproochen.",
+    "ru": "Больше всего я люблю работать с людьми и говорю на четырёх языках.",
+    "note": "В контексте «am léifste mat Leit» означает «предпочитаю с людьми»."
+   },
+   {
+    "lb": "Wéi eng Erfarung huet Iech am meeschte gehollef?",
+    "ru": "Какой опыт помог Вам больше всего?",
+    "note": "В контексте «am meeschte gehollef» означает «помог больше всего»."
+   },
+   {
+    "lb": "Am Hotel hunn ech geléiert, och a schwierege Situatioune roueg ze bleiwen.",
+    "ru": "В гостинице я научилась сохранять спокойствие даже в трудных ситуациях.",
+    "note": "В контексте «roueg ze bleiwen» означает «сохранять спокойствие»."
+   },
+   {
+    "lb": "Wat maacht Dir am léifsten?",
+    "ru": "Что Вы любите делать больше всего?",
+    "note": "Здесь используется «léifsten». Сравните с «meeschte» в соседнем примере.",
+    "gap": "léifsten",
+    "prompt": "Wat maacht Dir am ___?"
+   },
+   {
+    "lb": "Wat huet Iech am meeschte gehollef?",
+    "ru": "Что помогло Вам больше всего?",
+    "note": "Здесь используется «meeschte». Сравните с «beschten» в соседнем примере.",
+    "gap": "meeschte",
+    "prompt": "Wat huet Iech am ___ gehollef?"
+   },
+   {
+    "lb": "Ech schaffen am beschten, wann et roueg ass.",
+    "ru": "Я лучше всего работаю, когда тихо.",
+    "note": "Здесь используется «beschten». Сравните с «léifsten» в соседнем примере.",
+    "gap": "beschten",
+    "prompt": "Ech schaffen am ___, wann et roueg ass."
+   },
+   {
+    "lb": "Ech hunn am Hotel vill geléiert.",
+    "ru": "Я многому научилась в гостинице.",
+    "note": "Am léifsten выражает предпочтение, am meeschten — наибольшую степень или количество, am beschten — наилучший результат. Перед m или g конечное n в этих формах опускается."
+   }
+  ],
+  "focus": "hunn:17,schaffen:1",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Wéi eng Erfarung huet Iech am meeschte gehollef?",
+  "gloss": "Какой опыт помог Вам больше всего?",
+  "options": [
+   "Am Hotel hunn ech geléiert, och a schwierege Situatioune roueg ze bleiwen.",
+   "Ech schaffen am léifste mat Leit a schwätze véier Sproochen.",
+   "Ech hunn am Hotel vill geléiert."
+  ],
+  "evidence": 3,
+  "inllTrack": 96,
+  "listenFor": "Запишите два вопроса кандидату и подготовьте свои ответы.",
+  "textbook": [
+   {
+    "title": "E Virstellungsgespréich",
+    "prompt": "Запишите два вопроса кандидату и подготовьте свои ответы.",
+    "instruction": "Запишите два вопроса кандидату и подготовьте свои ответы.",
+    "page": 74,
+    "exercise": 10,
+    "first": 96,
+    "last": 96,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-manuel-lux_vol-b1_k4_1.0.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/B1_AUDIO_96.mp3",
+    "source": "https://sdl.inll.lu/book-b1-2020-2021/kapitel-4/"
+   }
+  ]
+ },
+ {
+  "id": "b1-17",
+  "chapter": 5,
+  "title": "Wunnen a Mobilitéit",
+  "subtitle": "Жильё и дорога до работы",
+  "pages": "92–93",
+  "scene": "Wunnen a Mobilitéit",
+  "topic": "Conditionnel · géif / kéint / bräicht",
+  "rule": "Géif с инфинитивом описывает воображаемое действие. Kéint выражает возможность, а bräicht с дополнением показывает, что понадобилось бы.",
+  "task": "Опишите, где вы хотели бы жить. Объясните, как изменились бы ваши ежедневные поездки.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Wou géifs du wunnen, wann s du d’Wiel häss?",
+    "ru": "Где бы ты жила, если бы у тебя был выбор?",
+    "note": "В контексте «d’Wiel» означает «выбор»."
+   },
+   {
+    "lb": "Ech géif gär an der Géigend vun enger Gare wunnen.",
+    "ru": "Я бы хотела жить недалеко от вокзала.",
+    "note": "В контексте «an der Géigend» означает «поблизости»."
+   },
+   {
+    "lb": "Firwat ass dat esou wichteg fir dech?",
+    "ru": "Почему это для тебя так важно?",
+    "note": "В контексте «wichteg fir dech» означает «важно для тебя»."
+   },
+   {
+    "lb": "Da kéint ech den Zuch huelen a bräicht keen Auto méi.",
+    "ru": "Тогда я могла бы ездить на поезде и машина мне больше не понадобилась бы.",
+    "note": "В контексте «keen Auto méi» означает «машина больше не нужна»."
+   },
+   {
+    "lb": "Ech géif gär méi no bei der Gare wunnen.",
+    "ru": "Я хотела бы жить ближе к вокзалу.",
+    "note": "Здесь используется «géif». Сравните с «kéint» в соседнем примере.",
+    "gap": "géif",
+    "prompt": "Ech ___ gär méi no bei der Gare wunnen."
+   },
+   {
+    "lb": "Da kéint ech zu Fouss goen.",
+    "ru": "Тогда я могла бы ходить пешком.",
+    "note": "Здесь используется «kéint». Сравните с «bräicht» в соседнем примере.",
+    "gap": "kéint",
+    "prompt": "Da ___ ech zu Fouss goen."
+   },
+   {
+    "lb": "Ech bräicht kee Vëlo méi.",
+    "ru": "Мне больше не понадобился бы велосипед.",
+    "note": "Здесь используется «bräicht». Сравните с «géif» в соседнем примере.",
+    "gap": "bräicht",
+    "prompt": "Ech ___ kee Vëlo méi."
+   },
+   {
+    "lb": "Dat géif mir vill Zäit spueren.",
+    "ru": "Это сэкономило бы мне много времени.",
+    "note": "Géif с инфинитивом описывает воображаемое действие. Kéint выражает возможность, а bräicht с дополнением показывает, что понадобилось бы."
+   }
+  ],
+  "focus": "huelen:1,wunnen:1",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Firwat ass dat esou wichteg fir dech?",
+  "gloss": "Почему это для тебя так важно?",
+  "options": [
+   "Da kéint ech den Zuch huelen a bräicht keen Auto méi.",
+   "Ech géif gär an der Géigend vun enger Gare wunnen.",
+   "Dat géif mir vill Zäit spueren."
+  ],
+  "evidence": 3,
+  "inllTrack": 124,
+  "listenFor": "Назовите две особенности района. Как передвигаются его жители?",
+  "textbook": [
+   {
+    "title": "Wunnen a Mobilitéit",
+    "prompt": "Назовите две особенности района. Как передвигаются его жители?",
+    "instruction": "Назовите две особенности района. Как передвигаются его жители?",
+    "page": 93,
+    "exercise": 1,
+    "first": 124,
+    "last": 124,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-manuel-lux_vol-b1_k5_1.0.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/B1_AUDIO_124.mp3",
+    "source": "https://sdl.inll.lu/book-b1-2020-2021/kapitel-5/"
+   }
+  ]
+ },
+ {
+  "id": "b1-18",
+  "chapter": 5,
+  "title": "Wunnformen",
+  "subtitle": "Отдельное или совместное жильё",
+  "pages": "94–97",
+  "scene": "Wunnformen",
+  "topic": "Engersäits … anerersäits · wann",
+  "rule": "Engersäits и anerersäits связывают два противоположных аргумента. Сразу после каждого стоит спрягаемый глагол. В условии с wann тот же глагол уходит в конец.",
+  "task": "Сравните жизнь в одиночку и с соседями. Назовите условие, при котором вы согласились бы жить вместе.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Kéints du dir virstellen, mat anere Leit zesummenzeliewen?",
+    "ru": "Можешь представить себе жизнь вместе с другими людьми?",
+    "note": "В контексте «dir virstellen» означает «представить себе»."
+   },
+   {
+    "lb": "Engersäits wier de Loyer méi niddreg, anerersäits hätt ech manner Rou.",
+    "ru": "С одной стороны, аренда была бы дешевле, с другой — у меня было бы меньше покоя.",
+    "note": "В контексте «manner Rou» означает «меньше покоя»."
+   },
+   {
+    "lb": "Ënner wéi enger Bedéngung géifs du et probéieren?",
+    "ru": "При каком условии ты бы попробовала?",
+    "note": "В контексте «Ënner wéi enger Bedéngung» означает «при каком условии»."
+   },
+   {
+    "lb": "Wann ech en eegent Zëmmer hätt, géif ech et probéieren.",
+    "ru": "Если бы у меня была отдельная комната, я бы попробовала.",
+    "note": "В контексте «en eegent Zëmmer» означает «своя комната»."
+   },
+   {
+    "lb": "Engersäits wier et méi bëlleg.",
+    "ru": "С одной стороны, это было бы дешевле.",
+    "note": "Здесь используется «Engersäits». Сравните с «Anerersäits» в соседнем примере.",
+    "gap": "Engersäits",
+    "prompt": "___ wier et méi bëlleg."
+   },
+   {
+    "lb": "Anerersäits hätt ech manner Plaz.",
+    "ru": "С другой стороны, у меня было бы меньше места.",
+    "note": "Здесь используется «Anerersäits». Сравните с «Wann» в соседнем примере.",
+    "gap": "Anerersäits",
+    "prompt": "___ hätt ech manner Plaz."
+   },
+   {
+    "lb": "Wann ech eleng géif wunnen, hätt ech méi Rou.",
+    "ru": "Если бы я жила одна, у меня было бы больше покоя.",
+    "note": "Здесь используется «Wann». Сравните с «Engersäits» в соседнем примере.",
+    "gap": "Wann",
+    "prompt": "___ ech eleng géif wunnen, hätt ech méi Rou."
+   },
+   {
+    "lb": "Ech géif mech fir déi kleng Wunneng entscheeden.",
+    "ru": "Я выбрала бы маленькую квартиру.",
+    "note": "Engersäits и anerersäits связывают два противоположных аргумента. Сразу после каждого стоит спрягаемый глагол. В условии с wann тот же глагол уходит в конец."
+   }
+  ],
+  "focus": "wunnen:1,hunn:1",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Ënner wéi enger Bedéngung géifs du et probéieren?",
+  "gloss": "При каком условии ты бы попробовала?",
+  "options": [
+   "Wann ech en eegent Zëmmer hätt, géif ech et probéieren.",
+   "Engersäits wier de Loyer méi niddreg, anerersäits hätt ech manner Rou.",
+   "Ech géif mech fir déi kleng Wunneng entscheeden."
+  ],
+  "evidence": 3,
+  "inllTrack": 130,
+  "listenFor": "Выделите плюс и минус этого варианта проживания. Что для вас важнее?",
+  "textbook": [
+   {
+    "title": "Wunnformen",
+    "prompt": "Выделите плюс и минус этого варианта проживания. Что для вас важнее?",
+    "instruction": "Выделите плюс и минус этого варианта проживания. Что для вас важнее?",
+    "page": 95,
+    "exercise": 4,
+    "first": 130,
+    "last": 130,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-manuel-lux_vol-b1_k5_1.0.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/B1_AUDIO_130.mp3",
+    "source": "https://sdl.inll.lu/book-b1-2020-2021/kapitel-5/"
+   }
+  ]
+ },
+ {
+  "id": "b1-19",
+  "chapter": 5,
+  "title": "Wunnen als Locataire",
+  "subtitle": "Разговор с владельцем квартиры",
+  "pages": "98–99",
+  "scene": "Wunnen als Locataire",
+  "topic": "Kéint Dir …? · Soll ech …?",
+  "rule": "Soll ech …? позволяет предложить помощь. Kéint Dir …? смягчает просьбу. Основное действие в обеих конструкциях выражено инфинитивом в конце.",
+  "task": "Опишите повреждение и скажите, как давно оно появилось. Вежливо попросите прислать мастера раньше.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Zënter wéini leeft Waasser duerch de Plafong?",
+    "ru": "С каких пор с потолка течёт вода?",
+    "note": "В контексте «duerch de Plafong» означает «сквозь потолок»."
+   },
+   {
+    "lb": "Zënter gëschter, an elo ass och d’Mauer naass.",
+    "ru": "Со вчерашнего дня, а теперь и стена мокрая.",
+    "note": "В контексте «naass» означает «мокрая»."
+   },
+   {
+    "lb": "Soll ech Iech muer en Handwierker schécken?",
+    "ru": "Прислать Вам завтра мастера?",
+    "note": "В контексте «en Handwierker» означает «мастер»."
+   },
+   {
+    "lb": "Kéint Dir wannechgelift haut nach ee schécken? Et gëtt ëmmer méi schlëmm.",
+    "ru": "Не могли бы Вы прислать кого-нибудь ещё сегодня? Становится всё хуже.",
+    "note": "В контексте «ëmmer méi schlëmm» означает «всё хуже»."
+   },
+   {
+    "lb": "Soll ech Iech uruffen?",
+    "ru": "Мне Вам позвонить?",
+    "note": "Здесь используется «Soll». Сравните с «Kéint» в соседнем примере.",
+    "gap": "Soll",
+    "prompt": "___ ech Iech uruffen?"
+   },
+   {
+    "lb": "Kéint Dir haut nach kommen?",
+    "ru": "Не могли бы Вы прийти ещё сегодня?",
+    "note": "Здесь используется «Kéint». Сравните с «maachen» в соседнем примере.",
+    "gap": "Kéint",
+    "prompt": "___ Dir haut nach kommen?"
+   },
+   {
+    "lb": "Ech géif gär e Rendez-vous maachen.",
+    "ru": "Я хотела бы договориться о встрече.",
+    "note": "Здесь используется «maachen». Сравните с «Soll» в соседнем примере.",
+    "gap": "maachen",
+    "prompt": "Ech géif gär e Rendez-vous ___."
+   },
+   {
+    "lb": "De Problem gëtt all Dag méi schlëmm.",
+    "ru": "Проблема усугубляется с каждым днём.",
+    "note": "Soll ech …? позволяет предложить помощь. Kéint Dir …? смягчает просьбу. Основное действие в обеих конструкциях выражено инфинитивом в конце."
+   }
+  ],
+  "focus": "kënnen:7,sinn:3",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Soll ech Iech muer en Handwierker schécken?",
+  "gloss": "Прислать Вам завтра мастера?",
+  "options": [
+   "Kéint Dir wannechgelift haut nach ee schécken? Et gëtt ëmmer méi schlëmm.",
+   "Zënter gëschter, an elo ass och d’Mauer naass.",
+   "De Problem gëtt all Dag méi schlëmm."
+  ],
+  "evidence": 3,
+  "inllTrack": 138,
+  "listenFor": "По какой причине звонит жилец? Что обещает владелец квартиры?",
+  "textbook": [
+   {
+    "title": "Wunnen als Locataire",
+    "prompt": "По какой причине звонит жилец? Что обещает владелец квартиры?",
+    "instruction": "По какой причине звонит жилец? Что обещает владелец квартиры?",
+    "page": 98,
+    "exercise": 1,
+    "first": 138,
+    "last": 138,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-manuel-lux_vol-b1_k5_1.0.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/B1_AUDIO_138.mp3",
+    "source": "https://sdl.inll.lu/book-b1-2020-2021/kapitel-5/"
+   }
+  ]
+ },
+ {
+  "id": "b1-20",
+  "chapter": 5,
+  "title": "Eng Renovatioun",
+  "subtitle": "Ремонт и новая жизнь старых вещей",
+  "pages": "100–105",
+  "scene": "Eng Renovatioun",
+  "topic": "Passiv · muss … gemaach ginn",
+  "rule": "В прошлом пассив строится с gouf или goufen и причастием. Чтобы выразить необходимость, поставьте muss на вторую позицию, а причастие и ginn — в конец.",
+  "task": "Перечислите, что уже отремонтировали и что ещё предстоит. Предложите новое применение старой вещи.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Wat gouf schonn an der Kiche gemaach?",
+    "ru": "Что на кухне уже сделали?",
+    "note": "В контексте «schonn» означает «уже»."
+   },
+   {
+    "lb": "D’Mauere goufe gestrach, mee de Buedem muss nach ersat ginn.",
+    "ru": "Стены покрасили, но пол ещё нужно заменить.",
+    "note": "В контексте «gestrach» означает «покрасили»."
+   },
+   {
+    "lb": "A wat geschitt mat deem alen Dësch?",
+    "ru": "А что будет с тем старым столом?",
+    "note": "В контексте «mat deem alen Dësch» означает «с тем старым столом»."
+   },
+   {
+    "lb": "Dee gëtt net ewechgehäit. Mir maachen eng Bänk draus.",
+    "ru": "Его не выбросят. Мы сделаем из него скамейку.",
+    "note": "В контексте «draus» означает «из него»."
+   },
+   {
+    "lb": "D’Dier gouf gefléckt.",
+    "ru": "Дверь починили.",
+    "note": "Здесь используется «gouf». Сравните с «goufen» в соседнем примере.",
+    "gap": "gouf",
+    "prompt": "D’Dier ___ gefléckt."
+   },
+   {
+    "lb": "D’Fënstere goufen gebotzt.",
+    "ru": "Окна вымыли.",
+    "note": "Здесь используется «goufen». Сравните с «ginn» в соседнем примере.",
+    "gap": "goufen",
+    "prompt": "D’Fënstere ___ gebotzt."
+   },
+   {
+    "lb": "De Buedem muss gebotzt ginn.",
+    "ru": "Пол нужно вымыть.",
+    "note": "Здесь используется «ginn». Сравните с «gouf» в соседнем примере.",
+    "gap": "ginn",
+    "prompt": "De Buedem muss gebotzt ___."
+   },
+   {
+    "lb": "Aus dem ale Regal maache mir en Dësch.",
+    "ru": "Из старого стеллажа мы сделаем стол.",
+    "note": "В прошлом пассив строится с gouf или goufen и причастием. Чтобы выразить необходимость, поставьте muss на вторую позицию, а причастие и ginn — в конец."
+   }
+  ],
+  "focus": "maachen:4,sinn:3",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "A wat geschitt mat deem alen Dësch?",
+  "gloss": "А что будет с тем старым столом?",
+  "options": [
+   "Dee gëtt net ewechgehäit. Mir maachen eng Bänk draus.",
+   "D’Mauere goufe gestrach, mee de Buedem muss nach ersat ginn.",
+   "Aus dem ale Regal maache mir en Dësch."
+  ],
+  "evidence": 3,
+  "inllTrack": 140,
+  "listenFor": "Что изменилось на старой ферме? Отметьте одну сохранённую и одну обновлённую деталь.",
+  "textbook": [
+   {
+    "title": "Eng Renovatioun",
+    "prompt": "Что изменилось на старой ферме? Отметьте одну сохранённую и одну обновлённую деталь.",
+    "instruction": "Что изменилось на старой ферме? Отметьте одну сохранённую и одну обновлённую деталь.",
+    "page": 100,
+    "exercise": 2,
+    "first": 140,
+    "last": 140,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-manuel-lux_vol-b1_k5_1.0.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/B1_AUDIO_140.mp3",
+    "source": "https://sdl.inll.lu/book-b1-2020-2021/kapitel-5/"
+   }
+  ]
+ },
+ {
+  "id": "b1-21",
+  "chapter": 6,
+  "title": "An der Gemeng",
+  "subtitle": "Как передать чужие слова",
+  "pages": "106–107",
+  "scene": "An der Gemeng",
+  "topic": "Indirekt Ried · si sot … géif",
+  "rule": "Вводные слова si huet gesot или si sot называют источник. Затем можно передать сообщение без datt с формой géif и инфинитивом в конце. Так передают чужие слова, не подтверждая их от себя.",
+  "task": "Перескажите сообщение о школе и транспорте. Уточните, чьи это слова. Используйте косвенную речь.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Wat huet d’Buergermeeschtesch iwwer déi nei Schoul gesot?",
+    "ru": "Что мэр сказала о новой школе?",
+    "note": "В контексте «d’Buergermeeschtesch» означает «мэр города»."
+   },
+   {
+    "lb": "Si huet gesot, d’Schoul géif am September opgoen.",
+    "ru": "Она сказала, что школа откроется в сентябре.",
+    "note": "В контексте «opgoen» означает «открыться»."
+   },
+   {
+    "lb": "Huet si och eppes iwwer de Schoulbus gesot?",
+    "ru": "Она ещё что-нибудь сказала о школьном автобусе?",
+    "note": "В контексте «de Schoulbus» означает «школьный автобус»."
+   },
+   {
+    "lb": "Jo, si sot, et géif eng nei Linn ginn.",
+    "ru": "Да, она сказала, что появится новый маршрут.",
+    "note": "В контексте «eng nei Linn» означает «новый маршрут»."
+   },
+   {
+    "lb": "Si sot, de Bus géif méi dacks fueren.",
+    "ru": "Она сказала, что автобус будет ходить чаще.",
+    "note": "Здесь используется «sot». Сравните с «gesot» в соседнем примере.",
+    "gap": "sot",
+    "prompt": "Si ___, de Bus géif méi dacks fueren."
+   },
+   {
+    "lb": "Hien huet gesot, d’Schoul géif am Mee opgoen.",
+    "ru": "Он сказал, что школа откроется в мае.",
+    "note": "Здесь используется «gesot». Сравните с «géif» в соседнем примере.",
+    "gap": "gesot",
+    "prompt": "Hien huet ___, d’Schoul géif am Mee opgoen."
+   },
+   {
+    "lb": "Si sot, et géif méi Plaz ginn.",
+    "ru": "Она сказала, что места станет больше.",
+    "note": "Здесь используется «géif». Сравните с «sot» в соседнем примере.",
+    "gap": "géif",
+    "prompt": "Si sot, et ___ méi Plaz ginn."
+   },
+   {
+    "lb": "Ech war selwer net op der Versammlung.",
+    "ru": "Я сама не была на собрании.",
+    "note": "Вводные слова si huet gesot или si sot называют источник. Затем можно передать сообщение без datt с формой géif и инфинитивом в конце. Так передают чужие слова, не подтверждая их от себя."
+   }
+  ],
+  "focus": "hunn:3,goen:3",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Huet si och eppes iwwer de Schoulbus gesot?",
+  "gloss": "Она ещё что-нибудь сказала о школьном автобусе?",
+  "options": [
+   "Jo, si sot, et géif eng nei Linn ginn.",
+   "Si huet gesot, d’Schoul géif am September opgoen.",
+   "Ech war selwer net op der Versammlung."
+  ],
+  "evidence": 3,
+  "inllTrack": 147,
+  "listenFor": "Какое здание описывают? Назовите его назначение и один факт из его истории.",
+  "textbook": [
+   {
+    "title": "An der Gemeng",
+    "prompt": "Какое здание описывают? Назовите его назначение и один факт из его истории.",
+    "instruction": "Какое здание описывают? Назовите его назначение и один факт из его истории.",
+    "page": 106,
+    "exercise": 1,
+    "first": 147,
+    "last": 147,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2025/07/leisungen-manuel-lux_vol-b1_k6_1.0-v.2.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/B1_AUDIO_147.mp3",
+    "source": "https://sdl.inll.lu/book-b1-2020-2021/kapitel-6/"
+   }
+  ]
+ },
+ {
+  "id": "b1-22",
+  "chapter": 6,
+  "title": "Demokratie a Walen",
+  "subtitle": "Как объяснить свой выбор",
+  "pages": "108–114",
+  "scene": "Demokratie a Walen",
+  "topic": "Wäert leeën op · datt",
+  "rule": "В выражении Wäert op eppes leeën предмет оценки вводится через op. Если дальше идёт целое предложение, используйте dorop, datt … и поставьте глагол в конец.",
+  "task": "Назовите два источника информации и поясните, что для вас важно при сравнении предложений.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Wéi informéiers du dech virun de Walen?",
+    "ru": "Как ты собираешь информацию перед выборами?",
+    "note": "В контексте «virun de Walen» означает «перед выборами»."
+   },
+   {
+    "lb": "Ech liesen d’Programmer a vergläichen d’Propose vun de Parteien.",
+    "ru": "Я читаю программы и сравниваю предложения партий.",
+    "note": "В контексте «vergläichen» означает «сравниваю»."
+   },
+   {
+    "lb": "Op wat leets du besonnesch vill Wäert?",
+    "ru": "Чему ты придаёшь особое значение?",
+    "note": "В контексте «Wäert» означает «значение»."
+   },
+   {
+    "lb": "Fir mech ass et wichteg, datt d’Parteien hir Proposen och erklären.",
+    "ru": "Для меня важно, чтобы партии ещё и объясняли свои предложения.",
+    "note": "В контексте «hir Proposen» означает «свои предложения»."
+   },
+   {
+    "lb": "Ech leeë vill Wäert op kloer Informatiounen.",
+    "ru": "Я придаю большое значение понятной информации.",
+    "note": "Здесь используется «op». Сравните с «dorop» в соседнем примере.",
+    "gap": "op",
+    "prompt": "Ech leeë vill Wäert ___ kloer Informatiounen."
+   },
+   {
+    "lb": "Ech leeë Wäert dorop, datt d’Leit matbestëmmen.",
+    "ru": "Мне важно, чтобы люди участвовали в принятии решений.",
+    "note": "Здесь используется «dorop». Сравните с «datt» в соседнем примере.",
+    "gap": "dorop",
+    "prompt": "Ech leeë Wäert ___, datt d’Leit matbestëmmen."
+   },
+   {
+    "lb": "Et ass wichteg, datt jidderee matmécht.",
+    "ru": "Важно, чтобы все участвовали.",
+    "note": "Здесь используется «datt». Сравните с «op» в соседнем примере.",
+    "gap": "datt",
+    "prompt": "Et ass wichteg, ___ jidderee matmécht."
+   },
+   {
+    "lb": "Ech lauschteren och Interviewen.",
+    "ru": "Я также слушаю интервью.",
+    "note": "В выражении Wäert op eppes leeën предмет оценки вводится через op. Если дальше идёт целое предложение, используйте dorop, datt … и поставьте глагол в конец."
+   }
+  ],
+  "focus": "liesen:1,sinn:3",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Op wat leets du besonnesch vill Wäert?",
+  "gloss": "Чему ты придаёшь особое значение?",
+  "options": [
+   "Fir mech ass et wichteg, datt d’Parteien hir Proposen och erklären.",
+   "Ech liesen d’Programmer a vergläichen d’Propose vun de Parteien.",
+   "Ech lauschteren och Interviewen."
+  ],
+  "evidence": 3,
+  "inllTrack": 152,
+  "listenFor": "О каких выборах шла речь в репортаже? Запишите два выражения, связанные с голосованием.",
+  "textbook": [
+   {
+    "title": "Demokratie a Walen",
+    "prompt": "О каких выборах шла речь в репортаже? Запишите два выражения, связанные с голосованием.",
+    "instruction": "О каких выборах шла речь в репортаже? Запишите два выражения, связанные с голосованием.",
+    "page": 108,
+    "exercise": 2,
+    "first": 152,
+    "last": 152,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2025/07/leisungen-manuel-lux_vol-b1_k6_1.0-v.2.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/B1_AUDIO_152.mp3",
+    "source": "https://sdl.inll.lu/book-b1-2020-2021/kapitel-6/"
+   }
+  ]
+ },
+ {
+  "id": "b1-23",
+  "chapter": 6,
+  "title": "Fir oder géint?",
+  "subtitle": "Как вежливо возразить",
+  "pages": "115–117",
+  "scene": "Fir oder géint?",
+  "topic": "Dofir / dogéint · mee",
+  "rule": "Dofir выражает поддержку, dogéint — несогласие. После обоих слов можно уточнить позицию через придаточное с datt. Mee помогает добавить оговорку.",
+  "task": "Частично согласитесь с ограничением движения, назовите затруднение и предложите решение.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Bass du dofir, datt manner Autoen an den Zentrum fueren?",
+    "ru": "Ты за то, чтобы в центр въезжало меньше машин?",
+    "note": "В контексте «dofir» означает «за это»."
+   },
+   {
+    "lb": "Am Prinzip jo, mee net jidderee kann op den Auto verzichten.",
+    "ru": "В принципе да, но не все могут обходиться без машины.",
+    "note": "В контексте «op den Auto verzichten» означает «обойтись без машины»."
+   },
+   {
+    "lb": "Wat géifs du dann als Léisung proposéieren?",
+    "ru": "Что бы ты тогда предложила в качестве решения?",
+    "note": "В контексте «als Léisung» означает «в качестве решения»."
+   },
+   {
+    "lb": "Ech géif fir d’éischt dofir suergen, datt d’Busse méi dacks fueren.",
+    "ru": "Я бы для начала позаботилась о том, чтобы автобусы ходили чаще.",
+    "note": "В контексте «dofir suergen» означает «позаботиться об этом»."
+   },
+   {
+    "lb": "Ech sinn dofir, datt méi Busse fueren.",
+    "ru": "Я за то, чтобы ходило больше автобусов.",
+    "note": "Здесь используется «dofir». Сравните с «dogéint» в соседнем примере.",
+    "gap": "dofir",
+    "prompt": "Ech sinn ___, datt méi Busse fueren."
+   },
+   {
+    "lb": "Ech sinn dogéint, datt de Park zougemaach gëtt.",
+    "ru": "Я против того, чтобы парк закрывали.",
+    "note": "Здесь используется «dogéint». Сравните с «mee» в соседнем примере.",
+    "gap": "dogéint",
+    "prompt": "Ech sinn ___, datt de Park zougemaach gëtt."
+   },
+   {
+    "lb": "Ech verstinn dech, mee ech gesinn dat anescht.",
+    "ru": "Я тебя понимаю, но смотрю на это иначе.",
+    "note": "Здесь используется «mee». Сравните с «dofir» в соседнем примере.",
+    "gap": "mee",
+    "prompt": "Ech verstinn dech, ___ ech gesinn dat anescht."
+   },
+   {
+    "lb": "An deem Punkt ginn ech dir Recht.",
+    "ru": "В этом вопросе я с тобой согласна.",
+    "note": "Dofir выражает поддержку, dogéint — несогласие. После обоих слов можно уточнить позицию через придаточное с datt. Mee помогает добавить оговорку."
+   }
+  ],
+  "focus": "kënnen:3,fueren:6",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Wat géifs du dann als Léisung proposéieren?",
+  "gloss": "Что бы ты тогда предложила в качестве решения?",
+  "options": [
+   "Ech géif fir d’éischt dofir suergen, datt d’Busse méi dacks fueren.",
+   "Am Prinzip jo, mee net jidderee kann op den Auto verzichten.",
+   "An deem Punkt ginn ech dir Recht."
+  ],
+  "evidence": 3,
+  "inllTrack": 155,
+  "listenFor": "Уловите одну фразу согласия и одну фразу возражения. Повторите их с интонацией говорящих.",
+  "textbook": [
+   {
+    "title": "Fir oder géint?",
+    "prompt": "Уловите одну фразу согласия и одну фразу возражения. Повторите их с интонацией говорящих.",
+    "instruction": "Уловите одну фразу согласия и одну фразу возражения. Повторите их с интонацией говорящих.",
+    "page": 116,
+    "exercise": 3,
+    "first": 155,
+    "last": 155,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2025/07/leisungen-manuel-lux_vol-b1_k6_1.0-v.2.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/B1_AUDIO_155.mp3",
+    "source": "https://sdl.inll.lu/book-b1-2020-2021/kapitel-6/"
+   }
+  ]
+ },
+ {
+  "id": "b1-24",
+  "chapter": 6,
+  "title": "E Kompromëss",
+  "subtitle": "Найти компромисс",
+  "pages": "118–121",
+  "scene": "E Kompromëss",
+  "topic": "Wann … géif, hätt …",
+  "rule": "В воображаемой ситуации начинайте условие с wann. Поставьте géif в конец придаточного, а спрягаемый глагол следствия сразу после запятой. Для mir форма hätt становится hätten.",
+  "task": "Назовите две группы жителей и предложите одно улучшение, полезное обеим. Объясните результат условным предложением.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Wat géifs du änneren, wann s du an der Gemeng eppes ze soen häss?",
+    "ru": "Что бы ты изменила, если бы могла влиять на решения в коммуне?",
+    "note": "В контексте «eppes ze soen» означает «право влиять на решение»."
+   },
+   {
+    "lb": "Ech géif méi Plaz fir d’Kanner schafen, well et hei kaum Spillplaze gëtt.",
+    "ru": "Я бы выделила больше места для детей, потому что здесь почти нет детских площадок.",
+    "note": "В контексте «kaum Spillplazen» означает «почти нет площадок»."
+   },
+   {
+    "lb": "A wéi kéint een och un déi eeler Leit denken?",
+    "ru": "А как можно было бы учесть и интересы пожилых людей?",
+    "note": "В контексте «déi eeler Leit» означает «пожилые люди»."
+   },
+   {
+    "lb": "Wann ee Bänken nieft d'Spillplaz géif stellen, hätten alleguer eppes dovun.",
+    "ru": "Если бы рядом с площадкой поставили скамейки, всем было бы от этого хорошо.",
+    "note": "В контексте «eppes dovun» означает «польза от этого»."
+   },
+   {
+    "lb": "Wann ech Zäit hätt, géif ech mathëllefen.",
+    "ru": "Если бы у меня было время, я бы помогла.",
+    "note": "Здесь используется «Wann». Сравните с «hätten» в соседнем примере.",
+    "gap": "Wann",
+    "prompt": "___ ech Zäit hätt, géif ech mathëllefen."
+   },
+   {
+    "lb": "Wa mir e Park hätten, kéinte mir do spillen.",
+    "ru": "Если бы у нас был парк, мы могли бы там играть.",
+    "note": "Здесь используется «hätten». Сравните с «ginn» в соседнем примере.",
+    "gap": "hätten",
+    "prompt": "Wa mir e Park ___, kéinte mir do spillen."
+   },
+   {
+    "lb": "Wann et méi Bänke géif ginn, kéinte mir do sëtzen.",
+    "ru": "Если бы было больше скамеек, мы могли бы там сидеть.",
+    "note": "Здесь используется «ginn». Сравните с «Wann» в соседнем примере.",
+    "gap": "ginn",
+    "prompt": "Wann et méi Bänke géif ___, kéinte mir do sëtzen."
+   },
+   {
+    "lb": "Esou hätte mir alleguer eppes dovun.",
+    "ru": "Так мы все были бы в выигрыше.",
+    "note": "В воображаемой ситуации начинайте условие с wann. Поставьте géif в конец придаточного, а спрягаемый глагол следствия сразу после запятой. Для mir форма hätt становится hätten."
+   }
+  ],
+  "focus": "maachen:1,hunn:4",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "A wéi kéint een och un déi eeler Leit denken?",
+  "gloss": "А как можно было бы учесть и интересы пожилых людей?",
+  "options": [
+   "Wann ee Bänken nieft d'Spillplaz géif stellen, hätten alleguer eppes dovun.",
+   "Ech géif méi Plaz fir d’Kanner schafen, well et hei kaum Spillplaze gëtt.",
+   "Esou hätte mir alleguer eppes dovun."
+  ],
+  "evidence": 3,
+  "inllTrack": 158,
+  "listenFor": "Выпишите по одному аргументу за и против. Предложите собственный компромисс.",
+  "textbook": [
+   {
+    "title": "E Kompromëss",
+    "prompt": "Выпишите по одному аргументу за и против. Предложите собственный компромисс.",
+    "instruction": "Выпишите по одному аргументу за и против. Предложите собственный компромисс.",
+    "page": 117,
+    "exercise": 5,
+    "first": 158,
+    "last": 158,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2025/07/leisungen-manuel-lux_vol-b1_k6_1.0-v.2.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/B1_AUDIO_158.mp3",
+    "source": "https://sdl.inll.lu/book-b1-2020-2021/kapitel-6/"
+   }
+  ]
+ }
+]

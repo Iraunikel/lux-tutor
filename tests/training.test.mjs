@@ -70,7 +70,7 @@ test('Finishing all steps with no recalls records completion and zero secured ca
 });
 test('Dialogue speakers keep their voice across consecutive turns and listening extracts',()=>{
  const scenes=course.microtexts.filter(t=>t.dialogue);
- assert.equal(scenes.length,77);
+ assert.equal(scenes.length,120);
  for(const t of scenes){
   const roles=new Map();
   for(const x of t.lines){

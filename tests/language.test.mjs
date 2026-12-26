@@ -6,6 +6,8 @@ import notes from '../src/reading-notes.json' with {type:'json'};
 import examples from '../src/recap-examples.json' with {type:'json'};
 import welcome from '../src/guide-welcome.json' with {type:'json'};
 import endings from '../src/recaps.json' with {type:'json'};
+import reviews from '../src/closing-reviews.json' with {type:'json'};
+import b1 from '../src/closing-b1.json' with {type:'json'};
 import a2 from '../src/closing-a2.json' with {type:'json'};
 import more from '../src/closing-a1.json' with {type:'json'};
 
@@ -31,7 +33,7 @@ test('Different prompts in one exercise stay distinct in English',()=>{
 });
 test('Welcome, introductions and closing recordings all have English and Russian captions',()=>{
  const captions=[...welcome.cues,...course.lessons.flatMap(l=>l.introduction),
- ...Object.values({...endings,...more,...a2}).flatMap(rows=>rows.map(row=>row.slice(1)))];
+ ...Object.values({...endings,...more,...a2,...b1,...reviews}).flatMap(rows=>rows.map(row=>row.slice(1)))];
  for(const [lb,ru,english] of captions)assert.ok(lb&&ru?.trim()&&english?.trim(),lb);
 });
 

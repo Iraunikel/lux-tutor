@@ -34,6 +34,8 @@ export function Account({course,state,open,review,settings}:{course:Course;state
  const next=resumePoint(course,state),allDone=required.every(r=>r.finished);
  const completed=required.filter(x=>x.finished).length;
  const tests=Object.values(state.checks||{}).flatMap(x=>Object.values(x));
+ const studiedRules=new Set(rows.filter(r=>r.rule).map(r=>r.l.id));
+ const grammarCount=course.grammar.filter(g=>g.lessonIds.some(id=>studiedRules.has(id))).length;
  const cards=course.cards.filter(x=>state.introduced?.includes(x.id)||state.reviews[x.id]);
  const learned=secured(cards.map(c=>c.id),state.reviews);
  const difficult=cards.filter(x=>state.reviews[x.id]?.lastRecall===false);
@@ -53,12 +55,12 @@ export function Account({course,state,open,review,settings}:{course:Course;state
  {next.active&&!allDone&&<button className="link" onClick={()=>open(next.l.id,0)}>{tr("Послушать вступление")}</button>}</div>
  <aside className="study-totals">
  <div><b>{completed} / {required.length}</b><span>{tr("Уроков пройдено")}</span>
- {(['A1','A2'] as const).map(level=>{
+ {(['A1','A2','B1'] as const).map(level=>{
   const group=required.filter(r=>(r.l.level||'A1')===level);
   return <small key={level} style={{display:'block'}}>{level} · {group.filter(r=>r.finished).length} / {group.length}</small>;
  })}</div>
  <div><b>{cards.length?learned+' / '+cards.length:'—'}</b><span>{tr("Карточек закреплено")}</span></div>
- <div><b>{rows.filter(x=>x.rule).length}</b><span>{tr("Тем грамматики пройдено")}</span></div>
+ <div><b>{grammarCount}</b><span>{tr("Тем грамматики пройдено")}</span></div>
  <div><b>{tests.length?tests.filter(Boolean).length+' / '+tests.length:'—'}</b><span>{tr("Верно с первой попытки")}</span></div>
  </aside></div>
  <section className="account-review"><div><h2>{tr("Карточки")}</h2><p>{tr("Для закрепления нужны три самостоятельных ответа по графику. Досрочный повтор не увеличивает счётчик.")}</p><p>{tr("Пора повторить —")} {due.length}.{!due.length&&upcoming?tr(' Ближайшее повторение — ')+shortDate(upcoming)+'.':''}</p></div>

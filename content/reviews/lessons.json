@@ -1,0 +1,346 @@
+[
+ {
+  "id": "a2-overview1",
+  "chapter": 1,
+  "pages": "21",
+  "title": "Op ee Bléck · Kapitel 1",
+  "subtitle": "Магазины, поезда и бронь столика",
+  "reviewChapters": [
+   1
+  ],
+  "fromLessons": [
+   "a2-1",
+   "a2-2",
+   "a2-3"
+  ]
+ },
+ {
+  "id": "a2-overview2",
+  "chapter": 2,
+  "pages": "35",
+  "title": "Op ee Bléck · Kapitel 2",
+  "subtitle": "Поиск жилья и переезд",
+  "reviewChapters": [
+   2
+  ],
+  "fromLessons": [
+   "a2-4",
+   "a2-5",
+   "a2-6"
+  ]
+ },
+ {
+  "id": "a2-overview3",
+  "chapter": 3,
+  "pages": "53",
+  "title": "Op ee Bléck · Kapitel 3",
+  "subtitle": "Распорядок дня и встречи",
+  "reviewChapters": [
+   3
+  ],
+  "fromLessons": [
+   "a2-7",
+   "a2-8",
+   "a2-9"
+  ]
+ },
+ {
+  "id": "a2-overview4",
+  "chapter": 4,
+  "pages": "69",
+  "title": "Op ee Bléck · Kapitel 4",
+  "subtitle": "Одежда, покупки и внешность",
+  "reviewChapters": [
+   4
+  ],
+  "fromLessons": [
+   "a2-10",
+   "a2-11",
+   "a2-12"
+  ]
+ },
+ {
+  "id": "a2-review14",
+  "chapter": 4,
+  "pages": "72–73",
+  "title": "Widderhuelung · Kapitel 1–4",
+  "subtitle": "От бронирования до выбора одежды",
+  "reviewChapters": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "fromLessons": [
+   "a2-3",
+   "a2-9",
+   "a2-11"
+  ]
+ },
+ {
+  "id": "a2-overview5",
+  "chapter": 5,
+  "pages": "87",
+  "title": "Op ee Bléck · Kapitel 5",
+  "subtitle": "Отпуск, выходные и планы",
+  "reviewChapters": [
+   5
+  ],
+  "fromLessons": [
+   "a2-13",
+   "a2-14",
+   "a2-15"
+  ]
+ },
+ {
+  "id": "a2-overview6",
+  "chapter": 6,
+  "pages": "105",
+  "title": "Op ee Bléck · Kapitel 6",
+  "subtitle": "Район, правила и дорога",
+  "reviewChapters": [
+   6
+  ],
+  "fromLessons": [
+   "a2-16",
+   "a2-17",
+   "a2-18"
+  ]
+ },
+ {
+  "id": "a2-overview7",
+  "chapter": 7,
+  "pages": "123",
+  "title": "Op ee Bléck · Kapitel 7",
+  "subtitle": "У врача и в аптеке",
+  "reviewChapters": [
+   7
+  ],
+  "fromLessons": [
+   "a2-20",
+   "a2-21",
+   "a2-19"
+  ]
+ },
+ {
+  "id": "a2-review57",
+  "chapter": 7,
+  "pages": "126–127",
+  "title": "Widderhuelung · Kapitel 5–7",
+  "subtitle": "Планы, маршрут и самочувствие",
+  "reviewChapters": [
+   5,
+   6,
+   7
+  ],
+  "fromLessons": [
+   "a2-15",
+   "a2-18",
+   "a2-20"
+  ]
+ },
+ {
+  "id": "a2-overview8",
+  "chapter": 8,
+  "pages": "128–135",
+  "title": "Op ee Bléck · Kapitel 8",
+  "subtitle": "Договориться о встрече и передать сообщение",
+  "reviewChapters": [
+   8
+  ],
+  "fromLessons": [
+   "a2-22",
+   "a2-23",
+   "a2-24"
+  ]
+ },
+ {
+  "id": "b1-overview1",
+  "chapter": 1,
+  "pages": "8–21",
+  "title": "Op ee Bléck · Kapitel 1",
+  "subtitle": "Детство, переезд и перемены",
+  "reviewChapters": [
+   1
+  ],
+  "fromLessons": [
+   "b1-1",
+   "b1-3",
+   "b1-4"
+  ]
+ },
+ {
+  "id": "b1-overview2",
+  "chapter": 2,
+  "pages": "22–37",
+  "title": "Op ee Bléck · Kapitel 2",
+  "subtitle": "Афиша, приглашения и сообщения",
+  "reviewChapters": [
+   2
+  ],
+  "fromLessons": [
+   "b1-6",
+   "b1-8",
+   "b1-7"
+  ]
+ },
+ {
+  "id": "b1-review12",
+  "chapter": 2,
+  "pages": "38–47",
+  "title": "Widderhuelung · Kapitel 1–2",
+  "subtitle": "Воспоминания и планы на пятницу",
+  "reviewChapters": [
+   1,
+   2
+  ],
+  "fromLessons": [
+   "b1-2",
+   "b1-5",
+   "b1-3"
+  ],
+  "textbook": [
+   {
+    "title": "Widderhuelung · 1–2",
+    "prompt": "Как отреагировала Мелани на звонок Виктора? Перескажите, что их связывало раньше.",
+    "instruction": "Как отреагировала Мелани на звонок Виктора? Перескажите, что их связывало раньше.",
+    "page": 38,
+    "exercise": 1,
+    "first": 52,
+    "last": 52,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-manuel-lux_vol-b1_wk1-2_1.0.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/B1_AUDIO_52.mp3",
+    "source": "https://sdl.inll.lu/book-b1-2020-2021/widderhuelung-1-2/"
+   }
+  ]
+ },
+ {
+  "id": "b1-overview3",
+  "chapter": 3,
+  "pages": "48–63",
+  "title": "Op ee Bléck · Kapitel 3",
+  "subtitle": "Профилактика и описание происшествия",
+  "reviewChapters": [
+   3
+  ],
+  "fromLessons": [
+   "b1-9",
+   "b1-10",
+   "b1-11"
+  ]
+ },
+ {
+  "id": "b1-overview4",
+  "chapter": 4,
+  "pages": "64–79",
+  "title": "Op ee Bléck · Kapitel 4",
+  "subtitle": "График, проекты и собеседование",
+  "reviewChapters": [
+   4
+  ],
+  "fromLessons": [
+   "b1-13",
+   "b1-16",
+   "b1-15"
+  ]
+ },
+ {
+  "id": "b1-review34",
+  "chapter": 4,
+  "pages": "80–91",
+  "title": "Widderhuelung · Kapitel 3–4",
+  "subtitle": "Условия труда и здоровье",
+  "reviewChapters": [
+   3,
+   4
+  ],
+  "fromLessons": [
+   "b1-11",
+   "b1-14",
+   "b1-10"
+  ],
+  "textbook": [
+   {
+    "title": "Widderhuelung · 3–4",
+    "prompt": "Определите тему отрывка разговора и запишите два слова, которые помогли её узнать.",
+    "instruction": "Определите тему отрывка разговора и запишите два слова, которые помогли её узнать.",
+    "page": 80,
+    "exercise": 1,
+    "first": 100,
+    "last": 100,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-manuel-lux_vol-b1_wk3-4_1.0.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/B1_AUDIO_100.mp3",
+    "source": "https://sdl.inll.lu/book-b1-2020-2021/widderhuelung-3-4/"
+   }
+  ]
+ },
+ {
+  "id": "b1-overview5",
+  "chapter": 5,
+  "pages": "92–105",
+  "title": "Op ee Bléck · Kapitel 5",
+  "subtitle": "Совместное жильё и ремонт",
+  "reviewChapters": [
+   5
+  ],
+  "fromLessons": [
+   "b1-19",
+   "b1-20",
+   "b1-18"
+  ]
+ },
+ {
+  "id": "b1-overview6",
+  "chapter": 6,
+  "pages": "106–121",
+  "title": "Op ee Bléck · Kapitel 6",
+  "subtitle": "Выборы, аргументы и компромисс",
+  "reviewChapters": [
+   6
+  ],
+  "fromLessons": [
+   "b1-22",
+   "b1-23",
+   "b1-24"
+  ]
+ },
+ {
+  "id": "b1-review56",
+  "chapter": 6,
+  "pages": "122–131",
+  "title": "Widderhuelung · Kapitel 5–6",
+  "subtitle": "Где хотелось бы жить и что стоит изменить",
+  "reviewChapters": [
+   5,
+   6
+  ],
+  "fromLessons": [
+   "b1-17",
+   "b1-24",
+   "b1-23"
+  ],
+  "textbook": [
+   {
+    "title": "Widderhuelung · 5–6",
+    "prompt": "Сравните дорогу на работу на машине и на поезде. Что Сэнди считает удобным?",
+    "instruction": "Сравните дорогу на работу на машине и на поезде. Что Сэнди считает удобным?",
+    "page": 122,
+    "exercise": 1,
+    "first": 167,
+    "last": 167,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-manuel-lux_vol-b1_wk5-6_1.1.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/B1_AUDIO_167.mp3",
+    "source": "https://sdl.inll.lu/book-b1-2020-2021/widderhuelung-5-6/"
+   }
+  ]
+ }
+]
