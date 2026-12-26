@@ -64,3 +64,19 @@
 @media(max-width:600px){.step-dock .dock-detail span+span{max-width:57%;font-size:12px}.step-dock .button{font-size:15px;line-height:1.2}.step-dock .dock-help{font-size:14px}.waypoint{gap:4px;flex-direction:column}.edition .leaf .meta{font-size:13px}.book .leaf .link+.link{margin-left:0}}
 @media(min-width:1101px){.step-dock{grid-template-columns:1fr 2fr 3fr}.step-dock .dock-detail{grid-column:2/3}.step-dock .dock-actions,.step-dock .dock-help{grid-column:3/4;justify-self:end}}
 .edition .prep{margin:18px 0;padding:16px 0;border-block:1px solid currentColor}.edition .prep p{font-size:18px;line-height:1.35;margin:6px 0 0}.edition .prep p+p{margin-top:16px}.edition .speaker{display:block;color:var(--blue,#143ddc);font-weight:600;font-size:15px;margin-bottom:4px}
+
+.course-level>summary{display:flex;align-items:center;gap:1em;cursor:pointer;padding:12px 0;font:15px/1.2 var(--mono);border-top:2px solid var(--ink);list-style:none}
+.course-level>summary::-webkit-details-marker{display:none}
+.course-level>summary b{font:700 34px/1 var(--sans);letter-spacing:-.06em}
+.course-level>summary small{margin-left:auto;font:inherit;white-space:nowrap}
+.course-level>summary:after{content:'+';font:28px/1 var(--mono)}
+.course-level[open]>summary:after{content:'−'}
+.course-level>summary:hover{color:#193cdb}
+.course-level[open]{margin-bottom:38px}
+@media(max-width:600px){
+ .course-level>summary{font-size:13px;gap:10px}
+ .course-level>summary b{font-size:28px}
+}
+.a2-letter{border-block:var(--line);padding-block:20px;margin-block:24px}
+.a2-letter textarea{width:100%;padding:12px;background:white;color:var(--ink);font:inherit;border:1px solid;resize:vertical}
+.a2-letter small{display:block;margin:8px 0 16px}

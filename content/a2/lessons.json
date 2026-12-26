@@ -1,0 +1,2271 @@
+[
+ {
+  "id": "a2-1",
+  "chapter": 1,
+  "title": "An der Akafsstrooss",
+  "subtitle": "Магазины на улице",
+  "pages": "8–9",
+  "scene": "An der Akafsstrooss",
+  "topic": "Wou · nieft + Dativ",
+  "rule": "Wou означает «где». Для неподвижного ориентира после nieft и géintiwwer здесь нужен дательный падеж. У слов женского рода артикль принимает форму der.",
+  "task": "Объясните прохожему, где находятся пекарня и аптека.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Entschëllegt, wou ass d’Bäckerei?",
+    "ru": "Извините, где пекарня?",
+    "note": "В этой реплике wou — «где»."
+   },
+   {
+    "lb": "Si ass nieft der Apdikt.",
+    "ru": "Она рядом с аптекой.",
+    "note": "В этой реплике nieft — «рядом с»."
+   },
+   {
+    "lb": "A wou ass d’Apdikt?",
+    "ru": "А где аптека?",
+    "note": "В этой реплике d’Apdikt — «аптека»."
+   },
+   {
+    "lb": "Si ass géintiwwer der Post.",
+    "ru": "Она напротив почты.",
+    "note": "В этой реплике géintiwwer — «напротив»."
+   },
+   {
+    "lb": "Wou ass d’Post?",
+    "ru": "Где почта?",
+    "note": "В этом примере Wou — «где».",
+    "gap": "Wou",
+    "prompt": "___ ass d’Post?"
+   },
+   {
+    "lb": "D’Post ass nieft der Bank.",
+    "ru": "Почта рядом с банком.",
+    "note": "В этом примере nieft der Bank — «рядом с банком».",
+    "gap": "nieft",
+    "prompt": "D’Post ass ___ der Bank."
+   },
+   {
+    "lb": "D’Bank ass géintiwwer der Gare.",
+    "ru": "Банк напротив вокзала.",
+    "note": "В этом примере géintiwwer der Gare — «напротив вокзала».",
+    "gap": "géintiwwer",
+    "prompt": "D’Bank ass ___ der Gare."
+   },
+   {
+    "lb": "D’Bäckerei ass an der Stad.",
+    "ru": "Пекарня в городе.",
+    "note": "Wou означает «где». Для неподвижного ориентира после nieft и géintiwwer здесь нужен дательный падеж. У слов женского рода артикль принимает форму der."
+   }
+  ],
+  "focus": "sinn:3",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "A wou ass d’Apdikt?",
+  "gloss": "А где аптека?",
+  "options": [
+   "Si ass géintiwwer der Post.",
+   "Si ass nieft der Apdikt.",
+   "D’Bäckerei ass an der Stad."
+  ],
+  "evidence": 3,
+  "inllTrack": 1,
+  "listenFor": "Какие места вы узнали на слух?",
+  "textbook": [
+   {
+    "title": "An der Akafsstrooss",
+    "prompt": "Какие места вы узнали на слух?",
+    "instruction": "Какие места вы узнали на слух?",
+    "page": 8,
+    "exercise": 2,
+    "first": 1,
+    "last": 1,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-a2-kapitel-1_2020_1.1.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/Audio1.mp3",
+    "source": "https://sdl.inll.lu/book-a2-2017/kapitel-1/"
+   }
+  ]
+ },
+ {
+  "id": "a2-2",
+  "chapter": 1,
+  "title": "Op der Gare",
+  "subtitle": "Следующий поезд",
+  "pages": "10–13",
+  "scene": "Op der Gare",
+  "topic": "Wéini · wuer · an",
+  "rule": "Wéini спрашивает о времени, а wuer о направлении. В ответе an zéng Minutten означает «через десять минут».",
+  "task": "Скажите, что поезд ушёл и следующий прибудет через десять минут.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Wéini fiert den Zuch op Esch?",
+    "ru": "Когда отправляется поезд в Эш?",
+    "note": "В этой реплике fiert — «едет»."
+   },
+   {
+    "lb": "En ass schonn fort.",
+    "ru": "Он уже ушёл.",
+    "note": "В этой реплике schonn fort — «уже ушёл»."
+   },
+   {
+    "lb": "Wéini kënnt deen nächsten?",
+    "ru": "Когда придёт следующий?",
+    "note": "В этой реплике deen nächsten — «следующий»."
+   },
+   {
+    "lb": "Deen nächste kënnt an zéng Minutten.",
+    "ru": "Следующий придёт через десять минут.",
+    "note": "В этой реплике an zéng Minutten — «через десять минут»."
+   },
+   {
+    "lb": "Wéini kënnt den Zuch?",
+    "ru": "Когда придёт поезд?",
+    "note": "В этом примере Wéini — «когда».",
+    "gap": "Wéini",
+    "prompt": "___ kënnt den Zuch?"
+   },
+   {
+    "lb": "Wuer fiert den Zuch?",
+    "ru": "Куда идёт поезд?",
+    "note": "В этом примере Wuer — «куда».",
+    "gap": "Wuer",
+    "prompt": "___ fiert den Zuch?"
+   },
+   {
+    "lb": "En kënnt an zwanzeg Minutten.",
+    "ru": "Он придёт через двадцать минут.",
+    "note": "В этом примере an zwanzeg Minutten — «через двадцать минут».",
+    "gap": "an",
+    "prompt": "En kënnt ___ zwanzeg Minutten."
+   },
+   {
+    "lb": "De Bus ass schonn fort.",
+    "ru": "Автобус уже ушёл.",
+    "note": "Wéini спрашивает о времени, а wuer о направлении. В ответе an zéng Minutten означает «через десять минут»."
+   }
+  ],
+  "focus": "kommen:3,fueren:3",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Wéini kënnt deen nächsten?",
+  "gloss": "Когда придёт следующий?",
+  "options": [
+   "Deen nächste kënnt an zéng Minutten.",
+   "En ass schonn fort.",
+   "De Bus ass schonn fort."
+  ],
+  "evidence": 3,
+  "inllTrack": 4,
+  "listenFor": "Запишите, куда и когда едет пассажир.",
+  "textbook": [
+   {
+    "title": "Op der Gare",
+    "prompt": "Запишите, куда и когда едет пассажир.",
+    "instruction": "Запишите, куда и когда едет пассажир.",
+    "page": 10,
+    "exercise": 2,
+    "first": 4,
+    "last": 4,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-a2-kapitel-1_2020_1.1.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/Audio4.mp3",
+    "source": "https://sdl.inll.lu/book-a2-2017/kapitel-1/"
+   }
+  ]
+ },
+ {
+  "id": "a2-3",
+  "chapter": 1,
+  "title": "Eng Reservatioun",
+  "subtitle": "Столик на двоих",
+  "pages": "14–20",
+  "scene": "Eng Reservatioun",
+  "topic": "Géint · um · bis",
+  "rule": "Géint обозначает примерное время, um называет точное время, а bis указывает предел. Halwer néng после bis означает половину девятого.",
+  "task": "Уточните время брони и предупредите, до скольких открыт ресторан.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Hutt Dir nach en Dësch fir zwee?",
+    "ru": "У вас ещё есть столик на двоих?",
+    "note": "В этой реплике fir zwee — «на двоих»."
+   },
+   {
+    "lb": "Jo, fir wéi vill Auer?",
+    "ru": "Да, на какое время?",
+    "note": "В этой реплике fir wéi vill Auer — «на какое время»."
+   },
+   {
+    "lb": "Geet et géint aacht Auer?",
+    "ru": "Можно около восьми?",
+    "note": "В этой реплике géint — «около»."
+   },
+   {
+    "lb": "Jo, mir hu bis halwer néng op.",
+    "ru": "Да, мы открыты до половины девятого.",
+    "note": "В этой реплике hu bis halwer néng op — «открыты до половины девятого»."
+   },
+   {
+    "lb": "Mir kommen géint siwen Auer.",
+    "ru": "Мы придём около семи.",
+    "note": "В этом примере géint siwen Auer — «около семи».",
+    "gap": "géint",
+    "prompt": "Mir kommen ___ siwen Auer."
+   },
+   {
+    "lb": "Mir kommen um aacht Auer.",
+    "ru": "Мы придём в восемь.",
+    "note": "В этом примере um aacht Auer — «ровно в восемь».",
+    "gap": "um",
+    "prompt": "Mir kommen ___ aacht Auer."
+   },
+   {
+    "lb": "Mir hu bis néng Auer op.",
+    "ru": "Мы открыты до девяти.",
+    "note": "В этом примере bis néng Auer — «до девяти».",
+    "gap": "bis",
+    "prompt": "Mir hu ___ néng Auer op."
+   },
+   {
+    "lb": "En Dësch fir véier, wannechgelift.",
+    "ru": "Столик на четверых, пожалуйста.",
+    "note": "Géint обозначает примерное время, um называет точное время, а bis указывает предел. Halwer néng после bis означает половину девятого."
+   }
+  ],
+  "focus": "hunn:47",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Geet et géint aacht Auer?",
+  "gloss": "Можно около восьми?",
+  "options": [
+   "Jo, mir hu bis halwer néng op.",
+   "Jo, fir wéi vill Auer?",
+   "En Dësch fir véier, wannechgelift."
+  ],
+  "evidence": 3,
+  "inllTrack": 12,
+  "listenFor": "Что бронируют собеседники и на какое время?",
+  "textbook": [
+   {
+    "title": "Eng Reservatioun",
+    "prompt": "Что бронируют собеседники и на какое время?",
+    "instruction": "Что бронируют собеседники и на какое время?",
+    "page": 16,
+    "exercise": 1,
+    "first": 12,
+    "last": 12,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-a2-kapitel-1_2020_1.1.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/Audio12.mp3",
+    "source": "https://sdl.inll.lu/book-a2-2017/kapitel-1/"
+   }
+  ]
+ },
+ {
+  "id": "a2-4",
+  "chapter": 2,
+  "title": "Op Wunnengssich",
+  "subtitle": "Цена и срок аренды",
+  "pages": "24–27",
+  "scene": "Op Wunnengssich",
+  "topic": "Vum … u · de Mount",
+  "rule": "Vum … u обозначает начало периода. В выражении de Mount речь идёт о плате за каждый месяц.",
+  "task": "Назовите дату начала аренды и месячную плату.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Ass d’Wunneng nach fräi?",
+    "ru": "Квартира ещё свободна?",
+    "note": "В этой реплике nach fräi — «ещё свободна»."
+   },
+   {
+    "lb": "Jo, si ass vum éischte Mee u fräi.",
+    "ru": "Да, она свободна с первого мая.",
+    "note": "В этой реплике vum éischte Mee u — «с первого мая»."
+   },
+   {
+    "lb": "Wéi héich ass de Loyer?",
+    "ru": "Сколько стоит аренда?",
+    "note": "В этой реплике de Loyer — «арендная плата»."
+   },
+   {
+    "lb": "De Loyer ass dausend Euro de Mount.",
+    "ru": "Аренда стоит тысячу евро в месяц.",
+    "note": "В этой реплике de Mount — «в месяц»."
+   },
+   {
+    "lb": "D’Wunneng ass vum éischte Juni u fräi.",
+    "ru": "Квартира свободна с первого июня.",
+    "note": "В этом примере vum éischte Juni u — «с первого июня».",
+    "gap": "vum",
+    "prompt": "D’Wunneng ass ___ éischte Juni u fräi."
+   },
+   {
+    "lb": "De Loyer ass nénghonnert Euro de Mount.",
+    "ru": "Аренда стоит девятьсот евро в месяц.",
+    "note": "В этом примере nénghonnert — «девятьсот».",
+    "gap": "de Mount",
+    "prompt": "De Loyer ass nénghonnert Euro ___."
+   },
+   {
+    "lb": "Wéi héich sinn d’Käschten?",
+    "ru": "Каковы дополнительные расходы?",
+    "note": "В этом примере d’Käschten — «расходы».",
+    "gap": "héich",
+    "prompt": "Wéi ___ sinn d’Käschten?"
+   },
+   {
+    "lb": "D’Wunneng ass net méi fräi.",
+    "ru": "Квартира уже занята.",
+    "note": "Vum … u обозначает начало периода. В выражении de Mount речь идёт о плате за каждый месяц."
+   }
+  ],
+  "focus": "sinn:3",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Wéi héich ass de Loyer?",
+  "gloss": "Сколько стоит аренда?",
+  "options": [
+   "De Loyer ass dausend Euro de Mount.",
+   "Jo, si ass vum éischte Mee u fräi.",
+   "D’Wunneng ass net méi fräi."
+  ],
+  "evidence": 3,
+  "inllTrack": 27,
+  "listenFor": "Квартиру сдают или продают? Запишите одну деталь.",
+  "textbook": [
+   {
+    "title": "Op Wunnengssich",
+    "prompt": "Квартиру сдают или продают? Запишите одну деталь.",
+    "instruction": "Квартиру сдают или продают? Запишите одну деталь.",
+    "page": 27,
+    "exercise": 7,
+    "first": 27,
+    "last": 27,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-a2-kapitel-2_2020_1.0.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/Audio27.mp3",
+    "source": "https://sdl.inll.lu/book-a2-2017/kapitel-2/"
+   }
+  ]
+ },
+ {
+  "id": "a2-5",
+  "chapter": 2,
+  "title": "Mäin Doheem",
+  "subtitle": "Комнаты и сад",
+  "pages": "28–29",
+  "scene": "Mäin Doheem",
+  "topic": "Huet · et gëtt",
+  "rule": "Для описания дома можно сказать, что у него есть комнаты, или использовать безличное et gëtt. В вопросе без вопросительного слова глагол идёт первым.",
+  "task": "Расскажите о спальнях и саде за домом.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Wéi vill Zëmmeren huet d’Haus?",
+    "ru": "Сколько комнат в доме?",
+    "note": "В этой реплике Wéi vill — «сколько»."
+   },
+   {
+    "lb": "Et huet dräi Schlofzëmmeren.",
+    "ru": "В нём три спальни.",
+    "note": "В этой реплике Schlofzëmmeren — «спальни»."
+   },
+   {
+    "lb": "Gëtt et och e Gaart?",
+    "ru": "А сад есть?",
+    "note": "В этой реплике Gëtt et — «есть ли»."
+   },
+   {
+    "lb": "Jo, hannert dem Haus ass e klenge Gaart.",
+    "ru": "Да, за домом есть маленький сад.",
+    "note": "В этой реплике hannert dem Haus — «за домом»."
+   },
+   {
+    "lb": "D’Haus huet véier Zëmmeren.",
+    "ru": "В доме четыре комнаты.",
+    "note": "В этом примере véier Zëmmeren — «четыре комнаты».",
+    "gap": "huet",
+    "prompt": "D’Haus ___ véier Zëmmeren."
+   },
+   {
+    "lb": "Et gëtt eng Terrass.",
+    "ru": "Есть терраса.",
+    "note": "В этом примере Et gëtt — «есть».",
+    "gap": "gëtt",
+    "prompt": "Et ___ eng Terrass."
+   },
+   {
+    "lb": "Hannert dem Haus ass eng Garage.",
+    "ru": "За домом гараж.",
+    "note": "В этом примере Hannert dem Haus — «за домом».",
+    "gap": "Hannert",
+    "prompt": "___ dem Haus ass eng Garage."
+   },
+   {
+    "lb": "Huet d’Haus e Balkon?",
+    "ru": "У дома есть балкон?",
+    "note": "Для описания дома можно сказать, что у него есть комнаты, или использовать безличное et gëtt. В вопросе без вопросительного слова глагол идёт первым."
+   }
+  ],
+  "focus": "hunn:3",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Gëtt et och e Gaart?",
+  "gloss": "А сад есть?",
+  "options": [
+   "Jo, hannert dem Haus ass e klenge Gaart.",
+   "Et huet dräi Schlofzëmmeren.",
+   "Huet d’Haus e Balkon?"
+  ],
+  "evidence": 3,
+  "inllTrack": 29,
+  "listenFor": "Какие помещения есть в доме? Составьте список.",
+  "textbook": [
+   {
+    "title": "Mäin Doheem",
+    "prompt": "Какие помещения есть в доме? Составьте список.",
+    "instruction": "Какие помещения есть в доме? Составьте список.",
+    "page": 28,
+    "exercise": 2,
+    "first": 29,
+    "last": 29,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-a2-kapitel-2_2020_1.0.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/Audio29.mp3",
+    "source": "https://sdl.inll.lu/book-a2-2017/kapitel-2/"
+   }
+  ]
+ },
+ {
+  "id": "a2-6",
+  "chapter": 2,
+  "title": "Plënneren",
+  "subtitle": "Куда поставить мебель",
+  "pages": "30–36",
+  "scene": "Plënneren",
+  "topic": "Wuer + stellen · wou + stoen",
+  "rule": "Wuer и stellen обозначают направление действия, а wou и stoen описывают положение. Сравните an d’Kichen и an der Kichen.",
+  "task": "Подскажите, куда поставить стол и где уже стоит шкаф.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Wuer soll ech den Dësch stellen?",
+    "ru": "Куда мне поставить стол?",
+    "note": "В этой реплике Wuer — «куда»."
+   },
+   {
+    "lb": "Stell en an d’Kichen!",
+    "ru": "Поставь его на кухню!",
+    "note": "В этой реплике Stell en — «поставь его»."
+   },
+   {
+    "lb": "A wou steet de Schaf elo?",
+    "ru": "А где теперь стоит шкаф?",
+    "note": "В этой реплике wou — «где»."
+   },
+   {
+    "lb": "De Schaf steet an der Kichen.",
+    "ru": "Шкаф стоит на кухне.",
+    "note": "В этой реплике steet — «стоит»."
+   },
+   {
+    "lb": "Wuer soll ech de Stull stellen?",
+    "ru": "Куда поставить стул?",
+    "note": "В этом примере de Stull — «стул».",
+    "gap": "Wuer",
+    "prompt": "___ soll ech de Stull stellen?"
+   },
+   {
+    "lb": "Wou steet de Stull?",
+    "ru": "Где стоит стул?",
+    "note": "В этом примере steet de Stull — «стоит стул».",
+    "gap": "Wou",
+    "prompt": "___ steet de Stull?"
+   },
+   {
+    "lb": "Den Dësch steet an der Stuff.",
+    "ru": "Стол стоит в гостиной.",
+    "note": "В этом примере an der Stuff — «в гостиной».",
+    "gap": "der",
+    "prompt": "Den Dësch steet an ___ Stuff."
+   },
+   {
+    "lb": "Stell de Stull an d’Stuff!",
+    "ru": "Поставь стул в гостиную!",
+    "note": "Wuer и stellen обозначают направление действия, а wou и stoen описывают положение. Сравните an d’Kichen и an der Kichen."
+   }
+  ],
+  "focus": "sinn:3",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "A wou steet de Schaf elo?",
+  "gloss": "А где теперь стоит шкаф?",
+  "options": [
+   "De Schaf steet an der Kichen.",
+   "Stell en an d’Kichen!",
+   "Stell de Stull an d’Stuff!"
+  ],
+  "evidence": 3,
+  "inllTrack": 33,
+  "listenFor": "Распределите мебель по комнатам на слух.",
+  "textbook": [
+   {
+    "title": "Plënneren",
+    "prompt": "Распределите мебель по комнатам на слух.",
+    "instruction": "Распределите мебель по комнатам на слух.",
+    "page": 30,
+    "exercise": 2,
+    "first": 33,
+    "last": 33,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-a2-kapitel-2_2020_1.0.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/Audio33.mp3",
+    "source": "https://sdl.inll.lu/book-a2-2017/kapitel-2/"
+   }
+  ]
+ },
+ {
+  "id": "a2-7",
+  "chapter": 3,
+  "title": "Mäi Moien",
+  "subtitle": "Утренние привычки",
+  "pages": "38–45",
+  "scene": "Mäi Moien",
+  "topic": "Opstoen · duerno + Verb",
+  "rule": "У глагола opstoen часть op уходит в конец главного предложения. Если начать с duerno, перед подлежащим стоит спрягаемый глагол.",
+  "task": "Расскажите, во сколько встаёте и что делаете потом.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Wéini stees du moies op?",
+    "ru": "Когда ты встаёшь по утрам?",
+    "note": "В этой реплике stees du … op — «ты встаёшь»."
+   },
+   {
+    "lb": "Ech stinn um hallwer siwen op.",
+    "ru": "Я встаю в половине седьмого.",
+    "note": "В этой реплике um hallwer siwen — «в половине седьмого»."
+   },
+   {
+    "lb": "Wat méchs du duerno?",
+    "ru": "Что ты делаешь потом?",
+    "note": "В этой реплике duerno — «потом»."
+   },
+   {
+    "lb": "Duerno maachen ech de Kaffi.",
+    "ru": "Потом я готовлю кофе.",
+    "note": "В этой реплике maachen ech de Kaffi — «я готовлю кофе»."
+   },
+   {
+    "lb": "Ech stinn um siwen Auer op.",
+    "ru": "Я встаю в семь.",
+    "note": "В этом примере stinn … op — «встаю».",
+    "gap": "stinn",
+    "prompt": "Ech ___ um siwen Auer op."
+   },
+   {
+    "lb": "Du stees fréi op.",
+    "ru": "Ты рано встаёшь.",
+    "note": "В этом примере fréi — «рано».",
+    "gap": "stees",
+    "prompt": "Du ___ fréi op."
+   },
+   {
+    "lb": "Duerno maachen ech Téi.",
+    "ru": "Потом я завариваю чай.",
+    "note": "В этом примере Duerno — «затем».",
+    "gap": "maachen",
+    "prompt": "Duerno ___ ech Téi."
+   },
+   {
+    "lb": "Moies drénken ech Téi.",
+    "ru": "Утром я пью чай.",
+    "note": "У глагола opstoen часть op уходит в конец главного предложения. Если начать с duerno, перед подлежащим стоит спрягаемый глагол."
+   }
+  ],
+  "focus": "maachen:12",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Wat méchs du duerno?",
+  "gloss": "Что ты делаешь потом?",
+  "options": [
+   "Duerno maachen ech de Kaffi.",
+   "Ech stinn um hallwer siwen op.",
+   "Moies drénken ech Téi."
+  ],
+  "evidence": 3,
+  "inllTrack": 42,
+  "listenFor": "Запишите утренние дела в том порядке, в котором их называют.",
+  "textbook": [
+   {
+    "title": "Mäi Moien",
+    "prompt": "Запишите утренние дела в том порядке, в котором их называют.",
+    "instruction": "Запишите утренние дела в том порядке, в котором их называют.",
+    "page": 42,
+    "exercise": 6,
+    "first": 42,
+    "last": 42,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-a2-kapitel-3_2020_1.0.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/Audio42.mp3",
+    "source": "https://sdl.inll.lu/book-a2-2017/kapitel-3/"
+   }
+  ]
+ },
+ {
+  "id": "a2-8",
+  "chapter": 3,
+  "title": "An der Crèche",
+  "subtitle": "Кто заберёт ребёнка",
+  "pages": "46–49",
+  "scene": "An der Crèche",
+  "topic": "Hatt · ofhuelen",
+  "rule": "В разговоре о девочке с артиклем d’ перед именем часто употребляют hatt. У глагола ofhuelen часть of стоит в конце главного предложения.",
+  "task": "Объясните, кто отводит Леа в ясли, а кто её забирает.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Wie bréngt d’Léa an d’Crèche?",
+    "ru": "Кто отводит Леа в ясли?",
+    "note": "В этой реплике bréngt — «отводит»."
+   },
+   {
+    "lb": "Ech bréngen hatt moies dohinner.",
+    "ru": "Утром я отвожу её туда.",
+    "note": "В этой реплике dohinner — «туда»."
+   },
+   {
+    "lb": "A wien hëlt hatt of?",
+    "ru": "А кто её забирает?",
+    "note": "В этой реплике hëlt … of — «забирает»."
+   },
+   {
+    "lb": "Hire Papp hëlt hatt nomëttes of.",
+    "ru": "Днём её забирает папа.",
+    "note": "В этой реплике nomëttes — «после полудня»."
+   },
+   {
+    "lb": "Ech bréngen d’Léa an d’Crèche.",
+    "ru": "Я отвожу Леа в ясли.",
+    "note": "В этом примере an d’Crèche — «в ясли».",
+    "gap": "bréngen",
+    "prompt": "Ech ___ d’Léa an d’Crèche."
+   },
+   {
+    "lb": "Hie bréngt hatt moies dohinner.",
+    "ru": "Утром он отводит её туда.",
+    "note": "В этом примере hatt — «её».",
+    "gap": "bréngt",
+    "prompt": "Hie ___ hatt moies dohinner."
+   },
+   {
+    "lb": "Ech huelen hatt of.",
+    "ru": "Я забираю её.",
+    "note": "В этом примере huelen … of — «забираю».",
+    "gap": "of",
+    "prompt": "Ech huelen hatt ___."
+   },
+   {
+    "lb": "Hir Mamm hëlt hatt haut of.",
+    "ru": "Сегодня её забирает мама.",
+    "note": "В разговоре о девочке с артиклем d’ перед именем часто употребляют hatt. У глагола ofhuelen часть of стоит в конце главного предложения."
+   }
+  ],
+  "focus": "huelen:3",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "A wien hëlt hatt of?",
+  "gloss": "А кто её забирает?",
+  "options": [
+   "Hire Papp hëlt hatt nomëttes of.",
+   "Ech bréngen hatt moies dohinner.",
+   "Hir Mamm hëlt hatt haut of."
+  ],
+  "evidence": 3,
+  "inllTrack": 49,
+  "listenFor": "Что важно для мамы, а что для папы?",
+  "textbook": [
+   {
+    "title": "An der Crèche",
+    "prompt": "Что важно для мамы, а что для папы?",
+    "instruction": "Что важно для мамы, а что для папы?",
+    "page": 48,
+    "exercise": 2,
+    "first": 49,
+    "last": 49,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-a2-kapitel-3_2020_1.0.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/Audio49.mp3",
+    "source": "https://sdl.inll.lu/book-a2-2017/kapitel-3/"
+   }
+  ]
+ },
+ {
+  "id": "a2-9",
+  "chapter": 3,
+  "title": "E Rendez-vous",
+  "subtitle": "Перенос встречи",
+  "pages": "50–52",
+  "scene": "E Rendez-vous",
+  "topic": "Kënnen · mussen + Infinitiv",
+  "rule": "После kënnen или mussen второй глагол остаётся в инфинитиве в конце. В вопросе Kënne mir …? форма глагола стоит перед mir.",
+  "task": "Откажитесь от встречи в среду и предложите другое время в четверг.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Hues du e Mëttwoch Zäit?",
+    "ru": "У тебя есть время в среду?",
+    "note": "В этой реплике Zäit — «время»."
+   },
+   {
+    "lb": "Nee, do muss ech schaffen.",
+    "ru": "Нет, в этот день мне надо работать.",
+    "note": "В этой реплике muss ech schaffen — «мне нужно работать»."
+   },
+   {
+    "lb": "Kënne mir eis en Donneschdeg treffen?",
+    "ru": "Можем встретиться в четверг?",
+    "note": "В этой реплике eis … treffen — «встретиться»."
+   },
+   {
+    "lb": "Jo, da kann ech méi fréi kommen.",
+    "ru": "Да, тогда я смогу прийти пораньше.",
+    "note": "В этой реплике méi fréi — «раньше»."
+   },
+   {
+    "lb": "Ech kann den Owend kommen.",
+    "ru": "Я могу прийти вечером.",
+    "note": "В этом примере den Owend — «вечером».",
+    "gap": "kann",
+    "prompt": "Ech ___ den Owend kommen."
+   },
+   {
+    "lb": "Mir kënnen eis haut treffen.",
+    "ru": "Мы можем встретиться сегодня.",
+    "note": "В этом примере eis … treffen — «встретиться».",
+    "gap": "kënnen",
+    "prompt": "Mir ___ eis haut treffen."
+   },
+   {
+    "lb": "Ech muss haut schaffen.",
+    "ru": "Мне нужно сегодня работать.",
+    "note": "В этом примере haut — «сегодня».",
+    "gap": "muss",
+    "prompt": "Ech ___ haut schaffen."
+   },
+   {
+    "lb": "Hues du e Freideg Zäit?",
+    "ru": "У тебя есть время в пятницу?",
+    "note": "После kënnen или mussen второй глагол остаётся в инфинитиве в конце. В вопросе Kënne mir …? форма глагола стоит перед mir."
+   }
+  ],
+  "focus": "kënnen:14",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Kënne mir eis en Donneschdeg treffen?",
+  "gloss": "Можем встретиться в четверг?",
+  "options": [
+   "Jo, da kann ech méi fréi kommen.",
+   "Nee, do muss ech schaffen.",
+   "Hues du e Freideg Zäit?"
+  ],
+  "evidence": 3,
+  "inllTrack": 57,
+  "listenFor": "О каких клубах идёт речь? Выберите один и предложите день встречи.",
+  "textbook": [
+   {
+    "title": "E Rendez-vous",
+    "prompt": "О каких клубах идёт речь? Выберите один и предложите день встречи.",
+    "instruction": "О каких клубах идёт речь? Выберите один и предложите день встречи.",
+    "page": 50,
+    "exercise": 3,
+    "first": 57,
+    "last": 57,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-a2-kapitel-3_2020_1.0.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/Audio57.mp3",
+    "source": "https://sdl.inll.lu/book-a2-2017/kapitel-3/"
+   }
+  ]
+ },
+ {
+  "id": "a2-10",
+  "chapter": 4,
+  "title": "Wat doen ech un?",
+  "subtitle": "Что надеть на свадьбу",
+  "pages": "56–61",
+  "scene": "Wat doen ech un?",
+  "topic": "Undoen · doen / dees",
+  "rule": "У глагола undoen часть un отделяется. Форма для ech — doen, для du — dees. Перед названием вещи цвет может получить окончание.",
+  "task": "Опишите ваш наряд для свадьбы и подберите к нему обувь.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Wat dees du fir d’Hochzäit un?",
+    "ru": "Что ты наденешь на свадьбу?",
+    "note": "В этой реплике dees … un — «надеваешь»."
+   },
+   {
+    "lb": "Ech doen e bloe Kostüm un.",
+    "ru": "Я надену синий костюм.",
+    "note": "В этой реплике e bloe Kostüm — «синий костюм»."
+   },
+   {
+    "lb": "A wéi eng Schong passen dobäi?",
+    "ru": "А какие туфли подойдут к нему?",
+    "note": "В этой реплике passen dobäi — «подходят к этому»."
+   },
+   {
+    "lb": "Déi schwaarz Schong passen am beschten.",
+    "ru": "Лучше всего подойдут чёрные туфли.",
+    "note": "В этой реплике am beschten — «лучше всего»."
+   },
+   {
+    "lb": "Ech doen eng Jackett un.",
+    "ru": "Я надеваю куртку.",
+    "note": "В этом примере eng Jackett — «куртка».",
+    "gap": "doen",
+    "prompt": "Ech ___ eng Jackett un."
+   },
+   {
+    "lb": "Wat dees du haut un?",
+    "ru": "Что ты сегодня наденешь?",
+    "note": "В этом примере dees … un — «надеваешь».",
+    "gap": "dees",
+    "prompt": "Wat ___ du haut un?"
+   },
+   {
+    "lb": "Ech doen e Kleed un.",
+    "ru": "Я надеваю платье.",
+    "note": "В этом примере e Kleed — «платье».",
+    "gap": "un",
+    "prompt": "Ech doen e Kleed ___."
+   },
+   {
+    "lb": "Déi rout Schong passen dobäi.",
+    "ru": "Красные туфли сюда подходят.",
+    "note": "У глагола undoen часть un отделяется. Форма для ech — doen, для du — dees. Перед названием вещи цвет может получить окончание."
+   }
+  ],
+  "focus": "hunn:1",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "A wéi eng Schong passen dobäi?",
+  "gloss": "А какие туфли подойдут к нему?",
+  "options": [
+   "Déi schwaarz Schong passen am beschten.",
+   "Ech doen e bloe Kostüm un.",
+   "Déi rout Schong passen dobäi."
+  ],
+  "evidence": 3,
+  "inllTrack": 66,
+  "listenFor": "Запишите по одной детали каждого наряда.",
+  "textbook": [
+   {
+    "title": "Wat doen ech un?",
+    "prompt": "Запишите по одной детали каждого наряда.",
+    "instruction": "Запишите по одной детали каждого наряда.",
+    "page": 56,
+    "exercise": 1,
+    "first": 66,
+    "last": 66,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-a2-kapitel-4_2020_1.1.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/Audio66.mp3",
+    "source": "https://sdl.inll.lu/book-a2-2017/kapitel-4/"
+   }
+  ]
+ },
+ {
+  "id": "a2-11",
+  "chapter": 4,
+  "title": "Am Kleederbuttek",
+  "subtitle": "Примерка и размер",
+  "pages": "62",
+  "scene": "Am Kleederbuttek",
+  "topic": "Dës Jackett · se · eng aner",
+  "rule": "Вместо Jackett можно сказать se, когда понятно, о какой куртке речь. Eng aner замещает сочетание eng aner Jackett.",
+  "task": "Покажите покупателю примерочную и предложите другую куртку.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Kann ech dës Jackett undoen?",
+    "ru": "Можно примерить эту куртку?",
+    "note": "В этой реплике undoen — «надеть»."
+   },
+   {
+    "lb": "Jo, d’Kabinn ass do hannen.",
+    "ru": "Да, примерочная там, в глубине зала.",
+    "note": "В этой реплике do hannen — «там в глубине»."
+   },
+   {
+    "lb": "Hutt Dir se eng Nummer méi grouss?",
+    "ru": "У вас есть такая на размер больше?",
+    "note": "В этой реплике eng Nummer méi grouss — «на размер больше»."
+   },
+   {
+    "lb": "Jo, ech bréngen Iech eng aner.",
+    "ru": "Да, я принесу вам другую.",
+    "note": "В этой реплике Iech — «Вам»."
+   },
+   {
+    "lb": "Ech probéieren dës Jackett.",
+    "ru": "Я примерю эту куртку.",
+    "note": "В этом примере dës Jackett — «эта куртка».",
+    "gap": "dës",
+    "prompt": "Ech probéieren ___ Jackett."
+   },
+   {
+    "lb": "Hutt Dir se och a rout?",
+    "ru": "Она у вас есть и в красном цвете?",
+    "note": "В этом примере a rout — «в красном цвете».",
+    "gap": "se",
+    "prompt": "Hutt Dir ___ och a rout?"
+   },
+   {
+    "lb": "Ech huelen eng aner.",
+    "ru": "Я возьму другую.",
+    "note": "В этом примере eng aner — «другая».",
+    "gap": "aner",
+    "prompt": "Ech huelen eng ___."
+   },
+   {
+    "lb": "D’Jackett ass ze kleng.",
+    "ru": "Куртка слишком мала.",
+    "note": "Вместо Jackett можно сказать se, когда понятно, о какой куртке речь. Eng aner замещает сочетание eng aner Jackett."
+   }
+  ],
+  "focus": "kënnen:1,hunn:7",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Hutt Dir se eng Nummer méi grouss?",
+  "gloss": "У вас есть такая на размер больше?",
+  "options": [
+   "Jo, ech bréngen Iech eng aner.",
+   "Jo, d’Kabinn ass do hannen.",
+   "D’Jackett ass ze kleng."
+  ],
+  "evidence": 3,
+  "inllTrack": 81,
+  "listenFor": "Какую вещь ищут в магазине? Что о ней говорят?",
+  "textbook": [
+   {
+    "title": "Am Kleederbuttek",
+    "prompt": "Какую вещь ищут в магазине? Что о ней говорят?",
+    "instruction": "Какую вещь ищут в магазине? Что о ней говорят?",
+    "page": 62,
+    "exercise": 1,
+    "first": 81,
+    "last": 81,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-a2-kapitel-4_2020_1.1.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/Audio81.mp3",
+    "source": "https://sdl.inll.lu/book-a2-2017/kapitel-4/"
+   }
+  ]
+ },
+ {
+  "id": "a2-12",
+  "chapter": 4,
+  "title": "Ausgesinn a Charakter",
+  "subtitle": "Внешность и характер",
+  "pages": "63–68",
+  "scene": "Ausgesinn a Charakter",
+  "topic": "Ausgesinn · hunn · sinn",
+  "rule": "Wéi gesäit hien aus? спрашивает о внешности. Wéi ass hien esou? часто относится к характеру. Для описания волос используйте hunn.",
+  "task": "Опишите внешность друга и две черты его характера.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Wéi gesäit däi Frënd aus?",
+    "ru": "Как выглядит твой друг?",
+    "note": "В этой реплике gesäit … aus — «выглядит»."
+   },
+   {
+    "lb": "Hien huet kuerz Hoer an e Baart.",
+    "ru": "У него короткие волосы и борода.",
+    "note": "В этой реплике kuerz Hoer — «короткие волосы»."
+   },
+   {
+    "lb": "A wéi ass hien esou?",
+    "ru": "А какой он по характеру?",
+    "note": "В этой реплике wéi ass hien esou — «какой он по характеру»."
+   },
+   {
+    "lb": "Hien ass roueg, mee ganz witzeg.",
+    "ru": "Он спокойный, но очень остроумный.",
+    "note": "В этой реплике roueg — «спокойный»."
+   },
+   {
+    "lb": "Si huet laang Hoer.",
+    "ru": "У неё длинные волосы.",
+    "note": "В этом примере laang Hoer — «длинные волосы».",
+    "gap": "huet",
+    "prompt": "Si ___ laang Hoer."
+   },
+   {
+    "lb": "Si ass ganz roueg.",
+    "ru": "Она очень спокойная.",
+    "note": "В этом примере ganz roueg — «очень спокойная».",
+    "gap": "ass",
+    "prompt": "Si ___ ganz roueg."
+   },
+   {
+    "lb": "Wéi gesäit si aus?",
+    "ru": "Как она выглядит?",
+    "note": "В этом примере gesäit … aus — «выглядит».",
+    "gap": "gesäit",
+    "prompt": "Wéi ___ si aus?"
+   },
+   {
+    "lb": "Hien huet kee Baart.",
+    "ru": "У него нет бороды.",
+    "note": "Wéi gesäit hien aus? спрашивает о внешности. Wéi ass hien esou? часто относится к характеру. Для описания волос используйте hunn."
+   }
+  ],
+  "focus": "hunn:3,sinn:3",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "A wéi ass hien esou?",
+  "gloss": "А какой он по характеру?",
+  "options": [
+   "Hien ass roueg, mee ganz witzeg.",
+   "Hien huet kuerz Hoer an e Baart.",
+   "Hien huet kee Baart."
+  ],
+  "evidence": 3,
+  "inllTrack": 84,
+  "listenFor": "Кто из собеседниц употребляет каждое прилагательное?",
+  "textbook": [
+   {
+    "title": "Ausgesinn a Charakter",
+    "prompt": "Кто из собеседниц употребляет каждое прилагательное?",
+    "instruction": "Кто из собеседниц употребляет каждое прилагательное?",
+    "page": 64,
+    "exercise": 6,
+    "first": 84,
+    "last": 84,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-a2-kapitel-4_2020_1.1.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/Audio84.mp3",
+    "source": "https://sdl.inll.lu/book-a2-2017/kapitel-4/"
+   }
+  ],
+  "reviewChapters": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "reviewPages": "72–73"
+ },
+ {
+  "id": "a2-13",
+  "chapter": 5,
+  "title": "Wéi war Är Vakanz?",
+  "subtitle": "Отпуск и погода",
+  "pages": "74–79",
+  "scene": "Wéi war Är Vakanz?",
+  "topic": "Sinn · war / waart / waren",
+  "rule": "В прошедшем времени у sinn меняется основа. С ech и et говорим war, с вежливым Dir — waart, с mir — waren.",
+  "task": "Назовите страну, где вы отдыхали, и опишите погоду.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Wou waart Dir an der Vakanz?",
+    "ru": "Где вы были в отпуске?",
+    "note": "В этой реплике waart Dir — «Вы были»."
+   },
+   {
+    "lb": "Ech war a Portugal.",
+    "ru": "Я была в Португалии.",
+    "note": "В этой реплике ech war — «я была»."
+   },
+   {
+    "lb": "Wéi war d’Wieder do?",
+    "ru": "Какая там была погода?",
+    "note": "В этой реплике d’Wieder — «погода»."
+   },
+   {
+    "lb": "Et war waarm a mir hate vill Sonn.",
+    "ru": "Было тепло и солнечно.",
+    "note": "В этой реплике mir hate vill Sonn — «было много солнца»."
+   },
+   {
+    "lb": "Et war kal.",
+    "ru": "Было холодно.",
+    "note": "В этом примере kal — «холодно».",
+    "gap": "war",
+    "prompt": "Et ___ kal."
+   },
+   {
+    "lb": "Wou waart Dir gëschter?",
+    "ru": "Где Вы были вчера?",
+    "note": "В этом примере gëschter — «вчера».",
+    "gap": "waart",
+    "prompt": "Wou ___ Dir gëschter?"
+   },
+   {
+    "lb": "Mir waren a Portugal.",
+    "ru": "Мы были в Португалии.",
+    "note": "В этом примере Mir waren — «мы были».",
+    "gap": "waren",
+    "prompt": "Mir ___ a Portugal."
+   },
+   {
+    "lb": "Mir hate vill Reen.",
+    "ru": "У нас было много дождей.",
+    "note": "В прошедшем времени у sinn меняется основа. С ech и et говорим war, с вежливым Dir — waart, с mir — waren."
+   }
+  ],
+  "focus": "sinn:137",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Wéi war d’Wieder do?",
+  "gloss": "Какая там была погода?",
+  "options": [
+   "Et war waarm a mir hate vill Sonn.",
+   "Ech war a Portugal.",
+   "Mir hate vill Reen."
+  ],
+  "evidence": 3,
+  "inllTrack": 95,
+  "listenFor": "Для каждого рассказа запишите место или занятие.",
+  "textbook": [
+   {
+    "title": "Wéi war Är Vakanz?",
+    "prompt": "Для каждого рассказа запишите место или занятие.",
+    "instruction": "Для каждого рассказа запишите место или занятие.",
+    "page": 74,
+    "exercise": 2,
+    "first": 95,
+    "last": 95,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-a2-kapitel-5_2020_1.0.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/Audio95.mp3",
+    "source": "https://sdl.inll.lu/book-a2-2017/kapitel-5/"
+   }
+  ]
+ },
+ {
+  "id": "a2-14",
+  "chapter": 5,
+  "title": "Mäi Weekend",
+  "subtitle": "Рассказ о выходных",
+  "pages": "80–81",
+  "scene": "Mäi Weekend",
+  "topic": "Perfekt · hunn / sinn",
+  "rule": "Для завершённого действия используйте вспомогательный глагол и причастие в конце. С gebak здесь нужен hunn, с поездкой к кому-то — sinn.",
+  "task": "Расскажите, что вы испекли в субботу и куда поехали в воскресенье.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Wat hues du e Samschdeg gemaach?",
+    "ru": "Что ты делала в субботу?",
+    "note": "В этой реплике gemaach — «сделал»."
+   },
+   {
+    "lb": "Ech hunn e Kuch gebak.",
+    "ru": "Я испекла пирог.",
+    "note": "В этой реплике gebak — «испекла»."
+   },
+   {
+    "lb": "A wou bass du e Sonndeg higefuer?",
+    "ru": "А куда ты ездила в воскресенье?",
+    "note": "В этой реплике higefuer — «поехала»."
+   },
+   {
+    "lb": "Ech si bei meng Eltere gefuer.",
+    "ru": "Я ездила к родителям.",
+    "note": "В этой реплике bei meng Elteren — «к родителям»."
+   },
+   {
+    "lb": "Ech hunn e Brout gebak.",
+    "ru": "Я испекла хлеб.",
+    "note": "В этом примере e Brout — «буханка хлеба».",
+    "gap": "hunn",
+    "prompt": "Ech ___ e Brout gebak."
+   },
+   {
+    "lb": "Ech sinn op Esch gefuer.",
+    "ru": "Я съездила в Эш.",
+    "note": "В этом примере op Esch — «в Эш».",
+    "gap": "sinn",
+    "prompt": "Ech ___ op Esch gefuer."
+   },
+   {
+    "lb": "Wat hues du gebak?",
+    "ru": "Что ты испекла?",
+    "note": "В этом примере gebak — «испекла».",
+    "gap": "hues",
+    "prompt": "Wat ___ du gebak?"
+   },
+   {
+    "lb": "Mir sinn an d’Stad gefuer.",
+    "ru": "Мы ездили в город.",
+    "note": "Для завершённого действия используйте вспомогательный глагол и причастие в конце. С gebak здесь нужен hunn, с поездкой к кому-то — sinn."
+   }
+  ],
+  "focus": "hunn:12,sinn:12",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "A wou bass du e Sonndeg higefuer?",
+  "gloss": "А куда ты ездила в воскресенье?",
+  "options": [
+   "Ech si bei meng Eltere gefuer.",
+   "Ech hunn e Kuch gebak.",
+   "Mir sinn an d’Stad gefuer."
+  ],
+  "evidence": 3,
+  "inllTrack": 98,
+  "listenFor": "Запишите имена собеседников и по одному действию.",
+  "textbook": [
+   {
+    "title": "Mäi Weekend",
+    "prompt": "Запишите имена собеседников и по одному действию.",
+    "instruction": "Запишите имена собеседников и по одному действию.",
+    "page": 80,
+    "exercise": 3,
+    "first": 98,
+    "last": 98,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-a2-kapitel-5_2020_1.0.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/Audio98.mp3",
+    "source": "https://sdl.inll.lu/book-a2-2017/kapitel-5/"
+   }
+  ]
+ },
+ {
+  "id": "a2-15",
+  "chapter": 5,
+  "title": "Zukunftspläng",
+  "subtitle": "Планы на следующий год",
+  "pages": "82–86",
+  "scene": "Zukunftspläng",
+  "topic": "Wëllen · ufänken",
+  "rule": "Для планов подходит настоящее время с указанием срока. В fänken … un частица стоит в конце, а в mellen ech mech … un местоимение mech указывает на самого говорящего.",
+  "task": "Назовите цель на год и месяц, когда начнёте заниматься.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Wat hues du d’nächst Joer wëlles?",
+    "ru": "Что ты планируешь на будущий год?",
+    "note": "В этой реплике wëlles — «в планах»."
+   },
+   {
+    "lb": "Ech wëll eng nei Sprooch léieren.",
+    "ru": "Я хочу выучить новый язык.",
+    "note": "В этой реплике ech wëll — «я хочу»."
+   },
+   {
+    "lb": "Wéini fänks du domat un?",
+    "ru": "Когда ты начнёшь?",
+    "note": "В этой реплике domat — «с этим»."
+   },
+   {
+    "lb": "Am Januar mellen ech mech fir e Cours un.",
+    "ru": "В январе я запишусь на курс.",
+    "note": "В этой реплике mellen ech mech … un — «я записываюсь»."
+   },
+   {
+    "lb": "Ech wëll Franséisch léieren.",
+    "ru": "Я хочу учить французский.",
+    "note": "В этом примере Franséisch — «французский язык».",
+    "gap": "wëll",
+    "prompt": "Ech ___ Franséisch léieren."
+   },
+   {
+    "lb": "Ech fänken am Januar un.",
+    "ru": "Я начну в январе.",
+    "note": "В этом примере am Januar — «в январе».",
+    "gap": "fänken",
+    "prompt": "Ech ___ am Januar un."
+   },
+   {
+    "lb": "Wéini fänks du un?",
+    "ru": "Когда ты начинаешь?",
+    "note": "В этом примере fänks … un — «начинаешь».",
+    "gap": "fänks",
+    "prompt": "Wéini ___ du un?"
+   },
+   {
+    "lb": "Am Mee léieren ech schwammen.",
+    "ru": "В мае я буду учиться плавать.",
+    "note": "Для планов подходит настоящее время с указанием срока. В fänken … un частица стоит в конце, а в mellen ech mech … un местоимение mech указывает на самого говорящего."
+   }
+  ],
+  "focus": "ufänken:12",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Wéini fänks du domat un?",
+  "gloss": "Когда ты начнёшь?",
+  "options": [
+   "Am Januar mellen ech mech fir e Cours un.",
+   "Ech wëll eng nei Sprooch léieren.",
+   "Am Mee léieren ech schwammen."
+  ],
+  "evidence": 3,
+  "inllTrack": 106,
+  "listenFor": "Кратко запишите планы Андре.",
+  "textbook": [
+   {
+    "title": "Zukunftspläng",
+    "prompt": "Кратко запишите планы Андре.",
+    "instruction": "Кратко запишите планы Андре.",
+    "page": 84,
+    "exercise": 3,
+    "first": 106,
+    "last": 106,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-a2-kapitel-5_2020_1.0.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/Audio106.mp3",
+    "source": "https://sdl.inll.lu/book-a2-2017/kapitel-5/"
+   }
+  ]
+ },
+ {
+  "id": "a2-16",
+  "chapter": 6,
+  "title": "Am Quartier",
+  "subtitle": "Что нравится в районе",
+  "pages": "90–96",
+  "scene": "Am Quartier",
+  "topic": "Mir / dir · gefält / gefallen",
+  "rule": "Mir здесь значит «мне», dir — «тебе». Предмет, который нравится или которого недостаёт, является подлежащим. Сравните de Park и d’Geschäfter.",
+  "task": "Расскажите, что вам нравится в районе и чего там не хватает.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Wat gefält dir an dengem Quartier?",
+    "ru": "Что тебе нравится в твоём районе?",
+    "note": "В этой реплике gefält dir — «тебе нравится»."
+   },
+   {
+    "lb": "Mir gefält de klenge Park.",
+    "ru": "Мне нравится маленький парк.",
+    "note": "В этой реплике Mir gefält — «мне нравится»."
+   },
+   {
+    "lb": "A wat feelt dir hei?",
+    "ru": "А чего тебе здесь не хватает?",
+    "note": "В этой реплике feelt dir — «тебе не хватает»."
+   },
+   {
+    "lb": "Mir feelt eng gutt Bäckerei.",
+    "ru": "Мне не хватает хорошей пекарни.",
+    "note": "В этой реплике eng gutt Bäckerei — «хорошая пекарня»."
+   },
+   {
+    "lb": "Mir gefält de Park.",
+    "ru": "Мне нравится парк.",
+    "note": "В этом примере Mir gefält — «мне нравится».",
+    "gap": "gefält",
+    "prompt": "Mir ___ de Park."
+   },
+   {
+    "lb": "Mir gefallen d’Geschäfter.",
+    "ru": "Мне нравятся магазины.",
+    "note": "В этом примере d’Geschäfter — «магазины».",
+    "gap": "gefallen",
+    "prompt": "Mir ___ d’Geschäfter."
+   },
+   {
+    "lb": "Mir feelt eng Apdikt.",
+    "ru": "Мне не хватает аптеки.",
+    "note": "В этом примере Mir feelt — «мне не хватает».",
+    "gap": "feelt",
+    "prompt": "Mir ___ eng Apdikt."
+   },
+   {
+    "lb": "Wat feelt dir am Quartier?",
+    "ru": "Чего тебе не хватает в районе?",
+    "note": "Mir здесь значит «мне», dir — «тебе». Предмет, который нравится или которого недостаёт, является подлежащим. Сравните de Park и d’Geschäfter."
+   }
+  ],
+  "focus": "sinn:3",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "A wat feelt dir hei?",
+  "gloss": "А чего тебе здесь не хватает?",
+  "options": [
+   "Mir feelt eng gutt Bäckerei.",
+   "Mir gefält de klenge Park.",
+   "Wat feelt dir am Quartier?"
+  ],
+  "evidence": 3,
+  "inllTrack": 111,
+  "listenFor": "Какие ситуации описывают жители? Уловите по одной детали.",
+  "textbook": [
+   {
+    "title": "Am Quartier",
+    "prompt": "Какие ситуации описывают жители? Уловите по одной детали.",
+    "instruction": "Какие ситуации описывают жители? Уловите по одной детали.",
+    "page": 90,
+    "exercise": 2,
+    "first": 111,
+    "last": 111,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-a2-kapitel-6_2020_1.0.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/Audio111.mp3",
+    "source": "https://sdl.inll.lu/book-a2-2017/kapitel-6/"
+   }
+  ]
+ },
+ {
+  "id": "a2-17",
+  "chapter": 6,
+  "title": "Wat däerf een?",
+  "subtitle": "Разрешения и запреты",
+  "pages": "97–99",
+  "scene": "Wat däerf een?",
+  "topic": "Däerfen · net / kee",
+  "rule": "Däerf спрашивает о разрешении. Для запрета ставьте net при действии или kee перед существительным в примере с Vëlo.",
+  "task": "Объясните соседу, где нельзя оставить велосипед и куда его можно поставить.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Däerf ech mäi Vëlo hei stoe loossen?",
+    "ru": "Можно оставить здесь велосипед?",
+    "note": "В этой реплике Däerf ech — «мне можно»."
+   },
+   {
+    "lb": "Nee, hei däerf kee Vëlo stoen.",
+    "ru": "Нет, здесь нельзя оставлять велосипеды.",
+    "note": "В этой реплике kee Vëlo — «ни один велосипед»."
+   },
+   {
+    "lb": "Wuer soll ech en da stellen?",
+    "ru": "Куда же мне его поставить?",
+    "note": "В этой реплике soll ech — «мне следует»."
+   },
+   {
+    "lb": "Du kanns en an de Keller stellen.",
+    "ru": "Можешь поставить его в подвал.",
+    "note": "В этой реплике an de Keller — «в подвал»."
+   },
+   {
+    "lb": "Däerf ech hei parken?",
+    "ru": "Мне можно здесь парковаться?",
+    "note": "В этом примере hei parken — «парковаться здесь».",
+    "gap": "Däerf",
+    "prompt": "___ ech hei parken?"
+   },
+   {
+    "lb": "Hei däerf een net parken.",
+    "ru": "Здесь нельзя парковаться.",
+    "note": "В этом примере däerf een net — «нельзя».",
+    "gap": "net",
+    "prompt": "Hei däerf een ___ parken."
+   },
+   {
+    "lb": "Hei däerf kee Vëlo stoen.",
+    "ru": "Здесь нельзя оставлять велосипеды.",
+    "note": "В этом примере kee Vëlo — «ни один велосипед».",
+    "gap": "kee",
+    "prompt": "Hei däerf ___ Vëlo stoen."
+   },
+   {
+    "lb": "Du kanns do parken.",
+    "ru": "Ты можешь припарковаться там.",
+    "note": "Däerf спрашивает о разрешении. Для запрета ставьте net при действии или kee перед существительным в примере с Vëlo."
+   }
+  ],
+  "focus": "kënnen:2",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Wuer soll ech en da stellen?",
+  "gloss": "Куда же мне его поставить?",
+  "options": [
+   "Du kanns en an de Keller stellen.",
+   "Nee, hei däerf kee Vëlo stoen.",
+   "Du kanns do parken."
+  ],
+  "evidence": 3,
+  "inllTrack": 122,
+  "listenFor": "Определите тему разговора и назовите одно правило.",
+  "textbook": [
+   {
+    "title": "Wat däerf een?",
+    "prompt": "Определите тему разговора и назовите одно правило.",
+    "instruction": "Определите тему разговора и назовите одно правило.",
+    "page": 98,
+    "exercise": 1,
+    "first": 122,
+    "last": 122,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-a2-kapitel-6_2020_1.0.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/Audio122.mp3",
+    "source": "https://sdl.inll.lu/book-a2-2017/kapitel-6/"
+   }
+  ]
+ },
+ {
+  "id": "a2-18",
+  "chapter": 6,
+  "title": "E Wee beschreiwen",
+  "subtitle": "Как объяснить дорогу",
+  "pages": "100–104",
+  "scene": "E Wee beschreiwen",
+  "topic": "Imperativ · Gitt! Dréit!",
+  "rule": "Для вежливой инструкции возьмите форму глагола для Dir и опустите местоимение. Так из Dir gitt получается Gitt!",
+  "task": "Проведите человека до светофора и подскажите, куда повернуть.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Wéi kommen ech op d’Gare?",
+    "ru": "Как мне добраться до вокзала?",
+    "note": "В этой реплике op d’Gare — «на вокзал»."
+   },
+   {
+    "lb": "Gitt bis bei d’Luucht!",
+    "ru": "Идите до светофора!",
+    "note": "В этой реплике bis bei d’Luucht — «до светофора»."
+   },
+   {
+    "lb": "A muss ech do no lénks goen?",
+    "ru": "А там надо повернуть налево?",
+    "note": "В этой реплике no lénks — «налево»."
+   },
+   {
+    "lb": "Nee, dréit do no riets!",
+    "ru": "Нет, там поверните направо!",
+    "note": "В этой реплике no riets — «направо»."
+   },
+   {
+    "lb": "Gitt riichtaus!",
+    "ru": "Идите прямо!",
+    "note": "В этом примере riichtaus — «прямо».",
+    "gap": "Gitt",
+    "prompt": "___ riichtaus!"
+   },
+   {
+    "lb": "Dréit no lénks!",
+    "ru": "Поверните налево!",
+    "note": "В этом примере no lénks — «налево».",
+    "gap": "Dréit",
+    "prompt": "___ no lénks!"
+   },
+   {
+    "lb": "Gitt bis bei d’Post!",
+    "ru": "Идите до почты!",
+    "note": "В этом примере bis bei d’Post — «до почты».",
+    "gap": "bis",
+    "prompt": "Gitt ___ bei d’Post!"
+   },
+   {
+    "lb": "D’Gare ass op der rietser Säit.",
+    "ru": "Вокзал с правой стороны.",
+    "note": "Для вежливой инструкции возьмите форму глагола для Dir и опустите местоимение. Так из Dir gitt получается Gitt!"
+   }
+  ],
+  "focus": "goen:7",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "A muss ech do no lénks goen?",
+  "gloss": "А там надо повернуть налево?",
+  "options": [
+   "Nee, dréit do no riets!",
+   "Gitt bis bei d’Luucht!",
+   "D’Gare ass op der rietser Säit."
+  ],
+  "evidence": 3,
+  "inllTrack": 128,
+  "listenFor": "В каком порядке встречаются дорожные знаки?",
+  "textbook": [
+   {
+    "title": "E Wee beschreiwen",
+    "prompt": "В каком порядке встречаются дорожные знаки?",
+    "instruction": "В каком порядке встречаются дорожные знаки?",
+    "page": 101,
+    "exercise": 8,
+    "first": 128,
+    "last": 128,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-a2-kapitel-6_2020_1.0.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/Audio128.mp3",
+    "source": "https://sdl.inll.lu/book-a2-2017/kapitel-6/"
+   }
+  ]
+ },
+ {
+  "id": "a2-19",
+  "chapter": 7,
+  "title": "Gesond liewen",
+  "subtitle": "Движение и привычки",
+  "pages": "108–109",
+  "scene": "Gesond liewen",
+  "topic": "Wéi laang · all Dag",
+  "rule": "Wéi laang спрашивает о длительности. Чтобы назвать частоту, используйте all с обозначением периода, например all Dag.",
+  "task": "Расскажите о ежедневной прогулке и её продолжительности.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Wat méchs du fir deng Gesondheet?",
+    "ru": "Что ты делаешь для своего здоровья?",
+    "note": "В этой реплике Gesondheet — «здоровье»."
+   },
+   {
+    "lb": "Ech ginn all Moie spadséieren.",
+    "ru": "Каждое утро я хожу гулять.",
+    "note": "В этой реплике spadséieren — «гулять»."
+   },
+   {
+    "lb": "Wéi laang bass du ënnerwee?",
+    "ru": "Сколько времени ты проводишь в пути?",
+    "note": "В этой реплике ënnerwee — «в пути»."
+   },
+   {
+    "lb": "Meeschtens eng hallef Stonn.",
+    "ru": "Обычно полчаса.",
+    "note": "В этой реплике Meeschtens — «обычно»."
+   },
+   {
+    "lb": "Ech ginn all Dag spadséieren.",
+    "ru": "Я гуляю каждый день.",
+    "note": "В этом примере all Dag — «каждый день».",
+    "gap": "all",
+    "prompt": "Ech ginn ___ Dag spadséieren."
+   },
+   {
+    "lb": "Wéi laang bass du do?",
+    "ru": "Как долго ты там бываешь?",
+    "note": "В этом примере Wéi laang — «как долго».",
+    "gap": "laang",
+    "prompt": "Wéi ___ bass du do?"
+   },
+   {
+    "lb": "Ech lafen eng hallef Stonn.",
+    "ru": "Я бегаю полчаса.",
+    "note": "В этом примере eng hallef Stonn — «полчаса».",
+    "gap": "hallef",
+    "prompt": "Ech lafen eng ___ Stonn."
+   },
+   {
+    "lb": "Moies fueren ech mam Vëlo.",
+    "ru": "По утрам я езжу на велосипеде.",
+    "note": "Wéi laang спрашивает о длительности. Чтобы назвать частоту, используйте all с обозначением периода, например all Dag."
+   }
+  ],
+  "focus": "goen:1,maachen:2",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Wéi laang bass du ënnerwee?",
+  "gloss": "Сколько времени ты проводишь в пути?",
+  "options": [
+   "Meeschtens eng hallef Stonn.",
+   "Ech ginn all Moie spadséieren.",
+   "Moies fueren ech mam Vëlo."
+  ],
+  "evidence": 3,
+  "inllTrack": 137,
+  "listenFor": "Отметьте привычки человека из записи.",
+  "textbook": [
+   {
+    "title": "Gesond liewen",
+    "prompt": "Отметьте привычки человека из записи.",
+    "instruction": "Отметьте привычки человека из записи.",
+    "page": 108,
+    "exercise": 2,
+    "first": 137,
+    "last": 137,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2025/07/leisungen-a2-kapitel-7_2020_1.1-v.2.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/Audio137.mp3",
+    "source": "https://sdl.inll.lu/book-a2-2017/kapitel-7/"
+   }
+  ]
+ },
+ {
+  "id": "a2-20",
+  "chapter": 7,
+  "title": "Beim Dokter",
+  "subtitle": "Когда началась боль",
+  "pages": "110–115",
+  "scene": "Beim Dokter",
+  "topic": "Zënter · hunn … wéi",
+  "rule": "Zënter называет момент начала. Когда боль продолжается, время глагола остаётся настоящим. Сравните ech hunn и hutt Dir.",
+  "task": "Скажите врачу, когда заболела голова и есть ли у вас температура.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Zënter wéini hutt Dir de Kapp wéi?",
+    "ru": "С каких пор у вас болит голова?",
+    "note": "В этой реплике de Kapp wéi — «болит голова»."
+   },
+   {
+    "lb": "Zënter gëschter den Owend.",
+    "ru": "Со вчерашнего вечера.",
+    "note": "В этой реплике Zënter — «с тех пор как»."
+   },
+   {
+    "lb": "Hutt Dir och Féiwer?",
+    "ru": "У вас ещё и температура?",
+    "note": "В этой реплике Féiwer — «жар»."
+   },
+   {
+    "lb": "Nee, mee ech si ganz midd.",
+    "ru": "Нет, но я очень устала.",
+    "note": "В этой реплике midd — «уставшая»."
+   },
+   {
+    "lb": "Ech hunn de Réck wéi.",
+    "ru": "У меня болит спина.",
+    "note": "В этом примере de Réck — «спина».",
+    "gap": "hunn",
+    "prompt": "Ech ___ de Réck wéi."
+   },
+   {
+    "lb": "Zënter wéini hutt Dir Féiwer?",
+    "ru": "С каких пор у Вас температура?",
+    "note": "В этом примере Zënter wéini — «с каких пор».",
+    "gap": "hutt",
+    "prompt": "Zënter wéini ___ Dir Féiwer?"
+   },
+   {
+    "lb": "Zënter gëschter.",
+    "ru": "Со вчерашнего дня.",
+    "note": "В этом примере Zënter gëschter — «со вчерашнего дня».",
+    "gap": "Zënter",
+    "prompt": "___ gëschter."
+   },
+   {
+    "lb": "Ech hu kee Féiwer.",
+    "ru": "У меня нет температуры.",
+    "note": "Zënter называет момент начала. Когда боль продолжается, время глагола остаётся настоящим. Сравните ech hunn и hutt Dir."
+   }
+  ],
+  "focus": "hunn:17,sinn:1",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Hutt Dir och Féiwer?",
+  "gloss": "У вас ещё и температура?",
+  "options": [
+   "Nee, mee ech si ganz midd.",
+   "Zënter gëschter den Owend.",
+   "Ech hu kee Féiwer."
+  ],
+  "evidence": 3,
+  "inllTrack": 143,
+  "listenFor": "К какому специалисту идёт пациент? Какая деталь это подсказала?",
+  "textbook": [
+   {
+    "title": "Beim Dokter",
+    "prompt": "К какому специалисту идёт пациент? Какая деталь это подсказала?",
+    "instruction": "К какому специалисту идёт пациент? Какая деталь это подсказала?",
+    "page": 110,
+    "exercise": 2,
+    "first": 143,
+    "last": 143,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2025/07/leisungen-a2-kapitel-7_2020_1.1-v.2.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/Audio143.mp3",
+    "source": "https://sdl.inll.lu/book-a2-2017/kapitel-7/"
+   }
+  ]
+ },
+ {
+  "id": "a2-21",
+  "chapter": 7,
+  "title": "An der Apdikt",
+  "subtitle": "Рецепт и заказ в аптеке",
+  "pages": "116–122",
+  "scene": "An der Apdikt",
+  "topic": "Kann / kënnt · ofginn / ofhuelen",
+  "rule": "После kann и kënnt инфинитив остаётся целым в конце. Ofginn означает «сдать», ofhuelen — «забрать».",
+  "task": "Сообщите часы работы аптеки и уточните, когда забрать лекарство.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Kann ech mäi Rezept haut nach ofginn?",
+    "ru": "Могу я ещё сегодня принести рецепт?",
+    "note": "В этой реплике mäi Rezept — «мой рецепт»."
+   },
+   {
+    "lb": "Jo, mir hu bis sechs Auer op.",
+    "ru": "Да, мы открыты до шести.",
+    "note": "В этой реплике bis sechs Auer — «до шести»."
+   },
+   {
+    "lb": "A wéini kann ech d’Medikament ofhuelen?",
+    "ru": "А когда я смогу забрать лекарство?",
+    "note": "В этой реплике d’Medikament — «лекарство»."
+   },
+   {
+    "lb": "Dir kënnt et muer de Moien ofhuelen.",
+    "ru": "Вы можете забрать его завтра утром.",
+    "note": "В этой реплике muer de Moien — «завтра утром»."
+   },
+   {
+    "lb": "Ech kann elo kommen.",
+    "ru": "Я могу прийти сейчас.",
+    "note": "В этом примере elo — «сейчас».",
+    "gap": "kann",
+    "prompt": "Ech ___ elo kommen."
+   },
+   {
+    "lb": "Dir kënnt et muer ofhuelen.",
+    "ru": "Вы можете забрать это завтра.",
+    "note": "В этом примере et — «это».",
+    "gap": "kënnt",
+    "prompt": "Dir ___ et muer ofhuelen."
+   },
+   {
+    "lb": "Kann ech d’Rezept ofginn?",
+    "ru": "Я могу сдать рецепт?",
+    "note": "В этом примере ofginn — «сдать».",
+    "gap": "ofginn",
+    "prompt": "Kann ech d’Rezept ___?"
+   },
+   {
+    "lb": "Ech huelen et muer of.",
+    "ru": "Я заберу это завтра.",
+    "note": "После kann и kënnt инфинитив остаётся целым в конце. Ofginn означает «сдать», ofhuelen — «забрать»."
+   }
+  ],
+  "focus": "kënnen:17",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "A wéini kann ech d’Medikament ofhuelen?",
+  "gloss": "А когда я смогу забрать лекарство?",
+  "options": [
+   "Dir kënnt et muer de Moien ofhuelen.",
+   "Jo, mir hu bis sechs Auer op.",
+   "Ech huelen et muer of."
+  ],
+  "evidence": 3,
+  "inllTrack": 164,
+  "listenFor": "Кто говорит в каждой реплике, покупатель или фармацевт?",
+  "textbook": [
+   {
+    "title": "An der Apdikt",
+    "prompt": "Кто говорит в каждой реплике, покупатель или фармацевт?",
+    "instruction": "Кто говорит в каждой реплике, покупатель или фармацевт?",
+    "page": 117,
+    "exercise": 5,
+    "first": 164,
+    "last": 164,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2025/07/leisungen-a2-kapitel-7_2020_1.1-v.2.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/Audio164.mp3",
+    "source": "https://sdl.inll.lu/book-a2-2017/kapitel-7/"
+   }
+  ],
+  "reviewChapters": [
+   5,
+   6,
+   7
+  ],
+  "reviewPages": "126–127"
+ },
+ {
+  "id": "a2-22",
+  "chapter": 8,
+  "title": "Lauschteren",
+  "subtitle": "Договориться о встрече",
+  "pages": "128–129",
+  "scene": "Lauschteren",
+  "topic": "Wou · vun · bis",
+  "rule": "Для места используйте wou, для пути от исходной точки — vun, для конечной точки — bis. Virum объединяет vir и dem.",
+  "task": "Назначьте встречу у ресторана и объясните путь от вокзала.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Wou treffe mir eis den Owend?",
+    "ru": "Где мы встречаемся сегодня вечером?",
+    "note": "В этой реплике treffe mir eis — «мы встречаемся»."
+   },
+   {
+    "lb": "Virum Restaurant op der Plaz.",
+    "ru": "Перед рестораном на площади.",
+    "note": "В этой реплике Virum — «перед»."
+   },
+   {
+    "lb": "Wéi kommen ech vun der Gare dohinner?",
+    "ru": "Как туда добраться от вокзала?",
+    "note": "В этой реплике vun der Gare — «от вокзала»."
+   },
+   {
+    "lb": "Huel den Tram bis an den Zentrum!",
+    "ru": "Поезжай на трамвае до центра!",
+    "note": "В этой реплике Huel — «сядь на»."
+   },
+   {
+    "lb": "Wou treffe mir eis?",
+    "ru": "Где мы встречаемся?",
+    "note": "В этом примере treffe mir eis — «встречаемся».",
+    "gap": "Wou",
+    "prompt": "___ treffe mir eis?"
+   },
+   {
+    "lb": "Ech komme vun der Gare.",
+    "ru": "Я иду от вокзала.",
+    "note": "В этом примере vun der Gare — «от вокзала».",
+    "gap": "vun",
+    "prompt": "Ech komme ___ der Gare."
+   },
+   {
+    "lb": "Ech fuere bis an den Zentrum.",
+    "ru": "Я еду до центра.",
+    "note": "В этом примере bis an den Zentrum — «до центра».",
+    "gap": "bis",
+    "prompt": "Ech fuere ___ an den Zentrum."
+   },
+   {
+    "lb": "Mir treffen eis virum Kino.",
+    "ru": "Мы встречаемся перед кинотеатром.",
+    "note": "Для места используйте wou, для пути от исходной точки — vun, для конечной точки — bis. Virum объединяет vir и dem."
+   }
+  ],
+  "focus": "kommen:1,huelen:2",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Wéi kommen ech vun der Gare dohinner?",
+  "gloss": "Как туда добраться от вокзала?",
+  "options": [
+   "Huel den Tram bis an den Zentrum!",
+   "Virum Restaurant op der Plaz.",
+   "Mir treffen eis virum Kino."
+  ],
+  "evidence": 3,
+  "inllTrack": 187,
+  "listenFor": "Запишите, где и когда встречаются собеседники.",
+  "textbook": [
+   {
+    "title": "Lauschteren",
+    "prompt": "Запишите, где и когда встречаются собеседники.",
+    "instruction": "Запишите, где и когда встречаются собеседники.",
+    "page": 128,
+    "exercise": 1,
+    "first": 187,
+    "last": 187,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-a2-kapitel-8_2020_1.2.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/Audio187.mp3",
+    "source": "https://sdl.inll.lu/book-a2-2017/kapitel-8/"
+   }
+  ]
+ },
+ {
+  "id": "a2-23",
+  "chapter": 8,
+  "title": "Liesen",
+  "subtitle": "Читаем объявление",
+  "pages": "130–133",
+  "scene": "Liesen",
+  "topic": "Dran · dobäi",
+  "rule": "Dran означает «внутри» и здесь указывает на то, что включено в стоимость. Dobäi в сочетании с kommen обозначает прибавление.",
+  "task": "Объясните по объявлению, есть ли балкон и включены ли расходы в аренду.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Wat steet an der Annonce?",
+    "ru": "Что написано в объявлении?",
+    "note": "В этой реплике Annonce — «объявление»."
+   },
+   {
+    "lb": "D’Wunneng huet e Balkon.",
+    "ru": "В квартире есть балкон.",
+    "note": "В этой реплике e Balkon — «балкон»."
+   },
+   {
+    "lb": "Sinn d’Käschten am Loyer dran?",
+    "ru": "Коммунальные расходы входят в аренду?",
+    "note": "В этой реплике d’Käschten — «расходы»."
+   },
+   {
+    "lb": "Nee, déi kommen nach dobäi.",
+    "ru": "Нет, они оплачиваются отдельно.",
+    "note": "В этой реплике kommen nach dobäi — «добавляются отдельно»."
+   },
+   {
+    "lb": "De Präis steet an der Annonce.",
+    "ru": "Цена указана в объявлении.",
+    "note": "В этом примере De Präis — «цена».",
+    "gap": "an",
+    "prompt": "De Präis steet ___ der Annonce."
+   },
+   {
+    "lb": "D’Käschte sinn am Loyer dran.",
+    "ru": "Расходы включены в аренду.",
+    "note": "В этом примере am Loyer dran — «включено в аренду».",
+    "gap": "dran",
+    "prompt": "D’Käschte sinn am Loyer ___."
+   },
+   {
+    "lb": "D’Käschte kommen nach dobäi.",
+    "ru": "Расходы оплачиваются отдельно.",
+    "note": "В этом примере kommen … dobäi — «добавляются».",
+    "gap": "dobäi",
+    "prompt": "D’Käschte kommen nach ___."
+   },
+   {
+    "lb": "D’Wunneng huet zwou Schlofkummeren.",
+    "ru": "В квартире две спальни.",
+    "note": "Dran означает «внутри» и здесь указывает на то, что включено в стоимость. Dobäi в сочетании с kommen обозначает прибавление."
+   }
+  ],
+  "focus": "hunn:3,kommen:6",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Sinn d’Käschten am Loyer dran?",
+  "gloss": "Коммунальные расходы входят в аренду?",
+  "options": [
+   "Nee, déi kommen nach dobäi.",
+   "D’Wunneng huet e Balkon.",
+   "D’Wunneng huet zwou Schlofkummeren."
+  ],
+  "evidence": 3,
+  "inllTrack": 188,
+  "listenFor": "Определите ситуацию на слух. Какие слова помогли бы выбрать картинку?",
+  "textbook": [
+   {
+    "title": "Liesen",
+    "prompt": "Определите ситуацию на слух. Какие слова помогли бы выбрать картинку?",
+    "instruction": "Определите ситуацию на слух. Какие слова помогли бы выбрать картинку?",
+    "page": 128,
+    "exercise": 2,
+    "first": 188,
+    "last": 188,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-a2-kapitel-8_2020_1.2.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/Audio188.mp3",
+    "source": "https://sdl.inll.lu/book-a2-2017/kapitel-8/"
+   }
+  ]
+ },
+ {
+  "id": "a2-24",
+  "chapter": 8,
+  "title": "Schreiwen",
+  "subtitle": "Отмена встречи в сообщении",
+  "pages": "134–135",
+  "scene": "Schreiwen",
+  "topic": "Well · wann",
+  "rule": "После well и wann в этих придаточных предложениях спрягаемый глагол стоит в конце. Well называет причину, а wann вводит условие или время.",
+  "task": "Отмените встречу по болезни и пообещайте написать, когда станет лучше.",
+  "first": "Начало разговора",
+  "second": "Уточняющий вопрос",
+  "more": "Другие ситуации",
+  "items": [
+   {
+    "lb": "Firwat kënns du haut net mat?",
+    "ru": "Почему ты сегодня не идёшь с нами?",
+    "note": "В этой реплике Firwat — «почему»."
+   },
+   {
+    "lb": "Ech bleiwen doheem, well ech krank sinn.",
+    "ru": "Я остаюсь дома, потому что болею.",
+    "note": "В этой реплике well — «потому что»."
+   },
+   {
+    "lb": "Solle mir eis eng aner Kéier gesinn?",
+    "ru": "Может, увидимся в другой раз?",
+    "note": "В этой реплике eng aner Kéier — «в другой раз»."
+   },
+   {
+    "lb": "Jo, ech schreiwen dir, wann et mir besser geet.",
+    "ru": "Да, я напишу тебе, когда мне станет лучше.",
+    "note": "В этой реплике wann et mir besser geet — «когда мне станет лучше»."
+   },
+   {
+    "lb": "Ech bleiwen doheem, well ech midd sinn.",
+    "ru": "Я остаюсь дома, потому что устала.",
+    "note": "В этом примере well ech midd sinn — «потому что я устала».",
+    "gap": "well",
+    "prompt": "Ech bleiwen doheem, ___ ech midd sinn."
+   },
+   {
+    "lb": "Ech kommen, wann ech Zäit hunn.",
+    "ru": "Я приду, когда у меня будет время.",
+    "note": "В этом примере wann ech Zäit hunn — «когда у меня будет время».",
+    "gap": "wann",
+    "prompt": "Ech kommen, ___ ech Zäit hunn."
+   },
+   {
+    "lb": "Ech schreiwen dir, wann ech doheem sinn.",
+    "ru": "Я напишу тебе, когда буду дома.",
+    "note": "В этом примере wann ech doheem sinn — «когда буду дома».",
+    "gap": "sinn",
+    "prompt": "Ech schreiwen dir, wann ech doheem ___."
+   },
+   {
+    "lb": "Bis déi nächst Kéier!",
+    "ru": "До следующего раза!",
+    "note": "После well и wann в этих придаточных предложениях спрягаемый глагол стоит в конце. Well называет причину, а wann вводит условие или время."
+   }
+  ],
+  "focus": "sinn:1,kommen:2",
+  "reply": [
+   1,
+   3
+  ],
+  "question": "Solle mir eis eng aner Kéier gesinn?",
+  "gloss": "Может, увидимся в другой раз?",
+  "options": [
+   "Jo, ech schreiwen dir, wann et mir besser geet.",
+   "Ech bleiwen doheem, well ech krank sinn.",
+   "Bis déi nächst Kéier!"
+  ],
+  "evidence": 3,
+  "inllTrack": 198,
+  "listenFor": "Запишите причину звонка и составьте короткий ответ.",
+  "textbook": [
+   {
+    "title": "Schreiwen",
+    "prompt": "Запишите причину звонка и составьте короткий ответ.",
+    "instruction": "Запишите причину звонка и составьте короткий ответ.",
+    "page": 129,
+    "exercise": 6,
+    "first": 198,
+    "last": 198,
+    "after": 5,
+    "integrated": false,
+    "related": true,
+    "answers": "https://sdl.inll.lu/wp-content/uploads/2023/03/leisungen-a2-kapitel-8_2020_1.2.pdf",
+    "audioUrl": "https://sdl.inll.lu/wp-content/uploads/2023/03/Audio198.mp3",
+    "source": "https://sdl.inll.lu/book-a2-2017/kapitel-8/"
+   }
+  ]
+ }
+]

@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {course} from '../content/course.mjs';
 import {checkWriting} from '../content/homework.mjs';
 
-test('All 310 prompts point to different taught cards within their lesson',()=>{
+test('All 430 prompts point to different taught cards within their lesson',()=>{
  const cards=new Map(course.cards.map(c=>[c.id,c]));
- assert.equal(course.lessons.length,62);
+ assert.equal(course.lessons.length,86);
  for(const l of course.lessons){
   const tasks=l.homework;
   assert.equal(tasks.length,5,l.id);

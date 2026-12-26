@@ -36,7 +36,7 @@ test('Local API validates writes, persists retrieval separately from grammar, an
   const originalCode=(await registered.json()).recoveryCode;
   assert.match(originalCode,/^[A-F0-9]{4}(-[A-F0-9]{4}){7}$/);
   assert.equal((await who()).viewer.login,'alice.1');
-  const response=await fetch(base+'/api/course');assert.equal(response.status,200);const c=await response.json();assert.equal(c.cards.length,768);
+  const response=await fetch(base+'/api/course');assert.equal(response.status,200);const c=await response.json();assert.equal(c.cards.length,1031);
   for(const t of c.microtexts.filter(t=>t.dialogue)){
    const response=await fetch(base+'/lectures/'+t.dialogue+'-dialogue.mp3',{headers:{Range:'bytes=0-31'}});
    assert.equal(response.status,206,t.id);

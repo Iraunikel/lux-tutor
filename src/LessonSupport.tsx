@@ -1,12 +1,15 @@
 import {t as tr,translated} from './i18n';
 import {TeacherPlayer} from './Introduction';
 import type {Lesson} from './types';
-import alignment from './recap-timings.json';
+import a2Times from './a2-timings.json';
+import closingA2 from './closing-a2.json';
+import a1Times from './recap-timings.json';
 import {Volume2} from 'lucide-react';
 import type {useSpeech} from './useSpeech';
 import originals from './recaps.json';
 import closing from './closing-a1.json';
-const endings={...originals,...closing};
+const endings={...originals,...closing,...closingA2};
+const alignment={...a1Times,...a2Times};
 import reading from './reading-notes.json';
 import {recording} from './pronunciation';
 const glosses:Record<string,Record<string,string>>=translated(reading);

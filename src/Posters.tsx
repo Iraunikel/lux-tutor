@@ -123,5 +123,5 @@ export function Poster({lesson:l}:{lesson:Lesson}){
   people:tr('Плёночная кинокамера на штативе'),
   festivals:tr('23 июня — Национальный день Люксембурга')
  };
- return <svg className="poster" viewBox="0 0 300 406" role="img" aria-label={descriptions[l.id]??l.subtitle}><defs><pattern id={uid} width="4" height="4" patternUnits="userSpaceOnUse">{dot(2,2,.81,'#777')}</pattern></defs>{l.chapter>2&&l.id!=='friends'?<UnitPoster lesson={l}/>:art()}</svg>
+ return <svg className="poster" viewBox="0 0 300 406" role="img" aria-label={descriptions[l.id]??l.subtitle}><defs><pattern id={uid} width="4" height="4" patternUnits="userSpaceOnUse">{dot(2,2,.81,'#777')}</pattern></defs>{l.level==='A2'||l.chapter>2&&l.id!=='friends'?<UnitPoster lesson={l}/>:art()}</svg>
 }

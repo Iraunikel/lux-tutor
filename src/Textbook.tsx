@@ -27,7 +27,7 @@ export function Textbook({row,speech,next,label,quiz}:Props){
  },[n]);
  useEffect(()=>{if(speech.busy||speech.playing)player.current?.pause()},[speech.busy,speech.playing]);
  const select=(k:number)=>{player.current?.pause();set(k);fail(false)};
- const answer=names[n],letters=n===10||n===11;
+ const answer=row.audioUrl?undefined:names[n],letters=!row.audioUrl&&(n===10||n===11);
  const prompt=answer?(answer.length===1?tr('Фамилия'):n===14?tr('Имя и фамилия · сначала продиктуют фамилию'):tr('Имя и фамилия')):row.first===38?tr('Номер телефона'):tr('Ваши заметки');
  const listenPrompt=row.prompt.replace(/^(?:По|Про)?слушайте/i,'');
  const correct=answer&&normalize(notes[n]||'')===normalize(answer.join(' '));
@@ -42,7 +42,7 @@ export function Textbook({row,speech,next,label,quiz}:Props){
  {row.first!==row.last&&<div className="inll-tracks" role="group" aria-label={tr("Части упражнения")}>{Array.from({length:row.last-row.first+1},(_,i)=>i+row.first).map(k=>
  <button key={k} type="button" aria-pressed={k===n} aria-label={tr('Запись INLL ')+k} onClick={()=>{if(n!==k)select(k)}}>{number(k)}</button>)}</div>}
  {quiz&&n===quiz.track&&<p><b>{tr("Для мини-теста")}</b> · {quiz.question}</p>}
- <audio ref={player} key={n} aria-label={tr('Оригинал INLL ')+n} controls preload="none" src={track(n)}
+ <audio ref={player} key={n} aria-label={tr('Оригинал INLL ')+n} controls preload="none" src={row.audioUrl||track(n)}
  onPlay={()=>speech.stop()} onPlaying={()=>{if(n===quiz?.track)quiz.heard()}} onError={()=>fail(true)}/>
  {failed&&<p role="status">{tr("Запись не загрузилась. Откройте её на странице INLL под номером")} {number(n)}.</p>}
  {!letters&&<div className="inll-writing">
@@ -53,7 +53,7 @@ export function Textbook({row,speech,next,label,quiz}:Props){
  <div role="status">{checked[n]&&(correct?tr('Верно!'):<>{tr("Сверьте с записью ·")} <b lang="lb">{answer.join(' ')}</b></>)}</div></>}
  <small>{tr("При выходе из упражнения поле очистится.")}</small></div>}
  <div className="inll-links">
- <a href={book+(row.page+1)} target="_blank" rel="noreferrer">{tr("Страница")} {row.page} ↗</a>
+ {!row.audioUrl&&<a href={book+(row.page+1)} target="_blank" rel="noreferrer">{tr("Страница")} {row.page} ↗</a>}
  <a href={row.source} target="_blank" rel="noreferrer">{tr("Аудио на INLL ↗")}</a>
  {!letters&&<a href={row.answers} onClick={quiz?.help} target="_blank" rel="noreferrer">{tr("Ответы к разделу ↗")}</a>}
  </div>

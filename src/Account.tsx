@@ -52,7 +52,11 @@ export function Account({course,state,open,review,settings}:{course:Course;state
  <button className="button primary" onClick={()=>allDone?review(false):open(next.l.id,next.step,false,next.audio?.first)}>{allDone?tr('Повторить карточки'):next.round?tr('Продолжить повторение'):next.active?tr('Продолжить урок'):tr('Начать со вступления')}<ArrowRight size={18}/></button>
  {next.active&&!allDone&&<button className="link" onClick={()=>open(next.l.id,0)}>{tr("Послушать вступление")}</button>}</div>
  <aside className="study-totals">
- <div><b>{completed} / {required.length}</b><span>{tr("Уроков пройдено")}</span></div>
+ <div><b>{completed} / {required.length}</b><span>{tr("Уроков пройдено")}</span>
+ {(['A1','A2'] as const).map(level=>{
+  const group=required.filter(r=>(r.l.level||'A1')===level);
+  return <small key={level} style={{display:'block'}}>{level} · {group.filter(r=>r.finished).length} / {group.length}</small>;
+ })}</div>
  <div><b>{cards.length?learned+' / '+cards.length:'—'}</b><span>{tr("Карточек закреплено")}</span></div>
  <div><b>{rows.filter(x=>x.rule).length}</b><span>{tr("Тем грамматики пройдено")}</span></div>
  <div><b>{tests.length?tests.filter(Boolean).length+' / '+tests.length:'—'}</b><span>{tr("Верно с первой попытки")}</span></div>
@@ -63,9 +67,9 @@ export function Account({course,state,open,review,settings}:{course:Course;state
  <div className="account-top"><h2>{tr("Мои темы")}</h2><div className="profile-tabs">{[tr('Все'),tr('В процессе'),tr('Пройдены'),tr('Грамматика'),tr('Впереди')].map(f=><button key={f} aria-pressed={filter===f} onClick={()=>choose(f)}>{f}</button>)}</div></div>
  {!visible.length&&<p>{tr("Здесь пока нет тем.")} <button className="link" onClick={()=>choose(tr('Все'))}>{tr("Показать весь курс")}</button></p>}
  {course.roadmap.filter(ch=>ch.topics.length).map(ch=>{
-  const group=rows.filter(x=>x.l.chapter===ch.chapter),shown=visible.filter(x=>x.l.chapter===ch.chapter);
+  const group=rows.filter(x=>x.l.level===ch.level&&x.l.chapter===ch.chapter),shown=visible.filter(x=>x.l.level===ch.level&&x.l.chapter===ch.chapter);
   if(!shown.length)return null;
-  return <section className="profile-chapter" key={ch.chapter}><div className="chapter-label"><span>{ch.chapter?tr('Глава ')+ch.chapter+' · '+ch.title:tr('Вводный урок')}</span><span>{ch.chapter?group.filter(x=>x.finished).length+' / '+group.length:tr('По желанию')}</span></div>
+  return <section className="profile-chapter" key={(ch.level||'A1')+ch.chapter}><div className="chapter-label"><span>{ch.chapter?(ch.level||'A1')+' · '+tr('Глава ')+ch.chapter+' · '+ch.title:tr('Вводный урок')}</span><span>{ch.chapter?group.filter(x=>x.finished).length+' / '+group.length:tr('По желанию')}</span></div>
   {shown.map(({l,finished,active,count,total,step,position,done,grammarStep,rule,audio})=>{
    const checks=Object.entries(state.checks?.[l.id]||{}),misses=[...new Set(checks.filter(([,ok])=>!ok).map(([k])=>Number(k.split('.')[0])))];
    const rs=state.rounds?.[l.id];

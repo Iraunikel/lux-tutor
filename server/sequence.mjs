@@ -40,7 +40,7 @@ export function makeDeck(course,s,l,kind){
  // Include other lessons only when their material has actually been studied.
  if(l.reviewChapters){
   // Balance cumulative reviews across chapters the learner actually visited.
-  const pools=l.reviewChapters.map(ch=>rank(course.lessons.filter(t=>t.chapter===ch).flatMap(t=>eligible(course,s,t))));
+  const pools=l.reviewChapters.map(ch=>rank(course.lessons.filter(t=>t.level===l.level&&t.chapter===ch).flatMap(t=>eligible(course,s,t))));
   const deck=new Set();
   for(const kind of ['grammar','phrase'])for(const pool of pools){
    const id=pool.find(id=>byId.get(id).kind===kind&&!deck.has(id));

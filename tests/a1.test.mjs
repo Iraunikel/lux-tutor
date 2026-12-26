@@ -4,7 +4,7 @@ import {course} from '../content/course.mjs';
 import {markBlock,requiredSteps,makeDeck} from '../server/sequence.mjs';
 import closing from '../src/closing-a1.json' with {type:'json'};
 
-const units=course.lessons.filter(l=>l.chapter>=3);
+const units=course.lessons.filter(l=>!l.level&&l.chapter>=3);
 test('The A1 continuation covers each page in order and preserves pre-existing review keys',()=>{
  const pages=units.flatMap(l=>{
   const [a,b=a]=l.pages.split('–').map(Number);

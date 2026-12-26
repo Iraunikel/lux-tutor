@@ -6,7 +6,8 @@ import examples from '../src/recap-examples.json' with {type:'json'};
 import notes from '../src/reading-notes.json' with {type:'json'};
 import old from '../src/recaps.json' with {type:'json'};
 import more from '../src/closing-a1.json' with {type:'json'};
-const cues={...old,...more};
+import a2 from '../src/closing-a2.json' with {type:'json'};
+const cues={...old,...more,...a2};
 
 test('Every lesson ends with bilingual prompts and two model answers',()=>{
  for(const {id} of course.lessons){
@@ -67,7 +68,9 @@ test('Each spoken recap response is modelled before the closing exercise',()=>{
  }
 });
 
-import timings from '../src/recap-timings.json' with {type:'json'};
+import a2Times from '../src/a2-timings.json' with {type:'json'};
+import a1Times from '../src/recap-timings.json' with {type:'json'};
+const timings={...a1Times,...a2Times};
 test('Karaoke follows every recap word and leaves both answer pauses silent',()=>{
  assert.deepEqual(Object.keys(timings).sort(),course.lessons.map(l=>l.id).sort());
  for(const {id} of course.lessons){

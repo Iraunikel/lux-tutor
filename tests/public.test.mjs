@@ -59,7 +59,8 @@ test('INLL tasks follow taught material and reuse each matching quiz exactly onc
    assert.ok(t.title&&t.prompt.length>20,lesson.id);
    assert.equal(t.integrated,!!main&&main>=t.first&&main<=t.last,lesson.id);
    if(t.integrated)assert.equal(t.after,lab);
-   if(t.related)assert.notEqual(t.prompt,t.instruction);
+   if(t.audioUrl)assert.match(t.audioUrl,/Audio\d+\.mp3$/);
+   else if(t.related)assert.notEqual(t.prompt,t.instruction);
   }
  }
  const alphabet=course.lessons.find(l=>l.id==='alphabet');

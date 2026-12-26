@@ -21,6 +21,30 @@ const face=(x:number,y:number,r:number,c:string)=><g>{dot(x,y,r,c)}{dot(x-r*.33,
 const fork=<>{line('M31 36V133Q31 198 88 198T145 133V36M88 36V380M234 36V380',black,19)}<path d="M234 27Q155 82 202 220H234Z" fill={black}/></>;
 export function UnitPoster({lesson:l}:{lesson:Lesson}){
  switch(l.id){
+ case 'a2-1':return panel(white,box(18,100,264,306,blue),box(38,192,132,142,sky),box(190,192,71,214,yellow),repeat(6,i=>box(50*i,-36,50,194,i%2?pink:red,24)),word('OP',283,62,black,104));
+ case 'a2-2':return panel(green,line('M72 297L1 406M228 297L299 406',white,16),box(25,41,250,284,yellow,42),box(45,109,210,111,black,14),word('Esch',89,41),dot(82,271,24,red),dot(218,271,24,red));
+ case 'a2-3':return panel(red,dot(150,202,140,white),dot(150,202,115,red),dot(150,202,108,white),word('2',275,200));
+ case 'a2-4':return panel(yellow,word('Loyer',90,109),word('€',353,302,blue));
+ case 'a2-5':return panel(sky,dot(250,41,67,yellow),box(0,290,300,116,green),box(36,161,228,190,white),<path d="M0 164L150 40L300 164Z" fill={red}/>,box(74,204,62,69,blue),box(166,204,64,147,black));
+ case 'a2-6':return panel(pink,box(20,25,260,345,red),box(146,25,8,345,black),dot(119,205,12,black),dot(181,205,12,black),box(31,370,23,36,black),box(246,370,23,36,black));
+ case 'a2-7':return panel(blue,dot(150,207,144,yellow),box(0,208,300,198,blue),repeat(6,i=>box(0,209+21*i,300,17-i*3,yellow)),word('6:30',391,108,white));
+ case 'a2-8':return panel(white,box(14,266,126,126,blue),dot(224,329,63,red),<path d="M10 250L78 111L146 250Z" fill={green}/>,box(162,122,123,128,yellow),dot(220,63,53,pink));
+ case 'a2-9':return panel(red,box(21,46,258,319,white),box(47,20,19,57,black),box(234,20,19,57,black),word('Mëtt.',183,92),line('M28 202L276 94',red,12),word('Don.',324,104,blue));
+ case 'a2-10':return panel(yellow,<path fill={blue} d="M-20 130L93 62Q150 128 207 62L320 130L281 216L246 197V376H54V197L19 216Z"/>,dot(150,232,54,white));
+ case 'a2-11':return panel(black,word('S',85,84,sky),word('M',209,146,pink),word('L',393,233,yellow));
+ case 'a2-12':return panel(white,dot(150,139,115,red),box(35,137,230,102,red),dot(101,143,12,black),dot(199,143,12,black),<path d="M35 171Q150 252 265 171V212A115 115 0 0 1 35 212Z"/>,line('M121 233Q150 255 179 233',white,7),box(0,0,300,77,black),box(0,344,300,62,blue));
+ case 'a2-13':return panel(sky,dot(150,154,121,red),box(0,208,300,198,blue),repeat(5,i=>line('M-25 '+(227+i*41)+'q40 -27 80 0t80 0t80 0t80 0t80 0',white,9)));
+ case 'a2-14':return panel(green,word('Sa',163,182,white),line('M0 202H300',black,9),word('So',366,182,yellow));
+ case 'a2-15':return panel(blue,word('Jan.',395,132,white),line('M4 292 L261 34 M61 34H261V234',yellow,36));
+ case 'a2-16':return panel(pink,repeat(3,i=><g transform={`translate(${i*102-1} ${[121,47,182][i]})`}>{box(0,0,99,406,[green,blue,red][i])}{repeat(8,j=>box(14+j%2*41,27+Math.floor(j/2)*68,29,44,white))}</g>));
+ case 'a2-17':return panel(white,dot(150,156,141,red),dot(150,156,111,white),dot(81,172,46,black),dot(81,172,36,white),dot(219,172,46,black),dot(219,172,36,white),line('M81 172L109 115H189L219 172M109 115L99 92H77M189 115L179 78H208'),line('M57 63L243 249',red,23),word('Net!',391,111));
+ case 'a2-18':return panel(green,line('M68 405V220Q68 157 136 157H262M151 44L265 157L151 270',white,32));
+ case 'a2-19':return panel(yellow,<path d="M150 345L24 206C-52 90 91 18 150 122C209 18 352 90 276 206Z" fill={red}/>,line('M0 207H99L127 151L165 268L194 207H300',black,10));
+ case 'a2-20':return panel(sky,box(103,14,94,332,white,47),dot(150,322,70,white),box(135,124,30,200,red,15),dot(150,322,45,red),repeat(7,i=>box(168,55+i*26,29,7,black)));
+ case 'a2-21':return panel(white,box(0,130,300,146,green),box(77,53,146,300,green),word('Rx',240,107,white));
+ case 'a2-22':return panel(blue,repeat(5,i=>box(i*61+5,203-[72,141,89,182,45][i],46,[144,282,178,364,90][i],i%2?yellow:white,23)));
+ case 'a2-23':return panel(yellow,box(18,30,264,342,white),word('Annonce',103,55),repeat(6,i=>box(37,131+34*i,i%3===2?128:225,10,black)),line('M165 253L285 373',blue,24),dot(141,216,95,blue),dot(141,216,78,yellow),word('€',259,120));
+ case 'a2-24':return panel(red,box(0,92,300,222,white),line('M-8 96L150 218L308 96M-8 310L109 191M308 310L191 191',black,8),dot(150,211,38,blue));
  case 'work':return panel(yellow,loaf(white));
  case 'jobs':return panel(pink,word('Ver-',105,115),word('keefer',208,96),box(0,230,300,176,black),word('in',379,193,pink));
  case 'places':return panel(blue,box(28,85,244,321,white),repeat(12,i=>box(49+i%3*74,112+Math.floor(i/3)*78,53,52,blue)),box(103,14,94,34,red),box(133,0,34,76,red));

@@ -136,6 +136,18 @@ registerCards(lessons,microtexts,grammar);
 const counts=[lessons.length,microtexts.length,grammar.length];
 extendCourse({lessons,roadmap,microtexts,grammar,inll});
 registerCards(lessons.slice(counts[0]),microtexts.slice(counts[1]),grammar.slice(counts[2]));
+import a2 from './a2/lessons.json' with {type:'json'};
+import a2Audio from './a2/audio.json' with {type:'json'};
+const a2Book='https://sdl.inll.lu/book-a2-2017';
+const a2Roadmap=['An der Stad','Wunnen','Mäin Dag','Kleeder a Charakter','Vakanz a Pläng','Am Quartier','Gesondheet','Widderhuelung'].map((title,i)=>{
+ const group=a2.filter(u=>u.chapter===i+1);
+ return {level:'A2',chapter:i+1,title,range:group[0].pages.split('–')[0]+'–'+group.at(-1).pages.split('–').at(-1),topics:[]};
+});
+const beforeA2=[lessons.length,microtexts.length,grammar.length];
+extendCourse({lessons,roadmap:a2Roadmap,microtexts,grammar,inll:a2Book,batch:a2,timings:a2Audio,level:'A2'});
+registerCards(lessons.slice(beforeA2[0]),microtexts.slice(beforeA2[1]),grammar.slice(beforeA2[2]));
+roadmap.push(...a2Roadmap);
+sourceCatalog.push({id:'book-a2',name:'INLL · Schwätzt Dir Lëtzebuergesch? A2',state:'Главы 1–8',scope:'Авторские занятия по темам учебника. Страницы и номера записей указаны по материалам INLL.',url:a2Book+'/',license:'© INLL'});
 // Keep the listener’s preferred voice outside a dialogue, except for
 // phrases where the speaker explicitly introduces themselves.
 for(const t of microtexts)cast(t);
@@ -151,10 +163,10 @@ for(const c of cards){
  if(c.lb==='Wéi heescht Dir?')c.task='Задайте вопрос с глаголом «зваться».';
  if(c.lb==='T, O, M.')c.task='Продиктуйте имя Tom названиями букв. Сверьте порядок букв.';
 }
-export const course={lessons,alphabet,roadmap,microtexts,grammar,cards,sources:sourceCatalog,stage:'learning-preview',note:'Курс A1 · 6 глав, микротексты, карточки и практика вслух. После смысловых блоков — вспоминание и применение грамматики к новому примеру. Фонетические оценки и свободный AI-диалог не входят в текущий объём. Это не полная цифровая копия всех упражнений учебника.'};
+export const course={lessons,alphabet,roadmap,microtexts,grammar,cards,sources:sourceCatalog,stage:'learning-preview',note:'Курс A1 и A2 · 14 глав, микротексты, карточки и практика вслух. После смысловых блоков — вспоминание и применение грамматики к новому примеру. Фонетические оценки и свободный AI-диалог не входят в текущий объём. Это не полная цифровая копия всех упражнений учебника.'};
 
 // Include shared phrases once per lesson, regardless of which lesson first
 // introduced them. The account totals use unique card IDs across lessons.
 for(const l of lessons)l.cardIds=[...new Set(l.blocks.flatMap(b=>blockCards(course,l,b)))];
 
-for(const l of lessons){l.homework=writingTasks(course,l);l.textbook=textbook(l)}
+for(const l of lessons){l.homework=writingTasks(course,l);if(!l.textbook)l.textbook=textbook(l)}
