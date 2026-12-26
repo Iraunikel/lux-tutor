@@ -80,3 +80,24 @@
 .a2-letter{border-block:var(--line);padding-block:20px;margin-block:24px}
 .a2-letter textarea{width:100%;padding:12px;background:white;color:var(--ink);font:inherit;border:1px solid;resize:vertical}
 .a2-letter small{display:block;margin:8px 0 16px}
+
+.edition .archive .finished-toggle{color:var(--accent);min-height:40px;text-decoration:underline;text-underline-offset:4px}
+.edition .archive .index-title{align-items:center}
+.finished-archive{margin-bottom:20px;padding-bottom:22px;border-bottom:2px solid var(--ink)}
+.edition .print .resume-action{
+ display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:44px;
+ margin:7px 0;padding:10px 12px;background:var(--accent);color:white;
+ font:600 clamp(16px,1.3vw,21px)/1.12 var(--sans);letter-spacing:-.03em
+}
+.edition .print .resume-action span{font-size:1.28em}
+.edition .print:is(:hover,:focus-visible) .resume-action{background:var(--ink)}
+.edition .prints .resume-place{display:block;color:var(--ink);margin:0}
+.edition .list .resume-action{margin-top:0}
+@media(min-width:821px){.edition .list .print{grid-template-columns:1fr 1.5fr 1.5fr 1.5fr minmax(150px,1fr)}}
+@media(max-width:600px){
+ .edition .print .resume-action{padding:9px 7px;font-size:15px}
+ .edition .archive .index-title{grid-template-columns:minmax(0,1fr) auto;column-gap:5px}
+}
+@media(min-width:821px){
+ .edition .index-title .finished-toggle{grid-row:1;grid-column:1;justify-self:start;white-space:normal;text-align:left}
+}

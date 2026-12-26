@@ -11,9 +11,13 @@ export function statusOf(l:Lesson,s:State){
  const finished=!!s.finished?.[l.id],rs=s.rounds?.[l.id];
  const done=l.blocks.map((b,i)=>b.kind==='recap'||b.kind==='mix'?!!rs?.[b.kind]?.finished:!!s.completed?.[l.id]?.includes(i));
  const count=done.slice(1,-1).filter(Boolean).length,total=l.blocks.length-2;
- const active=!!(count||s.bookmarks?.[l.id]||s.checks?.[l.id]||s.visited[l.id]?.length||rs);
- const audio=finished?undefined:l.textbook.find(t=>!t.integrated&&t.first===s.audioBookmarks?.[l.id]&&t.after===s.bookmarks?.[l.id]);
- const step=audio?audio.after:finished?l.blocks.length-1:done.findIndex((v,i)=>i>0&&!v);
+ // The last visited step can be ahead of the first unchecked step.
+ const saved=s.bookmarks?.[l.id]??(s.lessonId===l.id?s.step:0);
+ const bookmark=saved>0&&l.blocks[saved]?saved:0;
+ const active=!!(count||bookmark||s.checks?.[l.id]||s.visited[l.id]?.length||rs);
+ const audio=finished?undefined:l.textbook.find(t=>!t.integrated&&t.first===s.audioBookmarks?.[l.id]&&t.after===bookmark);
+ const missing=done.findIndex((v,i)=>i>0&&!v);
+ const step=finished?l.blocks.length-1:bookmark||(missing>0?missing:1);
  const phase=l.blocks[step].kind;
  const round=phase==='mix'||phase==='recap'?rs?.[phase]:null;
  const position=round?tr(' · сохранено ')+round.answers.length+tr(' из ')+round.ids.length:'';
@@ -23,8 +27,11 @@ export function statusOf(l:Lesson,s:State){
 export function resumePoint(c:Course,s:State){
  const lessons=c.lessons.filter(l=>l.chapter);
  const last=lessons.findIndex(l=>l.id===s.lessonId);
- let l=lessons[Math.max(0,last)];
- if(s.finished?.[l.id])l=lessons.slice(last+1).find(item=>!s.finished?.[item.id])||lessons.find(item=>!s.finished?.[item.id])||l;
+ const current=lessons[last];
+ const unfinished=(l:Lesson)=>!s.finished?.[l.id];
+ const started=lessons.find(l=>unfinished(l)&&statusOf(l,s).active);
+ const l=current&&unfinished(current)?current:
+  started??lessons.slice(last+1).find(unfinished)??lessons.find(unfinished)??current??lessons[0];
  return {l,...statusOf(l,s)};
 }
 export function Account({course,state,open,review,settings}:{course:Course;state:State;open:Open;review:(difficult:boolean,today?:boolean)=>void;settings:()=>void}){

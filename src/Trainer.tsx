@@ -1,9 +1,10 @@
 import {t as tr,translated,dateLocale} from './i18n';
-import {useRef,useState} from 'react';
+import {useState} from 'react';
 import {canArrange,practicePool,practiceSession,type PracticeItem,memory,type TrainingItem,type Level} from '../content/training.mjs';
 import type {Course,State} from './types';
 import {useLetters} from './Book';
 import {useSpeech} from './useSpeech';
+import {ComprehensionCard} from './ComprehensionCard';
 import {PracticeCard} from './PracticeCard';
 import {PracticeArt} from './PracticeArt';
 import {RetrievalCard} from './RetrievalCard';
@@ -15,7 +16,7 @@ type Props={course:Course;state:State;speech:ReturnType<typeof useSpeech>;review
 export function Trainer({course,state,speech,review,open}:Props){
  const [ids,start]=useState<string[]|null>(null),[answers,save]=useState<boolean[]>([]);
  const [level,filter]=useState<Level|'all'>('all'),[kind,select]=useState(''),[lesson,choose]=useState(''),[search,query]=useState('');
- const letters=useLetters(),track=useRef<HTMLAudioElement>(null);
+ const letters=useLetters();
  const [order,arrange]=useState(false);
  const [settings,setSettings]=useState(false);
  const [scheduled,setScheduled]=useState<Set<string>>(new Set());
@@ -24,14 +25,14 @@ export function Trainer({course,state,speech,review,open}:Props){
  const byLevel=(c:TrainingItem)=>memory(state.reviews[c.id]).level;
  const focus=filtered.filter(x=>level==='all'||byLevel(x)===level);
  const item=pool.find(c=>c.id===ids?.[answers.length]);
- const stop=()=>{letters.stop();speech.stop();track.current?.pause()};
+ const stop=()=>{letters.stop();speech.stop()};
 
  const begin=(deck:string[]|null,tiles=false)=>{stop();arrange(tiles);
   setScheduled(new Set(deck?.filter(id=>!state.reviews[id]||Date.parse(state.reviews[id].due)<=Date.now())));
   start(deck);save([]);window.scrollTo(0,0)};
  const series=(group:PracticeItem[],tiles=false)=>begin(practiceSession(group,state.reviews),tiles);
  const advance=(ok:boolean)=>{stop();save(a=>[...a,ok]);window.scrollTo(0,0)};
- const rate=async(id:string,ok:boolean)=>{stop();await review(id,ok);advance(ok)};
+
  const say=(text:string)=>{stop();if(item&&/^letter:[A-Z]$/.test(item.id))letters.play(item.id.slice(-1));else void speech.speak(text,false,item?.voice)};
  const lessons=course.lessons.filter(l=>pool.some(x=>x.lessonId===l.id));
  const topic=(x:TrainingItem)=>course.lessons.find(l=>l.id===x.lessonId)!.title;
@@ -41,7 +42,7 @@ export function Trainer({course,state,speech,review,open}:Props){
   {id:'cover',title:tr('По картинке'),note:tr('Впишите ответ и переверните карточку.'),group:focus.filter(c=>c.art)},
   {id:'gap',title:tr('Пропуски'),note:tr('Восстановите слово или форму в предложении.'),group:focus.filter(c=>c.gap)},
   {id:'order',title:tr('Соберите фразу'),note:tr('Расставьте слова по порядку. Разминка без зачёта.'),group:focus.filter(canArrange)},
-  {id:'sound',title:tr('На слух'),note:tr('Послушайте запись и ответьте вслух.'),group:focus.filter(c=>c.kind==='listening')},
+  {id:'sound',title:tr('На слух'),note:tr('Послушайте запись и выберите ответ.'),group:focus.filter(c=>c.kind==='listening')},
  ];
  const due=focus.filter(c=>state.reviews[c.id]&&Date.parse(state.reviews[c.id].due)<=Date.now());
  if(!pool.length)return <section className="wide-page trainer">
@@ -51,6 +52,8 @@ export function Trainer({course,state,speech,review,open}:Props){
  </div></div></section>;
  if(ids){
   const source=course.lessons.find(l=>l.id===item?.lessonId);
+  const textId=item?.kind==='story'?source?.blocks[item.step!].textId:undefined;
+  const text=textId?course.microtexts.find(t=>t.id===textId):undefined;
   const counted=ids.filter((id,i)=>answers[i]&&scheduled.has(id)).length;
   const failed=ids.filter((_,i)=>answers[i]===false);
   const check=item?.kind==='grammar'?course.grammar.find(g=>item.id.startsWith('grammar:'+g.id+':'))?.checks[Number(item.id.split(':').at(-1))]:undefined;
@@ -59,14 +62,17 @@ export function Trainer({course,state,speech,review,open}:Props){
   <div className="practice-meter" aria-hidden="true">{ids.map((id,i)=><i key={id} className={i===answers.length?'current':i>answers.length?'':answers[i]?'right':'miss'}/>)}</div>
   {item?<div key={item.id+':'+answers.length}>
   <div className="practice-meta"><span>{source?.level||'A1'} · {source?.chapter?tr('Глава ')+source.chapter:tr('Введение')} · {tr('с.')} {source?.pages}</span><span>{order?tr('Разминка без зачёта'):stat(item)}</span></div>
-  {order||item.art||item.gap?<PracticeCard item={item} order={order} last={answers.length+1===ids.length} speak={say} originals={speech.originals} explanation={check?.explanation} commit={ok=>review(item.id,ok)} next={advance}/>:<div className="practice-classic">
- {item.clip?<><audio ref={track} preload="none" controls src={'./lectures/'+item.clip+'.mp3'} onPlay={()=>speech.stop()}/><small>{tr("Диалог · Max и Maxine · синтез речи")}</small></>:item.track?<><audio ref={track} preload="none" controls src={'https://sdl.inll.lu/wp-content/uploads/2023/03/Audio-'+String(item.track).padStart(2,'0')+'.mp3'} onPlay={()=>speech.stop()}/><small>{tr("Запись INLL №")} {item.track}</small></>:null}
- <RetrievalCard originals={speech.originals} card={item} onRate={rate} onSpeak={say} last={answers.length+1===ids.length} passage={item.passage}/>
-  </div>}
+  {source&&item.passage?
+   <ComprehensionCard item={item} lesson={source} text={text} speech={speech} last={answers.length+1===ids.length} commit={ok=>review(item.id,ok)} next={advance}/>:
+   order||item.art||item.gap?
+   <PracticeCard item={item} order={order} last={answers.length+1===ids.length} speak={say} originals={speech.originals} explanation={check?.explanation} commit={ok=>review(item.id,ok)} next={advance}/>:
+   <div className="practice-classic">
+    <RetrievalCard originals={speech.originals} card={item.kind==='rule'&&source?{...item,task:tr('Вспомните пример из урока.')+' '+source.structure.title}:item} onRate={review} next={advance} onSpeak={say} last={answers.length+1===ids.length}/>
+   </div>}
   {(letters.err||speech.error)&&<p role="alert">{letters.err||speech.error}</p>}
   </div>:<div className="practice-summary"><div className="practice-score"><PracticeArt art="finish"/><strong>{answers.filter(Boolean).length}/{ids.length}</strong></div><div>
   <h2>{order?tr('Разминка завершена'):tr('Итоги серии')}</h2>
-  <p>{order?tr('Собрано по образцу. Разминка не меняет график повторений.'):tr('Столько раз вы вспомнили ответ без подсказки. Все отметки сохранены. Для закрепления учитываются только ответы по графику.')}</p>
+  <p>{order?tr('Собрано по образцу. Разминка не меняет график повторений.'):tr('Верные ответы в этой серии. Чтение диалога и повторное прослушивание разрешены. Для закрепления учитываются только ответы по графику.')}</p>
   {!order&&<p className="practice-counted">{tr('По графику')} · {counted} &nbsp; {tr('Досрочная практика')} · {answers.filter(Boolean).length-counted}</p>}
   {!!failed.length&&<><div className="practice-caption">{tr('Стоит повторить')} · {failed.length}</div>
   <details><summary>{tr('Сверить ответы')}</summary><ul>{failed.map(id=><li key={id} lang="lb">{pool.find(c=>c.id===id)?.example||pool.find(c=>c.id===id)?.lb}</li>)}</ul></details>

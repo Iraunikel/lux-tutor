@@ -74,7 +74,11 @@ export function Homework({l,state,course,write,speech}:Props){
  const all=l.homework.map((_,i)=>i),pending=all.filter(i=>!Object.hasOwn(saved,l.homework[i].id));
  const missed=all.filter(i=>saved[l.homework[i].id]===false),done=!pending.length;
  const task=l.homework[deck[step]],card=task&&course.cards.find(x=>x.id===task.id)!;
- useEffect(()=>{if(location.hash.endsWith('/homework'))panel.current?.scrollIntoView({block:'start'})},[]);
+ useEffect(()=>{
+  if(!location.hash.endsWith('/homework'))return;
+  if(pending.length&&pending.length<all.length)choose(pending);
+  panel.current?.scrollIntoView({block:'start'});
+ },[]);
  const move=(next:number[],index=0)=>{
   speech.stop();type('');show('');reveal(false);attempt(false);fail('');choose(next);go(index);
   requestAnimationFrame(()=>{panel.current?.scrollIntoView({block:'start'});input.current?.focus({preventScroll:true})});

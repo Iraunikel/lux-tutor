@@ -29,13 +29,13 @@ const getCard=(course:Course,lb:string)=>course.cards.find(c=>c.lb.toLowerCase()
 const shuffle=<T,>(arr:T[])=>{const x=[...arr];for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;};
 export function Archive({course,state,open}:{course:Course;state:State;open:Open}){
  const levels=['A1','A2','B1'] as const;
- const finished=(level:string)=>course.lessons.filter(l=>(l.level??'A1')===level&&l.chapter).every(l=>state.finished?.[l.id]);
- const current=levels.find(level=>!finished(level))??levels.at(-1);
+ const recent=resumePoint(course,state);
+ const current=recent.finished?levels.at(-1):recent.l.level??'A1';
  return <div className="levels">{levels.map(level=>{
   const lessons=course.lessons.filter(l=>(l.level||'A1')===level);
   const roadmap=course.roadmap.filter(ch=>(ch.level||'A1')===level);
   const required=lessons.filter(l=>l.chapter);
-  const expanded=level===current||(!finished(level)&&lessons.some(l=>l.id===state.lessonId));
+  const expanded=level===current;
   return <details className="course-level" key={level} open={expanded}>
    <summary><b>{level}</b><span>{level==='A1'?tr('Начальный уровень'):level==='A2'?tr('Продолжение курса'):tr('Средний уровень')}</span>
     <small>{required.filter(l=>state.finished?.[l.id]).length} / {required.length}</small></summary>
@@ -47,11 +47,44 @@ export function Archive({course,state,open}:{course:Course;state:State;open:Open
 function LevelArchive({course,state,open}:{course:Course;state:State;open:Open}){
  const [rows,setRows]=useState(false),[search,setSearch]=useState(''),[chapter,filter]=useState(-1),[filters,toggle]=useState(false);
  const matches=course.lessons.filter(l=>(chapter===-1||l.chapter===chapter)&&[l.title,l.subtitle,l.pages,l.structure.title,grammar(course,l).title,l.chapter?'':tr('Введение Вводный урок Памятка Вводные фразы Фразы для занятий'),...l.phrases.flatMap(p=>[p.lb,p.ru])].join(' ').toLowerCase().includes(search.trim().toLowerCase()));
- const {l:recent,step:place,audio:resumeAudio}=resumePoint(course,state);
- return <div className="archive"><div className="index-title"><b>{matches.length===1&&!matches[0].chapter?tr('Введение'):tr('Уроки (')+matches.filter(l=>l.chapter).length+')'}</b><button className="resume" onClick={()=>open(recent.id,place,false,resumeAudio?.first)}>{place?tr('Продолжить'):tr('Начать')} → {recent.title}</button></div>
+ const [expanded,showFinished]=useState(false);
+ const recent=resumePoint(course,state);
+ const filtered=chapter!==-1||!!search.trim();
+ const completed=matches.filter(l=>state.finished?.[l.id]);
+ const pending=matches.filter(l=>!state.finished?.[l.id]);
+ const current=pending.find(l=>l.id===recent.l.id&&recent.active);
+ const remaining=current?[current,...pending.filter(l=>l!==current)]:pending;
+ const display=filtered?matches:remaining;
+ const prints=(lessons:Lesson[])=><div className={rows?'prints list':'prints'}>{lessons.map(l=>{
+  const {active,finished,step,audio,position}=statusOf(l,state);
+  const resume=active&&!finished&&step>0;
+  const written=l.homework.filter(t=>Object.hasOwn(state.writing?.[l.id]??{},t.id)).length;
+  const homework=finished&&written>0&&written<l.homework.length;
+  return <button className={'print'+(resume?' in-progress':'')} key={l.id}
+   onClick={()=>resume?open(l.id,step,false,audio?.first):homework?open(l.id,l.blocks.length-1,true):open(l.id)}>
+   <span className="folio"><span>{l.chapter?tr('Гл. ')+l.chapter:tr('Введение')}</span><span>{tr("с.")} {l.pages}</span></span>
+   {!rows&&<Poster lesson={l}/>}
+   <b lang="lb">{l.title}</b><span>{l.chapter?l.subtitle:tr("Вводный урок")}</span>
+   {rows&&<span>{grammar(course,l).title}</span>}
+   {resume?<small className="resume-place">
+    <span className="resume-action">{tr('Продолжить')} <span aria-hidden="true">→</span></span>
+    {audio?.title||l.blocks[step].title}{position}
+   </small>:finished?<small>
+    {tr("Пройдено ✓")}<CardCounts l={l} state={state}/>
+    {homework&&<span className="resume-action">{tr('Продолжить домашнее задание')} →</span>}
+   </small>:null}
+  </button>
+ })}</div>;
+ return <div className="archive"><div className="index-title">
+  <b>{matches.length===1&&!matches[0].chapter?tr('Введение'):tr('Уроки (')+matches.filter(l=>l.chapter).length+')'}</b>
+  {!filtered&&completed.length>0&&<button className="resume finished-toggle" aria-expanded={expanded} onClick={()=>showFinished(!expanded)}>
+   {tr('Пройдено')} {expanded?'−':'+'}
+  </button>}
+ </div>
  <div className="tools"><button onClick={()=>toggle(!filters)} aria-expanded={filters}>{chapter===-1?tr('Все главы'):chapter?tr('Глава ')+chapter:tr('Введение')} {filters?'−':'+'}</button><input type="search" aria-label={tr("Поиск по урокам")} value={search} onChange={e=>setSearch(e.target.value)} placeholder={tr("Поиск по теме, слову или странице…")}/><div><button aria-pressed={!rows} onClick={()=>setRows(false)}>{tr("Афиши")}</button> / <button aria-pressed={rows} onClick={()=>setRows(true)}>{tr("Список")}</button></div></div>
  {filters&&<div className="chapters">{[tr('Все'),...course.roadmap.map(ch=>ch.chapter?tr('Глава ')+ch.chapter:tr('Введение'))].map((name,i)=><button key={name} aria-pressed={chapter===(course.roadmap[i-1]?.chapter??-1)} onClick={()=>{filter(course.roadmap[i-1]?.chapter??-1);toggle(false)}}>{name}</button>)}</div>}
- <div className={rows?'prints list':'prints'}>{matches.map(l=><button className="print" key={l.id} onClick={()=>open(l.id)}><span className="folio"><span>{l.chapter?tr('Гл. ')+l.chapter:tr('Введение')}</span><span>{tr("с.")} {l.pages}</span></span>{!rows&&<Poster lesson={l}/>}<b lang="lb">{l.title}</b><span>{l.chapter?l.subtitle:tr("Вводный урок")}</span>{rows&&<span>{grammar(course,l).title}</span>}{state.finished?.[l.id]?<small>{tr("Пройдено ✓")}<CardCounts l={l} state={state}/></small>:!!state.bookmarks?.[l.id]&&<small>{tr("Остановились на шаге «")}{statusOf(l,state).audio?.title||l.blocks[state.bookmarks[l.id]].title}»</small>}</button>)}</div>
+ {!filtered&&expanded&&completed.length>0&&<div className="finished-archive">{prints(completed)}</div>}
+ {display.length>0&&prints(display)}
  {!matches.length&&<p>{tr("Ничего не найдено.")} <button onClick={()=>{setSearch('');filter(-1)}}>{tr("Сбросить фильтры")}</button></p>}</div>;
 }
 

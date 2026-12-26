@@ -64,3 +64,29 @@ test('Mixed sessions retain difficult and maintenance prompts without giving awa
  assert.ok(chosen.some(x=>x.gap));
  assert.deepEqual(practiceSession([],{}),[]);
 });
+
+test('Trainer comprehension uses the lesson source, question, answer and evidence together',()=>{
+ const questions=all.filter(c=>['story','listening','dialogue'].includes(c.kind));
+ assert.ok(questions.length>250);
+ for(const item of questions){
+  const lesson=course.lessons.find(l=>l.id===item.lessonId);
+  const textId=lesson.blocks[item.step].textId;
+  const text=course.microtexts.find(t=>t.id===textId);
+  const source=text??lesson.study;
+  assert.equal(!!text,item.kind==='story',item.id);
+  assert.ok(item.passage?.trim(),item.id);
+  assert.equal(item.ru,source.question);
+  assert.ok(source.options.length>=2);
+  assert.equal(new Set(source.options).size,source.options.length);
+  assert.equal(item.lb,source.options[text?text.answer:0]);
+  if(text){
+   assert.equal(item.passage,text.lines.map(l=>l.lb).join(' '));
+   assert.ok(text.lines[text.evidence]?.lb&&text.lines[text.evidence].ru,item.id);
+   if(text.id==='morning'){
+    assert.equal(text.dialogue,'morning');
+    assert.equal(item.lb,'Gutt.');
+    assert.equal(text.lines[text.evidence].role,'Том');
+   }
+  }else assert.ok(source.explanation,item.id);
+ }
+});
