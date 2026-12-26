@@ -17,6 +17,7 @@ export function Trainer({course,state,speech,review,open}:Props){
  const [level,filter]=useState<Level|'all'>('all'),[kind,select]=useState(''),[lesson,choose]=useState(''),[search,query]=useState('');
  const letters=useLetters(),track=useRef<HTMLAudioElement>(null);
  const [order,arrange]=useState(false);
+ const [settings,setSettings]=useState(false);
  const [scheduled,setScheduled]=useState<Set<string>>(new Set());
  const pool=translated(practicePool(course,state));
  const filtered=pool.filter(x=>(!kind||category(x)===kind)&&(!lesson||x.lessonId===lesson));
@@ -74,19 +75,37 @@ export function Trainer({course,state,speech,review,open}:Props){
   </section>;
  }
  return <section className="wide-page trainer practice-home">
- <div className="practice-heading"><h1>{tr('Тренажёр')}</h1>
- <button className="button primary" disabled={!focus.length} onClick={()=>series(focus)}>{tr('Смешанная серия →')}</button></div>
- <div className="practice-lead"><span>{tr('До 10 заданий за раз')} · {tr('Чаще повторяем трудное.')}</span>
- {!!due.length&&<button className="link" onClick={()=>series(due)}>{tr('Пора повторить')} · {due.length} →</button>}</div>
+ <div className="practice-heading">
+  <h1>{tr('Тренажёр')}</h1>
+  <button className="practice-filter-toggle" aria-expanded={settings} onClick={()=>setSettings(!settings)}>
+   {tr('Фильтры')}{!settings&&(lesson||kind)?' · '+[lesson,kind].filter(Boolean).length:''} <span aria-hidden="true">{settings?'−':'+'}</span>
+  </button>
+ </div>
+ {settings&&<div className="training-tools"><select aria-label={tr("Урок тренажёра")} value={lesson} onChange={e=>{choose(e.target.value);filter('all');select('')}}><option value="">{tr("Все пройденные уроки")}</option>{lessons.map(l=><option key={l.id} value={l.id}>{l.level||'A1'} · {l.title}</option>)}</select>
+ <select aria-label={tr("Материал тренажёра")} value={kind} onChange={e=>{select(e.target.value);filter('all')}}><option value="">{tr("Все материалы")}</option>{Object.entries(kinds).filter(([id])=>pool.some(c=>category(c)===id&&(!lesson||c.lessonId===lesson))).map(([id,title])=><option key={id} value={id}>{title}</option>)}</select></div>}
+ <section className="practice-mix" aria-labelledby="mix-title">
+  <div className="practice-intro">
+   <h2 id="mix-title">{tr('Смешанная серия')}</h2>
+   <span>{tr('До 10 заданий из пройденного.')} {tr('Чаще повторяем трудное.')}</span>
+  </div>
+  <div className="trainer-stats">
+   {(['all','new','learning','weak','learned'] as const).map(s=>
+    <button key={s} onClick={()=>filter(s)} aria-pressed={s===level}>
+     <strong>{s==='all'?filtered.length:filtered.filter(c=>byLevel(c)===s).length}</strong>
+     {s==='all'?tr('Все задания'):stages[s]}
+    </button>)}
+  </div>
+  <button className="practice-start" disabled={!focus.length} onClick={()=>series(focus)}>
+   {tr('Начать тренировку')} <span aria-hidden="true">→</span>
+  </button>
+  {!focus.length&&<span className="practice-notice">{tr('В этой группе пока нет заданий. Выберите другую группу.')}</span>}
+  {!!due.length&&<button className="practice-due" onClick={()=>series(due)}>{tr('Пора повторить')} · {due.length} →</button>}
+ </section>
+ <h2 className="practice-formats">{tr('Отдельные форматы')}</h2>
  <div className="practice-modes">{modes.map(({id,title,note,group},i)=><button type="button" className="practice-mode" key={id} disabled={!group.length} onClick={()=>series(group,id==='order')}>
  <span className="practice-folio"><span>0{i+1}</span><span>{group.length?group.length+' ↗':'—'}</span></span>
  <PracticeArt art={id}/><b>{title}</b><span>{group.length?note:tr('Пока нет заданий в этой выборке.')}</span>
  </button>)}</div>
- <div className="practice-sub">{tr('Материал для тренировки')}<span>{tr('Всего заданий ·')} {pool.length}</span></div>
- <div className="training-tools"><select aria-label={tr("Урок тренажёра")} value={lesson} onChange={e=>{choose(e.target.value);filter('all');select('')}}><option value="">{tr("Все пройденные уроки")}</option>{lessons.map(l=><option key={l.id} value={l.id}>{l.level||'A1'} · {l.title}</option>)}</select>
- <select aria-label={tr("Материал тренажёра")} value={kind} onChange={e=>{select(e.target.value);filter('all')}}><option value="">{tr("Все материалы")}</option>{Object.entries(kinds).filter(([id])=>pool.some(c=>category(c)===id&&(!lesson||c.lessonId===lesson))).map(([id,title])=><option key={id} value={id}>{title}</option>)}</select></div>
- <div className="trainer-stats">{(['all','weak','learning','learned','new'] as const).map(s=><button key={s} onClick={()=>filter(s)} aria-pressed={s===level}><strong>{s==='all'?filtered.length:filtered.filter(c=>byLevel(c)===s).length}</strong>{s==='all'?tr('Все'):stages[s]}</button>)}</div>
- {!focus.length&&<p>{tr('В этой группе пока нет заданий. Выберите другую группу.')}</p>}
  <details><summary>{tr("Как считаются результаты")}</summary><p>{tr("Для отметки «Закреплено» нужно трижды вспомнить ответ без подсказки. Первый успех засчитывается сразу. Следующая проверка — через сутки, ещё одна — через три дня после второй. Позже срока отвечать можно.")}</p><p>{tr("Досрочный успех сохраняется как практика. Он не меняет срок и не увеличивает счётчик. Если понадобилась подсказка или вы выбрали «Ещё учу», серия начинается заново со следующей проверки. После трёх ошибок задание остаётся в «Трудных» до закрепления.")}</p><p>{tr("Карточки, уроки и тренажёр используют одну историю ответов. Устные ответы вы оцениваете сами.")}</p><p>{tr('Отдельное слово и пропуск получают собственные отметки. Успех в них не закрепляет всю фразу. Сборка из готовых слов служит разминкой.')}</p></details>
  <details className="trainer-list"><summary>{tr("Посмотреть задания и статистику ·")} {focus.length}</summary>
  <input type="search" aria-label={tr("Поиск по пройденному")} placeholder={tr("Слово или перевод")} value={search} onChange={e=>query(e.target.value)}/>

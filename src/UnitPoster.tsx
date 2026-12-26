@@ -39,7 +39,23 @@ export function UnitPoster({lesson:l}:{lesson:Lesson}){
  case 'b1-8':return panel(white,dot(150,203,145,red),dot(150,203,122,yellow),repeat(8,i=><g transform={`rotate(${i*45} 150 203)`}>{line('M150 203V67',red,6)}</g>),<path d="M150 203L253 100L300 53V203Z" fill={white}/>,box(80,169,140,68,white),word('Merci',222,55));
  case 'b1-9':return panel(blue,box(18,23,264,225,black,12),box(31,36,238,172,sky),box(126,242,48,42,black),box(76,279,148,13,black),box(103,71,32,101,blue),box(165,71,32,101,blue),word('Paus',389,102,white));
  case 'b1-10':return panel(yellow,<path d="M150 14L298 292H2Z" fill={red}/>,<path d="M150 69L255 265H45Z" fill={white}/>,box(138,138,24,76,black),dot(150,238,13,black),word('Wou?',388,100));
- case 'b1-11':return panel(red,repeat(6,i=>dot(0,203,309-i*54,i%2?red:black)),line('M-16 0L317 406',white,27));
+ case 'b1-11':return panel(white,
+  // City outside the office window
+  box(0,0,300,256,sky),dot(224,53,35,yellow),
+  box(0,65,84,190,blue),box(84,131,89,124,green),box(173,100,127,155,red),
+  repeat(3,i=><g transform={`translate(0 ${i*35})`}>
+   {box(16,81,15,19,white)}{box(49,81,15,19,white)}{box(102,146,17,19,white)}
+   {box(196,117,18,18,white)}{box(231,117,18,18,white)}{box(266,117,18,18,white)}
+  </g>),
+  box(0,224,300,95,white),line('M0 0H300M141 0V224M0 224H300',black,14),box(0,319,300,87,blue),
+  // Laptop and coffee
+  box(18,193,186,147,black,10),box(29,204,164,119,yellow),
+  <path fill={black} d="M66 248H86L113 226V301L86 279H66Z"/>,
+  line('M132 246L166 280M166 246L132 280',red,11),
+  <path fill={white} d="M5 340H217L202 357H20Z"/>,box(93,340,36,6,black),
+  <circle cx="273" cy="311" r="16" stroke={red} strokeWidth="9" fill="none"/>,
+  <path fill={red} d="M222 281H274V331A26 26 0 0 1 222 331Z"/>,
+  line('M239 270Q246 263 239 255T239 240M255 270Q262 263 255 255T255 240',black,5));
  case 'b1-12':return panel(white,box(0,0,300,86,black),word('Neies',70,79,white),box(14,101,165,155,sky),dot(93,177,61,blue),repeat(7,i=>box(191,101+24*i,95,10,black)),repeat(5,i=>box(14,275+26*i,i===4?155:272,12,black)));
  case 'b1-13':return panel(yellow,hands(71,112,123,6,30,white),hands(229,289,123,14,0,pink));
  case 'b1-14':return panel(green,box(0,203,300,203,pink),line('M68 100H232M150 18V182',white,41),line('M68 306H232',black,41));
@@ -49,7 +65,18 @@ export function UnitPoster({lesson:l}:{lesson:Lesson}){
  case 'b1-18':return panel(white,repeat(3,i=><g transform={`translate(0 ${i*136})`}>{box(0,0,300,131,[blue,green,red][i])}{box(27,17,89,97,white)}{box(139,17,130,97,yellow)}{line('M204 17V114',black,7)}</g>));
  case 'b1-19':return panel(sky,box(0,0,300,44,black),line('M117 0L172 67L138 91L155 117',black,13),<path d="M155 139Q132 189 88 251A84 84 0 1 0 222 251Z" fill={blue}/>,line('M105 286Q95 331 143 344',white,11));
  case 'b1-20':return panel(yellow,box(16,0,181,119,red),line('M191 71H272V172H136V269',black,14),box(9,65,215,92,blue,22),box(111,235,50,172,black,20));
- case 'b1-21':return panel(blue,<path fill={white} d="M150 20L298 127H2Z"/>,repeat(4,i=>box(25+i*72,143,34,168,white)),box(10,326,280,25,white),box(0,366,300,40,white),dot(150,87,20,red));
+ case 'b1-21':return panel(blue,
+  // The mayor announces the new school bus route
+  box(14,14,272,137,white,28),<path fill={white} d="M184 145V186L233 145Z"/>,
+  box(42,34,214,78,yellow,14),box(42,82,214,8,black),
+  repeat(4,i=>box(52+37*i,45,28,30,black,3)),box(200,45,46,30,black,3),
+  box(245,93,11,11,red),repeat(2,i=><g>{dot(85+126*i,110,21,black)}{dot(85+126*i,110,8,white)}</g>),
+  <path fill={black} d="M40 305V235A73 73 0 0 1 186 235V305Z"/>,
+  <path fill={red} d="M12 360A101 75 0 0 1 214 360Z"/>,
+  dot(113,238,60,white),<path fill={black} d="M45 233Q49 164 113 164Q177 164 181 233Q146 227 131 196Q111 228 45 233Z"/>,
+  dot(94,241,6,black),dot(136,241,6,black),line('M100 264Q115 281 132 264',black,6),
+  line('M251 334V276L208 258',black,8),dot(208,258,16,black),
+  box(0,331,300,75,white),word('Gemeng',385,62));
  case 'b1-22':return panel(pink,<g transform="rotate(-19 150 130)">{box(55,31,190,224,white)}{line('M96 68L199 173M199 68L96 173',blue,24)}</g>,box(0,240,300,166,black),box(35,230,230,16,black),word('Wal',378,131,yellow));
  case 'b1-23':return panel(blue,word('Fir',158,173,white),box(0,203,300,203,yellow),word('Géint',346,107));
  case 'b1-24':return panel(white,dot(61,205,158,blue),dot(239,205,158,red),<path fill={yellow} d="M150 74A158 158 0 0 1 150 336A158 158 0 0 1 150 74Z"/>,line('M109 188H191M109 222H191',black,16));
