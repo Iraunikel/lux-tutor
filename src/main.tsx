@@ -23,6 +23,7 @@ import {Trainer} from './Trainer';
 import {Account} from './Account';
 import './learning.css';
 import './mobile.css';
+import './trainer.css';
 import {SoundIndex} from './SoundIndex';
 type View=Mode|'trainer'|'lectures'|'lesson'|'curriculum'|'texts'|'speaking'|'dictionary'|'review'|'progress'|'sources';
 type Speech=ReturnType<typeof useSpeech>;

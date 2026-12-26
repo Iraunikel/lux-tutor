@@ -7,3 +7,7 @@ export function chooseSession(items:TrainingItem[],reviews:State['reviews']):str
 
 export function secured(ids:string[],reviews:State['reviews']):number;
 export function cardCounts(ids:string[],reviews:State['reviews']):{learning:number;learned:number;total:number};
+export type PracticeItem=TrainingItem&{art?:string;gap?:string;example?:string;exampleTranslation?:string;sourceId?:string};
+export function practicePool(course:Course,state:State):PracticeItem[];
+export function practiceSession(items:PracticeItem[],reviews:State['reviews']):string[];
+export function canArrange(item:TrainingItem):boolean;

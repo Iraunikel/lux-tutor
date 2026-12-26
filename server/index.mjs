@@ -1,5 +1,5 @@
 import {checkWriting} from '../content/homework.mjs';
-import {available} from '../content/training.mjs';
+import {practicePool} from '../content/training.mjs';
 import {markBlock,roundAction} from './sequence.mjs';
 import http from 'node:http';
 import {readFile,stat} from 'node:fs/promises';
@@ -141,7 +141,7 @@ const server=http.createServer(async(req,res)=>{
     if(url.pathname==='/api/review'&&req.method==='POST'){
       const input=await data(req);
       if(!session.viewer.login&&String(input.id).startsWith('train:'))return json(res,401,{error:'Для тренажёра нужен вход.'});
-      const ids=(String(input.id).startsWith('train:')?available(course,store.get()):course.cards).map(p=>p.id);
+      const ids=(String(input.id).startsWith('train:')?practicePool(course,store.get()):course.cards).map(p=>p.id);
       if(!ids.includes(input.id)||typeof input.remembered!=='boolean')return json(res,400,{error:'Карточка не найдена.'});
       return reply(store.review(input.id,input.remembered));
     }

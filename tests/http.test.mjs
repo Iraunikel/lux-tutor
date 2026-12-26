@@ -103,6 +103,18 @@ test('Local API validates writes, persists retrieval separately from grammar, an
   assert.deepEqual(reloaded.rounds.feeling.recap.answers,[false]);
   assert.equal(reloaded.reviews[id].lastRecall,false);
   const exported=await(await fetch(base+'/api/export')).json();assert.equal(exported.reviews[c.cards[0].id].lapses,1);assert.equal(JSON.stringify(exported).includes('audio_data'),false);
+  const bike='train:pic:Vëlo';
+  assert.equal((await post('review',{id:bike,remembered:true})).status,400);
+  const travel=c.lessons.find(l=>l.id==='commute');
+  const source=travel.blocks[3].items.find(x=>x.lb.includes('Vëlo')).cardId;
+  await post('studied',{lessonId:travel.id,step:3});
+  const travelGap='train:gap:'+source;
+  assert.equal((await post('review',{id:bike,remembered:true})).status,200);
+  assert.equal((await post('review',{id:travelGap,remembered:false})).status,200);
+  const drills=await who();
+  assert.equal(drills.reviews[bike].streak,1);
+  assert.equal(drills.reviews[travelGap].streak,0);
+  assert.equal(drills.reviews[source],undefined);
   const trainingId='train:feeling:grammar:rule';
   assert.equal((await post('review',{id:'train:family:talk:talk',remembered:true})).status,400);
   for(const remembered of [false,false,false,true,true,true]){
