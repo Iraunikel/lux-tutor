@@ -61,7 +61,7 @@ export function RetrievalCard({model,card,originals,onRate,next,onSpeak,compact=
  {rated!==null?(next?<button className="button primary" onClick={()=>next(rated)}>{forward}<ArrowRight size={17}/></button>:
  <p className="retrieval-saved"><Check size={17}/>{rated?tr('Отмечено как самостоятельное вспоминание.'):tr('Карточка вернётся в ближайшее повторение.')}</p>):
  automatic!==null?<button className="button primary" disabled={busy} onClick={()=>rate(automatic)}>{busy?tr('Сохраняем…'):next?tr('Повторить сохранение'):dock?forward:tr('Сохранить результат')}<ArrowRight size={17}/></button>:
- <><p>{tr('Удалось вспомнить до открытия ответа? Выберите отметку, чтобы продолжить.')}</p>
+ <><p>{tr('Получилось сказать ответ целиком до сверки? Если фраза показалась знакомой только сейчас, выберите «Ещё учу».')}</p>
  <div className="action-row"><button className="button outline" disabled={busy} onClick={()=>rate(false,true)}>{tr("Ещё учу")}{last?tr(' · завершить повторение'):tr(' · дальше')}</button>
  <button className="button primary" disabled={busy} onClick={()=>rate(true,true)}>{tr("Вспомнила сама")}{last?tr(' · завершить повторение'):tr(' · дальше')}</button></div></>}</>}
  {error&&<p role="alert" className="error">{error} <button className="link" onClick={()=>location.reload()}>{tr("Обновить данные")}</button></p>}</section>;

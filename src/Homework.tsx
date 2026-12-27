@@ -30,7 +30,7 @@ export function CardProgress({course,l,state}:Progress){
   const due=r&&Date.parse(r.due);
   return <div key={id} className="progress-item">
    <div><b lang="lb">{c.kind==='grammar'?c.ru.replace('___',c.lb):c.lb}</b><span>{c.kind==='grammar'?c.task:c.ru}</span></div>
-   <div><strong>{m.level==='learned'?tr('Закреплено'):m.level==='weak'?tr('Трудная'):r?.lastRecall===false?tr('Ещё учу'):r?tr('Вспомнили сами'):known?tr('Узнали в тесте'):tr('Без попыток')}</strong>
+   <div><strong>{m.level==='learned'?tr('Закреплено'):m.level==='weak'?tr('Трудная'):r?.lastRecall===false?tr('Ещё учу'):m.streak>0?tr('Вспомнили сами'):r?tr('Пока без зачёта по графику'):known?tr('Узнали в тесте'):tr('Без попыток')}</strong>
     <span>{tr("По графику ·")} {m.streak}/3</span>
     {r&&known&&<span>{tr("Узнали в тесте")}</span>}
     {writing!==undefined&&<span>{writing?tr('Написали с первого раза'):tr('Письмо · не с первого раза')}</span>}

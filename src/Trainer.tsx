@@ -1,7 +1,7 @@
 import {t as tr,translated,dateLocale} from './i18n';
 import {useState} from 'react';
 import {dailyCards} from '../content/vocabulary.mjs';
-import {canArrange,practicePool,practiceSession,type PracticeItem,memory,type TrainingItem,type Level} from '../content/training.mjs';
+import {canArrange,practicePool,practiceSession,type PracticeItem,memory,practiceStage,type TrainingItem} from '../content/training.mjs';
 import type {Course,State} from './types';
 import {TalkExample,useLetters} from './Book';
 import {useSpeech} from './useSpeech';
@@ -10,13 +10,13 @@ import {PracticeCard} from './PracticeCard';
 import {PracticeArt} from './PracticeArt';
 import {RetrievalCard} from './RetrievalCard';
 
-const stages={new:tr('Без попыток'),weak:tr('Трудные'),learning:tr('В процессе'),learned:tr('Закреплено')};
+const stages={new:tr('Без попыток'),weak:tr('Трудные'),learning:tr('В процессе'),understood:tr('Узнали 3 раза'),learned:tr('Закреплено')};
 const kinds:Record<string,string>={picture:tr('Слова из фраз'),gap:tr('Пропуски'),phrase:tr('Слова и фразы'),letters:tr('Алфавит'),grammar:tr('Грамматика'),story:tr('Микротексты'),listening:tr('На слух'),talk:tr('Разговор')};
 const category=(c:TrainingItem)=>c.id.startsWith('letter:')?'letters':c.id.startsWith('text:')?'story':c.kind==='rule'?'grammar':c.kind==='dialogue'?'talk':c.kind;
 type Props={cardMode?:'all'|'today'|'hard';course:Course;state:State;speech:ReturnType<typeof useSpeech>;review:(id:string,remembered:boolean)=>Promise<void>;open:(id:string,n?:number)=>void};
 export function Trainer({course,state,speech,review,open,cardMode}:Props){
  const [ids,start]=useState<string[]|null>(null),[answers,save]=useState<boolean[]>([]);
- const [level,filter]=useState<Level|'all'>('all'),[kind,select]=useState(''),[lesson,choose]=useState(''),[search,query]=useState('');
+ const [level,filter]=useState<keyof typeof stages|'all'>('all'),[kind,select]=useState(''),[lesson,choose]=useState(''),[search,query]=useState('');
  const letters=useLetters();
  const [order,arrange]=useState(false);
  const [settings,setSettings]=useState(false);
@@ -27,7 +27,9 @@ export function Trainer({course,state,speech,review,open,cardMode}:Props){
  const pool=cardMode==='hard'?catalog.filter(c=>state.reviews[c.id]?.lastRecall===false):catalog;
  const typeOf=(c:TrainingItem)=>cardMode?c.kind:category(c);
  const filtered=pool.filter(x=>(!kind||typeOf(x)===kind)&&(!lesson||x.lessonId===lesson));
- const byLevel=(c:TrainingItem)=>memory(state.reviews[c.id]).level;
+ const byLevel=(c:TrainingItem)=>practiceStage(c,state.reviews[c.id]);
+ const recognition=level==='understood'||filtered.some(c=>byLevel(c)==='understood');
+ const groups:('all'|keyof typeof stages)[]=recognition?['all','new','learning','weak','understood','learned']:['all','new','learning','weak','learned'];
  const selected=filtered.filter(x=>level==='all'||byLevel(x)===level);
  const focus=cardMode==='today'?dailyCards(selected,state.reviews):selected;
  const item=catalog.find(c=>c.id===ids?.[answers.length]);
@@ -42,7 +44,7 @@ export function Trainer({course,state,speech,review,open,cardMode}:Props){
  const say=(text:string)=>{stop();if(item&&/^letter:[A-Z]$/.test(item.id))letters.play(item.id.slice(-1));else void speech.speak(text,false,item?.voice)};
  const lessons=course.lessons.filter(l=>pool.some(x=>x.lessonId===l.id));
  const topic=(x:TrainingItem)=>course.lessons.find(l=>l.id===x.lessonId)!.title;
- const stat=(x:TrainingItem)=>{const r=state.reviews[x.id],m=memory(r);return m.level==='new'?tr('Без попыток'):stages[m.level]+tr(' · по графику ')+m.streak+tr('/3 · ошибок ')+r.lapses+(Date.parse(r.due)>Date.now()?tr(' · повтор ')+new Date(r.due).toLocaleString(dateLocale,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):tr(' · пора повторить'))};
+ const stat=(x:TrainingItem)=>{const r=state.reviews[x.id],m=memory(r);return m.level==='new'?tr('Без попыток'):stages[byLevel(x)]+tr(' · по графику ')+m.streak+tr('/3 · ошибок ')+r.lapses+(Date.parse(r.due)>Date.now()?tr(' · повтор ')+new Date(r.due).toLocaleString(dateLocale,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):tr(' · пора повторить'))};
 
  const modes=[
   {id:'cover',title:tr('По картинке'),note:tr('Впишите ответ и переверните карточку.'),group:focus.filter(c=>c.art)},
@@ -60,7 +62,9 @@ export function Trainer({course,state,speech,review,open,cardMode}:Props){
   const source=course.lessons.find(l=>l.id===item?.lessonId);
   const textId=item?.kind==='story'?source?.blocks[item.step!].textId:undefined;
   const text=textId?course.microtexts.find(t=>t.id===textId):undefined;
-  const counted=ids.filter((id,i)=>answers[i]&&scheduled.has(id)).length;
+  const correct=ids.filter((_,i)=>answers[i]);
+  const recalled=correct.filter(id=>!catalog.find(c=>c.id===id)?.passage);
+  const counted=recalled.filter(id=>scheduled.has(id)).length;
   const failed=ids.filter((_,i)=>answers[i]===false);
   const check=item?.kind==='grammar'?course.grammar.find(g=>item.id.startsWith('grammar:'+g.id+':'))?.checks[Number(item.id.split(':').at(-1))]:undefined;
   return <section className="wide-page trainer practice-run">
@@ -78,8 +82,10 @@ export function Trainer({course,state,speech,review,open,cardMode}:Props){
   {(letters.err||speech.error)&&<p role="alert">{letters.err||speech.error}</p>}
   </div>:<div className="practice-summary"><div className="practice-score"><PracticeArt art="finish"/><strong>{answers.filter(Boolean).length}/{ids.length}</strong></div><div>
   <h2>{order?tr('Разминка завершена'):tr('Итоги серии')}</h2>
-  <p>{order?tr('Собрано по образцу. Разминка не меняет график повторений.'):tr('Верные ответы в этой серии. Чтение диалога и повторное прослушивание разрешены. Для закрепления учитываются только ответы по графику.')}</p>
-  {!order&&<p className="practice-counted">{tr('По графику')} · {counted} &nbsp; {tr('Досрочная практика')} · {answers.filter(Boolean).length-counted}</p>}
+  <p>{order?tr('Собрано по образцу. Разминка не меняет график повторений.'):tr('Для закрепления учитываются только самостоятельные ответы по графику.')}</p>
+  {!order&&<p className="practice-counted">{tr('Вспомнили по графику')} · {counted}
+   {recalled.length>counted&&<><br/>{tr('Досрочная практика')} · {recalled.length-counted}</>}
+   {correct.length>recalled.length&&<><br/>{tr('Выбрали из списка')} · {correct.length-recalled.length}</>}</p>}
   {!!failed.length&&<><div className="practice-caption">{tr('Стоит повторить')} · {failed.length}</div>
   <details><summary>{tr('Сверить ответы')}</summary><ul>{failed.map(id=><li key={id} lang="lb">{pool.find(c=>c.id===id)?.example||pool.find(c=>c.id===id)?.lb}</li>)}</ul></details>
   <button className="button primary" onClick={()=>begin(failed,order)}>{tr('Повторить трудные →')}</button></>}
@@ -108,8 +114,8 @@ export function Trainer({course,state,speech,review,open,cardMode}:Props){
     cardMode==='hard'?<span>{tr('Здесь карточки, которые не удалось вспомнить в прошлый раз.')}</span>:
     <span>{tr('До 10 заданий из пройденного.')} {tr('Чаще повторяем трудное.')}</span>}
   </div>
-  {cardMode!=='today'&&<div className="trainer-stats">
-   {(['all','new','learning','weak','learned'] as const).map(s=>
+  {cardMode!=='today'&&<div className={'trainer-stats'+(recognition?' with-recognition':'')}>
+   {groups.map(s=>
     <button key={s} onClick={()=>filter(s)} aria-pressed={s===level}>
      <strong>{s==='all'?filtered.length:filtered.filter(c=>byLevel(c)===s).length}</strong>
      {s==='all'?tr('Все задания'):stages[s]}
@@ -127,7 +133,7 @@ export function Trainer({course,state,speech,review,open,cardMode}:Props){
  <span className="practice-folio"><span>0{i+1}</span><span>{group.length?group.length+' ↗':'—'}</span></span>
  <PracticeArt art={id}/><b>{title}</b><span>{group.length?note:tr('Пока нет заданий в этой выборке.')}</span>
  </button>)}</div></>}
- <details><summary>{tr("Как считаются результаты")}</summary><p>{tr("Для отметки «Закреплено» нужно трижды вспомнить ответ без подсказки. Первый успех засчитывается сразу. Следующая проверка — через сутки, ещё одна — через три дня после второй. Позже срока отвечать можно.")}</p><p>{tr("Досрочный успех сохраняется как практика. Он не меняет срок и не увеличивает счётчик. Если понадобилась подсказка или вы выбрали «Ещё учу», серия начинается заново со следующей проверки. После трёх ошибок задание остаётся в «Трудных» до закрепления.")}</p><p>{tr("Карточки, уроки и тренажёр используют одну историю ответов. Устные ответы вы оцениваете сами.")}</p><p>{tr('Отдельное слово и пропуск получают собственные отметки. Успех в них не закрепляет всю фразу. Сборка из готовых слов служит разминкой.')}</p></details>
+ <details><summary>{tr("Как считаются результаты")}</summary><p>{tr('«Узнали 3 раза» означает, что вы трижды подряд по графику выбрали верный ответ к тексту или записи. Для «Закреплено» нужно вспомнить ответ без вариантов.')}</p><p>{tr("Первый самостоятельный ответ засчитывается сразу. Следующая проверка — через сутки, ещё одна — через три дня после второй. Позже срока отвечать можно.")}</p><p>{tr("Досрочный успех сохраняется как практика. Он не меняет срок и не увеличивает счётчик. Если понадобилась подсказка или вы выбрали «Ещё учу», серия начинается заново со следующей проверки. После трёх ошибок задание остаётся в «Трудных» до закрепления.")}</p><p>{tr("Карточки, уроки и тренажёр используют одну историю ответов. Устные ответы вы оцениваете сами.")}</p><p>{tr('Отдельное слово и пропуск получают собственные отметки. Успех в них не закрепляет всю фразу. Сборка из готовых слов служит разминкой.')}</p></details>
  <details className="trainer-list"><summary>{tr("Посмотреть задания и статистику ·")} {focus.length}</summary>
  <input type="search" aria-label={tr("Поиск по пройденному")} placeholder={tr("Слово или перевод")} value={search} onChange={e=>query(e.target.value)}/>
  {focus.filter(c=>(c.lb+' '+c.ru+' '+(c.example||'')+' '+topic(c)).toLowerCase().includes(search.trim().toLowerCase())).map(c=><div key={c.id}><button onClick={()=>begin([c.id])}><b>{c.gap||c.lb}</b><span>{c.gap?c.lb:c.ru}</span></button><div><small>{topic(c)} · {state.reviews[c.id]?.reviews||0} {tr("попыток")}</small><span>{stat(c)}</span></div></div>)}</details>

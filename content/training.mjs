@@ -10,6 +10,12 @@ export function memory(r){
  return {streak,misses,level:streak>=3?'learned':misses>=3?'weak':'learning'};
 }
 
+// Keep spacing for comprehension questions, but never report a choice as unaided recall.
+export function practiceStage(item,review){
+ const {level}=memory(review);
+ return item.passage&&level==='learned'?'understood':level;
+}
+
 export function exercises(course){
  const rows=[];
  for(const l of course.lessons)l.blocks.forEach((b,step)=>{

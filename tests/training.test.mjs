@@ -2,9 +2,20 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {course} from '../content/course.mjs';
 import {markBlock,requiredSteps,roundAction} from '../server/sequence.mjs';
-import {memory,cardCounts,secured,chooseSession,available,exercises} from '../content/training.mjs';
+import {memory,practiceStage,cardCounts,secured,chooseSession,available,exercises} from '../content/training.mjs';
 import {nextReview} from '../server/language.mjs';
 const answers=(...a)=>a.reduce((r,ok)=>nextReview(r,!!ok,r?Date.parse(r.due):Date.UTC(2026,0,1)),null);
+test('Repeated multiple choice successes stay separate from recall without changing the schedule',()=>{
+ const questions=exercises(course).filter(item=>item.passage);
+ assert.ok(questions.some(x=>x.kind==='story')&&questions.some(x=>x.kind==='listening'));
+ const done=answers(1,1,1);
+ for(const q of questions){
+  assert.equal(practiceStage(q,done),'understood');
+  assert.equal(practiceStage(q,nextReview(done,false,Date.parse(done.due))),'learning');
+ }
+ assert.equal(practiceStage(course.cards[0],done),'learned');
+ assert.equal(memory(done).level,'learned');
+});
 test('Mastery requires three independent recalls. A miss breaks the streak and three misses since mastery mark a weak item',()=>{
  assert.equal(memory(answers(1,1,0,1,1)).level,'learning');
  assert.equal(memory(answers(0,1,0,1,0)).level,'weak');

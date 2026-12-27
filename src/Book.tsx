@@ -72,7 +72,7 @@ function LevelArchive({course,state,open}:{course:Course;state:State;open:Open})
     <span className="resume-action">{tr('Продолжить')} <span aria-hidden="true">→</span></span>
     {audio?.title||l.blocks[step].title}{position}
    </small>:finished?<small>
-    {tr("Пройдено ✓")}<CardCounts l={l} state={state}/>
+    {tr("Шаги пройдены")}<CardCounts l={l} state={state}/>
     {homework&&<span className="resume-action">{tr('Продолжить домашнее задание')} →</span>}
    </small>:null}
   </button>
@@ -134,8 +134,8 @@ function Finish({l,state,p,open,home}:{l:Lesson;state:State;p:Practice;open:Open
  const ids=l.cardIds;
  const learned=secured(ids,state.reviews);
  const due=ids.map(id=>state.reviews[id]?.due).filter(Boolean).sort()[0];
- return <><div className="meta">{l.chapter?tr("Урок пройден"):tr("Дополнительная тренировка пройдена")}</div><h2>{l.title}</h2>
- <p><CardCounts l={l} state={state}/> {learned<ids.length?tr('Вспомните каждую карточку без подсказки трижды по графику. Повторить для практики можно в любое время.'):tr('Все карточки урока удалось вспомнить трижды по графику.')}</p>
+ return <><div className="meta">{l.chapter?tr("Все шаги урока пройдены"):tr("Дополнительная тренировка пройдена")}</div><h2>{l.title}</h2>
+ <p><CardCounts l={l} state={state}/> {learned<ids.length?tr('Чтобы закрепить карточку, вспомните ответ без подсказки три раза подряд по графику. Выбор из списка и досрочные повторы не увеличивают счётчик.'):tr('Все карточки урока удалось вспомнить трижды по графику.')}</p>
  <CardProgress l={l} state={state} course={p.course}/>
  <Farewell lesson={l.id} speech={p.speech}/>
  {l.level==='B1'&&<section className="a2-letter">
@@ -469,7 +469,9 @@ const chapterGoals=[
 ];
 function CourseOutline({lessons}:{lessons:Lesson[]}){
  return <details className="course-outline">
-  <summary>{tr("Чему вы научитесь в каждой главе")}</summary>
+  <summary>{tr('О курсе A1')}</summary>
+  <p>{lessons.length} {lessonUnit(lessons.length)} {tr('в шести главах. Начнём с приветствия и постепенно перейдём к коротким разговорам.')}</p>
+  <p className="course-language-note">{tr('Объяснения и субтитры доступны на русском и английском. Выберите RU или EN в правом верхнем углу. Озвучка останется на люксембургском.')}</p>
   <ol>{chapterGoals.map((goal,i)=>{
    const group=lessons.filter(l=>l.chapter===i+1);
    if(!group.length)return null;
@@ -535,16 +537,14 @@ export function Book({l,step,state,open,home,p,audio}:{audio?:Exercise;l:Lesson;
  <div className={'spread '+(step===0?'cover':'')}><aside className="margin">{step===0?<Poster lesson={l}/>:<><h4>{l.title}</h4>{map}</>}</aside>
  <Dock.Provider value={step?dock:null}><section className="leaf" key={l.id+step}>
  {step===0?<><h1 lang="lb">{l.title}</h1>
- {optional?<><p className="lead">{tr("Добро пожаловать! Впереди")} {regular.length} {lessonUnit(regular.length)} {tr("в шести главах. Начнём с простого приветствия и постепенно научимся вести короткие разговоры на люксембургском.")}</p>
- <p className="course-language-note">{tr("Объяснения и субтитры доступны на русском и английском. Выберите RU или EN в правом верхнем углу. Озвучка останется на люксембургском.")}</p>
- <CourseOutline lessons={regular}/>
- <p>{tr('После A1 вас ждут восемь глав A2 и шесть глав B1. В оглавлении можно открыть любой уровень.')}</p>
+ {optional?<><p className="lead">{tr('Послушайте приветствие. Преподаватель медленно произнесёт три фразы, которые пригодятся на занятиях.')}</p>
  <TeacherPlayer welcome speech={p.speech} src="./lectures/cours-welcome.mp3?v=2" cues={welcome.cues as Lesson['introduction']} timings={welcome.timings} duration={welcome.duration}/>
  <h2 className="guide-heading">{tr("Вводные фразы")}</h2>
- <p>{tr("Как спросить, что означает слово, или попросить повторить? Пока просто послушайте. Эти фразы ещё не раз встретятся на занятиях, и со временем вы их запомните.")}</p>
- <p>{tr("Памятку можно открыть здесь или в разделе «Словарь» → «Вводные фразы».")}</p>
+ <p>{tr('Выберите одну фразу и послушайте её. Затем сверните список и попробуйте сказать её по памяти. К остальным можно вернуться позже.')}</p>
  <PhraseGuide lesson={guide} speech={p.speech}/>
+ <p className="course-language-note">{tr('Памятка всегда под рукой в разделе «Словарь» → «Вводные фразы».')}</p>
  <div className="action-row"><Next label={tr('Начать главу 1 · ')+regular[0].title} next={()=>open(regular[0].id)}/></div>
+ <CourseOutline lessons={regular}/>
  <button className="optional-practice" aria-expanded={practice} onClick={()=>showPractice(!practice)}>{practice?'−':'+'} {status.finished?tr('Тренировка и итоги'):saved?tr('Продолжить тренировку'):tr('Дополнительная тренировка')} {tr("· по желанию")}</button>
  </>:<>{l.reviewChapters?.length===1&&(l.level==='B1'||l.level==='A2'&&l.chapter===8)&&<p>{tr('Авторское повторение по материалам главы. Указаны страницы для сверки.')}</p>}<p className="lead">{l.goal}</p></>}
  {(!optional||practice)&&<>
