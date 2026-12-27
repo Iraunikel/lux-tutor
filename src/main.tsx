@@ -143,7 +143,7 @@ function App(){
   }
  };
  const practice={course,speech,record,review,
-  write:(id:string,answer:string,reveal:boolean)=>update(send('homework',{lessonId:lesson.id,id,answer,reveal})),next:()=>advance(),skip:()=>advance(true),nextName:upcoming?upcoming.title:lesson.blocks[nextIndex]?.title,round};
+  write:(id:string,answer:string,reveal:boolean)=>update(send('homework',{lessonId:lesson.id,id,answer,reveal})),next:()=>advance(),skip:()=>advance(true),nextName:upcoming?'INLL · '+upcoming.title:lesson.blocks[nextIndex]?.title,round};
  return <div className="edition"><header className="mast"><button className="logotype" onClick={()=>navigate('curriculum')}>Schwätz mat mir</button><button className="mobile-toggle" aria-expanded={menu} aria-controls="course-nav" onClick={()=>{showHint(null);showMenu(!menu)}}>{menu?<X size={19}/>:<Menu size={19}/>}{tr("Меню")}</button><nav id="course-nav" className={menu?'open':''}>{nav.map(([key,label],i)=><React.Fragment key={key}>{i?<span className="nav-comma">, </span>:null}
  {!login&&locked(key)?<LockedLink page={key} label={label} active={hint===key} show={showHint}/>:
  <button aria-current={key===view||(key==='curriculum'&&view==='lesson')?'page':undefined} onClick={()=>navigate(key)}>{label}</button>}

@@ -91,6 +91,11 @@ test('Local API validates writes, persists retrieval separately from grammar, an
   await post('events',{...firstTry,result:'attempted'});
   const correction=await (await post('events',{...firstTry,result:'correct'})).json();
   assert.equal(correction.checks.feeling['4.grammar0'],false);
+  const third={...firstTry,lessonId:'b1-1',item:'grammar2',result:'correct'};
+  const complete=await (await post('events',third)).json();
+  assert.equal(complete.checks['b1-1']['4.grammar2'],true);
+  const outside=await (await post('events',{...third,lessonId:'feeling'})).json();
+  assert.equal(outside.checks.feeling['4.grammar2'],undefined);
   assert.equal((await post('round',{lessonId:'feeling',kind:'mix',action:'start'})).status,409);
   const unit=c.lessons.find(l=>l.id==='feeling');
   for(let i=1;i<unit.blocks.findIndex(b=>b.kind==='recap');i++)assert.equal((await post('studied',{lessonId:'feeling',step:i})).status,200);

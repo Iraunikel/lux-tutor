@@ -8,7 +8,7 @@
   "scene": "Liewensetappen",
   "topic": "Perfekt · sinn / hunn",
   "rule": "В Perfekt спрягается вспомогательный глагол, а причастие уходит в конец. С opgewuess и geplënnert здесь нужен sinn, с gespillt и gewunnt — hunn.",
-  "task": "Напишите, где вы выросли и чем занимались в детстве. Уточните, с кем и где.",
+  "task": "Расскажите, где вы выросли и чем занимались в детстве. Уточните, с кем и где.",
   "first": "Начало разговора",
   "second": "Уточняющий вопрос",
   "more": "Другие ситуации",
@@ -36,21 +36,21 @@
    {
     "lb": "Ech sinn zu Esch opgewuess.",
     "ru": "Я выросла в Эше.",
-    "note": "Здесь используется «sinn». Сравните с «hunn» в соседнем примере.",
+    "note": "Ech sinn … opgewuess — «я выросла». Здесь sinn помогает образовать прошедшее время, а opgewuess стоит в конце.",
     "gap": "sinn",
     "prompt": "Ech ___ zu Esch opgewuess."
    },
    {
     "lb": "Mir hunn an engem ale Quartier gewunnt.",
     "ru": "Мы жили в старом квартале.",
-    "note": "Здесь используется «hunn». Сравните с «ass» в соседнем примере.",
+    "note": "С gewunnt («жили») берём hunn. После mir форма тоже hunn.",
     "gap": "hunn",
     "prompt": "Mir ___ an engem ale Quartier gewunnt."
    },
    {
     "lb": "Mäi Brudder ass spéider an d’Stad geplënnert.",
     "ru": "Мой брат позже переехал в город.",
-    "note": "Здесь используется «ass». Сравните с «sinn» в соседнем примере.",
+    "note": "Говорим о брате, то есть о нём. С geplënnert («переехал») нужна форма hien ass.",
     "gap": "ass",
     "prompt": "Mäi Brudder ___ spéider an d’Stad geplënnert."
    },
@@ -130,21 +130,21 @@
    {
     "lb": "Ech war nach ganz jonk.",
     "ru": "Я была ещё совсем молодой.",
-    "note": "Здесь используется «war». Сравните с «hat» в соседнем примере.",
+    "note": "War — прошедшая форма sinn для ech. Ech war jonk значит «я была молодой».",
     "gap": "war",
     "prompt": "Ech ___ nach ganz jonk."
    },
    {
     "lb": "Am Ufank hat ech vill Froen.",
     "ru": "Вначале у меня было много вопросов.",
-    "note": "Здесь используется «hat». Сравните с «Wéi» в соседнем примере.",
+    "note": "Hat — прошедшая форма hunn для ech. После Am Ufank ставим hat, затем ech.",
     "gap": "hat",
     "prompt": "Am Ufank ___ ech vill Froen."
    },
    {
     "lb": "Wéi ech ugefaangen hunn, war ech nervös.",
     "ru": "Когда я начала, я нервничала.",
-    "note": "Здесь используется «Wéi». Сравните с «war» в соседнем примере.",
+    "note": "Wéi здесь значит «когда». Речь об одном событии в прошлом.",
     "gap": "Wéi",
     "prompt": "___ ech ugefaangen hunn, war ech nervös."
    },
@@ -224,21 +224,21 @@
    {
     "lb": "Wéi ech ukomm sinn, hunn ech keen hei kannt.",
     "ru": "Когда я приехала, я никого здесь не знала.",
-    "note": "Здесь используется «sinn». Сравните с «hunn» в соседнем примере.",
+    "note": "Внутри части с wéi вспомогательный глагол идёт после причастия — ukomm sinn.",
     "gap": "sinn",
     "prompt": "Wéi ech ukomm ___, hunn ech keen hei kannt."
    },
    {
     "lb": "Wéi ech nei war, hunn ech e Cours gemaach.",
     "ru": "Когда я здесь только осваивалась, я прошла курс.",
-    "note": "Здесь используется «hunn». Сравните с «si» в соседнем примере.",
+    "note": "После запятой сразу ставим глагол. Поэтому hunn ech, хотя обычно говорим ech hunn.",
     "gap": "hunn",
     "prompt": "Wéi ech nei war, ___ ech e Cours gemaach."
    },
    {
     "lb": "Wéi de Cours eriwwer war, si mir e Kaffi drénke gaangen.",
     "ru": "Когда курс закончился, мы пошли пить кофе.",
-    "note": "Здесь используется «si». Сравните с «sinn» в соседнем примере.",
+    "note": "Перед mir форма sinn теряет конечную n. Получается si mir, а не местоимение si.",
     "gap": "si",
     "prompt": "Wéi de Cours eriwwer war, ___ mir e Kaffi drénke gaangen."
    },
@@ -318,21 +318,21 @@
    {
     "lb": "Haut sinn et méi Butteker wéi fréier.",
     "ru": "Сейчас магазинов больше, чем раньше.",
-    "note": "Здесь используется «méi». Сравните с «wéi» в соседнем примере.",
+    "note": "Méi Butteker — «больше магазинов». Méi перед существительным указывает на количество.",
     "gap": "méi",
     "prompt": "Haut sinn et ___ Butteker wéi fréier."
    },
    {
     "lb": "Fréier war et méi roueg wéi haut.",
     "ru": "Раньше было тише, чем сейчас.",
-    "note": "Здесь используется «wéi». Сравните с «besser» в соседнем примере.",
+    "note": "Wéi перед вторым участником сравнения значит «чем». Сравниваем прошлое и настоящее.",
     "gap": "wéi",
     "prompt": "Fréier war et méi roueg ___ haut."
    },
    {
     "lb": "D’Verbindung ass haut besser.",
     "ru": "Транспортное сообщение теперь лучше.",
-    "note": "Здесь используется «besser». Сравните с «méi» в соседнем примере.",
+    "note": "Besser — «лучше». Это особая сравнительная форма слова gutt.",
     "gap": "besser",
     "prompt": "D’Verbindung ass haut ___."
    },
@@ -412,21 +412,21 @@
    {
     "lb": "Ech géif gär matgoen.",
     "ru": "Я бы с удовольствием пошла с вами.",
-    "note": "Здесь используется «géif». Сравните с «wier» в соседнем примере.",
+    "note": "Ech géif gär … — «я бы хотела». Само действие называем в конце — matgoen.",
     "gap": "géif",
     "prompt": "Ech ___ gär matgoen."
    },
    {
     "lb": "Wéi wier et mam Sonndeg?",
     "ru": "Как насчёт воскресенья?",
-    "note": "Здесь используется «wier». Сравните с «géifen» в соседнем примере.",
+    "note": "Wéi wier et mat …? — «Как насчёт …?». Так предлагают другой день встречи.",
     "gap": "wier",
     "prompt": "Wéi ___ et mam Sonndeg?"
    },
    {
     "lb": "Mir géifen eis virum Theater treffen.",
     "ru": "Мы бы встретились у театра.",
-    "note": "Здесь используется «géifen». Сравните с «géif» в соседнем примере.",
+    "note": "С mir («мы») у géif появляется окончание -en. Сравните ech géif и mir géifen.",
     "gap": "géifen",
     "prompt": "Mir ___ eis virum Theater treffen."
    },
@@ -506,21 +506,21 @@
    {
     "lb": "Wann et reent, gi mir an de Musée.",
     "ru": "Если пойдёт дождь, мы пойдём в музей.",
-    "note": "Здесь используется «Wann». Сравните с «well» в соседнем примере.",
+    "note": "Wann вводит условие — «если пойдёт дождь». После запятой идёт gi mir.",
     "gap": "Wann",
     "prompt": "___ et reent, gi mir an de Musée."
    },
    {
     "lb": "Ech bleiwen hei, well et reent.",
     "ru": "Я остаюсь здесь, потому что идёт дождь.",
-    "note": "Здесь используется «well». Сравните с «datt» в соседнем примере.",
+    "note": "Well отвечает на вопрос «почему?». Причина остаться здесь — дождь.",
     "gap": "well",
     "prompt": "Ech bleiwen hei, ___ et reent."
    },
    {
     "lb": "Ech mengen, datt de Concert gratis ass.",
     "ru": "Я думаю, что концерт бесплатный.",
-    "note": "Здесь используется «datt». Сравните с «Wann» в соседнем примере.",
+    "note": "Datt вводит содержание мысли — «я думаю, что…». Глагол ass стоит в конце.",
     "gap": "datt",
     "prompt": "Ech mengen, ___ de Concert gratis ass."
    },
@@ -600,21 +600,21 @@
    {
     "lb": "Du hues mir direkt geäntwert.",
     "ru": "Ты сразу мне ответил.",
-    "note": "Здесь используется «mir». Сравните с «mech» в соседнем примере.",
+    "note": "Geäntwert — «ответил». Ответил кому? Mir — «мне».",
     "gap": "mir",
     "prompt": "Du hues ___ direkt geäntwert."
    },
    {
     "lb": "Dat huet mech iwwerrascht.",
     "ru": "Это меня удивило.",
-    "note": "Здесь используется «mech». Сравните с «dir» в соседнем примере.",
+    "note": "Iwwerrascht — «удивило». Удивило кого? Mech — «меня».",
     "gap": "mech",
     "prompt": "Dat huet ___ iwwerrascht."
    },
    {
     "lb": "Ech wollt dir eng Fro stellen.",
     "ru": "Я хотела задать тебе вопрос.",
-    "note": "Здесь используется «dir». Сравните с «mir» в соседнем примере.",
+    "note": "Eng Fro stellen — «задать вопрос». Кому? Dir здесь означает «тебе».",
     "gap": "dir",
     "prompt": "Ech wollt ___ eng Fro stellen."
    },
@@ -694,21 +694,21 @@
    {
     "lb": "Kéints du e Kuch matbréngen?",
     "ru": "Ты могла бы принести пирог?",
-    "note": "Здесь используется «Kéints». Сравните с «en» в соседнем примере.",
+    "note": "Kéints du …? — «Не мог бы ты …?». Просьбу обращаем к одному человеку на «ты».",
     "gap": "Kéints",
     "prompt": "___ du e Kuch matbréngen?"
    },
    {
     "lb": "Ech baken en den Owend.",
     "ru": "Я испеку его вечером.",
-    "note": "Здесь используется «en». Сравните с «e» в соседнем примере.",
+    "note": "En заменяет мужчину или предмет мужского рода. Здесь это de Kuch, а den Owend указывает время.",
     "gap": "en",
     "prompt": "Ech baken ___ den Owend."
    },
    {
     "lb": "Da bleift e frësch.",
     "ru": "Тогда он останется свежим.",
-    "note": "Здесь используется «e». Сравните с «Kéints» в соседнем примере.",
+    "note": "E снова обозначает пирог. Перед frësch конечная n у en выпадает.",
     "gap": "e",
     "prompt": "Da bleift ___ frësch."
    },
@@ -788,21 +788,21 @@
    {
     "lb": "Et gëtt de Leit geroden, eng Paus ze maachen.",
     "ru": "Людям советуют сделать перерыв.",
-    "note": "Здесь используется «gëtt». Сравните с «mir» в соседнем примере.",
+    "note": "Et gëtt … geroden означает «рекомендуют». Gëtt показывает настоящее время.",
     "gap": "gëtt",
     "prompt": "Et ___ de Leit geroden, eng Paus ze maachen."
    },
    {
     "lb": "Et gëtt mir geroden, méi dacks erauszegoen.",
     "ru": "Мне советуют чаще выходить на улицу.",
-    "note": "Здесь используется «mir». Сравните с «ze» в соседнем примере.",
+    "note": "Кому дают совет? Mir означает «мне». Сравните de Leit — «людям».",
     "gap": "mir",
     "prompt": "Et gëtt ___ geroden, méi dacks erauszegoen."
    },
    {
     "lb": "Et gëtt eis geroden, eng Paus ze maachen.",
     "ru": "Нам советуют сделать перерыв.",
-    "note": "Здесь используется «ze». Сравните с «gëtt» в соседнем примере.",
+    "note": "Что рекомендуют? Eng Paus ze maachen — «сделать перерыв». Ze стоит перед инфинитивом.",
     "gap": "ze",
     "prompt": "Et gëtt eis geroden, eng Paus ___ maachen."
    },
@@ -882,21 +882,21 @@
    {
     "lb": "Wësst Dir, wou de Mann gefall ass?",
     "ru": "Вы знаете, где упал мужчина?",
-    "note": "Здесь используется «wou». Сравните с «ob» в соседнем примере.",
+    "note": "Wou — «где». В косвенном вопросе ass стоит после gefall.",
     "gap": "wou",
     "prompt": "Wësst Dir, ___ de Mann gefall ass?"
    },
    {
     "lb": "Kënnt Dir mir soen, ob hien eleng war?",
     "ru": "Можете сказать, был ли он один?",
-    "note": "Здесь используется «ob». Сравните с «wéini» в соседнем примере.",
+    "note": "Ob — «ли». Так передают вопрос, на который можно ответить «да» или «нет».",
     "gap": "ob",
     "prompt": "Kënnt Dir mir soen, ___ hien eleng war?"
    },
    {
     "lb": "Ech weess net, wéini dat geschitt ass.",
     "ru": "Я не знаю, когда это произошло.",
-    "note": "Здесь используется «wéini». Сравните с «wou» в соседнем примере.",
+    "note": "Wéini спрашивает о времени события. После wéini глагол ass уходит в конец.",
     "gap": "wéini",
     "prompt": "Ech weess net, ___ dat geschitt ass."
    },
@@ -976,21 +976,21 @@
    {
     "lb": "D’Fënster gëtt haut ersat.",
     "ru": "Окно заменяют сегодня.",
-    "note": "Здесь используется «gëtt». Сравните с «gouf» в соседнем примере.",
+    "note": "Haut — «сегодня». Одно окно заменяют сейчас, поэтому gëtt.",
     "gap": "gëtt",
     "prompt": "D’Fënster ___ haut ersat."
    },
    {
     "lb": "D’Fënster gouf gëschter ersat.",
     "ru": "Окно заменили вчера.",
-    "note": "Здесь используется «gouf». Сравните с «goufen» в соседнем примере.",
+    "note": "Gëschter — «вчера». Для одного окна в прошедшем времени нужна форма gouf.",
     "gap": "gouf",
     "prompt": "D’Fënster ___ gëschter ersat."
    },
    {
     "lb": "D’Fënstere goufen am Mee ersat.",
     "ru": "Окна заменили в мае.",
-    "note": "Здесь используется «goufen». Сравните с «gëtt» в соседнем примере.",
+    "note": "D’Fënstere — несколько окон. Во множественном числе в прошедшем времени берём goufen.",
     "gap": "goufen",
     "prompt": "D’Fënstere ___ am Mee ersat."
    },
@@ -1070,21 +1070,21 @@
    {
     "lb": "Wéinst dem Reen ass de Match ausgefall.",
     "ru": "Из-за дождя матч отменили.",
-    "note": "Здесь используется «Wéinst». Сравните с «Dowéinst» в соседнем примере.",
+    "note": "Wéinst dem Reen — «из-за дождя». После wéinst здесь идёт существительное с артиклем dem.",
     "gap": "Wéinst",
     "prompt": "___ dem Reen ass de Match ausgefall."
    },
    {
     "lb": "Et huet gereent. Dowéinst ass de Match ausgefall.",
     "ru": "Шёл дождь. Поэтому матч отменили.",
-    "note": "Здесь используется «Dowéinst». Сравните с «mee» в соседнем примере.",
+    "note": "Dowéinst — «поэтому». Причина уже названа. Дальше идёт следствие, начиная с ass.",
     "gap": "Dowéinst",
     "prompt": "Et huet gereent. ___ ass de Match ausgefall."
    },
    {
     "lb": "Et gouf e Bus, mee e war voll.",
     "ru": "Был автобус, но он был полон.",
-    "note": "Здесь используется «mee». Сравните с «Wéinst» в соседнем примере.",
+    "note": "Mee — «но». Автобус был, однако он оказался полным.",
     "gap": "mee",
     "prompt": "Et gouf e Bus, ___ e war voll."
    },
@@ -1164,21 +1164,21 @@
    {
     "lb": "Ech schaffen doheem, fir Zäit ze spueren.",
     "ru": "Я работаю дома, чтобы экономить время.",
-    "note": "Здесь используется «fir». Сравните с «ze» в соседнем примере.",
+    "note": "Fir … ze отвечает на вопрос «зачем?». Цель — Zäit ze spueren, «сэкономить время».",
     "gap": "fir",
     "prompt": "Ech schaffen doheem, ___ Zäit ze spueren."
    },
    {
     "lb": "Ech probéieren, méi fréi ze kommen.",
     "ru": "Я стараюсь приходить раньше.",
-    "note": "Здесь используется «ze». Сравните с «anzedeelen» в соседнем примере.",
+    "note": "После probéieren («пытаться») перед kommen ставим ze. Описываем саму попытку.",
     "gap": "ze",
     "prompt": "Ech probéieren, méi fréi ___ kommen."
    },
    {
     "lb": "Ech léieren, meng Zäit besser anzedeelen.",
     "ru": "Я учусь лучше распределять время.",
-    "note": "Здесь используется «anzedeelen». Сравните с «fir» в соседнем примере.",
+    "note": "Andeelen — «распределять». Вставьте ze между приставкой an и основой deelen.",
     "gap": "anzedeelen",
     "prompt": "Ech léieren, meng Zäit besser ___."
    },
@@ -1258,21 +1258,21 @@
    {
     "lb": "Mir sinn eng kleng Ekipp.",
     "ru": "Мы небольшая команда.",
-    "note": "Здесь используется «kleng». Сравните с «klenger» в соседнем примере.",
+    "note": "Eng kleng Ekipp — «небольшая команда». Здесь называем, кто мы.",
     "gap": "kleng",
     "prompt": "Mir sinn eng ___ Ekipp."
    },
    {
     "lb": "Ech schaffen an enger klenger Ekipp.",
     "ru": "Я работаю в небольшой команде.",
-    "note": "Здесь используется «klenger». Сравните с «klenge» в соседнем примере.",
+    "note": "Где работаем? В сочетании an enger … Ekipp у прилагательного появляется -er.",
     "gap": "klenger",
     "prompt": "Ech schaffen an enger ___ Ekipp."
    },
    {
     "lb": "Ech schaffen an engem klenge Büro.",
     "ru": "Я работаю в небольшом офисе.",
-    "note": "Здесь используется «klenge». Сравните с «kleng» в соседнем примере.",
+    "note": "An engem klenge Büro значит «в небольшом офисе». Перед b у формы klengen выпадает конечное n.",
     "gap": "klenge",
     "prompt": "Ech schaffen an engem ___ Büro."
    },
@@ -1352,21 +1352,21 @@
    {
     "lb": "Ech sichen e Cours, deen owes ufänkt.",
     "ru": "Я ищу курс, который начинается вечером.",
-    "note": "Здесь используется «deen». Сравните с «déi» в соседнем примере.",
+    "note": "Deen относится к Cours. Именно курс начинается вечером.",
     "gap": "deen",
     "prompt": "Ech sichen e Cours, ___ owes ufänkt."
    },
    {
     "lb": "Dat ass eng Formatioun, déi mir hëlleft.",
     "ru": "Это обучение, которое мне помогает.",
-    "note": "Здесь используется «déi». Сравните с «deem» в соседнем примере.",
+    "note": "Déi относится к Formatioun, существительному женского рода.",
     "gap": "déi",
     "prompt": "Dat ass eng Formatioun, ___ mir hëlleft."
    },
    {
     "lb": "Dat ass de Cours, an deem mir üben.",
     "ru": "Это курс, на котором мы практикуемся.",
-    "note": "Здесь используется «deem». Сравните с «deen» в соседнем примере.",
+    "note": "An deem — «на котором». Место действия — курс, на котором мы практикуемся.",
     "gap": "deem",
     "prompt": "Dat ass de Cours, an ___ mir üben."
    },
@@ -1446,21 +1446,21 @@
    {
     "lb": "Wat maacht Dir am léifsten?",
     "ru": "Что Вы любите делать больше всего?",
-    "note": "Здесь используется «léifsten». Сравните с «meeschte» в соседнем примере.",
+    "note": "Am léifsten — «охотнее всего». Спрашиваем о любимом занятии.",
     "gap": "léifsten",
     "prompt": "Wat maacht Dir am ___?"
    },
    {
     "lb": "Wat huet Iech am meeschte gehollef?",
     "ru": "Что помогло Вам больше всего?",
-    "note": "Здесь используется «meeschte». Сравните с «beschten» в соседнем примере.",
+    "note": "Am meeschten значит «больше всего». Перед gehollef конечная n выпадает.",
     "gap": "meeschte",
     "prompt": "Wat huet Iech am ___ gehollef?"
    },
    {
     "lb": "Ech schaffen am beschten, wann et roueg ass.",
     "ru": "Я лучше всего работаю, когда тихо.",
-    "note": "Здесь используется «beschten». Сравните с «léifsten» в соседнем примере.",
+    "note": "Am beschten — «лучше всего». Сравните gutt, besser, am beschten.",
     "gap": "beschten",
     "prompt": "Ech schaffen am ___, wann et roueg ass."
    },
@@ -1540,21 +1540,21 @@
    {
     "lb": "Ech géif gär méi no bei der Gare wunnen.",
     "ru": "Я хотела бы жить ближе к вокзалу.",
-    "note": "Здесь используется «géif». Сравните с «kéint» в соседнем примере.",
+    "note": "Ech géif gär … wunnen — «я хотел бы жить». Говорим о желании.",
     "gap": "géif",
     "prompt": "Ech ___ gär méi no bei der Gare wunnen."
    },
    {
     "lb": "Da kéint ech zu Fouss goen.",
     "ru": "Тогда я могла бы ходить пешком.",
-    "note": "Здесь используется «kéint». Сравните с «bräicht» в соседнем примере.",
+    "note": "Da kéint ech — «тогда я мог бы». Речь о возможности ходить пешком.",
     "gap": "kéint",
     "prompt": "Da ___ ech zu Fouss goen."
    },
    {
     "lb": "Ech bräicht kee Vëlo méi.",
     "ru": "Мне больше не понадобился бы велосипед.",
-    "note": "Здесь используется «bräicht». Сравните с «géif» в соседнем примере.",
+    "note": "Ech bräicht kee Vëlo — «мне не понадобился бы велосипед». Здесь отрицаем необходимость.",
     "gap": "bräicht",
     "prompt": "Ech ___ kee Vëlo méi."
    },
@@ -1634,21 +1634,21 @@
    {
     "lb": "Engersäits wier et méi bëlleg.",
     "ru": "С одной стороны, это было бы дешевле.",
-    "note": "Здесь используется «Engersäits». Сравните с «Anerersäits» в соседнем примере.",
+    "note": "Engersäits — «с одной стороны». Так вводят первый довод.",
     "gap": "Engersäits",
     "prompt": "___ wier et méi bëlleg."
    },
    {
     "lb": "Anerersäits hätt ech manner Plaz.",
     "ru": "С другой стороны, у меня было бы меньше места.",
-    "note": "Здесь используется «Anerersäits». Сравните с «Wann» в соседнем примере.",
+    "note": "Anerersäits — «с другой стороны». Теперь назовите обратную сторону решения.",
     "gap": "Anerersäits",
     "prompt": "___ hätt ech manner Plaz."
    },
    {
     "lb": "Wann ech eleng géif wunnen, hätt ech méi Rou.",
     "ru": "Если бы я жила одна, у меня было бы больше покоя.",
-    "note": "Здесь используется «Wann». Сравните с «Engersäits» в соседнем примере.",
+    "note": "Wann вводит условие «если бы я жил один». Глагол wunnen завершает эту часть.",
     "gap": "Wann",
     "prompt": "___ ech eleng géif wunnen, hätt ech méi Rou."
    },
@@ -1728,21 +1728,21 @@
    {
     "lb": "Soll ech Iech uruffen?",
     "ru": "Мне Вам позвонить?",
-    "note": "Здесь используется «Soll». Сравните с «Kéint» в соседнем примере.",
+    "note": "Soll ech …? — «Мне …?». Так предлагают сделать что-то для собеседника.",
     "gap": "Soll",
     "prompt": "___ ech Iech uruffen?"
    },
    {
     "lb": "Kéint Dir haut nach kommen?",
     "ru": "Не могли бы Вы прийти ещё сегодня?",
-    "note": "Здесь используется «Kéint». Сравните с «maachen» в соседнем примере.",
+    "note": "Kéint Dir …? — вежливая просьба. Действие должен выполнить собеседник.",
     "gap": "Kéint",
     "prompt": "___ Dir haut nach kommen?"
    },
    {
     "lb": "Ech géif gär e Rendez-vous maachen.",
     "ru": "Я хотела бы договориться о встрече.",
-    "note": "Здесь используется «maachen». Сравните с «Soll» в соседнем примере.",
+    "note": "E Rendez-vous maachen — «договориться о встрече». После géif инфинитив идёт в конце.",
     "gap": "maachen",
     "prompt": "Ech géif gär e Rendez-vous ___."
    },
@@ -1822,21 +1822,21 @@
    {
     "lb": "D’Dier gouf gefléckt.",
     "ru": "Дверь починили.",
-    "note": "Здесь используется «gouf». Сравните с «goufen» в соседнем примере.",
+    "note": "D’Dier — одна дверь. Говорим о выполненной работе в прошлом, поэтому gouf.",
     "gap": "gouf",
     "prompt": "D’Dier ___ gefléckt."
    },
    {
     "lb": "D’Fënstere goufen gebotzt.",
     "ru": "Окна вымыли.",
-    "note": "Здесь используется «goufen». Сравните с «ginn» в соседнем примере.",
+    "note": "D’Fënstere — несколько окон. Вместо единственного gouf здесь нужно goufen.",
     "gap": "goufen",
     "prompt": "D’Fënstere ___ gebotzt."
    },
    {
     "lb": "De Buedem muss gebotzt ginn.",
     "ru": "Пол нужно вымыть.",
-    "note": "Здесь используется «ginn». Сравните с «gouf» в соседнем примере.",
+    "note": "Muss gebotzt ginn — «нужно вымыть». После muss ставим причастие и инфинитив ginn.",
     "gap": "ginn",
     "prompt": "De Buedem muss gebotzt ___."
    },
@@ -1916,21 +1916,21 @@
    {
     "lb": "Si sot, de Bus géif méi dacks fueren.",
     "ru": "Она сказала, что автобус будет ходить чаще.",
-    "note": "Здесь используется «sot». Сравните с «gesot» в соседнем примере.",
+    "note": "Si sot — «она сказала». Это простая форма прошедшего времени.",
     "gap": "sot",
     "prompt": "Si ___, de Bus géif méi dacks fueren."
    },
    {
     "lb": "Hien huet gesot, d’Schoul géif am Mee opgoen.",
     "ru": "Он сказал, что школа откроется в мае.",
-    "note": "Здесь используется «gesot». Сравните с «géif» в соседнем примере.",
+    "note": "После huet нужен второй элемент прошедшего времени — gesot.",
     "gap": "gesot",
     "prompt": "Hien huet ___, d’Schoul géif am Mee opgoen."
    },
    {
     "lb": "Si sot, et géif méi Plaz ginn.",
     "ru": "Она сказала, что места станет больше.",
-    "note": "Здесь используется «géif». Сравните с «sot» в соседнем примере.",
+    "note": "Et géif … ginn передаёт чужие слова о том, что появится в будущем.",
     "gap": "géif",
     "prompt": "Si sot, et ___ méi Plaz ginn."
    },
@@ -2010,21 +2010,21 @@
    {
     "lb": "Ech leeë vill Wäert op kloer Informatiounen.",
     "ru": "Я придаю большое значение понятной информации.",
-    "note": "Здесь используется «op». Сравните с «dorop» в соседнем примере.",
+    "note": "Wäert op eppes leeën — «придавать чему-то значение». После op здесь названа информация.",
     "gap": "op",
     "prompt": "Ech leeë vill Wäert ___ kloer Informatiounen."
    },
    {
     "lb": "Ech leeë Wäert dorop, datt d’Leit matbestëmmen.",
     "ru": "Мне важно, чтобы люди участвовали в принятии решений.",
-    "note": "Здесь используется «dorop». Сравните с «datt» в соседнем примере.",
+    "note": "Dorop заранее указывает на целую мысль, которая следует после запятой.",
     "gap": "dorop",
     "prompt": "Ech leeë Wäert ___, datt d’Leit matbestëmmen."
    },
    {
     "lb": "Et ass wichteg, datt jidderee matmécht.",
     "ru": "Важно, чтобы все участвовали.",
-    "note": "Здесь используется «datt». Сравните с «op» в соседнем примере.",
+    "note": "Datt — «что». В придаточном предложении глагол matmécht стоит в конце.",
     "gap": "datt",
     "prompt": "Et ass wichteg, ___ jidderee matmécht."
    },
@@ -2104,21 +2104,21 @@
    {
     "lb": "Ech sinn dofir, datt méi Busse fueren.",
     "ru": "Я за то, чтобы ходило больше автобусов.",
-    "note": "Здесь используется «dofir». Сравните с «dogéint» в соседнем примере.",
+    "note": "Ech sinn dofir — «я за». Дальше объясните, что именно поддерживаете.",
     "gap": "dofir",
     "prompt": "Ech sinn ___, datt méi Busse fueren."
    },
    {
     "lb": "Ech sinn dogéint, datt de Park zougemaach gëtt.",
     "ru": "Я против того, чтобы парк закрывали.",
-    "note": "Здесь используется «dogéint». Сравните с «mee» в соседнем примере.",
+    "note": "Ech sinn dogéint — «я против». Дальше назовите, с чем не согласны.",
     "gap": "dogéint",
     "prompt": "Ech sinn ___, datt de Park zougemaach gëtt."
    },
    {
     "lb": "Ech verstinn dech, mee ech gesinn dat anescht.",
     "ru": "Я тебя понимаю, но смотрю на это иначе.",
-    "note": "Здесь используется «mee». Сравните с «dofir» в соседнем примере.",
+    "note": "Mee — «но». Признаём точку зрения другого человека, затем возражаем.",
     "gap": "mee",
     "prompt": "Ech verstinn dech, ___ ech gesinn dat anescht."
    },
@@ -2198,21 +2198,21 @@
    {
     "lb": "Wann ech Zäit hätt, géif ech mathëllefen.",
     "ru": "Если бы у меня было время, я бы помогла.",
-    "note": "Здесь используется «Wann». Сравните с «hätten» в соседнем примере.",
+    "note": "Wann — «если бы». После условия с hätt называем, что сделали бы.",
     "gap": "Wann",
     "prompt": "___ ech Zäit hätt, géif ech mathëllefen."
    },
    {
     "lb": "Wa mir e Park hätten, kéinte mir do spillen.",
     "ru": "Если бы у нас был парк, мы могли бы там играть.",
-    "note": "Здесь используется «hätten». Сравните с «ginn» в соседнем примере.",
+    "note": "Для mir («мы») нужна форма hätten. Сравните ech hätt и mir hätten.",
     "gap": "hätten",
     "prompt": "Wa mir e Park ___, kéinte mir do spillen."
    },
    {
     "lb": "Wann et méi Bänke géif ginn, kéinte mir do sëtzen.",
     "ru": "Если бы было больше скамеек, мы могли бы там сидеть.",
-    "note": "Здесь используется «ginn». Сравните с «Wann» в соседнем примере.",
+    "note": "Et géif … ginn значит «было бы». В части с wann слово ginn завершает условие.",
     "gap": "ginn",
     "prompt": "Wann et méi Bänke géif ___, kéinte mir do sëtzen."
    },

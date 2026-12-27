@@ -67,7 +67,7 @@ export function Listening({lesson,row,speech,record,next}:Props){
  return <section className="inll-body focused-audio">
   <small>{clip&&<>{tr('Диалог')} {index+1}/{clips.length} · </>}{tr('INLL · запись')} {String(s.track).padStart(2,'0')} {tr('· упр.')} {row.exercise}</small>
   <h2>{clip?clip.question:s.translation}</h2>
-  {!clip&&<p>{s.focus}</p>}
+  {!clip&&<><p>{s.focus}</p><b lang="lb">{s.question}</b><p>{s.note}</p></>}
   {clip&&index===0&&<p>{tr('Послушайте первый разговор и выберите ответ госпожи Шильц.')}</p>}
   {clip&&index>0&&<p>{tr('Послушайте разговор и выберите услышанную фразу.')}</p>}
   <audio ref={audio} src={track(s.track)} controls={!clip} hidden={!!clip} preload="metadata"
@@ -86,8 +86,8 @@ export function Listening({lesson,row,speech,record,next}:Props){
    {picked&&<p role="status" className="reply">{solved?<><b>{tr('Верно!')}</b> {clip?.why||s.explanation}</>:tr('Попробуйте ещё раз. Можно снова послушать диалог или открыть текст.')}</p>}
    {solved&&<Next label={last?tr('Дальше · карточка'):tr('Дальше · диалог ')+(index+2)} next={advance}/>}
   </>}
-  {!solved&&<details key={index} className="listening-help" onToggle={e=>{if(e.currentTarget.open&&!solved)miss(true)}}><summary>{clip?tr('Подсказка к диалогу'):tr('Разобрать вопрос')}</summary>
-   {clip?<p>{index===0?tr('Gutt — «хорошо», ganz gutt — «очень хорошо», net gutt — «нехорошо».'):index===3?tr('Прислушайтесь, есть ли перед gutt отрицание net.'):tr('dir в ответе другу означает «тебе», Iech в вежливом ответе — «Вам».')}</p>:<><b lang="lb">{s.question}</b><p>{s.note}</p></>}
+  {!solved&&clip&&<details key={index} className="listening-help" onToggle={e=>{if(e.currentTarget.open&&!solved)miss(true)}}><summary>{tr('Подсказка к диалогу')}</summary>
+   <p>{index===0?tr('Gutt — «хорошо», ganz gutt — «очень хорошо», net gutt — «нехорошо».'):index===3?tr('Прислушайтесь, есть ли перед gutt отрицание net.'):tr('dir в ответе другу означает «тебе», Iech в вежливом ответе — «Вам».')}</p>
   </details>}
   {solved&&last&&<ExtraPractice lesson={lesson}/>}
   <details key={s.track+":"+index} className="inll-print" onToggle={e=>{if(e.currentTarget.open&&!solved)miss(true)}}><summary>{tr('Полная запись и задание из учебника')}</summary>

@@ -52,6 +52,7 @@ export function TeacherPlayer({speech,src,cues,timings,closing=false,welcome=fal
   onError={()=>{warn(true);setPlaying(false)}}/>
  <div className="lecture-head"><strong>{title}<small>{tr("Maxine · синтез речи")}</small></strong>
  </div>
+ {!closing&&!welcome&&<small>{tr("Слушайте и следите за переводом. В паузах можно повторять за преподавателем.")}</small>}
  <div className="caption">{role(index)&&<small className="model-label">{role(index)}</small>}<div lang="lb">{lb.split(/\s+/).map((w,i)=><Fragment key={i}>{i>0&&' '}<span className={i===word?'spoken':''}>{w}</span></Fragment>)}</div>
  <div lang={lang}>{lang==='en'?en:ru}</div></div>
  {!welcome&&<div className="response-space">{yourTurn&&<span>{active.prompt}</span>}</div>}

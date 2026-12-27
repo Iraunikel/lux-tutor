@@ -90,7 +90,11 @@ const server=http.createServer(async(req,res)=>{
       const input=await data(req);
       if(!validId(input.lessonId)||!['familiarity','listening','reading','grammar','reproduction','transfer'].includes(input.skill)||!['viewed','attempted','correct','self-reported'].includes(input.result))return json(res,400,{error:'Неизвестный тип учебного события.'});
       const state=store.get();const key=input.lessonId+':'+input.skill;
-      if(typeof input.item==='string'&&['grammar0','grammar1','reading','listening'].includes(input.item)&&Number.isInteger(input.step)&&input.step>0&&input.step<lessons.find(l=>l.id===input.lessonId).blocks.length){
+      const step=Number.isInteger(input.step)&&input.step>0?lessons.find(l=>l.id===input.lessonId).blocks[input.step]:null;
+      const grammarIndex=step?.kind==='grammar'&&input.skill==='grammar'&&typeof input.item==='string'
+        ? /^grammar(0|[1-9]\d*)$/.exec(input.item)?.[1] : undefined;
+      const grammarCheck=grammarIndex!==undefined&&course.grammar.some(g=>g.lessonIds.includes(input.lessonId)&&Number(grammarIndex)<g.checks.length);
+      if(step&&(grammarCheck||input.item==='reading'||input.item==='listening')){
         state.checks??={};state.checks[input.lessonId]??={};
         const key=input.step+'.'+input.item;
         state.checks[input.lessonId][key]??=input.result==='correct';

@@ -7,7 +7,11 @@ const words=s=>s.toLowerCase().match(/\p{L}+/gu)||[];
 test('A beginner encounters the words needed for the assigned tasks before recall',()=>{
  const known=new Set(),teach=s=>words(s).forEach(w=>known.add(w));
  const check=(s,where)=>assert.deepEqual(words(s).filter(w=>!known.has(w)),[],where+' — '+s);
+ let level;
  for(const l of course.lessons){
+  // Each level has its own entry point. The page 5 practice is optional.
+  if(l.level!==level||l.id==='moien')known.clear();
+  level=l.level;
   const g=course.grammar.find(x=>x.lessonIds.includes(l.id));
   for(const b of l.blocks){
    if(b.items){
@@ -22,14 +26,22 @@ test('A beginner encounters the words needed for the assigned tasks before recal
    if(b.kind==='spell')check('tee o emm i a ell jott',l.id);
    if(b.kind==='grammar'){
     const t=l.structure;
-    teach([l.plan.grammar,t.example,t.meaning,t.method,...t.forms.filter(row=>!row[3]).flat()].join(' '));
+    if(!l.study.clip)teach([t.example,t.meaning,t.method].join(' '));
+    else teach(g.rule);
+    // The worked examples are in the main lesson, the reference tables are collapsed.
+    for(const [index,q] of g.checks.entries()){
+     assert.equal(q.prompt.split('___').length,2,l.id);
+     assert.equal(q.options.filter(x=>x===q.answer).length,1,l.id);
+     const example=q.prompt.replace('___',q.answer);
+     if(l.study.clip)assert.ok(g.examples.includes(example),l.id);
+     teach(example);teach(q.explanation);
+     const card=course.cards.find(c=>c.id==='grammar:'+g.id+':'+index);
+     assert.equal(card.lb,q.answer);assert.equal(card.ru,q.prompt);
+    }
     for(const q of g.checks){
      assert.ok(q.task&&q.explanation,l.id);
      check(q.prompt,l.id);
      for(const option of q.options){
-      if(g.id==='number-order'&&['zweeanzwanzeg','véieranzwanzeg'].includes(option)){
-       check(option.slice(0,-9)+' an zwanzeg',l.id);continue;
-      }
       check(option,l.id);
      }
     }
@@ -39,18 +51,25 @@ test('A beginner encounters the words needed for the assigned tasks before recal
     assert.ok(t.note&&t.gloss&&t.lines[t.evidence]);
     if(t.lines.some(line=>line.role))assert.ok(t.lines.every(line=>line.role));
     teach(t.note);for(const line of t.lines){assert.ok(line.ru);teach(line.lb)}
-    // Alternative proper names are recognition tasks, not production vocabulary.
-    teach('Wagner Weiler Emma');
     check(t.options.join(' '),t.id);
    }
    if(b.kind==='lab'){
     const s=l.study;
     assert.ok(s.note&&s.passage&&s.translation);
     assert.ok(l.blocks.some(x=>x.items?.some(i=>i.lb===s.sample)),l.id);
-    teach(s.note);teach('Paul Wirion Marc Niels Neils Nils Philip Yuko Isabel Nadia Sandy');
+    teach(s.note);
+    if(s.clip){
+     const t=course.microtexts.find(x=>x.lessonId===l.id);
+     assert.equal(t.lines.slice(2,4).map(x=>x.lb).join(' '),s.passage,l.id);
+     assert.equal(t.lines[3].lb,s.options[0],l.id);
+    }
     check(s.passage,l.id);check(s.options.join(' '),l.id);
    }
    if(b.kind==='talk')check(l.plan.response,l.id);
+  }
+  for(const task of l.homework){
+   const answer=course.cards.find(c=>c.id===task.id).lb;
+   check(answer,l.id+' homework');if(task.line)check(task.line,l.id+' context');
   }
  }
 });

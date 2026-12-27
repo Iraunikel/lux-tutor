@@ -14,3 +14,8 @@
 .edition .more-practice a{font:16px/1.4 var(--mono);text-decoration:underline}
 .edition .exchange .speaker{display:block;margin-bottom:6px;color:var(--accent)}
 .edition .leaf .exchange+p{margin-top:24px}
+
+.worked > div {border-top:1px dashed currentColor;padding:1em 0;overflow-wrap:anywhere}
+.worked strong {display:block;font-size:1.28em;line-height:1.2;margin-bottom:.3em}
+.worked u {text-decoration-color:#193ddd;text-decoration-thickness:.12em;text-underline-offset:.1em}
+.structure .worked p {font-size:.92em;margin:.45em 0 0;color:#444}
