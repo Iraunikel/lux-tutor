@@ -8,9 +8,11 @@ import {checkWriting} from '../content/homework.mjs';
 import type {Card} from './types';
 
 export const Dock=createContext<HTMLElement|null>(null);
-type Props={originals?:boolean;card:Pick<Card,'id'|'lb'|'ru'|'task'|'kind'>;onRate:(id:string,remembered:boolean)=>Promise<void>;next?:(ok:boolean)=>void;onSpeak:(text:string)=>void;compact?:boolean;last?:boolean};
-export function RetrievalCard({card,originals,onRate,next,onSpeak,compact=false,last=false}:Props){
+type Props={model?:React.ReactNode;originals?:boolean;card:Pick<Card,'id'|'lb'|'ru'|'task'|'kind'>;onRate:(id:string,remembered:boolean)=>Promise<void>;next?:(ok:boolean)=>void;onSpeak:(text:string)=>void;compact?:boolean;last?:boolean};
+export function RetrievalCard({model,card,originals,onRate,next,onSpeak,compact=false,last=false}:Props){
  const dock=useContext(Dock);
+ const field=useRef<HTMLInputElement>(null);
+ const [retry,warn]=useState(false);
  const [answer,setAnswer]=useState(''),[revealed,setRevealed]=useState(false),[forgot,setForgot]=useState(false);
  const [rated,setRated]=useState<boolean|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
  const lock=useRef(false);
@@ -34,6 +36,7 @@ export function RetrievalCard({card,originals,onRate,next,onSpeak,compact=false,
  };
  const reveal=(opened=false)=>{
   if(revealed||busy)return;
+  if(!opened&&match.retry){warn(true);field.current?.focus();return}
   setForgot(opened);setRevealed(true);
   // The trainer can save immediately. Lesson rounds advance on save,
   // so keep the feedback on screen until the learner presses Continue.
@@ -46,13 +49,14 @@ export function RetrievalCard({card,originals,onRate,next,onSpeak,compact=false,
  {card.task&&<p>{card.task}</p>}<h3>{grammarCard||letter||contextual?card.ru:'«'+card.ru+(['Äddi!','Awar!'].includes(card.lb)?' ('+card.lb[0]+'…)':'')+'»'}</h3>
  {!revealed?<><p>{openTask?tr('Ответьте своими словами. Сравните с примером и оцените себя.'):tr('Напишите ответ из урока для автопроверки или произнесите его и сверьтесь сами.')}</p>
  <label className="sr-only" htmlFor={'recall-'+card.id}>{tr("Ваш ответ по-люксембургски")}</label>
- <input id={'recall-'+card.id} lang="lb" autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} value={answer} onChange={e=>setAnswer(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&typed&&!e.nativeEvent.isComposing)reveal()}} placeholder={tr("Ответ на люксембургском")}/>
+ <input ref={field} id={'recall-'+card.id} lang="lb" autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} value={answer} onChange={e=>{warn(false);setAnswer(e.target.value)}} onKeyDown={e=>{if(e.key==='Enter'&&typed&&!e.nativeEvent.isComposing)reveal()}} placeholder={tr("Ответ на люксембургском")}/>
+ {retry&&<p role="status" className="spelling-hint">{tr(match.hint)}</p>}
  <div className="action-row"><button className="button primary" disabled={busy} onClick={()=>reveal()}>{typed?tr('Проверить'):tr('Ответила вслух · сверить')}</button>
  <button className="button outline" disabled={busy} onClick={()=>reveal(true)}>{tr('Не помню')}</button></div>
  {dock&&<><p className="microcopy">{tr("Отложенные карточки вернутся на повторение.")}</p>{createPortal(defer,dock)}</>}</>:<>
  {automatic!==null&&<div role="status" className={'practice-caption '+(automatic?'right':'miss')}>{automatic?tr('Верно!'):forgot?tr('Ещё потренируем'):tr('Ответ отличается от образца.')}</div>}
- <div className="retrieval-answer"><div className="eyebrow">{tr("Образец")}</div><strong lang="lb">{card.lb}</strong>{(inll||audio||!originals)&&<button className="icon-button" aria-label={tr("Послушать ответ карточки")} onClick={()=>onSpeak(card.lb)}><Volume2 size={20}/></button>}</div>
- {inll?<small>{tr("INLL · запись 10")}</small>:<AudioSource text={card.lb} onSpeak={onSpeak} originals={originals}/>}
+ {model??<><div className="retrieval-answer"><div className="eyebrow">{tr("Образец")}</div><strong lang="lb">{card.lb}</strong>{(inll||audio||!originals)&&<button className="icon-button" aria-label={tr("Послушать ответ карточки")} onClick={()=>onSpeak(card.lb)}><Volume2 size={20}/></button>}</div>
+ {inll?<small>{tr("INLL · запись 10")}</small>:<AudioSource text={card.lb} onSpeak={onSpeak} originals={originals}/>}</>}
  {typed&&<p className="microcopy">{tr("Ваш ответ —")} <span lang="lb">{answer}</span><br/>{automatic===null?tr('Сверьте свой вариант с образцом. Другие формулировки тоже могут быть уместны.'):!forgot&&match.hint!=='Верно.'&&tr(match.hint)}</p>}
  {rated!==null?(next?<button className="button primary" onClick={()=>next(rated)}>{forward}<ArrowRight size={17}/></button>:
  <p className="retrieval-saved"><Check size={17}/>{rated?tr('Отмечено как самостоятельное вспоминание.'):tr('Карточка вернётся в ближайшее повторение.')}</p>):

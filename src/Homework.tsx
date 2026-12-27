@@ -89,6 +89,7 @@ export function Homework({l,state,course,write,speech}:Props){
    show(tr('Напишите ответ по-люксембургски. Эта попытка не засчитана.'));return;
   }
   const result=checkWriting(card.lb,answer);
+  if(!skip&&result.retry){show(tr(result.hint));input.current?.focus();return}
   wait(true);fail('');
   try{
    if(!tried&&!Object.hasOwn(saved,card.id))await write(card.id,answer,skip);

@@ -3,7 +3,7 @@ import {useState} from 'react';
 import {dailyCards} from '../content/vocabulary.mjs';
 import {canArrange,practicePool,practiceSession,type PracticeItem,memory,type TrainingItem,type Level} from '../content/training.mjs';
 import type {Course,State} from './types';
-import {useLetters} from './Book';
+import {TalkExample,useLetters} from './Book';
 import {useSpeech} from './useSpeech';
 import {ComprehensionCard} from './ComprehensionCard';
 import {PracticeCard} from './PracticeCard';
@@ -73,7 +73,7 @@ export function Trainer({course,state,speech,review,open,cardMode}:Props){
    order||item.art||item.gap?
    <PracticeCard item={item} order={order} last={answers.length+1===ids.length} speak={say} originals={speech.originals} explanation={check?.explanation} commit={ok=>review(item.id,ok)} next={advance}/>:
    <div className="practice-classic">
-    <RetrievalCard originals={speech.originals} card={item.kind==='rule'&&source?{...item,task:tr('Вспомните пример из урока.')+' '+source.structure.title}:item} onRate={review} next={advance} onSpeak={say} last={answers.length+1===ids.length}/>
+    <RetrievalCard model={item.kind==='talk'&&source?.plan.roles?<TalkExample l={source} speech={speech}/>:null} originals={speech.originals} card={item.kind==='rule'&&source?{...item,task:tr('Вспомните пример из урока.')+' '+source.structure.title}:item} onRate={review} next={advance} onSpeak={say} last={answers.length+1===ids.length}/>
    </div>}
   {(letters.err||speech.error)&&<p role="alert">{letters.err||speech.error}</p>}
   </div>:<div className="practice-summary"><div className="practice-score"><PracticeArt art="finish"/><strong>{answers.filter(Boolean).length}/{ids.length}</strong></div><div>

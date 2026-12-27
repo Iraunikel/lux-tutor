@@ -1,3 +1,5 @@
+import {ExtraPractice,Listening} from './Listening';
+import './lesson-focus.css';
 import {t as tr,translated,dateLocale} from './i18n';
 import {Instruction} from './Instruction';
 import {Textbook,track,range,type Exercise} from './Textbook';
@@ -144,7 +146,7 @@ function Finish({l,state,p,open,home}:{l:Lesson;state:State;p:Practice;open:Open
  <small>{tr('Сравните сами. Черновик исчезнет при выходе из урока.')}</small>
  <details><summary>{tr('Сверить с примерами')}</summary>
  <p>{l.plan.grammar}</p>
- <Line lb={l.plan.response} ru={l.plan.translation} speech={p.speech}/>
+ <TalkExample l={l} speech={p.speech}/>
  <p>{tr('Проверьте, все ли части задания раскрыты. Найдите спрягаемый глагол в каждом предложении и сравните порядок слов с образцами.')}</p>
  </details></section>}
  {l.id==='a2-24'&&<section className="a2-letter"><h3>{tr('Письмо · с. 134')}</h3>
@@ -155,11 +157,11 @@ function Finish({l,state,p,open,home}:{l:Lesson;state:State;p:Practice;open:Open
  <Homework l={l} course={p.course} state={state} write={p.write} speech={p.speech}/>
  <details><summary>{tr("Слова и фразы урока")}</summary>{l.blocks.filter(b=>b.items?.length).map(b=><div key={b.title}><h3>{b.title}</h3>{b.items?.map(x=>x.symbol?<p key={x.symbol} lang="lb">{x.symbol} — {x.lb}</p>:<Line key={x.lb} {...x} speech={p.speech}/>)}</div>)}</details>
  <TestSummary l={l} state={state}/>
- <div className="meta">{tr("Карточки · ваша самооценка")}</div><Result title={tr("Этот урок")} r={rs.recap} course={p.course}/><Result title={tr("Общее повторение")} r={rs.mix} course={p.course}/>
- <p>{tr("Практика вслух")} {state.orals?.[l.id]==='said'?tr('выполнена по вашей отметке.'):tr('пропущена.')} {tr("Самооценка карточек хранится отдельно от ответов на тесты.")}</p>
+ <div className="meta">{tr("Результаты повторения")}</div><Result title={tr("Этот урок")} r={rs.recap} course={p.course}/><Result title={tr("Общее повторение")} r={rs.mix} course={p.course}/>
+ <p>{tr("Практика вслух")} {state.orals?.[l.id]==='said'?tr('выполнена по вашей отметке.'):tr('пропущена.')} {tr("Результаты карточек учитываются отдельно от мини-тестов.")}</p>
  {!state.viewer.login&&<p><a href="#register">{tr("Создать кабинет")}</a>{tr(", чтобы сохранить этот урок и повторять карточки по графику.")}</p>}
  {state.viewer.login&&due&&<p>{tr("Ближайшее повторение в Тренажёре —")} {new Date(due).toLocaleDateString(dateLocale,{day:'numeric',month:'long'})}.</p>}
- <details><summary>{tr("Сверить фразы и правило")}</summary><Line lb={l.plan.response} ru={l.plan.translation} speech={p.speech}/><p>{l.plan.grammar}</p></details>
+ <details><summary>{tr("Сверить фразы и правило")}</summary><TalkExample l={l} speech={p.speech}/><p>{l.plan.grammar}</p></details>
  {next?<><h3>{tr("Следующий урок")}</h3><p>{next.level&&next.level+' · '}{next.title} {tr("· с.")} {next.pages}<br/>{next.goal}</p><Next label={tr('Следующий урок · ')+next.title} next={()=>open(next.id)}/></>:<Next label={tr("К списку уроков")} next={home}/>}</>
 }
 function Hear({text,speech,voice}:{text:string;speech:Speech;voice?:string}){
@@ -307,8 +309,8 @@ export function Story({t,p}:{t:Microtext;p:Practice}){
  const playingWhole=p.speech.playing&&p.speech.active===whole;
  const playAll=!p.speech.originals&&<button className="button primary" disabled={p.speech.busy} onClick={async()=>{if(playingWhole)p.speech.stop();else if(await p.speech.speak(whole,false,t.lines[0]?.voice,t.dialogue&&t.dialogue+'-dialogue'))listen(true)}}><Volume2 size={18}/>{playingWhole?tr('Остановить'):p.speech.busy?tr('Готовим запись…'):t.dialogue?tr('Послушать диалог целиком'):tr('Послушать целиком · синтез')}</button>;
  if(mode===2)return <Recall cards={t.lines.slice(0,2).map(x=>({...getCard(p.course,x.lb),voice:x.voice}))} p={p}/>;
- return <><div className="meta">{tr("Микротекст ·")} {t.level}</div><h2>{t.title}</h2>
- {mode===0?<><p><Instruction action="read" speech={p.speech}/> {tr("текст и послушайте каждую фразу. Затем ответьте на вопрос по памяти.")}</p><div className="facts prep"><b lang="lb">{t.question}</b><p>{t.gloss}</p><p>{t.note}</p></div>{t.dialogue&&playAll}{t.lines.map((x,i)=><Line key={i} {...x} speech={p.speech}/>)}<Next next={()=>{p.speech.stop();go(1)}} label={tr("Скрыть текст и перейти к вопросу")}/></>:<>
+ return <><h2>{t.title}</h2>
+ {mode===0?<>{t.id==='how-are-you'?<p>{t.note}</p>:<><p>{tr('Прочитайте текст и найдите ответ на вопрос.')}</p><p>{t.gloss}</p><details><summary>{tr('Слова и подсказки к тексту')}</summary><p>{t.note}</p></details></>}{t.dialogue&&playAll}{t.lines.map((x,i)=><Line key={i} {...x} speech={p.speech}/>)}<Next next={()=>{p.speech.stop();go(1)}} label={tr("Скрыть текст и перейти к вопросу")}/></>:<>
  <h3 lang="lb">{t.question}</h3><details><summary>{tr("Перевод вопроса")}</summary>{t.gloss}</details>
  <div className="action-row">{playAll}<button className="link" onClick={()=>{show(true);hint(true);go(0);p.speech.stop()}}>{tr("Прочитать снова")}</button></div>
  {(heard||read)&&<Quiz key={t.id} values={t.options} answer={t.options[t.answer]} record={p.record} helped={hinted} skill={read?'reading':'listening'} feedback={proof.lb+' — '+proof.ru+(t.id==='monday'?tr(' После вторника идёт среда.'):'')} done={()=>{p.speech.stop();go(2)}}/>}
@@ -318,17 +320,17 @@ function Lab({l,p}:{l:Lesson;p:Practice}){
  const s=l.study,[failed,fail]=useState(false),[phase,setPhase]=useState<'learn'|'practice'|'read'|'quiz'|'card'>('learn');
  const [heard,listen]=useState(false),[reading,read]=useState(!s.track&&!s.clip),[helped,help]=useState(false);
  const player=useRef<HTMLAudioElement>(null);
- const src=l.sources.filter(a=>a.title.startsWith('LLO'));
+
  const sample=getCard(p.course,s.sample);
  const move=(step:typeof phase)=>{player.current?.pause();p.speech.stop();setPhase(step);window.scrollTo(0,0)};
  if(phase==='card')return <Recall cards={[sample]} p={p}/>;
  const row=l.textbook.find(r=>r.integrated);
+ if(row&&row.first===row.last)return <Listening lesson={l} row={row} speech={p.speech} record={p.record} next={()=>move('card')}/>;
  if(phase==='practice'&&row)return <Textbook row={row} speech={p.speech} label={tr('К мини-тесту · запись ')+two(s.track)} next={()=>move('quiz')}
  quiz={{track:s.track,question:s.translation,heard:()=>listen(true),help:()=>help(true),read:()=>{read(true);move('read')}}}/>;
- if(phase==='learn')return <><h2>{s.track||s.clip?tr('Что нужно услышать'):tr('Как попросить помощи')}</h2>
- <p>{s.focus}</p><div className="facts prep"><b lang="lb">{s.question}</b><p>{s.translation}</p><p>{s.note}</p></div>
- {s.track||s.clip?<p>{tr("Послушайте запись или прочитайте короткий учебный пример. Для ответа достаточно уловить нужную деталь.")}</p>:p.course.grammar[0].examples.map((lb,i)=><Line key={lb} lb={lb} ru={p.course.grammar[0].translations[i]} speech={p.speech}/>)}
- {src.length>0&&<details><summary>{tr("Дополнительно ·")} {src[0].title}</summary><p>{s.extension}</p>{src.map(x=><p key={x.url}><a href={x.url} target="_blank" rel="noreferrer">{x.title} ↗</a></p>)}<p>{tr("Откроется отдельная вкладка. Выполните задание и вернитесь к этому шагу. Для продолжения достаточно материалов урока.")}</p></details>}
+ if(phase==='learn')return <><h2>{s.track||s.clip?s.translation:tr('Как попросить помощи')}</h2>
+ <p>{s.focus}</p><details><summary>{tr('Разобрать вопрос')}</summary><b lang="lb">{s.question}</b><p>{s.note}</p></details>
+ {s.track||s.clip?<p>{tr("После записи выберите один ответ. Если сейчас неудобно слушать, можно прочитать пример.")}</p>:p.course.grammar[0].examples.map((lb,i)=><Line key={lb} lb={lb} ru={p.course.grammar[0].translations[i]} speech={p.speech}/>)}
  <Next label={row?tr('Дальше · INLL ')+range(row):s.clip?tr('Дальше · запись или текст'):tr('Скрыть примеры и ответить')} next={()=>move(row?'practice':'quiz')}/></>;
  if(phase==='read')return <><div className="meta">{s.clip?tr('Чтение · диалог из урока'):tr('Чтение · учебный пример по мотивам записи')}</div>
  <h3 lang="lb">{s.question}</h3><p>{s.translation}</p><p className="example" lang="lb">{s.passage}</p>
@@ -338,17 +340,42 @@ function Lab({l,p}:{l:Lesson;p:Practice}){
  {!reading&&<><div className="meta"><Instruction action="listen" speech={p.speech}/> · {s.clip?tr('Диалог · Max и Maxine · синтез речи'):heard?tr('Послушать ещё раз · INLL ')+two(s.track):tr('INLL · аудио ')+two(s.track)+tr(' · оригинальная запись')}</div><audio ref={player} controls preload="none" src={s.clip?'./lectures/'+s.clip+'.mp3':track(s.track)} onPlay={()=>p.speech.stop()} onPlaying={()=>listen(true)} onError={()=>fail(true)}/>{failed&&<p role="alert">{tr("Запись недоступна. Можно выполнить задание по тексту.")}</p>}
  <button className="link" onClick={()=>{read(true);move('read')}}>{tr("Прочитать пример вместо аудио")}</button></>}
  {(heard||reading)&&<Quiz key={reading?'text':'sound'} values={s.options} answer={s.options[0]} record={p.record} skill={reading?'reading':'listening'} helped={helped} feedback={s.explanation} done={()=>move('card')}/>}
+ {(heard||reading)&&<ExtraPractice lesson={l}/>}
  {reading&&(s.track>0||s.clip)&&<button className="link" onClick={()=>{help(true);move('read')}}>{tr("Прочитать снова")}</button>}
  <button className="link" onClick={()=>{if(reading||heard)help(true);read(!s.track&&!s.clip);listen(false);fail(false);move('learn')}}>{tr("Вернуться к разбору")}</button></>
+}
+export function TalkExample({l,speech}:{l:Lesson;speech:Speech}){
+ if(!l.plan.roles)return <Line lb={l.plan.response} ru={l.plan.translation} speech={speech}/>;
+ return <div className="exchange">{l.plan.roles.map(line=><Line key={line.lb} {...line} speech={speech}/>)}</div>;
+}
+
+function Exhibition({p,l}:{p:Practice;l:Lesson}){
+ const [step,go]=useState(0);
+ const move=(n:number)=>{p.speech.stop();go(n);window.scrollTo(0,0)};
+ const model=<TalkExample l={l} speech={p.speech}/>;
+ return <>
+  <h2>{tr('После открытия выставки')}</h2>
+  {step===0?<><p>{tr('Вы встретили знакомую кураторку. Обратитесь к ней на «Вы». Прочитайте обе роли и повторите реплики вслух.')}</p>
+   {model}
+   <p>{tr('An Iech? — «А у Вас?». Теперь очередь кураторки спросить, как ваши дела.')}</p>
+   <Next label={tr('Попробовать без образца')} next={()=>move(1)}/></>:step===1?<><p>{tr('Спросите кураторку, как у неё дела. Затем от её имени поблагодарите, ответьте и задайте встречный вопрос.')}</p>
+   <Recorder onSound={p.speech.stop} onAttempt={()=>p.record('reproduction','attempted')}/>
+   <Next label={tr('Сверить с образцом')} next={()=>{p.record('transfer','self-reported');move(2)}}/>
+   <button className="link" onClick={()=>move(0)}>{tr('Вернуться к образцу')}</button>
+   <button className="link" onClick={p.skip}>{tr('Пропустить речь и перейти к повторению')}</button></>:<>
+    <p>{tr('Проверьте, прозвучало ли в обеих репликах вежливое Iech.')}</p>{model}
+    <Next next={p.next} label={tr('Дальше · повторение урока')}/>
+   </>}
+ </>;
 }
 function Talk({l,p}:{l:Lesson;p:Practice}){
  const [active,start]=useState(false),[check,set]=useState(false);
  return <><h2>{l.study.scene}</h2><p>{l.study.task}</p>
  {l.id==='a2-23'&&<div className="facts prep"><b lang="lb">Schwätzen · 132–133</b><p>{tr('Разыграйте телефонный разговор о квартире. Прочитайте объявление, затем спросите, свободна ли квартира и сколько стоит аренда. Смените роль и ответьте.')}</p><p lang="lb">Wunneng mat Balkon · fräi vum éischte Mee un · 1 000 € de Mount + Käschten</p>
  <details><summary>{tr('Вспомнить вопросы')}</summary><Line lb="Ass d’Wunneng nach fräi? Wéi héich ass de Loyer?" ru={tr('Квартира ещё свободна? Сколько стоит аренда?')} speech={p.speech}/></details></div>}
- {!active?<><div className="meta">{tr("Образец целиком")}</div><Line lb={l.plan.response} ru={l.plan.translation} speech={p.speech}/><p>{tr("Прослушайте образец целиком и повторите вслух. На следующем экране останется только задание.")}</p><details><summary>{tr("Слова для разговора")}</summary>{l.blocks.flatMap(b=>b.kind==='words'?b.items!:[]).map((x,i)=><Line key={i} {...x} speech={p.speech}/>)}</details><Next label={tr("Попробовать без образца")} next={()=>{p.speech.stop();start(true)}}/></>:<>
+ {!active?<><div className="meta">{tr("Образец целиком")}</div><TalkExample l={l} speech={p.speech}/><p>{tr("Прослушайте образец целиком и повторите вслух. На следующем экране останется только задание.")}</p><Next label={tr("Попробовать без образца")} next={()=>{p.speech.stop();start(true)}}/></>:<>
  <p><Instruction action="speak" speech={p.speech}/>{tr(". Если хотите сравнить свой голос с образцом, запишите ответ.")}</p><Recorder onSound={p.speech.stop} onAttempt={()=>p.record('reproduction','attempted')}/>
- {!check?<><Next label={tr("Я произнесла вслух")} next={()=>{set(true);p.record('transfer','self-reported')}}/><button className="link" onClick={()=>start(false)}>{tr("Вернуться к образцу")}</button></>:<><h3>{tr("Один из вариантов ответа")}</h3><Line lb={l.plan.response} ru={l.plan.translation} speech={p.speech}/><p>{tr("Сверьте свою реплику с образцом. Вы могли выбрать другие имена и слова.")}</p><Next next={p.next} label={tr("Дальше · повторение урока")}/></>}
+ {!check?<><Next label={tr("Я произнесла вслух")} next={()=>{set(true);p.record('transfer','self-reported')}}/><button className="link" onClick={()=>start(false)}>{tr("Вернуться к образцу")}</button></>:<><h3>{tr("Один из вариантов ответа")}</h3><TalkExample l={l} speech={p.speech}/><p>{tr("Сверьте свою реплику с образцом. Вы могли выбрать другие имена и слова.")}</p><Next next={p.next} label={tr("Дальше · повторение урока")}/></>}
  {!check&&<button className="link" onClick={p.skip}>{tr("Пропустить речь и перейти к повторению")}</button>}</>}</>
 }
 type Part={label:string;description:string;steps:number[]};
@@ -356,7 +383,7 @@ function partsOf(l:Lesson,prior:boolean):Part[]{
  const parts=[
   {label:l.id==='alphabet'?tr('Буквы и имена'):tr('Слова и фразы'),description:l.plan.vocabulary,kinds:['letters','marks','spell','words']},
   {label:tr('Грамматика'),description:l.plan.title+(/^(Как|Почему|Когда|С какого|Куда)/.test(l.plan.title)?'?':'.'),kinds:['grammar']},
-  {label:tr('Текст и аудио'),description:l.study.clip?tr('Прочитайте диалог «')+l.study.scene+tr('», затем восстановите услышанный ответ.'):l.study.track?tr('Прочитайте текст и послушайте запись INLL № ')+two(l.study.track)+'. '+l.study.translation:tr('Прочитайте диалог и выберите вежливую просьбу о помощи.'),kinds:['story','lab']},
+  {label:tr('Текст и аудио'),description:l.id==='feeling'?l.study.focus:l.study.clip?tr('Прочитайте диалог «')+l.study.scene+tr('», затем восстановите услышанный ответ.'):l.study.track?tr('Прочитайте текст и послушайте запись INLL № ')+two(l.study.track)+'. '+l.study.translation:tr('Прочитайте диалог и выберите вежливую просьбу о помощи.'),kinds:['story','lab']},
   {label:tr('Разговор'),description:l.study.task,kinds:['talk']},
   {label:tr('Повторение'),description:prior?tr('Закрепим этот урок, затем добавим карточки из предыдущих занятий.'):tr('Сначала карточки урока, затем те же слова и правила в других примерах.'),kinds:['recap','mix']}
  ];
@@ -369,6 +396,7 @@ function AudioLinks({l,i,open,current}:{l:Lesson;i:number;open:Open;current?:Exe
 }
 function labLabel(l:Lesson,i:number){
  const row=l.textbook.find(t=>t.integrated&&t.after===i);
+ if(row&&l.id==='feeling')return tr('Четыре диалога · INLL 04');
  return row?row.title+' · INLL '+range(row):l.blocks[i].title;
 }
 function LessonPlan({parts,lesson,open,doneAt}:{parts:Part[];lesson:Lesson;open:Open;doneAt:(step:number)=>unknown}){
@@ -485,7 +513,7 @@ export function Book({l,step,state,open,home,p,audio}:{audio?:Exercise;l:Lesson;
  {b.kind==='grammar'&&<Rule lesson={l} g={g} p={p}/>}
  {b.kind==='story'&&<Story t={p.course.microtexts.find(t=>t.id===b.textId)!} p={p}/>}
  {b.kind==='lab'&&<Lab l={l} p={p}/>}
- {b.kind==='talk'&&<Talk l={l} p={p}/>}
+ {b.kind==='talk'&&(l.id==='feeling'?<Exhibition p={p} l={l}/>:<Talk l={l} p={p}/>)}
  {(kind==='recap'||kind==='mix')&&<Consolidate kind={kind} p={p} state={state} l={l} open={open}/>}
  {kind==='end'&&<Finish l={l} state={state} p={p} open={open} home={home}/>}</>}
  {p.speech.error&&<p role="alert" className="error">{p.speech.error}</p>}

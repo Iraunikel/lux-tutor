@@ -30,10 +30,12 @@ export function PracticeCard({item,order,last,originals,speak,commit,next,explan
  const label=order?tr('Соберите фразу'):picture?(item.kind==='picture'?tr('Напишите слово без артикля'):['flower','summer','winter','leaf'].includes(item.art!)?tr('Назовите время года с артиклем'):tr('Вспомните слово или фразу')):tr('Заполните пропуск по образцу из урока');
  const given=order?picked.map(i=>tokens[i]).join(' '):draft.trim();
  const ready=order?picked.length===tokens.length:!!given;
+ const [retry,warn]=useState('');
  const finish=async(reveal=false)=>{
   if(lock.current||result||!reveal&&!ready)return;
-  lock.current=true;setBusy(true);fail(false);
   const check=checkWriting(item.lb,given);
+  if(!reveal&&check.retry){warn(tr(check.hint));field.current?.focus();return}
+  lock.current=true;setBusy(true);fail(false);
   const ok=!hint&&!reveal&&check.ok;
   try{
    if(!order)await commit(ok);
@@ -67,7 +69,8 @@ export function PracticeCard({item,order,last,originals,speak,commit,next,explan
  <div className="token-bank" lang="lb">{tokens.map((word,i)=><button type="button" key={i} disabled={picked.includes(i)} onClick={()=>pick([...picked,i])}>{word}</button>)}</div>
  <button className="practice-hint" type="button" onClick={()=>pick([])} disabled={!picked.length}><RotateCcw size={15}/>{tr('Собрать заново')}</button>
  </>:<>
- <input ref={field} aria-label={tr('Ваш ответ по-люксембургски')} placeholder={tr('Ответ на люксембургском')} className="practice-input" lang="lb" value={draft} onChange={e=>setDraft(e.target.value)} disabled={busy} autoCorrect="off" autoComplete="off" autoCapitalize="off" spellCheck={false} maxLength={240}/>
+ <input ref={field} aria-label={tr('Ваш ответ по-люксембургски')} placeholder={tr('Ответ на люксембургском')} className="practice-input" lang="lb" value={draft} onChange={e=>{warn('');setDraft(e.target.value)}} disabled={busy} autoCorrect="off" autoComplete="off" autoCapitalize="off" spellCheck={false} maxLength={240}/>
+ {retry&&<p role="status" className="spelling-hint">{retry}</p>}
  <div className="practice-keys">{[...'äëéèêîôü’'].map(ch=><button type="button" key={ch} onMouseDown={e=>e.preventDefault()} disabled={busy} onClick={()=>insert(ch)}>{ch}</button>)}</div>
  {hint?<p className="practice-clue">{tr('Начало ответа')} <b lang="lb">{item.lb.slice(0,1)}…</b> · {tr('С подсказкой не идёт в зачёт.')}</p>:<button className="practice-hint" type="button" disabled={busy} onClick={()=>{help(true);field.current?.focus()}}>{tr('Подсказать первую букву')}</button>}
  </>}

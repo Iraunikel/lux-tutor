@@ -2,7 +2,10 @@
 const plans={
  cours:['Как попросить помощи на «ты» и на «Вы»','Разберём, как спросить значение слова, попросить повторить и понять команды преподавателя.','Попросим помощи у соседа словами Kanns du …? («Можешь …?»), а у преподавателя — Kënnt Dir …? («Можете …?»).','Kënnt Dir dat widderhuelen, wannechgelift? Kanns du mir hëllefen?','Не могли бы Вы повторить, пожалуйста? Можешь мне помочь?'],
  moien:['Почему утром говорят gudde, а вечером gudden','Подберём приветствия для утра, середины дня и вечера. Разберём, чем отличаются Äddi («пока») и Gutt Nuecht («спокойной ночи»).','Вставим gudde или gudden перед названием времени суток. Перед m в Moien буква n исчезает, а перед гласным в Owend остаётся.','Gudden Owend! Äddi, bis muer!','Добрый вечер! До свидания, до завтра!'],
- feeling:['Как сказать «мне», «тебе» и «Вам», когда спрашивают о делах','Послушаем, как сказать, что дела идут хорошо, так себе или плохо.','В вопросе другу поставим dir («тебе»), в вопросе к малознакомому человеку — Iech («Вам»). Свой ответ начнём с Mir («мне»).','Wéi geet et Iech? Ganz gutt, merci. An Iech?','Как у Вас дела? Очень хорошо, спасибо. А у Вас?'],
+ feeling:['Как сказать «мне», «тебе» и «Вам», когда спрашивают о делах','Послушаем, как сказать, что дела идут хорошо, так себе или плохо.','В вопросе другу поставим dir («тебе»), в вопросе к малознакомому человеку — Iech («Вам»). Свой ответ начнём с Mir («мне»).',[
+  {role:'Вы',voice:'max',lb:'Wéi geet et Iech?',ru:'Как у Вас дела?'},
+  {role:'Кураторка',voice:'maxine',lb:'Merci, ganz gutt. An Iech?',ru:'Спасибо, очень хорошо. А у Вас?'}
+ ]],
  name:['Как меняется heeschen («зваться») в вопросе об имени','Узнаем, где на бейдже пишут Virnumm («имя»), а где Familljennumm («фамилия»).','Спросим имя у друга и у незнакомого человека. К du подберём heeschs, а к вежливому Dir — heescht.','Mäin Numm ass Anna Weber. Wéi heescht Dir?','Меня зовут Анна Вебер. Как Вас зовут?'],
  alphabet:['Когда «мой» звучит как mäin, а когда как mäi','Послушаем A–Z по пять или шесть букв за раз. Разберём Ä, Ë, É, È, Ö и Ü. Продиктуем Tom по буквам — tee, o, emm.','Сравним mäin Numm («моё имя») и mäi Virnumm («моё личное имя»). Перед n в Numm последняя n в слове mäin остаётся. Перед v в Virnumm она исчезает. Попробуем выбрать слово перед Familljennumm («фамилия»).','Mäin Numm ass Tom. Wéi schreift een dat? Tee, o, emm.','Меня зовут Том. Как это пишется? T, O, M.'],
  who:['Какие короткие слова ставить перед именами','Услышим вопрос «Кто это?» и представим нескольких знакомых.','Подставим артикль перед каждым именем. Перед t сохраняется n в den Tom, перед m получается de Marco. Для Анны запомним d’Anna.','Dat ass d’Anna. Dat ass den Tom. An dat ass de Marco.','Это Анна. Это Том. А это Марко.'],
@@ -25,5 +28,7 @@ const plans={
 };
 export function plan(l){
  const [title,vocabulary,grammar,response,translation]=plans[l.id];
- l.plan={title,vocabulary,grammar,response,translation};
+ l.plan=Array.isArray(response)
+  ? {title,vocabulary,grammar,roles:response,response:response.map(x=>x.lb).join(' '),translation:response.map(x=>x.ru).join(' ')}
+  : {title,vocabulary,grammar,response,translation};
 }

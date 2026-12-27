@@ -9,7 +9,7 @@ export type Exercise=Lesson['textbook'][number];
 const number=(n:number)=>String(n).padStart(2,'0');
 export const track=(n:number)=>'https://sdl.inll.lu/wp-content/uploads/2023/03/Audio-'+number(n)+'.mp3';
 export const range=(row:Exercise)=>number(row.first)+(row.first===row.last?'':'–'+number(row.last));
-const book='https://sdl.inll.lu/wp-content/uploads/2026/12/SDL-A1-2026-%C2%A9-INLL-All-Rechter-virbehalen.pdf#page=';
+export const book='https://sdl.inll.lu/wp-content/uploads/2026/12/SDL-A1-2026-%C2%A9-INLL-All-Rechter-virbehalen.pdf#page=';
 // Names as dictated in the INLL transcripts, printed pages 127–128.
 const names:Record<number,string[]>={12:['Niels','Hartjes'],13:['Stephanopoulos'],14:['Bruno','Bianchi'],15:['Sandrine','Zeimetz-Winandy']};
 const normalize=(value:string)=>value.toLowerCase().replace(/[\s.‐‑–—-]/gu,'');
@@ -37,7 +37,6 @@ export function Textbook({row,speech,next,label,quiz}:Props){
  {row.last>row.first?tr(' · часть ')+(n-row.first+1)+tr(' из ')+(row.last-row.first+1):''}</div>
  {row.related&&<small>{tr("Дополнительная практика по теме · с.")} {row.page}</small>}
  <p><Instruction action="listen" speech={speech}/>{listenPrompt===row.prompt?tr(' запись. ')+row.prompt:listenPrompt}</p>
- {row.prompt!==row.instruction&&<details className="inll-print"><summary>{tr("Задание в учебнике · с.")} {row.page}</summary><p>{row.instruction}</p><a href={book+(row.page+1)} target="_blank" rel="noreferrer">{tr("Открыть упражнение")} {row.exercise} ↗</a></details>}
  {letters&&<div className="inll-alphabet" lang="lb">{['ABCDE','FGHIJ','KLMNOP','QRSTU','VWXYZ'].map(group=><span key={group}>{group.split('').join(' ')}</span>)}</div>}
  {row.first!==row.last&&<div className="inll-tracks" role="group" aria-label={tr("Части упражнения")}>{Array.from({length:row.last-row.first+1},(_,i)=>i+row.first).map(k=>
  <button key={k} type="button" aria-pressed={k===n} aria-label={tr('Запись INLL ')+k} onClick={()=>{if(n!==k)select(k)}}>{number(k)}</button>)}</div>}
@@ -45,18 +44,20 @@ export function Textbook({row,speech,next,label,quiz}:Props){
  <audio ref={player} key={n} aria-label={tr('Оригинал INLL ')+n} controls preload="none" src={row.audioUrl||track(n)}
  onPlay={()=>speech.stop()} onPlaying={()=>{if(n===quiz?.track)quiz.heard()}} onError={()=>fail(true)}/>
  {failed&&<p role="status">{tr("Запись не загрузилась. Откройте её на странице INLL под номером")} {number(n)}.</p>}
- {!letters&&<div className="inll-writing">
+ {!letters&&(!quiz||answer||row.first===38)&&<div className="inll-writing">
  <div>{answer||row.first===38?<><Instruction action="note" speech={speech}/> {prompt.toLowerCase()}</>:prompt}
  <textarea aria-label={prompt} key={n} rows={answer?1:2} maxLength={800} autoComplete="off" autoCorrect="off" spellCheck={false} lang="lb"
  value={notes[n]||''} onChange={e=>{write({...notes,[n]:e.target.value});check({...checked,[n]:false})}}/></div>
  {answer&&<><button className="link" disabled={!notes[n]?.trim()} onClick={()=>{check({...checked,[n]:true});if(n===quiz?.track)quiz.help()}}>{tr("Проверить написание")}</button>
  <div role="status">{checked[n]&&(correct?tr('Верно!'):<>{tr("Сверьте с записью ·")} <b lang="lb">{answer.join(' ')}</b></>)}</div></>}
  <small>{tr("При выходе из упражнения поле очистится.")}</small></div>}
+ <details className="inll-print"><summary>{tr('Упражнение и ответы на сайте INLL')}</summary>
+ {row.prompt!==row.instruction&&<p>{row.instruction}</p>}
  <div className="inll-links">
  {!row.audioUrl&&<a href={book+(row.page+1)} target="_blank" rel="noreferrer">{tr("Страница")} {row.page} ↗</a>}
  <a href={row.source} target="_blank" rel="noreferrer">{tr("Аудио на INLL ↗")}</a>
  {!letters&&<a href={row.answers} onClick={quiz?.help} target="_blank" rel="noreferrer">{tr("Ответы к разделу ↗")}</a>}
- </div>
+ </div></details>
  {quiz&&<button className="link" onClick={quiz.read}>{tr("Прочитать пример вместо аудио")}</button>}
  <Next label={n<row.last?tr('Дальше · запись ')+number(n+1):label} next={()=>n<row.last?select(n+1):next()}/>
  </div>

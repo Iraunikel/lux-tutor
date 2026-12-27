@@ -69,6 +69,9 @@ export function checkWriting(expected,actual){
  if(!given)return {ok:false,hint:'Вспомните ответ и запишите его целиком.'};
  if(['gudde','gudden','de','den','mäi','mäin','kee','keen'].includes(key)&&(key===given+'n'||given===key+'n'))return {ok:false,hint:'Проверьте конечную n. Посмотрите, с какого звука начинается следующее слово.'};
  if(unaccent(key)===unaccent(given))return {ok:false,hint:'Сверьте знаки над гласными. Они важны для написания.'};
+ // The capital I in Iech can look identical to a lowercase L in a sans-serif font.
+ if(/\blech\b/u.test(given)&&given.replace(/\blech\b/gu,'iech')===key)
+  return {ok:false,retry:true,hint:'В начале слова Iech нужна буква i. Сейчас там буква L. Исправьте её и проверьте ещё раз. Попытка не засчитана.'};
  const a=key.split(' '),b=given.split(' ');
  if(a.slice().sort().join(' ')===b.slice().sort().join(' '))return {ok:false,hint:'Все слова на месте. Проверьте их порядок.'};
  const i=a.findIndex((x,n)=>x!==b[n]);

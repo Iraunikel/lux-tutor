@@ -21,6 +21,7 @@ export function TeacherPlayer({speech,src,cues,timings,closing=false,welcome=fal
  const word=!ended&&current>=0&&now<active.stops[current]?current:-1;
  const yourTurn=active.prompt&&now>=active.end&&index<cues.length-1;
  const [lb,ru,en]=cues[index];
+ const role=(i:number)=>closing&&i>0&&timings[i-1].respond?tr('Пример вашего ответа'):'';
  useEffect(()=>{
   const a=ref.current!;
   const pauseOther=(e:Event)=>{if(e.target!==a&&!a.paused)a.pause()};
@@ -51,7 +52,7 @@ export function TeacherPlayer({speech,src,cues,timings,closing=false,welcome=fal
   onError={()=>{warn(true);setPlaying(false)}}/>
  <div className="lecture-head"><strong>{title}<small>{tr("Maxine · синтез речи")}</small></strong>
  </div>
- <div className="caption"><div lang="lb">{lb.split(/\s+/).map((w,i)=><Fragment key={i}>{i>0&&' '}<span className={i===word?'spoken':''}>{w}</span></Fragment>)}</div>
+ <div className="caption">{role(index)&&<small className="model-label">{role(index)}</small>}<div lang="lb">{lb.split(/\s+/).map((w,i)=><Fragment key={i}>{i>0&&' '}<span className={i===word?'spoken':''}>{w}</span></Fragment>)}</div>
  <div lang={lang}>{lang==='en'?en:ru}</div></div>
  {!welcome&&<div className="response-space">{yourTurn&&<span>{active.prompt}</span>}</div>}
  <div className="scrub"><span>{clock(ended?duration:Math.min(duration,now))}</span><input aria-label={tr("Позиция в записи")} type="range" min={0} step={0.01} max={duration} value={Math.min(duration,now)} onChange={e=>seek(+e.target.value)}/><span>{clock(duration)}</span></div>
@@ -64,6 +65,6 @@ export function TeacherPlayer({speech,src,cues,timings,closing=false,welcome=fal
  {error&&<p role="alert">{tr("Запись не открылась. Повторите попытку или прочитайте текст ниже.")}</p>}
  <details><summary>{closing?tr('Текст итогов'):welcome?tr('Текст приветствия'):tr('Весь текст по фразам')}</summary>
  <small>{tr("Нажмите на фразу, чтобы слушать с неё. Голос Maxine · Sproochmaschinn.")}</small>
- {cues.map(([text,r,e],i)=><button key={i} className="cue" aria-current={index===i?'step':undefined} onClick={()=>void start(i)}><span className="cue-index">{clock(timings[i].start)}</span><span><span lang="lb">{text}</span><small lang={lang}>{lang==='en'?e:r}</small></span></button>)}</details>
+ {cues.map(([text,r,e],i)=><button key={i} className="cue" aria-current={index===i?'step':undefined} onClick={()=>void start(i)}><span className="cue-index">{clock(timings[i].start)}</span><span>{role(i)&&<small className="model-label">{role(i)}</small>}<span lang="lb">{text}</span><small lang={lang}>{lang==='en'?e:r}</small></span></button>)}</details>
  </section>
 }

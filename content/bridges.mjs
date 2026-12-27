@@ -3,7 +3,7 @@ const stories={
  help:['Ech — «я», léiere — «учу», Lëtzebuergesch — «люксембургский». Eng Fro — вопрос. Wéi geet et? спрашивает о делах, Wéi heescht Dir? — об имени.'],
  morning:['An dir? — «А у тебя?», och — «тоже». Различайте gutt («хорошо»), net gutt («плохо») и et geet («так себе»). Dem Tom означает «у Тома».',['Том','Анна','Том','Анна']],
  goodbye:['Seet — «говорит», nom Numm — «после имени». В первых двух репликах после Äddi называют того, с кем прощаются.',['Том','Анна','Том','Анна']],
- 'how-are-you':['Madamm — «госпожа», och — «тоже». В вопросе Iech значит «Вам», dir — «тебе», him — «ему».',['Посетитель','Посетитель','Госпожа Вебер','Посетитель']],
+ 'how-are-you':['Madamm значит «госпожа», och — «тоже». Послушайте, как посетитель обращается к госпоже Вебер.',['Посетитель','Посетитель','Госпожа Вебер','Посетитель']],
  anna:['Mäin и mäi означают «мой». Перед n в Numm сохраняем n, перед v в Virnumm и f в Familljennumm убираем. Wéi ass …? — «Какое …?» Здесь нужно узнать фамилию.'],
  spell:['Слушайте названия букв. Обратите внимание на разницу между emm (M) и enn (N), o (O) и i (I).',['Сотрудница','Том','Сотрудница','Том']],
  'meet-tom':['An соединяет имена и значит «и», si здесь — «они». Сначала определите обоих людей, затем проверьте каждое имя.'],
@@ -30,7 +30,7 @@ const stories={
 const practice={
  cours:['Frot — «спрашиваете», d’Madamm — «госпожа». Een ëm Hëllef froen — «попросить кого-то о помощи». Решите, нужно обратиться на «ты» или на «Вы».','Kanns du mir hëllefen? · Kënnt Dir mir hëllefen?','Kënnt Dir dat widderhuelen, wannechgelift?'],
  moien:['Nom Numm — «после имени». Martine — имя, по нему можно найти нужную реплику.','Äddi, Martine! Bis muer! — Äddi!','Bis muer!'],
- feeling:['Der Madamm Schiltz — «у госпожи Шильц». Прислушайтесь, есть ли перед gutt слово ganz или net.','Madamm Schiltz, wéi geet et Iech? — Ganz gutt, merci. An Iech?','Ganz gutt.'],
+ feeling:['Der Madamm Schiltz значит «у госпожи Шильц». Как она отвечает?','Wéi geet et Iech? — Ganz gutt. An Iech?','Ganz gutt.'],
  name:['Säi Virnumm — «его личное имя». В каждом варианте будет только имя, без фамилии.','Mäin Numm ass Paul Wirion.','de Virnumm'],
  alphabet:['Услышав названия букв, запишите их по порядку. Enn — N, ell — L, ess — S, ee — E, i — I.','Enn · i · ee · ell · ess.','Wéi schreift een dat?'],
  who:['Virum Numm значит «перед именем». Ищите артикль, короткое слово прямо перед Tom.','Dat ass de Philip. Dat ass den Tom.','Dat ass den Tom.'],

@@ -97,8 +97,8 @@
     [
       5.741,
       "Wéi geet et Iech? Sot mir, datt et Iech gutt geet.",
-      "Как у вас дела? Скажите мне, что у вас всё хорошо.",
-      "How are you? Tell me you’re doing well."
+      "Как у Вас дела? Ответьте, что у вас всё хорошо.",
+      "How are you? Say that you’re doing well."
     ],
     [
       14.585,
@@ -109,14 +109,14 @@
     [
       16.843,
       "An elo frot mech, wéi et mir geet.",
-      "А теперь спросите, как у меня дела.",
-      "Now ask how I am."
+      "Теперь задайте мне тот же вопрос в ответ. Коротко, на «Вы».",
+      "Now ask me the same question back. Use the short, polite form."
     ],
     [
       24.409,
       "An Iech?",
-      "А у вас?",
-      "And you?"
+      "А у Вас?",
+      "And you? (formal)"
     ],
     [
       26.272,

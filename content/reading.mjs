@@ -3,7 +3,7 @@ const tasks={
  help:['Wat freet d’Persoun no «Ech hunn eng Fro»?','О чём человек спрашивает после слов «У меня вопрос»?',1,'Wat heescht dat?','Wéi geet et?','Wéi heescht Dir?'],
  morning:['Wéi geet et dem Tom?','Как дела у Тома?',2,'Gutt.','Net gutt.','Et geet.'],
  goodbye:['Wat seet d’Anna nom Numm Tom?','Что Анна говорит после имени Том?',1,'Bis muer!','Gudde Moien!','Gutt Nuecht!'],
- 'how-are-you':['Wat héiert Dir an der Fro?','Какое обращение слышно в вопросе?',1,'Wéi geet et Iech?','Wéi geet et dir?','Wéi geet et him?'],
+ 'how-are-you':['Wat héiert Dir an der Fro?','Какое обращение слышно в вопросе?',1,'Wéi geet et Iech?','Wéi geet et dir?'],
  anna:['Wéi ass de Familljennumm?','Какая фамилия у Анны?',2,'Weber','Wagner','Weiler'],
  spell:['Wéi schreift een den Numm?','Как пишется имя?',3,'T – O – M','T – O – N','T – I – M'],
  'meet-tom':['Wien ass dat?','Кого представляют?',2,'Den Tom an d’Anna.','Den Tom an d’Emma.','De Marc an d’Anna.'],

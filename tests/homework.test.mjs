@@ -27,3 +27,36 @@ test('Written comparison is tolerant of typography but requires the right words,
  assert.match(checkWriting('Äddi!','Addi').hint,/гласными/);
  assert.match(checkWriting('Wéi geet et?','Wéi et geet?').hint,/порядок/);
 });
+
+test('Distinguish a lower-case L from a capital i in Iech before scoring an attempt',()=>{
+ for(const expected of ['Iech','An Iech?','Wéi geet et Iech?']){
+  for(const first of ['I','i'])assert.equal(checkWriting(expected,expected.replace('Iech',first+'ech')).ok,true);
+  for(const first of ['l','L']){
+   const result=checkWriting(expected,expected.replace('Iech',first+'ech'));
+   assert.equal(result.ok,false);
+   assert.equal(result.retry,true);
+   assert.match(result.hint,/буква L/);
+  }
+ }
+ assert.ok(!checkWriting('An Iech?','An ech?').retry);
+ assert.ok(!checkWriting('Wéi geet et Iech?','Wéi geet lech?').retry);
+});
+
+test('Wéi geet et? introduces both forms of address and the meaning of ganz before listening',()=>{
+ const lesson=course.lessons.find(l=>l.id==='feeling');
+ const before=lesson.blocks.slice(0,lesson.blocks.findIndex(b=>b.kind==='story'));
+ const forms=new Set(before.flatMap(b=>b.items?.map(i=>i.lb)??[]));
+ const story=course.microtexts.find(t=>t.id==='how-are-you');
+ assert.deepEqual(story.options,['Wéi geet et Iech?','Wéi geet et dir?']);
+ assert.ok(story.options.every(q=>forms.has(q)));
+ assert.doesNotMatch(story.note,/\bhim\b/);
+ assert.ok(before.some(b=>b.note?.includes('ganz («очень»)')));
+ assert.ok(forms.has('An Iech?')&&forms.has('An dir?'));
+});
+
+test('The exhibition conversation uses two voices and matches the review model',()=>{
+ const {plan}=course.lessons.find(l=>l.id==='feeling');
+ assert.deepEqual(plan.roles.map(x=>x.voice),['max','maxine']);
+ assert.equal(plan.roles.map(x=>x.lb).join(' '),plan.response);
+ assert.equal(plan.roles.map(x=>x.ru).join(' '),plan.translation);
+});
