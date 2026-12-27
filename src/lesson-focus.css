@@ -19,3 +19,7 @@
 .worked strong {display:block;font-size:1.28em;line-height:1.2;margin-bottom:.3em}
 .worked u {text-decoration-color:#193ddd;text-decoration-thickness:.12em;text-underline-offset:.1em}
 .structure .worked p {font-size:.92em;margin:.45em 0 0;color:#444}
+
+.edition .letter-grid .letter-ipa{font:500 17px/1.2 'Helvetica Neue',Arial,sans-serif;letter-spacing:normal;color:inherit;white-space:nowrap}
+.edition .leaf .ipa-key{margin:0 0 16px}
+.edition .leaf .ipa-key a{font:15px/1.4 var(--mono);text-decoration:underline}

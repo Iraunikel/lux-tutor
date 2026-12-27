@@ -1,3 +1,4 @@
+import ipa from '../src/letter-ipa.json' with {type:'json'};
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {course} from '../content/course.mjs';
@@ -123,4 +124,16 @@ test('All lesson introductions pair Luxembourgish speech with timed bilingual su
  const be=course.lessons.find(l=>l.id==='overview1').structure;
  assert.match(be.meaning,/to be/);
  for(const form of ['ech sinn','du bass','ass','Dir sidd'])assert.ok(be.forms.some(x=>x[1].includes(form)&&!x[3]));
+});
+
+test('IPA covers only A–Z and remains separate from the names used in dictation',()=>{
+ assert.deepEqual(Object.keys(ipa),course.alphabet.map(([letter])=>letter));
+ assert.deepEqual([ipa.A,ipa.B,ipa.C,ipa.D,ipa.H,ipa.Y],['aː','beː','tseː','deː','haː','igrek']);
+ const items=course.lessons.find(l=>l.id==='alphabet').blocks.filter(b=>b.kind==='letters').flatMap(b=>b.items);
+ for(const [letter,name] of course.alphabet){
+  assert.ok(ipa[letter]);
+  assert.equal(items.find(x=>x.symbol===letter).lb,name);
+  assert.equal(course.cards.find(c=>c.id==='letter:'+letter).lb,name);
+  assert.doesNotMatch(name,/[ːʰɛɔɑ\[\]]/u);
+ }
 });

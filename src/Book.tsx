@@ -1,3 +1,4 @@
+import ipa from './letter-ipa.json';
 import {ExtraPractice,Listening} from './Listening';
 import './lesson-focus.css';
 import {t as tr,translated,dateLocale} from './i18n';
@@ -190,6 +191,25 @@ function Recall({cards,p}:{cards:Card[];p:Practice}){
  return <><div className="meta">{tr("Карточка")} {i+1} / {cards.length}</div><RetrievalCard originals={p.speech.originals} key={i} card={card} onSpeak={text=>p.speech.speak(text,false,card.voice)} onRate={async(id,b)=>{await p.review(id,b);set(true)}}/>{rated&&<Next label={i<cards.length-1?tr('Дальше · ещё карточка'):p.nextName?tr('Дальше · ')+p.nextName:tr('Дальше')} next={()=>{p.speech.stop();if(i===cards.length-1)p.next();else{set(false);advance(i+1)}}}/>}</>
 }
 // Track 10 has a spoken introduction followed by one utterance per letter.
+// Broad letter names from Schanen & Lulling, p. 39. INLL track 10 uses ha and igrek.
+// This is a reading aid only. Never include it in a quiz prompt or expected answer.
+function LetterName({symbol,name}:{symbol:string;name:string}){
+ const pronunciation=ipa[symbol as keyof typeof ipa];
+ return <><b>{symbol}</b><span lang="lb">{name}</span>
+  {pronunciation&&<span className="letter-ipa" lang="lb-fonipa">[{pronunciation}]</span>}</>;
+}
+function AlphabetKey({first}:{first:boolean}){
+ return <>
+  {first&&<p>{tr('В имени Tom буква M звучит как [m]. Когда диктуем имя по буквам, называем её целиком — emm [ɛm].')}</p>}
+  <p>{first?tr('В скобках показано произношение названия буквы. Знак ː удлиняет гласный. Нажмите на B и повторите за диктором.'):tr('Послушайте каждую букву и повторите её название.')}</p>
+  <details className="ipa-key"><summary>{tr('Как читать транскрипцию IPA')}</summary>
+   <p>{tr('В названии B два e обозначают один долгий звук [eː]. В названии C сочетание [ts] звучит примерно как «ц».')}</p>
+   <p>{tr('Сравните [e] в bee и более открытый [ɛ] в eff. Знак [ɔ] обозначает открытый звук «о», а маленькая ʰ в [kʰ] — лёгкий выдох после согласного.')}</p>
+   <p>{tr('Эти знаки помогают слушать. В упражнениях вводите обычные буквы без транскрипции.')}</p>
+   <a href="https://www.cpll.lu/pdf/schanen_lulling_letz.pdf#page=39" target="_blank" rel="noreferrer">{tr('Таблица названий букв · с. 39')} ↗</a>
+  </details>
+ </>
+}
 function Vocab({items,kind,p,note,lesson}:{lesson:string;items:StudyItem[];kind:string;p:Practice;note?:string}){
  const [mode,set]=useState(0),[aided,aid]=useState(false),[n]=useState(()=>Math.floor(Math.random()*items.length));
  const extra=translated(examples[lesson as keyof typeof examples]);
@@ -207,8 +227,8 @@ function Vocab({items,kind,p,note,lesson}:{lesson:string;items:StudyItem[];kind:
  {listen&&!audio.err&&!silent&&<Quiz values={items.map(x=>x.symbol!)} answer={ear.symbol!} feedback={ear.symbol+' — '+ear.lb} record={p.record} skill="listening" done={()=>change(2)}/>}
  <button className="link" onClick={()=>{skip(true);change(2)}}>{tr("К карточке без проверки слуха")}</button></>;
  if(mode===2)return <Recall cards={[p.course.cards.find(c=>c.id===recall.cardId)!]} p={letters?{...p,speech:{...p.speech,speak:async()=>{audio.play(recall.symbol!);return true}}}:p}/>;
- return <>{mode===0?<>{note&&!items[0].note&&<div className="facts"><p>{note}</p></div>}<p>{letters?tr('Wéi heescht dëse Buschtaf? — «Как называется эта буква?» Сверху буква, под ней её название. Нажмите на букву и повторите за диктором. Для диктовки имени нужны именно названия букв.'):marked?tr('При диктовке сначала назовите букву, затем знак. Mat значит «с». Trema — две точки, Accent aigu — наклон вправо, Accent grave — наклон влево.'):items[0].note&&items.length===2?tr('Прочитайте обе реплики. Повторите ответ вслух.'):tr('Послушайте и прочитайте фразы. Повторите их вслух.')}</p>
- {letters||marked?<><Breakdown lesson={lesson} text={items[0].symbol!} speech={p.speech}/><div className="letter-grid">{items.map(x=><button key={x.symbol} disabled={marked&&p.speech.originals} aria-label={tr('Послушать ')+x.symbol} className={audio.active===x.symbol!+x.symbol!?'active':''} onClick={()=>letters?audio.play(x.symbol!):p.speech.speak(x.lb)}><b>{x.symbol}</b><span>{x.lb}</span><Volume2 size={17}/></button>)}</div>{letters?<div className="action-row"><button className="button outline" onClick={()=>audio.active?audio.stop():audio.play(items[0].symbol!,items.at(-1)!.symbol!)}>{audio.active?tr('Остановить'):tr('Послушать всю группу')}</button><small>{tr("INLL · запись 10")}</small></div>:<small>{p.speech.originals?tr('Синтез отключён. Названия букв со знаками даны для чтения.'):tr('Синтез речи · в названиях знаков есть французские слова.')}</small>}</>:items.map(x=><div key={x.lb}><Line {...x} speech={p.speech}/><Breakdown lesson={lesson} text={x.lb} speech={p.speech} note={x.note}/></div>)}
+ return <>{mode===0?<>{note&&!items[0].note&&<div className="facts"><p>{note}</p></div>}{letters?<AlphabetKey first={items[0].symbol==='A'}/>:<p>{marked?tr('При диктовке сначала назовите букву, затем знак. Mat значит «с». Trema — две точки, Accent aigu — наклон вправо, Accent grave — наклон влево.'):items[0].note&&items.length===2?tr('Прочитайте обе реплики. Повторите ответ вслух.'):tr('Послушайте и прочитайте фразы. Повторите их вслух.')}</p>}
+ {letters||marked?<>{marked&&<Breakdown lesson={lesson} text={items[0].symbol!} speech={p.speech}/>}<div className="letter-grid">{items.map(x=><button key={x.symbol} disabled={marked&&p.speech.originals} aria-label={tr('Послушать ')+x.symbol+' · '+x.lb} className={audio.active===x.symbol!+x.symbol!?'active':''} onClick={()=>letters?audio.play(x.symbol!):p.speech.speak(x.lb)}><LetterName symbol={x.symbol!} name={x.lb}/><Volume2 size={17}/></button>)}</div>{letters?<div className="action-row"><button className="button outline" onClick={()=>audio.active?audio.stop():audio.play(items[0].symbol!,items.at(-1)!.symbol!)}>{audio.active?tr('Остановить'):tr('Послушать всю группу')}</button><small>{tr("INLL · запись 10")}</small></div>:<small>{p.speech.originals?tr('Синтез отключён. Названия букв со знаками даны для чтения.'):tr('Синтез речи · в названиях знаков есть французские слова.')}</small>}{letters&&<Breakdown lesson={lesson} text={items[0].symbol!} speech={p.speech}/>}</>:items.map(x=><div key={x.lb}><Line {...x} speech={p.speech}/><Breakdown lesson={lesson} text={x.lb} speech={p.speech} note={x.note}/></div>)}
  {extra&&items.some(x=>x.lb===extra.anchor)&&<section className="recap-examples">
  <h3>{tr("Как ответить целой фразой")}</h3><p>{extra.note}</p>
  {extra.lines.map(([lb,ru])=><Line key={lb} lb={lb} ru={ru} speech={p.speech}/>)}
@@ -227,9 +247,9 @@ function Spell({p}:{p:Practice}){
  if(mode===2)return <Recall cards={[p.course.cards.find(c=>c.id==='letter:M')!]} p={{...p,speech:{...p.speech,speak:async()=>{audio.play('M');return true}}}}/>;
  if(mode===1)return <><h3 lang="lb">Wéi schreift een den Numm?</h3><p>{tr("Соберите имя из названий букв.")}</p><div className="example">emm · i · a</div><Quiz values={['Mia','Mila','Maja']} answer="Mia" feedback="emm → M, i → I, a → A." done={()=>go(2)} record={p.record}/><button className="link" onClick={()=>go(0)}>{tr("Вернуться к именам и алфавиту")}</button></>;
  return <><p>{tr("Wéi schreift een den Numm? — «Как пишется имя?» В имени Tom три буквы. При диктовке произнесите три названия букв по отдельности. Нажимайте слева направо. Сравните похожие названия букв — emm (M) и enn (N), i (I) и jott (J).")}</p>
- {['TOM',name.toUpperCase()].map((s,i)=><div key={i}>{i===1&&<label>{tr("Теперь любое имя латиницей")}<input aria-label={tr("Имя для диктовки")} value={name} maxLength={24} onChange={e=>set(e.target.value)}/></label>}<div className="letter-grid">{[...s].map((x,j)=>{const entry=letters.find(row=>row[0]===x);return entry?<button key={j} onClick={()=>audio.play(x)}><b>{x}</b>{entry[1]}</button>:<span key={j}>{x} {p.course.cards.find(c=>c.id==='letter:'+x)?.lb}</span>})}</div></div>)}
+ {['TOM',name.toUpperCase()].map((s,i)=><div key={i}>{i===1&&<label>{tr("Теперь любое имя латиницей")}<input aria-label={tr("Имя для диктовки")} value={name} maxLength={24} onChange={e=>set(e.target.value)}/></label>}<div className="letter-grid">{[...s].map((x,j)=>{const entry=letters.find(row=>row[0]===x);return entry?<button key={j} onClick={()=>audio.play(x)}><LetterName symbol={x} name={entry[1]}/></button>:<span key={j}>{x} {p.course.cards.find(c=>c.id==='letter:'+x)?.lb}</span>})}</div></div>)}
  {items.some(x=>!x)&&<small>{tr("Для букв со знаками используйте названия из предыдущего блока. Запись INLL охватывает A–Z.")}</small>}
- <p className="meta">{tr("Имя остаётся в этой вкладке.")}</p><details><summary>{tr("Все буквы A–Z")}</summary><div className="letter-grid">{letters.map(([s,v])=><button key={s} onClick={()=>audio.play(s)}>{s} · {v}</button>)}</div></details>
+ <p className="meta">{tr("Имя остаётся в этой вкладке.")}</p><details><summary>{tr("Все буквы A–Z")}</summary><div className="letter-grid">{letters.map(([s,v])=><button key={s} onClick={()=>audio.play(s)}><LetterName symbol={s} name={v}/></button>)}</div></details>
  {audio.err&&<p>{audio.err}</p>}<Next label={tr("Попробовать другое имя")} next={()=>{audio.stop();go(1)}}/></>
 }
 function Forms({lesson}:{lesson:Lesson}){
