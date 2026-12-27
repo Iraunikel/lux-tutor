@@ -158,7 +158,7 @@ function Finish({l,state,p,open,home}:{l:Lesson;state:State;p:Practice;open:Open
  <div className="meta">{tr("Карточки · ваша самооценка")}</div><Result title={tr("Этот урок")} r={rs.recap} course={p.course}/><Result title={tr("Общее повторение")} r={rs.mix} course={p.course}/>
  <p>{tr("Практика вслух")} {state.orals?.[l.id]==='said'?tr('выполнена по вашей отметке.'):tr('пропущена.')} {tr("Самооценка карточек хранится отдельно от ответов на тесты.")}</p>
  {!state.viewer.login&&<p><a href="#register">{tr("Создать кабинет")}</a>{tr(", чтобы сохранить этот урок и повторять карточки по графику.")}</p>}
- {state.viewer.login&&due&&<p>{tr("Ближайшее повторение в разделе «Карточки» —")} {new Date(due).toLocaleDateString(dateLocale,{day:'numeric',month:'long'})}.</p>}
+ {state.viewer.login&&due&&<p>{tr("Ближайшее повторение в Тренажёре —")} {new Date(due).toLocaleDateString(dateLocale,{day:'numeric',month:'long'})}.</p>}
  <details><summary>{tr("Сверить фразы и правило")}</summary><Line lb={l.plan.response} ru={l.plan.translation} speech={p.speech}/><p>{l.plan.grammar}</p></details>
  {next?<><h3>{tr("Следующий урок")}</h3><p>{next.level&&next.level+' · '}{next.title} {tr("· с.")} {next.pages}<br/>{next.goal}</p><Next label={tr('Следующий урок · ')+next.title} next={()=>open(next.id)}/></>:<Next label={tr("К списку уроков")} next={home}/>}</>
 }

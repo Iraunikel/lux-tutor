@@ -146,3 +146,12 @@
 .practice-proof{border-left:4px solid var(--accent);padding-left:15px}
 .practice-proof p:last-child{color:#555}
 .book:has(.retrieval-card.auto-checked) .dock-help{display:none}
+.edition .practice-card-link{margin-left:auto;font:16px/1.35 var(--mono);color:var(--accent);text-decoration:underline;text-underline-offset:4px;padding-block:10px}
+.practice-decks{display:flex;gap:12px 24px;flex-wrap:wrap;margin:15px 0 20px}
+.edition .practice-decks a{font:600 clamp(17px,2.1vw,25px)/1.2 var(--sans);letter-spacing:-.04em;text-decoration:none}
+.edition .practice-decks a:is(:hover,[aria-current=page]){color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:680px){
+ .practice-heading h1{width:100%}
+ .edition .practice-card-link{margin:0;font-size:14px}
+ .practice-decks{gap:10px;justify-content:space-between}
+}

@@ -46,7 +46,7 @@ export function WritingStatus({l,state}:Pick<Progress,'l'|'state'>){
 }
 
 // Only words from the published example can be looked up, never the learner's input.
-function Lookup({sample}:{sample:string}){
+export function LessonLookup({sample}:{sample:string}){
  const [word,pick]=useState(''),[links,set]=useState<{word_lb:string;id:string;pos:string}[]>([]),[busy,wait]=useState(false),[error,fail]=useState('');
  const words=[...new Set(sample.replace(/\bd[’']/gi,' ').match(/[\p{L}]+(?:[-‑][\p{L}]+)*/gu)||[])];
  const lookup=async(q:string)=>{
@@ -126,7 +126,7 @@ export function Homework({l,state,course,write,speech}:Props){
  <div className="hw-sample"><span className="meta">{task.kind==='story'?tr('Образец продолжения'):task.kind==='reply'?tr('Образец ответа'):tr('Образец')}</span><strong lang="lb">{task.kind==='gap'?task.line!.replace('___',card.lb):card.lb}</strong>
  {task.explanation&&<p>{task.explanation}</p>}
  {task.kind!=='gap'&&!card.id.startsWith('letter:')&&<button className="link" type="button" disabled={speech.busy} onClick={()=>speech.playing?speech.stop():speech.speak(card.lb,false,card.voice)}>{speech.playing?tr('Остановить'):tr('Послушать образец')}</button>}
- {!card.id.startsWith('letter:')&&<Lookup key={card.id} sample={card.lb}/>}</div>
+ {!card.id.startsWith('letter:')&&<LessonLookup key={card.id} sample={card.lb}/>}</div>
  <button type="button" className="button primary" onClick={()=>move(deck,step+1)}>{step+1===deck.length?tr('Посмотреть результат'):tr('Следующее задание →')}</button></>}
  </form>}
  </section>
