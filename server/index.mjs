@@ -1,3 +1,4 @@
+import {canReview} from './feedback.mjs';
 import {checkWriting} from '../content/homework.mjs';
 import {practicePool} from '../content/training.mjs';
 import {markBlock,roundAction} from './sequence.mjs';
@@ -62,10 +63,14 @@ const server=http.createServer(async(req,res)=>{
     }
     if(url.pathname==='/api/course'&&req.method==='GET')return json(res,200,course);
     if(url.pathname==='/api/status'&&req.method==='GET')return json(res,200,{stage:course.stage,speech:{provider:'Sproochmaschinn',mode:'live',lastSuccess:speech.lastCheck,phoneticAssessment:false},teacher:{mode:'prepared-lessons',dynamic:false},storage:'local SQLite',audioRetention:'Recordings are not stored; verified lesson TTS cache expires after 30 days.'});
-    const personal=/^\/api\/(state|events|studied|round|homework|review|export|auth\/(?:login|register|logout|change|backup|recover))$/.test(url.pathname);
+    const personal=/^\/api\/(feedback|state|events|studied|round|homework|review|export|auth\/(?:login|register|logout|change|backup|recover))$/.test(url.pathname);
     const session=personal?shared.accounts.identify(req,res,url.pathname==='/api/state'&&req.method==='GET'):null;
     const store=session?.scoped;
-    const reply=s=>json(res,200,{...s,viewer:session.viewer});
+    const reply=s=>json(res,200,{...s,viewer:{...session.viewer,canReview:canReview(session.viewer.login)}});
+    if(session&&url.pathname==='/api/feedback'){
+      const input=['POST','PATCH'].includes(req.method)?await data(req,12000):{};
+      return json(res,200,shared.feedback.handle(req,url,session,input,lessons));
+    }
     if(session&&url.pathname.startsWith('/api/auth/')&&req.method==='POST'){
       const result=await session.auth(url.pathname.split('/').pop(),await data(req,2048));
       return json(res,200,{ok:true,...result});

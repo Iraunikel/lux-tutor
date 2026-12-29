@@ -104,7 +104,7 @@ export function Homework({l,state,course,write,speech}:Props){
   type((answer.slice(0,pos)+letter+answer.slice(el.selectionEnd??pos)).slice(0,300));show('');
   requestAnimationFrame(()=>{el.focus();el.setSelectionRange(pos+1,pos+1)});
  };
- return <section className="homework" ref={panel} aria-label={tr("Домашнее задание")}>
+ return <section className="homework" data-task={task?.id} ref={panel} aria-label={tr("Домашнее задание")}>
  <div className="meta">{tr("Письменная практика · с.")} {l.pages}</div>
  <h3>{tr("Домашнее задание")}</h3>
  {!task?<>{done?<><p><b>{tr("С первой попытки —")} {all.length-missed.length} {tr("из")} {all.length}.</b> {missed.length?tr('Повторите задания, в которых понадобилась помощь.'):tr('Все ответы совпали с образцами.')}</p>

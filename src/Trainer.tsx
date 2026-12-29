@@ -70,7 +70,7 @@ export function Trainer({course,state,speech,review,open,cardMode}:Props){
   return <section className="wide-page trainer practice-run">
   <div className="trainer-row"><button className="link" onClick={()=>begin(null)}>{tr('← Тренажёр')}</button><span>{item?tr('Задание ')+(answers.length+1)+tr(' из ')+ids.length:tr('Серия завершена')}</span></div>
   <div className="practice-meter" aria-hidden="true">{ids.map((id,i)=><i key={id} className={i===answers.length?'current':i>answers.length?'':answers[i]?'right':'miss'}/>)}</div>
-  {item?<div key={item.id+':'+answers.length}>
+  {item?<div data-task={item.id} key={item.id+':'+answers.length}>
   <div className="practice-meta"><span>{source?.level||'A1'} · {source?.chapter?tr('Глава ')+source.chapter:tr('Введение')} · {tr('с.')} {source?.pages}</span><span>{order?tr('Разминка без зачёта'):stat(item)}</span></div>
   {source&&item.passage?
    <ComprehensionCard item={item} lesson={source} text={text} speech={speech} last={answers.length+1===ids.length} commit={ok=>review(item.id,ok)} next={advance}/>:

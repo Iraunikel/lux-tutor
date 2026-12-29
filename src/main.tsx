@@ -24,7 +24,8 @@ import './mobile.css';
 import './trainer.css';
 import {Dictionary} from './Dictionary';
 import {SoundIndex} from './SoundIndex';
-type View=Mode|'trainer'|'lectures'|'lesson'|'curriculum'|'texts'|'speaking'|'dictionary'|'progress'|'sources';
+import {Feedback,FeedbackLog} from './Feedback';
+type View=Mode|'feedback'|'trainer'|'lectures'|'lesson'|'curriculum'|'texts'|'speaking'|'dictionary'|'progress'|'sources';
 type Speech=ReturnType<typeof useSpeech>;
 const nav:[View,string][]=[['curriculum',tr('Уроки')],['trainer',tr('Тренажёр')],['dictionary',tr('Словарь')],['progress',tr('Личный кабинет')]];
 const benefits={
@@ -93,7 +94,7 @@ function App(){
   const next=route.replace('#review','#trainer/cards');
   history.replaceState(history.state,'',next);go(next);return;
  }
- const path=route.slice(1).split('/')[0] as View;setView(nav.some(([k])=>k===path)||['lesson','lectures','texts','speaking','sources','login','register','change','recover','backup'].includes(path)?path:'curriculum');window.scrollTo(0,0)},[route]);
+ const path=route.slice(1).split('/')[0] as View;setView(nav.some(([k])=>k===path)||['feedback','lesson','lectures','texts','speaking','sources','login','register','change','recover','backup'].includes(path)?path:'curriculum');window.scrollTo(0,0)},[route]);
  const speech=useSpeech(voice,speed);
  useEffect(()=>{Promise.all([api<Course>('course'),api<State>('state')]).then(([c,s])=>{bindSession(s.viewer.key);setCourse(translated(c));setState(s);}).catch(e=>setError(e.message));},[]);
  useEffect(()=>{
@@ -152,8 +153,9 @@ function App(){
  {error&&<div role="alert" className="global-error">{error} <button className="link" onClick={()=>location.reload()}>{tr("Загрузить сохранённое место")}</button><button onClick={()=>setError('')} aria-label={tr("Закрыть ошибку")}><X size={16}/></button></div>}
  {notice&&<div className="notice" role="status">{notice}<button onClick={()=>announce('')} aria-label={tr("Закрыть сообщение")}>×</button></div>}
  <main>
+ {view==='feedback'&&(state.viewer.canReview?<FeedbackLog/>:<a href="#progress">{tr('Личный кабинет →')}</a>)}
  {(protectedPage||view==='login'||view==='register'||view==='change'||view==='backup'||view==='recover')&&(login&&view!=='change'&&view!=='backup'?<div className="guest">{login}<a href="#progress">{tr("Личный кабинет →")}</a><SignOut/></div>:<Access key={view} login={login} onCode={setCode} mode={login?(view==='backup'?'backup':'change'):view==='register'||view==='recover'?view:'login'}/>)}
- {login&&view==='progress'&&<div className="session-actions"><strong>{login}</strong><a href="#backup">{tr("Код восстановления")}</a><a href="#change">{tr("Сменить пароль")}</a><SignOut/></div>}
+ {login&&view==='progress'&&<div className="session-actions"><strong>{login}</strong>{state.viewer.canReview&&<a href="#feedback">{tr("Журнал правок")}</a>}<a href="#backup">{tr("Код восстановления")}</a><a href="#change">{tr("Сменить пароль")}</a><SignOut/></div>}
  {view==='curriculum'&&<Archive course={course} state={state} open={openLesson}/>}
  {view==='lesson'&&<Book key={lesson.id+':'+step+':'+audio?.first} audio={audio} l={lesson} step={step} state={state} open={openLesson} home={()=>navigate('curriculum')} p={practice}/>}
  {view==='lectures'&&<div className="wide-page"><PageHeader eyebrow="Lëtzebuergesch · A1 · A2 · B1" title={tr("Вступления к урокам")} subtitle={tr("Голос Maxine · синтез речи. Сначала послушайте вступление. Следите за словами и ответьте вслух во время паузы. Перевод можно переключить или скрыть.")}/>
@@ -167,6 +169,12 @@ function App(){
    {view==='sources'&&<div className="wide-page"><PageHeader eyebrow={tr("Источники курса · A1 · A2 · B1")} title={tr("Откуда берётся каждый урок.")} subtitle={tr("Отдельно отмечаем проверенные подключения, ограничения и работу, которая ещё впереди.")}/><div className="source-banner"><ShieldCheck/><div><strong>{tr("Речь настоящая. Оценки произношения нет.")}</strong><p>{tr("TTS и ASR подключены к ZLS. Совпадение расшифровки с образцом не оценивает звуки, ударение или интонацию.")}</p></div></div><div className="source-grid">{course.sources.map(s=><article className="source-card" key={s.id}><span className="eyebrow">{s.state}</span><h2>{s.name}</h2><p>{s.scope}</p><small>{s.license}</small><a href={s.url} target="_blank" rel="noreferrer">{tr("Открыть источник")}<ExternalLink size={14}/></a></article>)}</div><div className="remaining"><h2>{tr("Как устроен курс")}</h2><p>{tr("Вводный урок знакомит с программой курса. Памятка с фразами со страницы 5 доступна во вводном уроке и в словаре. Основная программа начинается со страницы 8 и охватывает шесть глав A1. Задания для самостоятельной практики составлены по темам учебника.")}</p></div></div>}
 
  </main><footer className="colophon"><button onClick={()=>navigate('curriculum')}>Schwätz mat mir ↑</button><button onClick={()=>navigate('sources')}>{tr("Источники и доступ")}</button><button onClick={()=>setSettings(true)}>{tr("Настройки")}</button></footer>
+  {!settings&&!protectedPage&&['curriculum','lesson','lectures','texts','speaking','trainer','dictionary','sources'].includes(view)&&
+   <Feedback key={route} owner={!!state.viewer.canReview}
+    page={view==='lesson'?'#lesson/'+lesson.id+'/'+step+(audio?'/inll/'+audio.first:segment==='homework'?'/homework':''):
+     ['#dictionary/sounds','#trainer/cards','#trainer/cards/all','#trainer/cards/hard'].includes(route)?route:'#'+view}
+    label={view==='lesson'?[lesson.level||'A1',lesson.title,step?tr('Шаг')+' '+step:tr('Вступление'),audio?.title].filter(Boolean).join(' · '):
+     nav.find(([k])=>k===view)?.[1]||({lectures:tr('Вступления к урокам'),texts:tr('Микротексты'),speaking:tr('Практика вслух'),sources:tr('Источники и доступ')} as Record<string,string>)[view]}/>}
   {settings&&<div className="modal-backdrop" onClick={()=>setSettings(false)}><section className="settings-modal" role="dialog" aria-modal="true" aria-label={tr("Настройки")} onClick={e=>e.stopPropagation()}><button autoFocus className="modal-close icon-button" aria-label={tr("Закрыть настройки")} onClick={()=>setSettings(false)}><X/></button><h2>{tr("Звук и данные")}</h2><p className="microcopy">{tr("Фразы уроков озвучивает Sproochmaschinn. Ссылки LOD помогают сверить отдельные слова и формы.")}</p><label>{tr("Голос в упражнениях")}<select disabled={originals} value={voice} onChange={e=>{speech.stop();setVoice(e.target.value);}}><option value="maxine">{tr("Maxine · женский")}</option><option value="max">{tr("Max · мужской")}</option><option value="claude">{tr("Claude · мужской")}</option></select></label><label>{tr("Скорость воспроизведения")}<select value={speed} onChange={e=>{speech.stop();setSpeed(Number(e.target.value));}}><option value={1}>{tr("Обычная · 1×")}</option><option value={0.8}>{tr("Медленнее · 0,8×")}</option><option value={0.65}>{tr("Очень медленно · 0,65×")}</option></select></label><p className="microcopy">{tr("Голос можно выбрать для обычных упражнений. В диалогах каждый говорит своим голосом. Вступления и итоги читает Maxine.")}</p><hr/><h3>{tr("Ваши данные")}</h3><p>{login?tr('Прогресс сохраняется в вашем кабинете.'):tr('Гостевые занятия временные. Зарегистрируйтесь, чтобы сохранить их.')} {tr("Записи вашего голоса остаются в текущей вкладке до удаления или перехода к другому шагу.")}</p>{login?<div className="settings-actions"><a className="button outline" href="./api/export" download>{tr("Скачать прогресс")}</a><details className="delete-confirm"><summary>{tr("Удалить весь прогресс")}</summary><p>{tr("Удалятся результаты заданий, отметки карточек и сохранённое место во всех уроках. Записи вступлений и сам курс останутся. Действие нельзя отменить.")}</p><button className="button danger" disabled={resetting} onClick={resetProgress}>{resetting?tr('Сбрасываем…'):tr('Удалить мои данные')}</button></details><SignOut/></div>:<div className="action-row"><button className="link" onClick={()=>{setSettings(false);navigate('register')}}>{tr("Создать кабинет")}</button><button className="link" onClick={()=>{setSettings(false);navigate('login')}}>{tr("Войти")}</button></div>}</section></div>}
  </div>;
 }

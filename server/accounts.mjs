@@ -134,7 +134,7 @@ export function createAccounts(db,empty){
     }catch(error){db.exec('ROLLBACK');throw error}
    }finally{working--}
   }
-  return {viewer,scoped,auth};
+  return {viewer,scoped,auth,assertCurrent};
  }
  function migrateOwner(encoded){
   if(!/^\$2[aby]\$\d\d\$[./a-zA-Z0-9]{53}$/.test(encoded))throw Error('Owner hash required');
